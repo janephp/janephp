@@ -33,8 +33,8 @@ class PutMonitoringPortfoliosByPortfolioIdEventRuleByCountryCode extends \Credit
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (is_array($this->body) and isset($this->body[0]) and $this->body[0] instanceof \CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdEventRulesCountryCodePutBodyItem) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+        if (is_array($this->body) and (array_values($this->body)[0] ?? null) instanceof \CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdEventRulesCountryCodePutBodyItem) {
+            return [['Content-Type' => ['application/json']], $serializer->serialize(array_values($this->body), 'json')];
         }
         return [[], null];
     }
