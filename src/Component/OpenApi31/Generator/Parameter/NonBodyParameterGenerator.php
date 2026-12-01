@@ -275,7 +275,7 @@ class NonBodyParameterGenerator extends ParameterGenerator
             'file' => ['string', 'resource'],
         ];
 
-        if (!isset($convertArray[$type])) {
+        if (null === $type || !isset($convertArray[$type])) {
             return ['mixed'];
         }
 
