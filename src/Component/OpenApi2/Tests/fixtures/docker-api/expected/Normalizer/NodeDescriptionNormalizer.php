@@ -38,7 +38,7 @@ class NodeDescriptionNormalizer implements DenormalizerInterface, NormalizerInte
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\NodeDescriptionConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NodeDescriptionConstraint::class, static fn() => new \Docker\Api\Validator\NodeDescriptionConstraint()));
         }
         if (\array_key_exists('Hostname', $data)) {
             $object->hostname = $data['Hostname'];
@@ -80,7 +80,7 @@ class NodeDescriptionNormalizer implements DenormalizerInterface, NormalizerInte
             $dataArray['TLSInfo'] = \is_iterable($normalized_3) ? new \Docker\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\NodeDescriptionConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\NodeDescriptionConstraint::class, static fn() => new \Docker\Api\Validator\NodeDescriptionConstraint()));
         }
         return $dataArray;
     }

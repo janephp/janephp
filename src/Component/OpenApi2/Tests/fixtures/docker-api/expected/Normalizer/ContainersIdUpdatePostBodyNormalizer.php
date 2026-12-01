@@ -44,7 +44,7 @@ class ContainersIdUpdatePostBodyNormalizer implements DenormalizerInterface, Nor
             $data['Init'] = (bool) $data['Init'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ContainersIdUpdatePostBodyConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainersIdUpdatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\ContainersIdUpdatePostBodyConstraint()));
         }
         if (\array_key_exists('CpuShares', $data)) {
             $object->cpuShares = $data['CpuShares'];
@@ -337,7 +337,7 @@ class ContainersIdUpdatePostBodyNormalizer implements DenormalizerInterface, Nor
             $dataArray['RestartPolicy'] = \is_iterable($normalized_8) ? new \Docker\Api\Runtime\JsonObject($normalized_8) : $normalized_8;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ContainersIdUpdatePostBodyConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ContainersIdUpdatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\ContainersIdUpdatePostBodyConstraint()));
         }
         return $dataArray;
     }

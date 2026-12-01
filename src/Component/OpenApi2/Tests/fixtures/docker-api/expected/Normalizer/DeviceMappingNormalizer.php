@@ -38,7 +38,7 @@ class DeviceMappingNormalizer implements DenormalizerInterface, NormalizerInterf
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\DeviceMappingConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\DeviceMappingConstraint::class, static fn() => new \Docker\Api\Validator\DeviceMappingConstraint()));
         }
         if (\array_key_exists('PathOnHost', $data)) {
             $object->pathOnHost = $data['PathOnHost'];
@@ -64,7 +64,7 @@ class DeviceMappingNormalizer implements DenormalizerInterface, NormalizerInterf
             $dataArray['CgroupPermissions'] = $data->cgroupPermissions;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\DeviceMappingConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\DeviceMappingConstraint::class, static fn() => new \Docker\Api\Validator\DeviceMappingConstraint()));
         }
         return $dataArray;
     }

@@ -41,7 +41,7 @@ class PluginNormalizer implements DenormalizerInterface, NormalizerInterface, De
             $data['Enabled'] = (bool) $data['Enabled'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\PluginConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginConstraint::class, static fn() => new \Docker\Api\Validator\PluginConstraint()));
         }
         if (\array_key_exists('Id', $data)) {
             $object->id = $data['Id'];
@@ -79,7 +79,7 @@ class PluginNormalizer implements DenormalizerInterface, NormalizerInterface, De
         $normalized_1 = $data->config === null ? null : $this->normalizer->normalize($data->config, 'json', $context);
         $dataArray['Config'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\PluginConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\PluginConstraint::class, static fn() => new \Docker\Api\Validator\PluginConstraint()));
         }
         return $dataArray;
     }

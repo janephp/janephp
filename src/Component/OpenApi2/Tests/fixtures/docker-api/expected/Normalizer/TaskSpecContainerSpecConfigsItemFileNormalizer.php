@@ -38,7 +38,7 @@ class TaskSpecContainerSpecConfigsItemFileNormalizer implements DenormalizerInte
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\TaskSpecContainerSpecConfigsItemFileConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecConfigsItemFileConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecConfigsItemFileConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -70,7 +70,7 @@ class TaskSpecContainerSpecConfigsItemFileNormalizer implements DenormalizerInte
             $dataArray['Mode'] = $data->mode;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\TaskSpecContainerSpecConfigsItemFileConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecConfigsItemFileConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecConfigsItemFileConstraint()));
         }
         return $dataArray;
     }

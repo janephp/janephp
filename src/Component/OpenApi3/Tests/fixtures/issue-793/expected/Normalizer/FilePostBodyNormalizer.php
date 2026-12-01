@@ -38,7 +38,7 @@ class FilePostBodyNormalizer implements DenormalizerInterface, NormalizerInterfa
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi3\Tests\ExpectedIssue793\Validator\FilePostBodyConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi3\Tests\ExpectedIssue793\Validator\FilePostBodyConstraint::class, static fn() => new \Jane\Component\OpenApi3\Tests\ExpectedIssue793\Validator\FilePostBodyConstraint()));
         }
         if (\array_key_exists('file', $data)) {
             $object->file = $data['file'];
@@ -81,7 +81,7 @@ class FilePostBodyNormalizer implements DenormalizerInterface, NormalizerInterfa
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi3\Tests\ExpectedIssue793\Validator\FilePostBodyConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi3\Tests\ExpectedIssue793\Validator\FilePostBodyConstraint::class, static fn() => new \Jane\Component\OpenApi3\Tests\ExpectedIssue793\Validator\FilePostBodyConstraint()));
         }
         return $dataArray;
     }

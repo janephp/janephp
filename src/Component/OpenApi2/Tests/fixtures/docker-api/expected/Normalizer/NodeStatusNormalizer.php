@@ -38,7 +38,7 @@ class NodeStatusNormalizer implements DenormalizerInterface, NormalizerInterface
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\NodeStatusConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NodeStatusConstraint::class, static fn() => new \Docker\Api\Validator\NodeStatusConstraint()));
         }
         if (\array_key_exists('State', $data)) {
             $object->state = $data['State'];
@@ -64,7 +64,7 @@ class NodeStatusNormalizer implements DenormalizerInterface, NormalizerInterface
             $dataArray['Addr'] = $data->addr;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\NodeStatusConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\NodeStatusConstraint::class, static fn() => new \Docker\Api\Validator\NodeStatusConstraint()));
         }
         return $dataArray;
     }

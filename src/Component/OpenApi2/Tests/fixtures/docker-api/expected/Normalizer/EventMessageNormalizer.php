@@ -38,7 +38,7 @@ class EventMessageNormalizer implements DenormalizerInterface, NormalizerInterfa
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\EventMessageConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\EventMessageConstraint::class, static fn() => new \Docker\Api\Validator\EventMessageConstraint()));
         }
         if (\array_key_exists('Type', $data)) {
             $object->type = $data['Type'];
@@ -83,7 +83,7 @@ class EventMessageNormalizer implements DenormalizerInterface, NormalizerInterfa
             $dataArray['timeNano'] = $data->timeNano;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\EventMessageConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\EventMessageConstraint::class, static fn() => new \Docker\Api\Validator\EventMessageConstraint()));
         }
         return $dataArray;
     }

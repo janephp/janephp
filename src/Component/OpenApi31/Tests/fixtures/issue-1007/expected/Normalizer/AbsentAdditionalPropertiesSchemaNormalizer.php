@@ -38,7 +38,7 @@ class AbsentAdditionalPropertiesSchemaNormalizer implements DenormalizerInterfac
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\AbsentAdditionalPropertiesSchemaConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\AbsentAdditionalPropertiesSchemaConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\AbsentAdditionalPropertiesSchemaConstraint()));
         }
         if (\array_key_exists('name', $data)) {
             $object->name = $data['name'];
@@ -63,7 +63,7 @@ class AbsentAdditionalPropertiesSchemaNormalizer implements DenormalizerInterfac
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\AbsentAdditionalPropertiesSchemaConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\AbsentAdditionalPropertiesSchemaConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\AbsentAdditionalPropertiesSchemaConstraint()));
         }
         return $dataArray;
     }

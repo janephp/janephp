@@ -38,7 +38,7 @@ class ServiceSpecModeNormalizer implements DenormalizerInterface, NormalizerInte
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ServiceSpecModeConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServiceSpecModeConstraint::class, static fn() => new \Docker\Api\Validator\ServiceSpecModeConstraint()));
         }
         if (\array_key_exists('Replicated', $data)) {
             $object->replicated = $this->denormalizer->denormalize($data['Replicated'], \Docker\Api\Model\ServiceSpecModeReplicated::class, 'json', $context);
@@ -72,7 +72,7 @@ class ServiceSpecModeNormalizer implements DenormalizerInterface, NormalizerInte
             $dataArray['GlobalJob'] = $data->globalJob;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ServiceSpecModeConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ServiceSpecModeConstraint::class, static fn() => new \Docker\Api\Validator\ServiceSpecModeConstraint()));
         }
         return $dataArray;
     }

@@ -38,7 +38,7 @@ class ImagesPrunePostResponse200Normalizer implements DenormalizerInterface, Nor
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ImagesPrunePostResponse200Constraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ImagesPrunePostResponse200Constraint::class, static fn() => new \Docker\Api\Validator\ImagesPrunePostResponse200Constraint()));
         }
         if (\array_key_exists('ImagesDeleted', $data)) {
             $values = [];
@@ -67,7 +67,7 @@ class ImagesPrunePostResponse200Normalizer implements DenormalizerInterface, Nor
             $dataArray['SpaceReclaimed'] = $data->spaceReclaimed;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ImagesPrunePostResponse200Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ImagesPrunePostResponse200Constraint::class, static fn() => new \Docker\Api\Validator\ImagesPrunePostResponse200Constraint()));
         }
         return $dataArray;
     }

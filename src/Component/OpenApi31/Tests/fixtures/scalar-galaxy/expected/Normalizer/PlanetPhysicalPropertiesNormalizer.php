@@ -47,7 +47,7 @@ class PlanetPhysicalPropertiesNormalizer implements DenormalizerInterface, Norma
             $data['gravity'] = (float) $data['gravity'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetPhysicalPropertiesConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetPhysicalPropertiesConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetPhysicalPropertiesConstraint()));
         }
         if (\array_key_exists('mass', $data)) {
             $object->mass = $data['mass'];
@@ -94,7 +94,7 @@ class PlanetPhysicalPropertiesNormalizer implements DenormalizerInterface, Norma
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetPhysicalPropertiesConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetPhysicalPropertiesConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetPhysicalPropertiesConstraint()));
         }
         return $dataArray;
     }

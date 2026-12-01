@@ -38,7 +38,7 @@ class MuseumTicketsConfirmationNormalizer implements DenormalizerInterface, Norm
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\MuseumTicketsConfirmationConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\MuseumTicketsConfirmationConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\MuseumTicketsConfirmationConstraint()));
         }
         if (\array_key_exists('ticketId', $data)) {
             $object->ticketId = $data['ticketId'];
@@ -94,7 +94,7 @@ class MuseumTicketsConfirmationNormalizer implements DenormalizerInterface, Norm
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\MuseumTicketsConfirmationConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\MuseumTicketsConfirmationConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\MuseumTicketsConfirmationConstraint()));
         }
         return $dataArray;
     }

@@ -38,7 +38,7 @@ class GenericResourcesItemNormalizer implements DenormalizerInterface, Normalize
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\GenericResourcesItemConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\GenericResourcesItemConstraint::class, static fn() => new \Docker\Api\Validator\GenericResourcesItemConstraint()));
         }
         if (\array_key_exists('NamedResourceSpec', $data)) {
             $object->namedResourceSpec = $this->denormalizer->denormalize($data['NamedResourceSpec'], \Docker\Api\Model\GenericResourcesItemNamedResourceSpec::class, 'json', $context);
@@ -60,7 +60,7 @@ class GenericResourcesItemNormalizer implements DenormalizerInterface, Normalize
             $dataArray['DiscreteResourceSpec'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\GenericResourcesItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\GenericResourcesItemConstraint::class, static fn() => new \Docker\Api\Validator\GenericResourcesItemConstraint()));
         }
         return $dataArray;
     }

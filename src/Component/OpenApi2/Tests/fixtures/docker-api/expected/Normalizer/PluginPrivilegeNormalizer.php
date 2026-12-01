@@ -38,7 +38,7 @@ class PluginPrivilegeNormalizer implements DenormalizerInterface, NormalizerInte
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\PluginPrivilegeConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginPrivilegeConstraint::class, static fn() => new \Docker\Api\Validator\PluginPrivilegeConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -72,7 +72,7 @@ class PluginPrivilegeNormalizer implements DenormalizerInterface, NormalizerInte
             $dataArray['Value'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\PluginPrivilegeConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\PluginPrivilegeConstraint::class, static fn() => new \Docker\Api\Validator\PluginPrivilegeConstraint()));
         }
         return $dataArray;
     }

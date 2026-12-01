@@ -38,7 +38,7 @@ class ServiceEndpointNormalizer implements DenormalizerInterface, NormalizerInte
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ServiceEndpointConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServiceEndpointConstraint::class, static fn() => new \Docker\Api\Validator\ServiceEndpointConstraint()));
         }
         if (\array_key_exists('Spec', $data)) {
             $object->spec = $this->denormalizer->denormalize($data['Spec'], \Docker\Api\Model\EndpointSpec::class, 'json', $context);
@@ -83,7 +83,7 @@ class ServiceEndpointNormalizer implements DenormalizerInterface, NormalizerInte
             $dataArray['VirtualIPs'] = $values_1;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ServiceEndpointConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ServiceEndpointConstraint::class, static fn() => new \Docker\Api\Validator\ServiceEndpointConstraint()));
         }
         return $dataArray;
     }

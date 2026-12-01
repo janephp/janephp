@@ -38,7 +38,7 @@ class IdResponseNormalizer implements DenormalizerInterface, NormalizerInterface
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\IdResponseConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\IdResponseConstraint::class, static fn() => new \Docker\Api\Validator\IdResponseConstraint()));
         }
         if (\array_key_exists('Id', $data)) {
             $object->id = $data['Id'];
@@ -50,7 +50,7 @@ class IdResponseNormalizer implements DenormalizerInterface, NormalizerInterface
         $dataArray = [];
         $dataArray['Id'] = $data->id;
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\IdResponseConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\IdResponseConstraint::class, static fn() => new \Docker\Api\Validator\IdResponseConstraint()));
         }
         return $dataArray;
     }

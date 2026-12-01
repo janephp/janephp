@@ -38,7 +38,7 @@ class SecretNormalizer implements DenormalizerInterface, NormalizerInterface, De
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\SecretConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SecretConstraint::class, static fn() => new \Docker\Api\Validator\SecretConstraint()));
         }
         if (\array_key_exists('ID', $data)) {
             $object->iD = $data['ID'];
@@ -78,7 +78,7 @@ class SecretNormalizer implements DenormalizerInterface, NormalizerInterface, De
             $dataArray['Spec'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\SecretConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\SecretConstraint::class, static fn() => new \Docker\Api\Validator\SecretConstraint()));
         }
         return $dataArray;
     }

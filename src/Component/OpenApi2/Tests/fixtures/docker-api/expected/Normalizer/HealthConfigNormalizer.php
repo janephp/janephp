@@ -38,7 +38,7 @@ class HealthConfigNormalizer implements DenormalizerInterface, NormalizerInterfa
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\HealthConfigConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\HealthConfigConstraint::class, static fn() => new \Docker\Api\Validator\HealthConfigConstraint()));
         }
         if (\array_key_exists('Test', $data)) {
             $values = [];
@@ -84,7 +84,7 @@ class HealthConfigNormalizer implements DenormalizerInterface, NormalizerInterfa
             $dataArray['StartPeriod'] = $data->startPeriod;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\HealthConfigConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\HealthConfigConstraint::class, static fn() => new \Docker\Api\Validator\HealthConfigConstraint()));
         }
         return $dataArray;
     }

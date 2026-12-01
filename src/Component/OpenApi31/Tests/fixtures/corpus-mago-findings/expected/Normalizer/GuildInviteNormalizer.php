@@ -41,7 +41,7 @@ class GuildInviteNormalizer implements DenormalizerInterface, NormalizerInterfac
             $data['unique'] = (bool) $data['unique'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Validator\GuildInviteConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Validator\GuildInviteConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Validator\GuildInviteConstraint()));
         }
         if (\array_key_exists('unique', $data)) {
             $object->unique = $data['unique'];
@@ -66,7 +66,7 @@ class GuildInviteNormalizer implements DenormalizerInterface, NormalizerInterfac
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Validator\GuildInviteConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Validator\GuildInviteConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Validator\GuildInviteConstraint()));
         }
         return $dataArray;
     }

@@ -47,7 +47,7 @@ class PlanetPhysicalPropertiesTemperatureNormalizer implements DenormalizerInter
             $data['average'] = (float) $data['average'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetPhysicalPropertiesTemperatureConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetPhysicalPropertiesTemperatureConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetPhysicalPropertiesTemperatureConstraint()));
         }
         if (\array_key_exists('min', $data)) {
             $object->min = $data['min'];
@@ -86,7 +86,7 @@ class PlanetPhysicalPropertiesTemperatureNormalizer implements DenormalizerInter
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetPhysicalPropertiesTemperatureConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetPhysicalPropertiesTemperatureConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetPhysicalPropertiesTemperatureConstraint()));
         }
         return $dataArray;
     }

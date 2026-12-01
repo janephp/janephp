@@ -38,7 +38,7 @@ class NetworkAttachmentConfigNormalizer implements DenormalizerInterface, Normal
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\NetworkAttachmentConfigConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NetworkAttachmentConfigConstraint::class, static fn() => new \Docker\Api\Validator\NetworkAttachmentConfigConstraint()));
         }
         if (\array_key_exists('Target', $data)) {
             $object->target = $data['Target'];
@@ -80,7 +80,7 @@ class NetworkAttachmentConfigNormalizer implements DenormalizerInterface, Normal
             $dataArray['DriverOpts'] = $values_1;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\NetworkAttachmentConfigConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\NetworkAttachmentConfigConstraint::class, static fn() => new \Docker\Api\Validator\NetworkAttachmentConfigConstraint()));
         }
         return $dataArray;
     }

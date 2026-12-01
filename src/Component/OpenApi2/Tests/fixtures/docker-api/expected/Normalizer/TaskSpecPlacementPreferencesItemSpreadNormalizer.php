@@ -38,7 +38,7 @@ class TaskSpecPlacementPreferencesItemSpreadNormalizer implements DenormalizerIn
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\TaskSpecPlacementPreferencesItemSpreadConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecPlacementPreferencesItemSpreadConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecPlacementPreferencesItemSpreadConstraint()));
         }
         if (\array_key_exists('SpreadDescriptor', $data)) {
             $object->spreadDescriptor = $data['SpreadDescriptor'];
@@ -52,7 +52,7 @@ class TaskSpecPlacementPreferencesItemSpreadNormalizer implements DenormalizerIn
             $dataArray['SpreadDescriptor'] = $data->spreadDescriptor;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\TaskSpecPlacementPreferencesItemSpreadConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecPlacementPreferencesItemSpreadConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecPlacementPreferencesItemSpreadConstraint()));
         }
         return $dataArray;
     }

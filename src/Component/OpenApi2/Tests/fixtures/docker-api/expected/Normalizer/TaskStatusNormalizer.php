@@ -38,7 +38,7 @@ class TaskStatusNormalizer implements DenormalizerInterface, NormalizerInterface
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\TaskStatusConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskStatusConstraint::class, static fn() => new \Docker\Api\Validator\TaskStatusConstraint()));
         }
         if (\array_key_exists('Timestamp', $data)) {
             $object->timestamp = $data['Timestamp'];
@@ -77,7 +77,7 @@ class TaskStatusNormalizer implements DenormalizerInterface, NormalizerInterface
             $dataArray['ContainerStatus'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\TaskStatusConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\TaskStatusConstraint::class, static fn() => new \Docker\Api\Validator\TaskStatusConstraint()));
         }
         return $dataArray;
     }

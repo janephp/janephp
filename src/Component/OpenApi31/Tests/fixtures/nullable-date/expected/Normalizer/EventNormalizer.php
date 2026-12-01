@@ -38,7 +38,7 @@ class EventNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\NullableDate\Validator\EventConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\NullableDate\Validator\EventConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\NullableDate\Validator\EventConstraint()));
         }
         if (\array_key_exists('eventDate', $data) && $data['eventDate'] !== null) {
             $date = \DateTime::createFromFormat('Y-m-d', $data['eventDate']);
@@ -134,7 +134,7 @@ class EventNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\NullableDate\Validator\EventConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\NullableDate\Validator\EventConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\NullableDate\Validator\EventConstraint()));
         }
         return $dataArray;
     }

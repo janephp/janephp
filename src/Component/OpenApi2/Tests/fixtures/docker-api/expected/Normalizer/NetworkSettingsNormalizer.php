@@ -41,7 +41,7 @@ class NetworkSettingsNormalizer implements DenormalizerInterface, NormalizerInte
             $data['HairpinMode'] = (bool) $data['HairpinMode'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\NetworkSettingsConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NetworkSettingsConstraint::class, static fn() => new \Docker\Api\Validator\NetworkSettingsConstraint()));
         }
         if (\array_key_exists('Bridge', $data)) {
             $object->bridge = $data['Bridge'];
@@ -210,7 +210,7 @@ class NetworkSettingsNormalizer implements DenormalizerInterface, NormalizerInte
             $dataArray['Networks'] = $values_4;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\NetworkSettingsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\NetworkSettingsConstraint::class, static fn() => new \Docker\Api\Validator\NetworkSettingsConstraint()));
         }
         return $dataArray;
     }

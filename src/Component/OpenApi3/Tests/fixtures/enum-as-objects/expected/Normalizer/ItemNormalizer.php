@@ -38,7 +38,7 @@ class ItemNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi3\Tests\EnumAsObjects\Validator\ItemConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi3\Tests\EnumAsObjects\Validator\ItemConstraint::class, static fn() => new \Jane\Component\OpenApi3\Tests\EnumAsObjects\Validator\ItemConstraint()));
         }
         if (\array_key_exists('status', $data)) {
             $object->status = \Jane\Component\OpenApi3\Tests\EnumAsObjects\Model\ItemStatus::from($data['status']);
@@ -66,7 +66,7 @@ class ItemNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi3\Tests\EnumAsObjects\Validator\ItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi3\Tests\EnumAsObjects\Validator\ItemConstraint::class, static fn() => new \Jane\Component\OpenApi3\Tests\EnumAsObjects\Validator\ItemConstraint()));
         }
         return $dataArray;
     }

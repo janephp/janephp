@@ -38,7 +38,7 @@ class MountTmpfsOptionsNormalizer implements DenormalizerInterface, NormalizerIn
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\MountTmpfsOptionsConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\MountTmpfsOptionsConstraint::class, static fn() => new \Docker\Api\Validator\MountTmpfsOptionsConstraint()));
         }
         if (\array_key_exists('SizeBytes', $data)) {
             $object->sizeBytes = $data['SizeBytes'];
@@ -58,7 +58,7 @@ class MountTmpfsOptionsNormalizer implements DenormalizerInterface, NormalizerIn
             $dataArray['Mode'] = $data->mode;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\MountTmpfsOptionsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\MountTmpfsOptionsConstraint::class, static fn() => new \Docker\Api\Validator\MountTmpfsOptionsConstraint()));
         }
         return $dataArray;
     }

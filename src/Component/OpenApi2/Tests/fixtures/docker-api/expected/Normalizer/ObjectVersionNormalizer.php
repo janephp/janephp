@@ -38,7 +38,7 @@ class ObjectVersionNormalizer implements DenormalizerInterface, NormalizerInterf
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ObjectVersionConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ObjectVersionConstraint::class, static fn() => new \Docker\Api\Validator\ObjectVersionConstraint()));
         }
         if (\array_key_exists('Index', $data)) {
             $object->index = $data['Index'];
@@ -52,7 +52,7 @@ class ObjectVersionNormalizer implements DenormalizerInterface, NormalizerInterf
             $dataArray['Index'] = $data->index;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ObjectVersionConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ObjectVersionConstraint::class, static fn() => new \Docker\Api\Validator\ObjectVersionConstraint()));
         }
         return $dataArray;
     }

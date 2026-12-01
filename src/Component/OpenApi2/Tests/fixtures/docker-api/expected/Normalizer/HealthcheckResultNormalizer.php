@@ -38,7 +38,7 @@ class HealthcheckResultNormalizer implements DenormalizerInterface, NormalizerIn
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\HealthcheckResultConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\HealthcheckResultConstraint::class, static fn() => new \Docker\Api\Validator\HealthcheckResultConstraint()));
         }
         if (\array_key_exists('Start', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['Start']);
@@ -82,7 +82,7 @@ class HealthcheckResultNormalizer implements DenormalizerInterface, NormalizerIn
             $dataArray['Output'] = $data->output;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\HealthcheckResultConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\HealthcheckResultConstraint::class, static fn() => new \Docker\Api\Validator\HealthcheckResultConstraint()));
         }
         return $dataArray;
     }

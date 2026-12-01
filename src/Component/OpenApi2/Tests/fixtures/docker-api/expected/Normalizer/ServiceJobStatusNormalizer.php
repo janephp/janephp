@@ -38,7 +38,7 @@ class ServiceJobStatusNormalizer implements DenormalizerInterface, NormalizerInt
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ServiceJobStatusConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServiceJobStatusConstraint::class, static fn() => new \Docker\Api\Validator\ServiceJobStatusConstraint()));
         }
         if (\array_key_exists('JobIteration', $data)) {
             $object->jobIteration = $this->denormalizer->denormalize($data['JobIteration'], \Docker\Api\Model\ObjectVersion::class, 'json', $context);
@@ -59,7 +59,7 @@ class ServiceJobStatusNormalizer implements DenormalizerInterface, NormalizerInt
             $dataArray['LastExecution'] = $data->lastExecution;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ServiceJobStatusConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ServiceJobStatusConstraint::class, static fn() => new \Docker\Api\Validator\ServiceJobStatusConstraint()));
         }
         return $dataArray;
     }

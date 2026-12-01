@@ -41,7 +41,7 @@ class ServiceSpecRollbackConfigNormalizer implements DenormalizerInterface, Norm
             $data['MaxFailureRatio'] = (float) $data['MaxFailureRatio'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ServiceSpecRollbackConfigConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServiceSpecRollbackConfigConstraint::class, static fn() => new \Docker\Api\Validator\ServiceSpecRollbackConfigConstraint()));
         }
         if (\array_key_exists('Parallelism', $data)) {
             $object->parallelism = $data['Parallelism'];
@@ -85,7 +85,7 @@ class ServiceSpecRollbackConfigNormalizer implements DenormalizerInterface, Norm
             $dataArray['Order'] = $data->order;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ServiceSpecRollbackConfigConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ServiceSpecRollbackConfigConstraint::class, static fn() => new \Docker\Api\Validator\ServiceSpecRollbackConfigConstraint()));
         }
         return $dataArray;
     }

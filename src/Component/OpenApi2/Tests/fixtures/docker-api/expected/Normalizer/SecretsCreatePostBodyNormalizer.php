@@ -38,7 +38,7 @@ class SecretsCreatePostBodyNormalizer implements DenormalizerInterface, Normaliz
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\SecretsCreatePostBodyConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SecretsCreatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\SecretsCreatePostBodyConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -86,7 +86,7 @@ class SecretsCreatePostBodyNormalizer implements DenormalizerInterface, Normaliz
             $dataArray['Templating'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\SecretsCreatePostBodyConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\SecretsCreatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\SecretsCreatePostBodyConstraint()));
         }
         return $dataArray;
     }

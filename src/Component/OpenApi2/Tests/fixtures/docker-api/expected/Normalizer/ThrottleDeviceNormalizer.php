@@ -38,7 +38,7 @@ class ThrottleDeviceNormalizer implements DenormalizerInterface, NormalizerInter
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ThrottleDeviceConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ThrottleDeviceConstraint::class, static fn() => new \Docker\Api\Validator\ThrottleDeviceConstraint()));
         }
         if (\array_key_exists('Path', $data)) {
             $object->path = $data['Path'];
@@ -58,7 +58,7 @@ class ThrottleDeviceNormalizer implements DenormalizerInterface, NormalizerInter
             $dataArray['Rate'] = $data->rate;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ThrottleDeviceConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ThrottleDeviceConstraint::class, static fn() => new \Docker\Api\Validator\ThrottleDeviceConstraint()));
         }
         return $dataArray;
     }

@@ -41,7 +41,7 @@ class SwarmNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             $data['RootRotationInProgress'] = (bool) $data['RootRotationInProgress'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\SwarmConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmConstraint::class, static fn() => new \Docker\Api\Validator\SwarmConstraint()));
         }
         if (\array_key_exists('ID', $data)) {
             $object->iD = $data['ID'];
@@ -127,7 +127,7 @@ class SwarmNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             $dataArray['JoinTokens'] = \is_iterable($normalized_3) ? new \Docker\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\SwarmConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\SwarmConstraint::class, static fn() => new \Docker\Api\Validator\SwarmConstraint()));
         }
         return $dataArray;
     }

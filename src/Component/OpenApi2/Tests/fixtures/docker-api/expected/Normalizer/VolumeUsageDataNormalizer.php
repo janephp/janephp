@@ -38,7 +38,7 @@ class VolumeUsageDataNormalizer implements DenormalizerInterface, NormalizerInte
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\VolumeUsageDataConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\VolumeUsageDataConstraint::class, static fn() => new \Docker\Api\Validator\VolumeUsageDataConstraint()));
         }
         if (\array_key_exists('Size', $data)) {
             $object->size = $data['Size'];
@@ -54,7 +54,7 @@ class VolumeUsageDataNormalizer implements DenormalizerInterface, NormalizerInte
         $dataArray['Size'] = $data->size;
         $dataArray['RefCount'] = $data->refCount;
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\VolumeUsageDataConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\VolumeUsageDataConstraint::class, static fn() => new \Docker\Api\Validator\VolumeUsageDataConstraint()));
         }
         return $dataArray;
     }

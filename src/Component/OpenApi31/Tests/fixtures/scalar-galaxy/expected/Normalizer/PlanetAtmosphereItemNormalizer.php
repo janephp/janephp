@@ -41,7 +41,7 @@ class PlanetAtmosphereItemNormalizer implements DenormalizerInterface, Normalize
             $data['percentage'] = (float) $data['percentage'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetAtmosphereItemConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetAtmosphereItemConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetAtmosphereItemConstraint()));
         }
         if (\array_key_exists('compound', $data)) {
             $object->compound = $data['compound'];
@@ -73,7 +73,7 @@ class PlanetAtmosphereItemNormalizer implements DenormalizerInterface, Normalize
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetAtmosphereItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetAtmosphereItemConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetAtmosphereItemConstraint()));
         }
         return $dataArray;
     }

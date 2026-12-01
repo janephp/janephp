@@ -38,7 +38,7 @@ class PluginEnvNormalizer implements DenormalizerInterface, NormalizerInterface,
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\PluginEnvConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginEnvConstraint::class, static fn() => new \Docker\Api\Validator\PluginEnvConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -73,7 +73,7 @@ class PluginEnvNormalizer implements DenormalizerInterface, NormalizerInterface,
         $dataArray['Settable'] = $values;
         $dataArray['Value'] = $data->value;
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\PluginEnvConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\PluginEnvConstraint::class, static fn() => new \Docker\Api\Validator\PluginEnvConstraint()));
         }
         return $dataArray;
     }

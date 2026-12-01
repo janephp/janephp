@@ -38,7 +38,7 @@ class ReactionsNormalizer implements DenormalizerInterface, NormalizerInterface,
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Validator\ReactionsConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Validator\ReactionsConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Validator\ReactionsConstraint()));
         }
         if (\array_key_exists('+1', $data)) {
             $object->n1 = $data['+1'];
@@ -89,7 +89,7 @@ class ReactionsNormalizer implements DenormalizerInterface, NormalizerInterface,
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Validator\ReactionsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Validator\ReactionsConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Validator\ReactionsConstraint()));
         }
         return $dataArray;
     }

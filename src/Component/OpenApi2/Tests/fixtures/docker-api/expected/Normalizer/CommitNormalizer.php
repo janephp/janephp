@@ -38,7 +38,7 @@ class CommitNormalizer implements DenormalizerInterface, NormalizerInterface, De
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\CommitConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\CommitConstraint::class, static fn() => new \Docker\Api\Validator\CommitConstraint()));
         }
         if (\array_key_exists('ID', $data)) {
             $object->iD = $data['ID'];
@@ -58,7 +58,7 @@ class CommitNormalizer implements DenormalizerInterface, NormalizerInterface, De
             $dataArray['Expected'] = $data->expected;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\CommitConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\CommitConstraint::class, static fn() => new \Docker\Api\Validator\CommitConstraint()));
         }
         return $dataArray;
     }

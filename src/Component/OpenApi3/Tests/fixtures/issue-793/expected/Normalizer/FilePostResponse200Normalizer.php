@@ -38,7 +38,7 @@ class FilePostResponse200Normalizer implements DenormalizerInterface, Normalizer
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi3\Tests\ExpectedIssue793\Validator\FilePostResponse200Constraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi3\Tests\ExpectedIssue793\Validator\FilePostResponse200Constraint::class, static fn() => new \Jane\Component\OpenApi3\Tests\ExpectedIssue793\Validator\FilePostResponse200Constraint()));
         }
         if (\array_key_exists('status_code', $data)) {
             $object->statusCode = $data['status_code'];
@@ -63,7 +63,7 @@ class FilePostResponse200Normalizer implements DenormalizerInterface, Normalizer
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi3\Tests\ExpectedIssue793\Validator\FilePostResponse200Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi3\Tests\ExpectedIssue793\Validator\FilePostResponse200Constraint::class, static fn() => new \Jane\Component\OpenApi3\Tests\ExpectedIssue793\Validator\FilePostResponse200Constraint()));
         }
         return $dataArray;
     }

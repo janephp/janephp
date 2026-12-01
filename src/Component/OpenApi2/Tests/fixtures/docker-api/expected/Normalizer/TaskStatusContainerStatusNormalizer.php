@@ -38,7 +38,7 @@ class TaskStatusContainerStatusNormalizer implements DenormalizerInterface, Norm
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\TaskStatusContainerStatusConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskStatusContainerStatusConstraint::class, static fn() => new \Docker\Api\Validator\TaskStatusContainerStatusConstraint()));
         }
         if (\array_key_exists('ContainerID', $data)) {
             $object->containerID = $data['ContainerID'];
@@ -64,7 +64,7 @@ class TaskStatusContainerStatusNormalizer implements DenormalizerInterface, Norm
             $dataArray['ExitCode'] = $data->exitCode;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\TaskStatusContainerStatusConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\TaskStatusContainerStatusConstraint::class, static fn() => new \Docker\Api\Validator\TaskStatusContainerStatusConstraint()));
         }
         return $dataArray;
     }

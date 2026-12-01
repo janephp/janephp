@@ -38,7 +38,7 @@ class ConfigSpecNormalizer implements DenormalizerInterface, NormalizerInterface
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ConfigSpecConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ConfigSpecConstraint::class, static fn() => new \Docker\Api\Validator\ConfigSpecConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -79,7 +79,7 @@ class ConfigSpecNormalizer implements DenormalizerInterface, NormalizerInterface
             $dataArray['Templating'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ConfigSpecConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ConfigSpecConstraint::class, static fn() => new \Docker\Api\Validator\ConfigSpecConstraint()));
         }
         return $dataArray;
     }

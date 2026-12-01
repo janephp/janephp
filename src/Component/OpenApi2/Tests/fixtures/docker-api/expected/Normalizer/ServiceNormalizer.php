@@ -38,7 +38,7 @@ class ServiceNormalizer implements DenormalizerInterface, NormalizerInterface, D
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ServiceConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServiceConstraint::class, static fn() => new \Docker\Api\Validator\ServiceConstraint()));
         }
         if (\array_key_exists('ID', $data)) {
             $object->iD = $data['ID'];
@@ -106,7 +106,7 @@ class ServiceNormalizer implements DenormalizerInterface, NormalizerInterface, D
             $dataArray['JobStatus'] = \is_iterable($normalized_5) ? new \Docker\Api\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ServiceConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ServiceConstraint::class, static fn() => new \Docker\Api\Validator\ServiceConstraint()));
         }
         return $dataArray;
     }

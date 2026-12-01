@@ -41,7 +41,7 @@ class SwarmInitPostBodyNormalizer implements DenormalizerInterface, NormalizerIn
             $data['ForceNewCluster'] = (bool) $data['ForceNewCluster'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\SwarmInitPostBodyConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmInitPostBodyConstraint::class, static fn() => new \Docker\Api\Validator\SwarmInitPostBodyConstraint()));
         }
         if (\array_key_exists('ListenAddr', $data)) {
             $object->listenAddr = $data['ListenAddr'];
@@ -106,7 +106,7 @@ class SwarmInitPostBodyNormalizer implements DenormalizerInterface, NormalizerIn
             $dataArray['Spec'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\SwarmInitPostBodyConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\SwarmInitPostBodyConstraint::class, static fn() => new \Docker\Api\Validator\SwarmInitPostBodyConstraint()));
         }
         return $dataArray;
     }

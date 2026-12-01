@@ -38,7 +38,7 @@ class BuildInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\BuildInfoConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\BuildInfoConstraint::class, static fn() => new \Docker\Api\Validator\BuildInfoConstraint()));
         }
         if (\array_key_exists('id', $data)) {
             $object->id = $data['id'];
@@ -97,7 +97,7 @@ class BuildInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
             $dataArray['aux'] = \is_iterable($normalized_2) ? new \Docker\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\BuildInfoConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\BuildInfoConstraint::class, static fn() => new \Docker\Api\Validator\BuildInfoConstraint()));
         }
         return $dataArray;
     }

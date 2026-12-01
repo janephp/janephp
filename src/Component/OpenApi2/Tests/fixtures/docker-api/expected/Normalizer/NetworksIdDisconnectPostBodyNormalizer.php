@@ -41,7 +41,7 @@ class NetworksIdDisconnectPostBodyNormalizer implements DenormalizerInterface, N
             $data['Force'] = (bool) $data['Force'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\NetworksIdDisconnectPostBodyConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NetworksIdDisconnectPostBodyConstraint::class, static fn() => new \Docker\Api\Validator\NetworksIdDisconnectPostBodyConstraint()));
         }
         if (\array_key_exists('Container', $data)) {
             $object->container = $data['Container'];
@@ -61,7 +61,7 @@ class NetworksIdDisconnectPostBodyNormalizer implements DenormalizerInterface, N
             $dataArray['Force'] = $data->force;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\NetworksIdDisconnectPostBodyConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\NetworksIdDisconnectPostBodyConstraint::class, static fn() => new \Docker\Api\Validator\NetworksIdDisconnectPostBodyConstraint()));
         }
         return $dataArray;
     }

@@ -38,7 +38,7 @@ class VolumesCreatePostBodyNormalizer implements DenormalizerInterface, Normaliz
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\VolumesCreatePostBodyConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\VolumesCreatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\VolumesCreatePostBodyConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -86,7 +86,7 @@ class VolumesCreatePostBodyNormalizer implements DenormalizerInterface, Normaliz
             $dataArray['Labels'] = $values_1;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\VolumesCreatePostBodyConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\VolumesCreatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\VolumesCreatePostBodyConstraint()));
         }
         return $dataArray;
     }

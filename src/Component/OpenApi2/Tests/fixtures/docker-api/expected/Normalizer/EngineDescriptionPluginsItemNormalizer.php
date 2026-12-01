@@ -38,7 +38,7 @@ class EngineDescriptionPluginsItemNormalizer implements DenormalizerInterface, N
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\EngineDescriptionPluginsItemConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\EngineDescriptionPluginsItemConstraint::class, static fn() => new \Docker\Api\Validator\EngineDescriptionPluginsItemConstraint()));
         }
         if (\array_key_exists('Type', $data)) {
             $object->type = $data['Type'];
@@ -58,7 +58,7 @@ class EngineDescriptionPluginsItemNormalizer implements DenormalizerInterface, N
             $dataArray['Name'] = $data->name;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\EngineDescriptionPluginsItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\EngineDescriptionPluginsItemConstraint::class, static fn() => new \Docker\Api\Validator\EngineDescriptionPluginsItemConstraint()));
         }
         return $dataArray;
     }

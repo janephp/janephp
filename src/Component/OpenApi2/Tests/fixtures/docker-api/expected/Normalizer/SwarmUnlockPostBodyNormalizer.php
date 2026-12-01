@@ -38,7 +38,7 @@ class SwarmUnlockPostBodyNormalizer implements DenormalizerInterface, Normalizer
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\SwarmUnlockPostBodyConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmUnlockPostBodyConstraint::class, static fn() => new \Docker\Api\Validator\SwarmUnlockPostBodyConstraint()));
         }
         if (\array_key_exists('UnlockKey', $data)) {
             $object->unlockKey = $data['UnlockKey'];
@@ -52,7 +52,7 @@ class SwarmUnlockPostBodyNormalizer implements DenormalizerInterface, Normalizer
             $dataArray['UnlockKey'] = $data->unlockKey;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\SwarmUnlockPostBodyConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\SwarmUnlockPostBodyConstraint::class, static fn() => new \Docker\Api\Validator\SwarmUnlockPostBodyConstraint()));
         }
         return $dataArray;
     }

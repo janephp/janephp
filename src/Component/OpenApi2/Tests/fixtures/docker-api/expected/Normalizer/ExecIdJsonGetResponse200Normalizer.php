@@ -53,7 +53,7 @@ class ExecIdJsonGetResponse200Normalizer implements DenormalizerInterface, Norma
             $data['OpenStdout'] = (bool) $data['OpenStdout'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ExecIdJsonGetResponse200Constraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ExecIdJsonGetResponse200Constraint::class, static fn() => new \Docker\Api\Validator\ExecIdJsonGetResponse200Constraint()));
         }
         if (\array_key_exists('CanRemove', $data)) {
             $object->canRemove = $data['CanRemove'];
@@ -128,7 +128,7 @@ class ExecIdJsonGetResponse200Normalizer implements DenormalizerInterface, Norma
             $dataArray['Pid'] = $data->pid;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ExecIdJsonGetResponse200Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ExecIdJsonGetResponse200Constraint::class, static fn() => new \Docker\Api\Validator\ExecIdJsonGetResponse200Constraint()));
         }
         return $dataArray;
     }

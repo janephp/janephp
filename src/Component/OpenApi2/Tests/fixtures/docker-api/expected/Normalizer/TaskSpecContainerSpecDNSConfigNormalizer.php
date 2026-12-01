@@ -38,7 +38,7 @@ class TaskSpecContainerSpecDNSConfigNormalizer implements DenormalizerInterface,
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\TaskSpecContainerSpecDNSConfigConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecDNSConfigConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecDNSConfigConstraint()));
         }
         if (\array_key_exists('Nameservers', $data)) {
             $values = [];
@@ -88,7 +88,7 @@ class TaskSpecContainerSpecDNSConfigNormalizer implements DenormalizerInterface,
             $dataArray['Options'] = $values_2;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\TaskSpecContainerSpecDNSConfigConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecDNSConfigConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecDNSConfigConstraint()));
         }
         return $dataArray;
     }

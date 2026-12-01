@@ -38,7 +38,7 @@ class ContainersIdChangesGetResponse200ItemNormalizer implements DenormalizerInt
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ContainersIdChangesGetResponse200ItemConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainersIdChangesGetResponse200ItemConstraint::class, static fn() => new \Docker\Api\Validator\ContainersIdChangesGetResponse200ItemConstraint()));
         }
         if (\array_key_exists('Path', $data)) {
             $object->path = $data['Path'];
@@ -54,7 +54,7 @@ class ContainersIdChangesGetResponse200ItemNormalizer implements DenormalizerInt
         $dataArray['Path'] = $data->path;
         $dataArray['Kind'] = $data->kind;
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ContainersIdChangesGetResponse200ItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ContainersIdChangesGetResponse200ItemConstraint::class, static fn() => new \Docker\Api\Validator\ContainersIdChangesGetResponse200ItemConstraint()));
         }
         return $dataArray;
     }

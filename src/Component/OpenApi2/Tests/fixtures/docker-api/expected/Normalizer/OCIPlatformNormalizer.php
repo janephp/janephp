@@ -38,7 +38,7 @@ class OCIPlatformNormalizer implements DenormalizerInterface, NormalizerInterfac
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\OCIPlatformConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\OCIPlatformConstraint::class, static fn() => new \Docker\Api\Validator\OCIPlatformConstraint()));
         }
         if (\array_key_exists('architecture', $data)) {
             $object->architecture = $data['architecture'];
@@ -84,7 +84,7 @@ class OCIPlatformNormalizer implements DenormalizerInterface, NormalizerInterfac
             $dataArray['variant'] = $data->variant;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\OCIPlatformConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\OCIPlatformConstraint::class, static fn() => new \Docker\Api\Validator\OCIPlatformConstraint()));
         }
         return $dataArray;
     }

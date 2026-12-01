@@ -38,7 +38,7 @@ class WidgetNormalizer implements DenormalizerInterface, NormalizerInterface, De
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Issue1006\Validator\WidgetConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Issue1006\Validator\WidgetConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Issue1006\Validator\WidgetConstraint()));
         }
         if (\array_key_exists('name', $data)) {
             $object->name = $data['name'];
@@ -66,7 +66,7 @@ class WidgetNormalizer implements DenormalizerInterface, NormalizerInterface, De
             $dataArray['plain'] = \is_iterable($normalized_1) ? new \Jane\Component\OpenApi31\Tests\Issue1006\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Issue1006\Validator\WidgetConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Issue1006\Validator\WidgetConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Issue1006\Validator\WidgetConstraint()));
         }
         return $dataArray;
     }

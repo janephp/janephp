@@ -38,7 +38,7 @@ class WebhooksPetCreatedPostBodyNormalizer implements DenormalizerInterface, Nor
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\Issue1162\Validator\WebhooksPetCreatedPostBodyConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue1162\Validator\WebhooksPetCreatedPostBodyConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue1162\Validator\WebhooksPetCreatedPostBodyConstraint()));
         }
         if (\array_key_exists('id', $data)) {
             $object->id = $data['id'];
@@ -61,7 +61,7 @@ class WebhooksPetCreatedPostBodyNormalizer implements DenormalizerInterface, Nor
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\Issue1162\Validator\WebhooksPetCreatedPostBodyConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue1162\Validator\WebhooksPetCreatedPostBodyConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue1162\Validator\WebhooksPetCreatedPostBodyConstraint()));
         }
         return $dataArray;
     }

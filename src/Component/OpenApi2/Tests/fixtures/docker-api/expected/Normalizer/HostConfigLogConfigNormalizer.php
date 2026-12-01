@@ -38,7 +38,7 @@ class HostConfigLogConfigNormalizer implements DenormalizerInterface, Normalizer
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\HostConfigLogConfigConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\HostConfigLogConfigConstraint::class, static fn() => new \Docker\Api\Validator\HostConfigLogConfigConstraint()));
         }
         if (\array_key_exists('Type', $data)) {
             $object->type = $data['Type'];
@@ -66,7 +66,7 @@ class HostConfigLogConfigNormalizer implements DenormalizerInterface, Normalizer
             $dataArray['Config'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\HostConfigLogConfigConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\HostConfigLogConfigConstraint::class, static fn() => new \Docker\Api\Validator\HostConfigLogConfigConstraint()));
         }
         return $dataArray;
     }

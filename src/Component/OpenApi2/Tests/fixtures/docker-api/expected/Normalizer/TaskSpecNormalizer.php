@@ -38,7 +38,7 @@ class TaskSpecNormalizer implements DenormalizerInterface, NormalizerInterface, 
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\TaskSpecConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecConstraint()));
         }
         if (\array_key_exists('PluginSpec', $data)) {
             $object->pluginSpec = $this->denormalizer->denormalize($data['PluginSpec'], \Docker\Api\Model\TaskSpecPluginSpec::class, 'json', $context);
@@ -122,7 +122,7 @@ class TaskSpecNormalizer implements DenormalizerInterface, NormalizerInterface, 
             $dataArray['LogDriver'] = \is_iterable($normalized_7) ? new \Docker\Api\Runtime\JsonObject($normalized_7) : $normalized_7;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\TaskSpecConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecConstraint()));
         }
         return $dataArray;
     }

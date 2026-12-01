@@ -38,7 +38,7 @@ class HealthNormalizer implements DenormalizerInterface, NormalizerInterface, De
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\HealthConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\HealthConstraint::class, static fn() => new \Docker\Api\Validator\HealthConstraint()));
         }
         if (\array_key_exists('Status', $data)) {
             $object->status = $data['Status'];
@@ -73,7 +73,7 @@ class HealthNormalizer implements DenormalizerInterface, NormalizerInterface, De
             $dataArray['Log'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\HealthConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\HealthConstraint::class, static fn() => new \Docker\Api\Validator\HealthConstraint()));
         }
         return $dataArray;
     }

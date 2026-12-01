@@ -44,7 +44,7 @@ class ResourcesNormalizer implements DenormalizerInterface, NormalizerInterface,
             $data['Init'] = (bool) $data['Init'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ResourcesConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ResourcesConstraint::class, static fn() => new \Docker\Api\Validator\ResourcesConstraint()));
         }
         if (\array_key_exists('CpuShares', $data)) {
             $object->cpuShares = $data['CpuShares'];
@@ -330,7 +330,7 @@ class ResourcesNormalizer implements DenormalizerInterface, NormalizerInterface,
             $dataArray['IOMaximumBandwidth'] = $data->iOMaximumBandwidth;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ResourcesConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ResourcesConstraint::class, static fn() => new \Docker\Api\Validator\ResourcesConstraint()));
         }
         return $dataArray;
     }

@@ -38,7 +38,7 @@ class GraphDriverDataNormalizer implements DenormalizerInterface, NormalizerInte
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\GraphDriverDataConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\GraphDriverDataConstraint::class, static fn() => new \Docker\Api\Validator\GraphDriverDataConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -65,7 +65,7 @@ class GraphDriverDataNormalizer implements DenormalizerInterface, NormalizerInte
         }
         $dataArray['Data'] = $values;
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\GraphDriverDataConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\GraphDriverDataConstraint::class, static fn() => new \Docker\Api\Validator\GraphDriverDataConstraint()));
         }
         return $dataArray;
     }

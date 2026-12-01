@@ -38,7 +38,7 @@ class PortNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\PortConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PortConstraint::class, static fn() => new \Docker\Api\Validator\PortConstraint()));
         }
         if (\array_key_exists('IP', $data)) {
             $object->iP = $data['IP'];
@@ -66,7 +66,7 @@ class PortNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
         }
         $dataArray['Type'] = $data->type;
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\PortConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\PortConstraint::class, static fn() => new \Docker\Api\Validator\PortConstraint()));
         }
         return $dataArray;
     }

@@ -38,7 +38,7 @@ class RuntimeNormalizer implements DenormalizerInterface, NormalizerInterface, D
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\RuntimeConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\RuntimeConstraint::class, static fn() => new \Docker\Api\Validator\RuntimeConstraint()));
         }
         if (\array_key_exists('path', $data)) {
             $object->path = $data['path'];
@@ -69,7 +69,7 @@ class RuntimeNormalizer implements DenormalizerInterface, NormalizerInterface, D
             $dataArray['runtimeArgs'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\RuntimeConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\RuntimeConstraint::class, static fn() => new \Docker\Api\Validator\RuntimeConstraint()));
         }
         return $dataArray;
     }

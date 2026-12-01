@@ -38,7 +38,7 @@ class ImageNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ImageConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ImageConstraint::class, static fn() => new \Docker\Api\Validator\ImageConstraint()));
         }
         if (\array_key_exists('Id', $data)) {
             $object->id = $data['Id'];
@@ -155,7 +155,7 @@ class ImageNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             $dataArray['Metadata'] = \is_iterable($normalized_4) ? new \Docker\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ImageConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ImageConstraint::class, static fn() => new \Docker\Api\Validator\ImageConstraint()));
         }
         return $dataArray;
     }

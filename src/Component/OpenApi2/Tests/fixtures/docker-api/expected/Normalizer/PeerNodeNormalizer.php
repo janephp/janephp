@@ -38,7 +38,7 @@ class PeerNodeNormalizer implements DenormalizerInterface, NormalizerInterface, 
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\PeerNodeConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PeerNodeConstraint::class, static fn() => new \Docker\Api\Validator\PeerNodeConstraint()));
         }
         if (\array_key_exists('NodeID', $data)) {
             $object->nodeID = $data['NodeID'];
@@ -58,7 +58,7 @@ class PeerNodeNormalizer implements DenormalizerInterface, NormalizerInterface, 
             $dataArray['Addr'] = $data->addr;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\PeerNodeConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\PeerNodeConstraint::class, static fn() => new \Docker\Api\Validator\PeerNodeConstraint()));
         }
         return $dataArray;
     }

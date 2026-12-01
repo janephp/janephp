@@ -38,7 +38,7 @@ class EndpointIPAMConfigNormalizer implements DenormalizerInterface, NormalizerI
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\EndpointIPAMConfigConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\EndpointIPAMConfigConstraint::class, static fn() => new \Docker\Api\Validator\EndpointIPAMConfigConstraint()));
         }
         if (\array_key_exists('IPv4Address', $data)) {
             $object->iPv4Address = $data['IPv4Address'];
@@ -72,7 +72,7 @@ class EndpointIPAMConfigNormalizer implements DenormalizerInterface, NormalizerI
             $dataArray['LinkLocalIPs'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\EndpointIPAMConfigConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\EndpointIPAMConfigConstraint::class, static fn() => new \Docker\Api\Validator\EndpointIPAMConfigConstraint()));
         }
         return $dataArray;
     }

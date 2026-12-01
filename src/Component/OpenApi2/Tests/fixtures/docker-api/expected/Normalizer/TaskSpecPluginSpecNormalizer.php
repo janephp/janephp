@@ -41,7 +41,7 @@ class TaskSpecPluginSpecNormalizer implements DenormalizerInterface, NormalizerI
             $data['Disabled'] = (bool) $data['Disabled'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\TaskSpecPluginSpecConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecPluginSpecConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecPluginSpecConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -82,7 +82,7 @@ class TaskSpecPluginSpecNormalizer implements DenormalizerInterface, NormalizerI
             $dataArray['PluginPrivilege'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\TaskSpecPluginSpecConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecPluginSpecConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecPluginSpecConstraint()));
         }
         return $dataArray;
     }

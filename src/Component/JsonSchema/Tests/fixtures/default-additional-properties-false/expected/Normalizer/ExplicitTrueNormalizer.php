@@ -38,7 +38,7 @@ class ExplicitTrueNormalizer implements DenormalizerInterface, NormalizerInterfa
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\JsonSchema\Tests\DefaultAdditionalPropsFalse\Validator\ExplicitTrueConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\JsonSchema\Tests\DefaultAdditionalPropsFalse\Validator\ExplicitTrueConstraint::class, static fn() => new \Jane\Component\JsonSchema\Tests\DefaultAdditionalPropsFalse\Validator\ExplicitTrueConstraint()));
         }
         if (\array_key_exists('name', $data)) {
             $object->name = $data['name'];
@@ -63,7 +63,7 @@ class ExplicitTrueNormalizer implements DenormalizerInterface, NormalizerInterfa
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\JsonSchema\Tests\DefaultAdditionalPropsFalse\Validator\ExplicitTrueConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\JsonSchema\Tests\DefaultAdditionalPropsFalse\Validator\ExplicitTrueConstraint::class, static fn() => new \Jane\Component\JsonSchema\Tests\DefaultAdditionalPropsFalse\Validator\ExplicitTrueConstraint()));
         }
         return $dataArray;
     }

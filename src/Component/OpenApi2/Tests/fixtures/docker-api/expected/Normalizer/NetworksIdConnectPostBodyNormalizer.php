@@ -38,7 +38,7 @@ class NetworksIdConnectPostBodyNormalizer implements DenormalizerInterface, Norm
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\NetworksIdConnectPostBodyConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NetworksIdConnectPostBodyConstraint::class, static fn() => new \Docker\Api\Validator\NetworksIdConnectPostBodyConstraint()));
         }
         if (\array_key_exists('Container', $data)) {
             $object->container = $data['Container'];
@@ -59,7 +59,7 @@ class NetworksIdConnectPostBodyNormalizer implements DenormalizerInterface, Norm
             $dataArray['EndpointConfig'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\NetworksIdConnectPostBodyConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\NetworksIdConnectPostBodyConstraint::class, static fn() => new \Docker\Api\Validator\NetworksIdConnectPostBodyConstraint()));
         }
         return $dataArray;
     }

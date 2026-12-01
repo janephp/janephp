@@ -38,7 +38,7 @@ class PluginInterfaceTypeNormalizer implements DenormalizerInterface, Normalizer
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\PluginInterfaceTypeConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginInterfaceTypeConstraint::class, static fn() => new \Docker\Api\Validator\PluginInterfaceTypeConstraint()));
         }
         if (\array_key_exists('Prefix', $data)) {
             $object->prefix = $data['Prefix'];
@@ -58,7 +58,7 @@ class PluginInterfaceTypeNormalizer implements DenormalizerInterface, Normalizer
         $dataArray['Capability'] = $data->capability;
         $dataArray['Version'] = $data->version;
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\PluginInterfaceTypeConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\PluginInterfaceTypeConstraint::class, static fn() => new \Docker\Api\Validator\PluginInterfaceTypeConstraint()));
         }
         return $dataArray;
     }

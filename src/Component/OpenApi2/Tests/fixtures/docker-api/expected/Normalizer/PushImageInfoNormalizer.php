@@ -38,7 +38,7 @@ class PushImageInfoNormalizer implements DenormalizerInterface, NormalizerInterf
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\PushImageInfoConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PushImageInfoConstraint::class, static fn() => new \Docker\Api\Validator\PushImageInfoConstraint()));
         }
         if (\array_key_exists('error', $data)) {
             $object->error = $data['error'];
@@ -71,7 +71,7 @@ class PushImageInfoNormalizer implements DenormalizerInterface, NormalizerInterf
             $dataArray['progressDetail'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\PushImageInfoConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\PushImageInfoConstraint::class, static fn() => new \Docker\Api\Validator\PushImageInfoConstraint()));
         }
         return $dataArray;
     }
