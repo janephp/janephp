@@ -47,7 +47,7 @@ class ShareDownloadSingleContent extends \PicturePark\API\Runtime\Client\BaseEnd
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/json', 'application/octet-stream']];
+            return ['Accept' => 'application/json, application/octet-stream'];
         }
         return $this->accept;
     }

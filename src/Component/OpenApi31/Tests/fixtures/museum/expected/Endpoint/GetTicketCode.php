@@ -32,7 +32,7 @@ class GetTicketCode extends \Jane\Component\OpenApi31\Tests\Expected\Museum\Runt
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['image/png', 'application/problem+json']];
+            return ['Accept' => 'image/png, application/problem+json'];
         }
         return $this->accept;
     }

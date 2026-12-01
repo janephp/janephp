@@ -33,7 +33,7 @@ class MimeTypeGeneratedValidDocBlock extends \Jane\Component\OpenApi3\Tests\Expe
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['*/*', 'application/json']];
+            return ['Accept' => '*/*, application/json'];
         }
         return $this->accept;
     }
