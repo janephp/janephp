@@ -34,7 +34,7 @@ class OutputFormatRenderFormatPreview extends \PicturePark\API\Runtime\Client\Ba
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/octet-stream', 'application/json']];
+            return ['Accept' => 'application/octet-stream, application/json'];
         }
         return $this->accept;
     }

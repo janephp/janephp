@@ -31,7 +31,7 @@ class GetMemberBySelector extends \Jane\Component\OpenApi31\Tests\Expected\Issue
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/json', 'application/json;schema=member-details']];
+            return ['Accept' => 'application/json, application/json;schema=member-details'];
         }
         return $this->accept;
     }

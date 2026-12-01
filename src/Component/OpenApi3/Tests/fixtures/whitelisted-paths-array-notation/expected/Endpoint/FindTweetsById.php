@@ -38,7 +38,7 @@ class FindTweetsById extends \Jane\OpenApi3\Tests\Expected\WhitelistedPathsArray
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/json', 'application/problem+json']];
+            return ['Accept' => 'application/json, application/problem+json'];
         }
         return $this->accept;
     }

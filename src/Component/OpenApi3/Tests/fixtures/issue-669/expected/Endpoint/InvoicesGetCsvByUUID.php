@@ -32,7 +32,7 @@ class InvoicesGetCsvByUUID extends \Jane\Generated\DigitalOcean\Runtime\Client\B
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/json', 'text/csv']];
+            return ['Accept' => 'application/json, text/csv'];
         }
         return $this->accept;
     }

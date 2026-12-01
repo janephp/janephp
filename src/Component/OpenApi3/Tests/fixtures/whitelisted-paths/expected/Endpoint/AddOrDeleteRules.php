@@ -38,7 +38,7 @@ class AddOrDeleteRules extends \Jane\Component\OpenApi3\Tests\Expected\Whitelist
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/json', 'application/problem+json']];
+            return ['Accept' => 'application/json, application/problem+json'];
         }
         return $this->accept;
     }
