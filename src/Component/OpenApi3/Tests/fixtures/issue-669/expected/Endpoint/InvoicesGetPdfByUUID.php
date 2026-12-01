@@ -32,7 +32,7 @@ class InvoicesGetPdfByUUID extends \Jane\Generated\DigitalOcean\Runtime\Client\B
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/json', 'application/pdf']];
+            return ['Accept' => 'application/json, application/pdf'];
         }
         return $this->accept;
     }

@@ -54,7 +54,7 @@ class KubernetesGetKubeconfig extends \Jane\Generated\DigitalOcean\Runtime\Clien
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/json', 'application/yaml']];
+            return ['Accept' => 'application/json, application/yaml'];
         }
         return $this->accept;
     }

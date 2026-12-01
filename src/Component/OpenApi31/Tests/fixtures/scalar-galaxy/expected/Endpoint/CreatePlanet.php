@@ -37,7 +37,7 @@ class CreatePlanet extends \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/json', 'application/xml']];
+            return ['Accept' => 'application/json, application/xml'];
         }
         return $this->accept;
     }

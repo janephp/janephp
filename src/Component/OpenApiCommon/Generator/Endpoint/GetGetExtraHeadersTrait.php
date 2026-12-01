@@ -25,14 +25,18 @@ trait GetGetExtraHeadersTrait
 
         // Add all content types except text/html as default Accept content types.
         $items = [];
+        $accept = [];
         foreach ($produces as $contentType) {
             if ($contentType === 'text/html') {
                 continue;
             }
             $items[] = new Expr\ArrayItem(new Scalar\String_($contentType));
+            $accept[] = $contentType;
         }
+        // Send several content types as one comma-separated line: an array value is
+        // sent as one line per item, and some proxies keep only the first line.
         $headers[] = new Expr\ArrayItem(
-            new Expr\Array_($items),
+            \count($accept) > 1 ? new Scalar\String_(implode(', ', $accept)) : new Expr\Array_($items),
             new Scalar\String_('Accept')
         );
 
