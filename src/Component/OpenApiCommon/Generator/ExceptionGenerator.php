@@ -77,7 +77,11 @@ class ExceptionGenerator
         $this->baseExceptionsGenerator = new BaseExceptionsGenerator();
     }
 
-    public function generate(string $functionName, int|string $status, Context $context, ?ClassGuess $classGuess, bool $isArray, ?string $classFqdn, ?string $description): ?string
+    /**
+     * @param bool $modelIsOptional Another content type of the same response has a model when this one has none, or the other way
+     *                              around. The exception then takes the model as nullable
+     */
+    public function generate(string $functionName, int|string $status, Context $context, ?ClassGuess $classGuess, bool $isArray, ?string $classFqdn, ?string $description, bool $modelIsOptional = false): ?string
     {
         $isRange = $this->isStatusCodeRange((string) $status);
         $lowerBound = $isRange ? $this->statusCodeRangeBounds((string) $status)[0] : (int) $status;
@@ -98,6 +102,11 @@ class ExceptionGenerator
         $highLevelExceptionName = $this->createHighLevelException($context, $status);
         $exceptionName = $this->exceptionNaming->generateExceptionName($status, $functionName);
 
+        // The run of a content type with a model writes the class, with a nullable model.
+        if (null === $classGuess && $modelIsOptional) {
+            return $exceptionName;
+        }
+
         if ($classGuess) {
             $propertyName = lcfirst($classGuess->getName());
             if ($isArray) {
@@ -113,15 +122,26 @@ class ExceptionGenerator
             $unique = $schema->getRootName() . $schema->getDirectory() . $exceptionName;
             $this->modelTypes[$unique]['\\' . $classFqdn . ($isArray ? '[]' : '')] = $isArray ? 'array' : '\\' . $classFqdn;
             $typeNames = array_values(array_unique($this->modelTypes[$unique]));
-            $modelType = static fn (): Node\ComplexType|Node\Identifier|Name => 1 === \count($typeNames)
+            $requiredModelType = static fn (): Node\ComplexType|Node\Identifier|Name => 1 === \count($typeNames)
                 ? ($isArray ? new Node\Identifier('array') : new Name('\\' . $classFqdn))
                 : new Node\UnionType(array_map(static fn (string $typeName): Node\Identifier|Name => 'array' === $typeName ? new Node\Identifier('array') : new Name($typeName), $typeNames));
+            $modelType = static function () use ($requiredModelType, $modelIsOptional): Node\ComplexType|Node\Identifier|Name {
+                $type = $requiredModelType();
+
+                if (!$modelIsOptional) {
+                    return $type;
+                }
+
+                return $type instanceof Node\UnionType
+                    ? new Node\UnionType([...$type->types, new Node\Identifier('null')])
+                    : new Node\NullableType($type);
+            };
 
             $propertyComment = \sprintf(<<<EOD
 /**
  * @var %s
  */
-EOD, implode('|', array_keys($this->modelTypes[$unique])));
+EOD, implode('|', array_keys($this->modelTypes[$unique])) . ($modelIsOptional ? '|null' : ''));
 
             $methodName = 'get' . ucfirst($propertyName);
             $exception = new Stmt\Namespace_(new Name($schema->getNamespace() . '\\Exception'), [
