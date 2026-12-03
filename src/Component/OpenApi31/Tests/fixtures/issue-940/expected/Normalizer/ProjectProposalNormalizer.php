@@ -38,7 +38,7 @@ class ProjectProposalNormalizer implements DenormalizerInterface, NormalizerInte
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\Issue940\Validator\ProjectProposalConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue940\Validator\ProjectProposalConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue940\Validator\ProjectProposalConstraint()));
         }
         if (\array_key_exists('users', $data) && $data['users'] !== null) {
             $value = $data['users'];
@@ -80,7 +80,7 @@ class ProjectProposalNormalizer implements DenormalizerInterface, NormalizerInte
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\Issue940\Validator\ProjectProposalConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue940\Validator\ProjectProposalConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue940\Validator\ProjectProposalConstraint()));
         }
         return $dataArray;
     }

@@ -41,7 +41,7 @@ class SwarmSpecEncryptionConfigNormalizer implements DenormalizerInterface, Norm
             $data['AutoLockManagers'] = (bool) $data['AutoLockManagers'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\SwarmSpecEncryptionConfigConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmSpecEncryptionConfigConstraint::class, static fn() => new \Docker\Api\Validator\SwarmSpecEncryptionConfigConstraint()));
         }
         if (\array_key_exists('AutoLockManagers', $data)) {
             $object->autoLockManagers = $data['AutoLockManagers'];
@@ -55,7 +55,7 @@ class SwarmSpecEncryptionConfigNormalizer implements DenormalizerInterface, Norm
             $dataArray['AutoLockManagers'] = $data->autoLockManagers;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\SwarmSpecEncryptionConfigConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\SwarmSpecEncryptionConfigConstraint::class, static fn() => new \Docker\Api\Validator\SwarmSpecEncryptionConfigConstraint()));
         }
         return $dataArray;
     }

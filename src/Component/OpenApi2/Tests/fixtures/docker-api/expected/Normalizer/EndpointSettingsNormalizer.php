@@ -38,7 +38,7 @@ class EndpointSettingsNormalizer implements DenormalizerInterface, NormalizerInt
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\EndpointSettingsConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\EndpointSettingsConstraint::class, static fn() => new \Docker\Api\Validator\EndpointSettingsConstraint()));
         }
         if (\array_key_exists('IPAMConfig', $data) && $data['IPAMConfig'] !== null) {
             $object->iPAMConfig = $this->denormalizer->denormalize($data['IPAMConfig'], \Docker\Api\Model\EndpointIPAMConfig::class, 'json', $context);
@@ -155,7 +155,7 @@ class EndpointSettingsNormalizer implements DenormalizerInterface, NormalizerInt
             $dataArray['DriverOpts'] = $values_2;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\EndpointSettingsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\EndpointSettingsConstraint::class, static fn() => new \Docker\Api\Validator\EndpointSettingsConstraint()));
         }
         return $dataArray;
     }

@@ -38,7 +38,7 @@ class EngineDescriptionNormalizer implements DenormalizerInterface, NormalizerIn
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\EngineDescriptionConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\EngineDescriptionConstraint::class, static fn() => new \Docker\Api\Validator\EngineDescriptionConstraint()));
         }
         if (\array_key_exists('EngineVersion', $data)) {
             $object->engineVersion = $data['EngineVersion'];
@@ -81,7 +81,7 @@ class EngineDescriptionNormalizer implements DenormalizerInterface, NormalizerIn
             $dataArray['Plugins'] = $values_1;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\EngineDescriptionConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\EngineDescriptionConstraint::class, static fn() => new \Docker\Api\Validator\EngineDescriptionConstraint()));
         }
         return $dataArray;
     }

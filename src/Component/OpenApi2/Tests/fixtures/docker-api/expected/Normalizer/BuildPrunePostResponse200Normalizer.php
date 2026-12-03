@@ -38,7 +38,7 @@ class BuildPrunePostResponse200Normalizer implements DenormalizerInterface, Norm
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\BuildPrunePostResponse200Constraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\BuildPrunePostResponse200Constraint::class, static fn() => new \Docker\Api\Validator\BuildPrunePostResponse200Constraint()));
         }
         if (\array_key_exists('CachesDeleted', $data)) {
             $values = [];
@@ -66,7 +66,7 @@ class BuildPrunePostResponse200Normalizer implements DenormalizerInterface, Norm
             $dataArray['SpaceReclaimed'] = $data->spaceReclaimed;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\BuildPrunePostResponse200Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\BuildPrunePostResponse200Constraint::class, static fn() => new \Docker\Api\Validator\BuildPrunePostResponse200Constraint()));
         }
         return $dataArray;
     }

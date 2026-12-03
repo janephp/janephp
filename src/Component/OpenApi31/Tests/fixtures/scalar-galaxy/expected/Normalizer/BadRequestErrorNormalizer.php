@@ -38,7 +38,7 @@ class BadRequestErrorNormalizer implements DenormalizerInterface, NormalizerInte
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\BadRequestErrorConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\BadRequestErrorConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\BadRequestErrorConstraint()));
         }
         if (\array_key_exists('type', $data)) {
             $object->type = $data['type'];
@@ -84,7 +84,7 @@ class BadRequestErrorNormalizer implements DenormalizerInterface, NormalizerInte
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\BadRequestErrorConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\BadRequestErrorConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\BadRequestErrorConstraint()));
         }
         return $dataArray;
     }

@@ -38,7 +38,7 @@ class ContainerSummaryNetworkSettingsNormalizer implements DenormalizerInterface
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ContainerSummaryNetworkSettingsConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainerSummaryNetworkSettingsConstraint::class, static fn() => new \Docker\Api\Validator\ContainerSummaryNetworkSettingsConstraint()));
         }
         if (\array_key_exists('Networks', $data)) {
             $values = new \Docker\Api\Runtime\JsonObject();
@@ -61,7 +61,7 @@ class ContainerSummaryNetworkSettingsNormalizer implements DenormalizerInterface
             $dataArray['Networks'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ContainerSummaryNetworkSettingsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ContainerSummaryNetworkSettingsConstraint::class, static fn() => new \Docker\Api\Validator\ContainerSummaryNetworkSettingsConstraint()));
         }
         return $dataArray;
     }

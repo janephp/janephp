@@ -38,7 +38,7 @@ class FilePostBodyItemNormalizer implements DenormalizerInterface, NormalizerInt
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi3\Tests\Expected\MultipartNestedObject\Validator\FilePostBodyItemConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi3\Tests\Expected\MultipartNestedObject\Validator\FilePostBodyItemConstraint::class, static fn() => new \Jane\Component\OpenApi3\Tests\Expected\MultipartNestedObject\Validator\FilePostBodyItemConstraint()));
         }
         if (\array_key_exists('itemId', $data)) {
             $object->itemId = $data['itemId'];
@@ -70,7 +70,7 @@ class FilePostBodyItemNormalizer implements DenormalizerInterface, NormalizerInt
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi3\Tests\Expected\MultipartNestedObject\Validator\FilePostBodyItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi3\Tests\Expected\MultipartNestedObject\Validator\FilePostBodyItemConstraint::class, static fn() => new \Jane\Component\OpenApi3\Tests\Expected\MultipartNestedObject\Validator\FilePostBodyItemConstraint()));
         }
         return $dataArray;
     }

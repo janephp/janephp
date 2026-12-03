@@ -38,7 +38,7 @@ class TypedMapSchemaNormalizer implements DenormalizerInterface, NormalizerInter
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\TypedMapSchemaConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\TypedMapSchemaConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\TypedMapSchemaConstraint()));
         }
         if (\array_key_exists('name', $data)) {
             $object->name = $data['name'];
@@ -63,7 +63,7 @@ class TypedMapSchemaNormalizer implements DenormalizerInterface, NormalizerInter
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\TypedMapSchemaConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\TypedMapSchemaConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\TypedMapSchemaConstraint()));
         }
         return $dataArray;
     }

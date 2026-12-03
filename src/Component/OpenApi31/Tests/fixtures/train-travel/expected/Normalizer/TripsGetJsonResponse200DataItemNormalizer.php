@@ -47,7 +47,7 @@ class TripsGetJsonResponse200DataItemNormalizer implements DenormalizerInterface
             $data['dogs_allowed'] = (bool) $data['dogs_allowed'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripsGetJsonResponse200DataItemConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripsGetJsonResponse200DataItemConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripsGetJsonResponse200DataItemConstraint()));
         }
         if (\array_key_exists('id', $data)) {
             $object->id = $data['id'];
@@ -159,7 +159,7 @@ class TripsGetJsonResponse200DataItemNormalizer implements DenormalizerInterface
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripsGetJsonResponse200DataItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripsGetJsonResponse200DataItemConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripsGetJsonResponse200DataItemConstraint()));
         }
         return $dataArray;
     }

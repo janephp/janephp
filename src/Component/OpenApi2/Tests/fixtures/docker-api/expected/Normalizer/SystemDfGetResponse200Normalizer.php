@@ -38,7 +38,7 @@ class SystemDfGetResponse200Normalizer implements DenormalizerInterface, Normali
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\SystemDfGetResponse200Constraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SystemDfGetResponse200Constraint::class, static fn() => new \Docker\Api\Validator\SystemDfGetResponse200Constraint()));
         }
         if (\array_key_exists('LayersSize', $data)) {
             $object->layersSize = $data['LayersSize'];
@@ -112,7 +112,7 @@ class SystemDfGetResponse200Normalizer implements DenormalizerInterface, Normali
             $dataArray['BuildCache'] = $values_3;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\SystemDfGetResponse200Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\SystemDfGetResponse200Constraint::class, static fn() => new \Docker\Api\Validator\SystemDfGetResponse200Constraint()));
         }
         return $dataArray;
     }

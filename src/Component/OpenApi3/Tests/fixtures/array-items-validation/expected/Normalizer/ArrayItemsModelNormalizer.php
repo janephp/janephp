@@ -38,7 +38,7 @@ class ArrayItemsModelNormalizer implements DenormalizerInterface, NormalizerInte
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi3\Tests\ArrayItemsValidation\Validator\ArrayItemsModelConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi3\Tests\ArrayItemsValidation\Validator\ArrayItemsModelConstraint::class, static fn() => new \Jane\Component\OpenApi3\Tests\ArrayItemsValidation\Validator\ArrayItemsModelConstraint()));
         }
         if (\array_key_exists('uuidArray', $data)) {
             $values = [];
@@ -131,7 +131,7 @@ class ArrayItemsModelNormalizer implements DenormalizerInterface, NormalizerInte
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi3\Tests\ArrayItemsValidation\Validator\ArrayItemsModelConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi3\Tests\ArrayItemsValidation\Validator\ArrayItemsModelConstraint::class, static fn() => new \Jane\Component\OpenApi3\Tests\ArrayItemsValidation\Validator\ArrayItemsModelConstraint()));
         }
         return $dataArray;
     }

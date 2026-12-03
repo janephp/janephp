@@ -38,7 +38,7 @@ class ImagesNameHistoryGetResponse200ItemNormalizer implements DenormalizerInter
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ImagesNameHistoryGetResponse200ItemConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ImagesNameHistoryGetResponse200ItemConstraint::class, static fn() => new \Docker\Api\Validator\ImagesNameHistoryGetResponse200ItemConstraint()));
         }
         if (\array_key_exists('Id', $data)) {
             $object->id = $data['Id'];
@@ -81,7 +81,7 @@ class ImagesNameHistoryGetResponse200ItemNormalizer implements DenormalizerInter
         $dataArray['Size'] = $data->size;
         $dataArray['Comment'] = $data->comment;
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ImagesNameHistoryGetResponse200ItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ImagesNameHistoryGetResponse200ItemConstraint::class, static fn() => new \Docker\Api\Validator\ImagesNameHistoryGetResponse200ItemConstraint()));
         }
         return $dataArray;
     }

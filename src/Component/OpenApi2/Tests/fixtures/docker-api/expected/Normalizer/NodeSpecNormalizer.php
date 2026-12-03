@@ -38,7 +38,7 @@ class NodeSpecNormalizer implements DenormalizerInterface, NormalizerInterface, 
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\NodeSpecConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NodeSpecConstraint::class, static fn() => new \Docker\Api\Validator\NodeSpecConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -78,7 +78,7 @@ class NodeSpecNormalizer implements DenormalizerInterface, NormalizerInterface, 
             $dataArray['Availability'] = $data->availability;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\NodeSpecConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\NodeSpecConstraint::class, static fn() => new \Docker\Api\Validator\NodeSpecConstraint()));
         }
         return $dataArray;
     }

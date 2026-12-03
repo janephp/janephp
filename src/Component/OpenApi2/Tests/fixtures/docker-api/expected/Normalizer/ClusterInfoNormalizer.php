@@ -41,7 +41,7 @@ class ClusterInfoNormalizer implements DenormalizerInterface, NormalizerInterfac
             $data['RootRotationInProgress'] = (bool) $data['RootRotationInProgress'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ClusterInfoConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ClusterInfoConstraint::class, static fn() => new \Docker\Api\Validator\ClusterInfoConstraint()));
         }
         if (\array_key_exists('ID', $data)) {
             $object->iD = $data['ID'];
@@ -120,7 +120,7 @@ class ClusterInfoNormalizer implements DenormalizerInterface, NormalizerInterfac
             $dataArray['SubnetSize'] = $data->subnetSize;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ClusterInfoConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ClusterInfoConstraint::class, static fn() => new \Docker\Api\Validator\ClusterInfoConstraint()));
         }
         return $dataArray;
     }

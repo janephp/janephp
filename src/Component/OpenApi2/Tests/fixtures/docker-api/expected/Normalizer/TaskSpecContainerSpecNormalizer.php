@@ -50,7 +50,7 @@ class TaskSpecContainerSpecNormalizer implements DenormalizerInterface, Normaliz
             $data['Init'] = (bool) $data['Init'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\TaskSpecContainerSpecConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecConstraint()));
         }
         if (\array_key_exists('Image', $data)) {
             $object->image = $data['Image'];
@@ -334,7 +334,7 @@ class TaskSpecContainerSpecNormalizer implements DenormalizerInterface, Normaliz
             $dataArray['Ulimits'] = $values_12;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\TaskSpecContainerSpecConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecConstraint()));
         }
         return $dataArray;
     }

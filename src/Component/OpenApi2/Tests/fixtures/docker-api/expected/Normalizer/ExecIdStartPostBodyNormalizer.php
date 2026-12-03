@@ -44,7 +44,7 @@ class ExecIdStartPostBodyNormalizer implements DenormalizerInterface, Normalizer
             $data['Tty'] = (bool) $data['Tty'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ExecIdStartPostBodyConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ExecIdStartPostBodyConstraint::class, static fn() => new \Docker\Api\Validator\ExecIdStartPostBodyConstraint()));
         }
         if (\array_key_exists('Detach', $data)) {
             $object->detach = $data['Detach'];
@@ -64,7 +64,7 @@ class ExecIdStartPostBodyNormalizer implements DenormalizerInterface, Normalizer
             $dataArray['Tty'] = $data->tty;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ExecIdStartPostBodyConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ExecIdStartPostBodyConstraint::class, static fn() => new \Docker\Api\Validator\ExecIdStartPostBodyConstraint()));
         }
         return $dataArray;
     }

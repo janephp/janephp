@@ -38,7 +38,7 @@ class TaskSpecPlacementPreferencesItemNormalizer implements DenormalizerInterfac
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\TaskSpecPlacementPreferencesItemConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecPlacementPreferencesItemConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecPlacementPreferencesItemConstraint()));
         }
         if (\array_key_exists('Spread', $data)) {
             $object->spread = $this->denormalizer->denormalize($data['Spread'], \Docker\Api\Model\TaskSpecPlacementPreferencesItemSpread::class, 'json', $context);
@@ -53,7 +53,7 @@ class TaskSpecPlacementPreferencesItemNormalizer implements DenormalizerInterfac
             $dataArray['Spread'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\TaskSpecPlacementPreferencesItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecPlacementPreferencesItemConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecPlacementPreferencesItemConstraint()));
         }
         return $dataArray;
     }

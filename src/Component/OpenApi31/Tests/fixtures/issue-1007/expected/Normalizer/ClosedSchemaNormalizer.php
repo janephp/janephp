@@ -38,7 +38,7 @@ class ClosedSchemaNormalizer implements DenormalizerInterface, NormalizerInterfa
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\ClosedSchemaConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\ClosedSchemaConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\ClosedSchemaConstraint()));
         }
         if (\array_key_exists('name', $data)) {
             $object->name = $data['name'];
@@ -52,7 +52,7 @@ class ClosedSchemaNormalizer implements DenormalizerInterface, NormalizerInterfa
             $dataArray['name'] = $data->name;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\ClosedSchemaConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\ClosedSchemaConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\ClosedSchemaConstraint()));
         }
         return $dataArray;
     }

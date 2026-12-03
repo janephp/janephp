@@ -38,7 +38,7 @@ class PlatformNormalizer implements DenormalizerInterface, NormalizerInterface, 
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\PlatformConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PlatformConstraint::class, static fn() => new \Docker\Api\Validator\PlatformConstraint()));
         }
         if (\array_key_exists('Architecture', $data)) {
             $object->architecture = $data['Architecture'];
@@ -58,7 +58,7 @@ class PlatformNormalizer implements DenormalizerInterface, NormalizerInterface, 
             $dataArray['OS'] = $data->oS;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\PlatformConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\PlatformConstraint::class, static fn() => new \Docker\Api\Validator\PlatformConstraint()));
         }
         return $dataArray;
     }

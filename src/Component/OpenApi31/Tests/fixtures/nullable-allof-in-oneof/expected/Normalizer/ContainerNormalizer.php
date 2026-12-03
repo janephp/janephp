@@ -38,7 +38,7 @@ class ContainerNormalizer implements DenormalizerInterface, NormalizerInterface,
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ContainerConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ContainerConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ContainerConstraint()));
         }
         if (\array_key_exists('iconOneOf', $data) && $data['iconOneOf'] !== null) {
             $value = $data['iconOneOf'];
@@ -104,7 +104,7 @@ class ContainerNormalizer implements DenormalizerInterface, NormalizerInterface,
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ContainerConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ContainerConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ContainerConstraint()));
         }
         return $dataArray;
     }

@@ -38,7 +38,7 @@ class RegistryServiceConfigNormalizer implements DenormalizerInterface, Normaliz
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\RegistryServiceConfigConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\RegistryServiceConfigConstraint::class, static fn() => new \Docker\Api\Validator\RegistryServiceConfigConstraint()));
         }
         if (\array_key_exists('AllowNondistributableArtifactsCIDRs', $data)) {
             $values = [];
@@ -117,7 +117,7 @@ class RegistryServiceConfigNormalizer implements DenormalizerInterface, Normaliz
             $dataArray['Mirrors'] = $values_4;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\RegistryServiceConfigConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\RegistryServiceConfigConstraint::class, static fn() => new \Docker\Api\Validator\RegistryServiceConfigConstraint()));
         }
         return $dataArray;
     }

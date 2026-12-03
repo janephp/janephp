@@ -41,7 +41,7 @@ class MountNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             $data['ReadOnly'] = (bool) $data['ReadOnly'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\MountConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\MountConstraint::class, static fn() => new \Docker\Api\Validator\MountConstraint()));
         }
         if (\array_key_exists('Target', $data)) {
             $object->target = $data['Target'];
@@ -100,7 +100,7 @@ class MountNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             $dataArray['TmpfsOptions'] = \is_iterable($normalized_2) ? new \Docker\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\MountConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\MountConstraint::class, static fn() => new \Docker\Api\Validator\MountConstraint()));
         }
         return $dataArray;
     }

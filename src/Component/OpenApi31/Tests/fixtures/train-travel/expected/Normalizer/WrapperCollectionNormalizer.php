@@ -38,7 +38,7 @@ class WrapperCollectionNormalizer implements DenormalizerInterface, NormalizerIn
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\WrapperCollectionConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\WrapperCollectionConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\WrapperCollectionConstraint()));
         }
         if (\array_key_exists('data', $data)) {
             $values = [];
@@ -75,7 +75,7 @@ class WrapperCollectionNormalizer implements DenormalizerInterface, NormalizerIn
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\WrapperCollectionConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\WrapperCollectionConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\WrapperCollectionConstraint()));
         }
         return $dataArray;
     }

@@ -44,7 +44,7 @@ class BookingsPostXmlResponse201Normalizer implements DenormalizerInterface, Nor
             $data['has_dog'] = (bool) $data['has_dog'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\BookingsPostXmlResponse201Constraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\BookingsPostXmlResponse201Constraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\BookingsPostXmlResponse201Constraint()));
         }
         if (\array_key_exists('id', $data)) {
             $object->id = $data['id'];
@@ -102,7 +102,7 @@ class BookingsPostXmlResponse201Normalizer implements DenormalizerInterface, Nor
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\BookingsPostXmlResponse201Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\BookingsPostXmlResponse201Constraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\BookingsPostXmlResponse201Constraint()));
         }
         return $dataArray;
     }

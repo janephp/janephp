@@ -38,7 +38,7 @@ class ThingCollectionNormalizer implements DenormalizerInterface, NormalizerInte
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\ThingCollectionConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\ThingCollectionConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\ThingCollectionConstraint()));
         }
         if (\array_key_exists('absent', $data)) {
             $object->absent = $this->denormalizer->denormalize($data['absent'], \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Model\AbsentAdditionalPropertiesSchema::class, 'json', $context);
@@ -96,7 +96,7 @@ class ThingCollectionNormalizer implements DenormalizerInterface, NormalizerInte
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\ThingCollectionConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\ThingCollectionConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\ThingCollectionConstraint()));
         }
         return $dataArray;
     }

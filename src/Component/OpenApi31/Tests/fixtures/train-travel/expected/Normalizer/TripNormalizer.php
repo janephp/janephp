@@ -47,7 +47,7 @@ class TripNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
             $data['dogs_allowed'] = (bool) $data['dogs_allowed'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripConstraint()));
         }
         if (\array_key_exists('id', $data)) {
             $object->id = $data['id'];
@@ -152,7 +152,7 @@ class TripNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripConstraint()));
         }
         return $dataArray;
     }

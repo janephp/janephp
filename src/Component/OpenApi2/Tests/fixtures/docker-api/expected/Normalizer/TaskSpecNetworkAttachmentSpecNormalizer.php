@@ -38,7 +38,7 @@ class TaskSpecNetworkAttachmentSpecNormalizer implements DenormalizerInterface, 
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\TaskSpecNetworkAttachmentSpecConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecNetworkAttachmentSpecConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecNetworkAttachmentSpecConstraint()));
         }
         if (\array_key_exists('ContainerID', $data)) {
             $object->containerID = $data['ContainerID'];
@@ -52,7 +52,7 @@ class TaskSpecNetworkAttachmentSpecNormalizer implements DenormalizerInterface, 
             $dataArray['ContainerID'] = $data->containerID;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\TaskSpecNetworkAttachmentSpecConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecNetworkAttachmentSpecConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecNetworkAttachmentSpecConstraint()));
         }
         return $dataArray;
     }

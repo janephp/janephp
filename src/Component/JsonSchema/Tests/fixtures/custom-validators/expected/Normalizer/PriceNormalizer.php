@@ -38,7 +38,7 @@ class PriceNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\JsonSchema\Tests\Expected\CustomValidators\Validator\PriceConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\JsonSchema\Tests\Expected\CustomValidators\Validator\PriceConstraint::class, static fn() => new \Jane\JsonSchema\Tests\Expected\CustomValidators\Validator\PriceConstraint()));
         }
         if (\array_key_exists('amount', $data)) {
             $object->amount = $data['amount'];
@@ -58,7 +58,7 @@ class PriceNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             $dataArray['comment'] = $data->comment;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\JsonSchema\Tests\Expected\CustomValidators\Validator\PriceConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\JsonSchema\Tests\Expected\CustomValidators\Validator\PriceConstraint::class, static fn() => new \Jane\JsonSchema\Tests\Expected\CustomValidators\Validator\PriceConstraint()));
         }
         return $dataArray;
     }

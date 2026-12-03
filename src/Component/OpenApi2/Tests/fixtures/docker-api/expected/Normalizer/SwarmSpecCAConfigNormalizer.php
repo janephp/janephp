@@ -38,7 +38,7 @@ class SwarmSpecCAConfigNormalizer implements DenormalizerInterface, NormalizerIn
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\SwarmSpecCAConfigConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmSpecCAConfigConstraint::class, static fn() => new \Docker\Api\Validator\SwarmSpecCAConfigConstraint()));
         }
         if (\array_key_exists('NodeCertExpiry', $data)) {
             $object->nodeCertExpiry = $data['NodeCertExpiry'];
@@ -85,7 +85,7 @@ class SwarmSpecCAConfigNormalizer implements DenormalizerInterface, NormalizerIn
             $dataArray['ForceRotate'] = $data->forceRotate;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\SwarmSpecCAConfigConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\SwarmSpecCAConfigConstraint::class, static fn() => new \Docker\Api\Validator\SwarmSpecCAConfigConstraint()));
         }
         return $dataArray;
     }

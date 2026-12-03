@@ -38,7 +38,7 @@ class OrderProductDataNormalizer implements DenormalizerInterface, NormalizerInt
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\Issue966\Validator\OrderProductDataConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue966\Validator\OrderProductDataConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue966\Validator\OrderProductDataConstraint()));
         }
         if (\array_key_exists('title', $data)) {
             $object->title = $data['title'];
@@ -63,7 +63,7 @@ class OrderProductDataNormalizer implements DenormalizerInterface, NormalizerInt
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\Issue966\Validator\OrderProductDataConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue966\Validator\OrderProductDataConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue966\Validator\OrderProductDataConstraint()));
         }
         return $dataArray;
     }

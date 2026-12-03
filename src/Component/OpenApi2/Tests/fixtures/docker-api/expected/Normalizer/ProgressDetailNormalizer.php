@@ -38,7 +38,7 @@ class ProgressDetailNormalizer implements DenormalizerInterface, NormalizerInter
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ProgressDetailConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ProgressDetailConstraint::class, static fn() => new \Docker\Api\Validator\ProgressDetailConstraint()));
         }
         if (\array_key_exists('current', $data)) {
             $object->current = $data['current'];
@@ -58,7 +58,7 @@ class ProgressDetailNormalizer implements DenormalizerInterface, NormalizerInter
             $dataArray['total'] = $data->total;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ProgressDetailConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ProgressDetailConstraint::class, static fn() => new \Docker\Api\Validator\ProgressDetailConstraint()));
         }
         return $dataArray;
     }

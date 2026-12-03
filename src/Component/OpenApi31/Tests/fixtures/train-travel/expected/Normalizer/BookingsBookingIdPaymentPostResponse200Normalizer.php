@@ -41,7 +41,7 @@ class BookingsBookingIdPaymentPostResponse200Normalizer implements DenormalizerI
             $data['amount'] = (float) $data['amount'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\BookingsBookingIdPaymentPostResponse200Constraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\BookingsBookingIdPaymentPostResponse200Constraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\BookingsBookingIdPaymentPostResponse200Constraint()));
         }
         if (\array_key_exists('id', $data)) {
             $object->id = $data['id'];
@@ -96,7 +96,7 @@ class BookingsBookingIdPaymentPostResponse200Normalizer implements DenormalizerI
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\BookingsBookingIdPaymentPostResponse200Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\BookingsBookingIdPaymentPostResponse200Constraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\BookingsBookingIdPaymentPostResponse200Constraint()));
         }
         return $dataArray;
     }

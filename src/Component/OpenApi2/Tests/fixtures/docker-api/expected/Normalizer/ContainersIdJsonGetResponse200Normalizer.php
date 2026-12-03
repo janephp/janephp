@@ -38,7 +38,7 @@ class ContainersIdJsonGetResponse200Normalizer implements DenormalizerInterface,
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ContainersIdJsonGetResponse200Constraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainersIdJsonGetResponse200Constraint::class, static fn() => new \Docker\Api\Validator\ContainersIdJsonGetResponse200Constraint()));
         }
         if (\array_key_exists('Id', $data)) {
             $object->id = $data['Id'];
@@ -229,7 +229,7 @@ class ContainersIdJsonGetResponse200Normalizer implements DenormalizerInterface,
             $dataArray['NetworkSettings'] = \is_iterable($normalized_5) ? new \Docker\Api\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ContainersIdJsonGetResponse200Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ContainersIdJsonGetResponse200Constraint::class, static fn() => new \Docker\Api\Validator\ContainersIdJsonGetResponse200Constraint()));
         }
         return $dataArray;
     }

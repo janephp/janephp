@@ -50,7 +50,7 @@ class NetworkNormalizer implements DenormalizerInterface, NormalizerInterface, D
             $data['Ingress'] = (bool) $data['Ingress'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\NetworkConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NetworkConstraint::class, static fn() => new \Docker\Api\Validator\NetworkConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -162,7 +162,7 @@ class NetworkNormalizer implements DenormalizerInterface, NormalizerInterface, D
             $dataArray['Labels'] = $values_2;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\NetworkConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\NetworkConstraint::class, static fn() => new \Docker\Api\Validator\NetworkConstraint()));
         }
         return $dataArray;
     }

@@ -38,7 +38,7 @@ class ImageDeleteResponseItemNormalizer implements DenormalizerInterface, Normal
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ImageDeleteResponseItemConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ImageDeleteResponseItemConstraint::class, static fn() => new \Docker\Api\Validator\ImageDeleteResponseItemConstraint()));
         }
         if (\array_key_exists('Untagged', $data)) {
             $object->untagged = $data['Untagged'];
@@ -58,7 +58,7 @@ class ImageDeleteResponseItemNormalizer implements DenormalizerInterface, Normal
             $dataArray['Deleted'] = $data->deleted;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ImageDeleteResponseItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ImageDeleteResponseItemConstraint::class, static fn() => new \Docker\Api\Validator\ImageDeleteResponseItemConstraint()));
         }
         return $dataArray;
     }

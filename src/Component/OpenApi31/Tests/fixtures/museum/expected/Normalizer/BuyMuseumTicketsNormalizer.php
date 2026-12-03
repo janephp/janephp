@@ -38,7 +38,7 @@ class BuyMuseumTicketsNormalizer implements DenormalizerInterface, NormalizerInt
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\BuyMuseumTicketsConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\BuyMuseumTicketsConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\BuyMuseumTicketsConstraint()));
         }
         if (\array_key_exists('email', $data)) {
             $object->email = $data['email'];
@@ -91,7 +91,7 @@ class BuyMuseumTicketsNormalizer implements DenormalizerInterface, NormalizerInt
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\BuyMuseumTicketsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\BuyMuseumTicketsConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\BuyMuseumTicketsConstraint()));
         }
         return $dataArray;
     }

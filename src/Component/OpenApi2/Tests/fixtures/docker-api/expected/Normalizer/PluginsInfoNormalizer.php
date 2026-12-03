@@ -38,7 +38,7 @@ class PluginsInfoNormalizer implements DenormalizerInterface, NormalizerInterfac
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\PluginsInfoConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginsInfoConstraint::class, static fn() => new \Docker\Api\Validator\PluginsInfoConstraint()));
         }
         if (\array_key_exists('Volume', $data)) {
             $values = [];
@@ -102,7 +102,7 @@ class PluginsInfoNormalizer implements DenormalizerInterface, NormalizerInterfac
             $dataArray['Log'] = $values_3;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\PluginsInfoConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\PluginsInfoConstraint::class, static fn() => new \Docker\Api\Validator\PluginsInfoConstraint()));
         }
         return $dataArray;
     }

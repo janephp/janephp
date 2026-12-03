@@ -53,7 +53,7 @@ class NetworksCreatePostBodyNormalizer implements DenormalizerInterface, Normali
             $data['EnableIPv6'] = (bool) $data['EnableIPv6'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\NetworksCreatePostBodyConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NetworksCreatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\NetworksCreatePostBodyConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -136,7 +136,7 @@ class NetworksCreatePostBodyNormalizer implements DenormalizerInterface, Normali
             $dataArray['Labels'] = $values_1;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\NetworksCreatePostBodyConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\NetworksCreatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\NetworksCreatePostBodyConstraint()));
         }
         return $dataArray;
     }

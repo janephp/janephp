@@ -38,7 +38,7 @@ class ContainerSummaryHostConfigNormalizer implements DenormalizerInterface, Nor
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ContainerSummaryHostConfigConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainerSummaryHostConfigConstraint::class, static fn() => new \Docker\Api\Validator\ContainerSummaryHostConfigConstraint()));
         }
         if (\array_key_exists('NetworkMode', $data)) {
             $object->networkMode = $data['NetworkMode'];
@@ -52,7 +52,7 @@ class ContainerSummaryHostConfigNormalizer implements DenormalizerInterface, Nor
             $dataArray['NetworkMode'] = $data->networkMode;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ContainerSummaryHostConfigConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ContainerSummaryHostConfigConstraint::class, static fn() => new \Docker\Api\Validator\ContainerSummaryHostConfigConstraint()));
         }
         return $dataArray;
     }

@@ -44,7 +44,7 @@ class BuildCacheNormalizer implements DenormalizerInterface, NormalizerInterface
             $data['Shared'] = (bool) $data['Shared'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\BuildCacheConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\BuildCacheConstraint::class, static fn() => new \Docker\Api\Validator\BuildCacheConstraint()));
         }
         if (\array_key_exists('ID', $data)) {
             $object->iD = $data['ID'];
@@ -115,7 +115,7 @@ class BuildCacheNormalizer implements DenormalizerInterface, NormalizerInterface
             $dataArray['UsageCount'] = $data->usageCount;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\BuildCacheConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\BuildCacheConstraint::class, static fn() => new \Docker\Api\Validator\BuildCacheConstraint()));
         }
         return $dataArray;
     }

@@ -41,7 +41,7 @@ class ManagerStatusNormalizer implements DenormalizerInterface, NormalizerInterf
             $data['Leader'] = (bool) $data['Leader'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ManagerStatusConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ManagerStatusConstraint::class, static fn() => new \Docker\Api\Validator\ManagerStatusConstraint()));
         }
         if (\array_key_exists('Leader', $data)) {
             $object->leader = $data['Leader'];
@@ -67,7 +67,7 @@ class ManagerStatusNormalizer implements DenormalizerInterface, NormalizerInterf
             $dataArray['Addr'] = $data->addr;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ManagerStatusConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ManagerStatusConstraint::class, static fn() => new \Docker\Api\Validator\ManagerStatusConstraint()));
         }
         return $dataArray;
     }

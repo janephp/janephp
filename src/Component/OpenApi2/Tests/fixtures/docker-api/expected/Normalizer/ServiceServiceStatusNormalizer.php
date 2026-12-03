@@ -38,7 +38,7 @@ class ServiceServiceStatusNormalizer implements DenormalizerInterface, Normalize
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ServiceServiceStatusConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServiceServiceStatusConstraint::class, static fn() => new \Docker\Api\Validator\ServiceServiceStatusConstraint()));
         }
         if (\array_key_exists('RunningTasks', $data)) {
             $object->runningTasks = $data['RunningTasks'];
@@ -64,7 +64,7 @@ class ServiceServiceStatusNormalizer implements DenormalizerInterface, Normalize
             $dataArray['CompletedTasks'] = $data->completedTasks;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ServiceServiceStatusConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ServiceServiceStatusConstraint::class, static fn() => new \Docker\Api\Validator\ServiceServiceStatusConstraint()));
         }
         return $dataArray;
     }

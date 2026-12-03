@@ -38,7 +38,7 @@ class SwarmSpecCAConfigExternalCAsItemNormalizer implements DenormalizerInterfac
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\SwarmSpecCAConfigExternalCAsItemConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmSpecCAConfigExternalCAsItemConstraint::class, static fn() => new \Docker\Api\Validator\SwarmSpecCAConfigExternalCAsItemConstraint()));
         }
         if (\array_key_exists('Protocol', $data)) {
             $object->protocol = $data['Protocol'];
@@ -78,7 +78,7 @@ class SwarmSpecCAConfigExternalCAsItemNormalizer implements DenormalizerInterfac
             $dataArray['CACert'] = $data->cACert;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\SwarmSpecCAConfigExternalCAsItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\SwarmSpecCAConfigExternalCAsItemConstraint::class, static fn() => new \Docker\Api\Validator\SwarmSpecCAConfigExternalCAsItemConstraint()));
         }
         return $dataArray;
     }

@@ -38,7 +38,7 @@ class ImageRootFSNormalizer implements DenormalizerInterface, NormalizerInterfac
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ImageRootFSConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ImageRootFSConstraint::class, static fn() => new \Docker\Api\Validator\ImageRootFSConstraint()));
         }
         if (\array_key_exists('Type', $data)) {
             $object->type = $data['Type'];
@@ -70,7 +70,7 @@ class ImageRootFSNormalizer implements DenormalizerInterface, NormalizerInterfac
             $dataArray['BaseLayer'] = $data->baseLayer;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ImageRootFSConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ImageRootFSConstraint::class, static fn() => new \Docker\Api\Validator\ImageRootFSConstraint()));
         }
         return $dataArray;
     }

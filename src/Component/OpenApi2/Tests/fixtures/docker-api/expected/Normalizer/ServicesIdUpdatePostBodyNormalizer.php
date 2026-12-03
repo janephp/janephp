@@ -38,7 +38,7 @@ class ServicesIdUpdatePostBodyNormalizer implements DenormalizerInterface, Norma
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ServicesIdUpdatePostBodyConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServicesIdUpdatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\ServicesIdUpdatePostBodyConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -116,7 +116,7 @@ class ServicesIdUpdatePostBodyNormalizer implements DenormalizerInterface, Norma
             $dataArray['EndpointSpec'] = \is_iterable($normalized_5) ? new \Docker\Api\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ServicesIdUpdatePostBodyConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ServicesIdUpdatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\ServicesIdUpdatePostBodyConstraint()));
         }
         return $dataArray;
     }

@@ -38,7 +38,7 @@ class TaskNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\TaskConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskConstraint::class, static fn() => new \Docker\Api\Validator\TaskConstraint()));
         }
         if (\array_key_exists('ID', $data)) {
             $object->iD = $data['ID'];
@@ -151,7 +151,7 @@ class TaskNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
             $dataArray['JobIteration'] = \is_iterable($normalized_4) ? new \Docker\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\TaskConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\TaskConstraint::class, static fn() => new \Docker\Api\Validator\TaskConstraint()));
         }
         return $dataArray;
     }

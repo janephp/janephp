@@ -38,7 +38,7 @@ class TLSInfoNormalizer implements DenormalizerInterface, NormalizerInterface, D
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\TLSInfoConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TLSInfoConstraint::class, static fn() => new \Docker\Api\Validator\TLSInfoConstraint()));
         }
         if (\array_key_exists('TrustRoot', $data)) {
             $object->trustRoot = $data['TrustRoot'];
@@ -64,7 +64,7 @@ class TLSInfoNormalizer implements DenormalizerInterface, NormalizerInterface, D
             $dataArray['CertIssuerPublicKey'] = $data->certIssuerPublicKey;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\TLSInfoConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\TLSInfoConstraint::class, static fn() => new \Docker\Api\Validator\TLSInfoConstraint()));
         }
         return $dataArray;
     }

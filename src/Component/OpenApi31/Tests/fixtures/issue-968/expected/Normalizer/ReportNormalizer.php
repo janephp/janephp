@@ -38,7 +38,7 @@ class ReportNormalizer implements DenormalizerInterface, NormalizerInterface, De
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\Issue968\Validator\ReportConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue968\Validator\ReportConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue968\Validator\ReportConstraint()));
         }
         if (\array_key_exists('period', $data) && $data['period'] !== null) {
             $object->period = $this->denormalizer->denormalize($data['period'], \Jane\Component\OpenApi31\Tests\Expected\Issue968\Model\ReportPeriod::class, 'json', $context);
@@ -68,7 +68,7 @@ class ReportNormalizer implements DenormalizerInterface, NormalizerInterface, De
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\Issue968\Validator\ReportConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue968\Validator\ReportConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue968\Validator\ReportConstraint()));
         }
         return $dataArray;
     }

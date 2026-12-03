@@ -41,7 +41,7 @@ class FilePostBodyNormalizer implements DenormalizerInterface, NormalizerInterfa
             $data['valid'] = (bool) $data['valid'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi3\Tests\Expected\Issue737\Validator\FilePostBodyConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi3\Tests\Expected\Issue737\Validator\FilePostBodyConstraint::class, static fn() => new \Jane\Component\OpenApi3\Tests\Expected\Issue737\Validator\FilePostBodyConstraint()));
         }
         if (\array_key_exists('fichier', $data)) {
             $object->fichier = $data['fichier'];
@@ -73,7 +73,7 @@ class FilePostBodyNormalizer implements DenormalizerInterface, NormalizerInterfa
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi3\Tests\Expected\Issue737\Validator\FilePostBodyConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi3\Tests\Expected\Issue737\Validator\FilePostBodyConstraint::class, static fn() => new \Jane\Component\OpenApi3\Tests\Expected\Issue737\Validator\FilePostBodyConstraint()));
         }
         return $dataArray;
     }

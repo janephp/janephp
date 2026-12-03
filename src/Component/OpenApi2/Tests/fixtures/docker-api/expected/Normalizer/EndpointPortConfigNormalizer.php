@@ -38,7 +38,7 @@ class EndpointPortConfigNormalizer implements DenormalizerInterface, NormalizerI
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\EndpointPortConfigConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\EndpointPortConfigConstraint::class, static fn() => new \Docker\Api\Validator\EndpointPortConfigConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -76,7 +76,7 @@ class EndpointPortConfigNormalizer implements DenormalizerInterface, NormalizerI
             $dataArray['PublishMode'] = $data->publishMode;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\EndpointPortConfigConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\EndpointPortConfigConstraint::class, static fn() => new \Docker\Api\Validator\EndpointPortConfigConstraint()));
         }
         return $dataArray;
     }

@@ -38,7 +38,7 @@ class ModelFoooooooNormalizer implements DenormalizerInterface, NormalizerInterf
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\JsonSchema\Tests\Expected\Validator\Validator\ModelFoooooooConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\JsonSchema\Tests\Expected\Validator\Validator\ModelFoooooooConstraint::class, static fn() => new \Jane\JsonSchema\Tests\Expected\Validator\Validator\ModelFoooooooConstraint()));
         }
         if (\array_key_exists('enumString', $data)) {
             $object->enumString = $data['enumString'];
@@ -296,7 +296,7 @@ class ModelFoooooooNormalizer implements DenormalizerInterface, NormalizerInterf
             $dataArray['arrayBoolItems'] = $values_5;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\JsonSchema\Tests\Expected\Validator\Validator\ModelFoooooooConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\JsonSchema\Tests\Expected\Validator\Validator\ModelFoooooooConstraint::class, static fn() => new \Jane\JsonSchema\Tests\Expected\Validator\Validator\ModelFoooooooConstraint()));
         }
         return $dataArray;
     }

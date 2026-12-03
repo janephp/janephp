@@ -38,7 +38,7 @@ class ContainersIdWaitPostResponse200ErrorNormalizer implements DenormalizerInte
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ContainersIdWaitPostResponse200ErrorConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainersIdWaitPostResponse200ErrorConstraint::class, static fn() => new \Docker\Api\Validator\ContainersIdWaitPostResponse200ErrorConstraint()));
         }
         if (\array_key_exists('Message', $data)) {
             $object->message = $data['Message'];
@@ -52,7 +52,7 @@ class ContainersIdWaitPostResponse200ErrorNormalizer implements DenormalizerInte
             $dataArray['Message'] = $data->message;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ContainersIdWaitPostResponse200ErrorConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ContainersIdWaitPostResponse200ErrorConstraint::class, static fn() => new \Docker\Api\Validator\ContainersIdWaitPostResponse200ErrorConstraint()));
         }
         return $dataArray;
     }

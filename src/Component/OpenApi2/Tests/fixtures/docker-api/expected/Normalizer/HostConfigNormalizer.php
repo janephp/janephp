@@ -56,7 +56,7 @@ class HostConfigNormalizer implements DenormalizerInterface, NormalizerInterface
             $data['ReadonlyRootfs'] = (bool) $data['ReadonlyRootfs'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\HostConfigConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\HostConfigConstraint::class, static fn() => new \Docker\Api\Validator\HostConfigConstraint()));
         }
         if (\array_key_exists('CpuShares', $data)) {
             $object->cpuShares = $data['CpuShares'];
@@ -737,7 +737,7 @@ class HostConfigNormalizer implements DenormalizerInterface, NormalizerInterface
             $dataArray['ReadonlyPaths'] = $values_28;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\HostConfigConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\HostConfigConstraint::class, static fn() => new \Docker\Api\Validator\HostConfigConstraint()));
         }
         return $dataArray;
     }

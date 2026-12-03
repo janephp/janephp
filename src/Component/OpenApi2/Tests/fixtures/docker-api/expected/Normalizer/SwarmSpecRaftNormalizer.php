@@ -38,7 +38,7 @@ class SwarmSpecRaftNormalizer implements DenormalizerInterface, NormalizerInterf
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\SwarmSpecRaftConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmSpecRaftConstraint::class, static fn() => new \Docker\Api\Validator\SwarmSpecRaftConstraint()));
         }
         if (\array_key_exists('SnapshotInterval', $data)) {
             $object->snapshotInterval = $data['SnapshotInterval'];
@@ -76,7 +76,7 @@ class SwarmSpecRaftNormalizer implements DenormalizerInterface, NormalizerInterf
             $dataArray['HeartbeatTick'] = $data->heartbeatTick;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\SwarmSpecRaftConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\SwarmSpecRaftConstraint::class, static fn() => new \Docker\Api\Validator\SwarmSpecRaftConstraint()));
         }
         return $dataArray;
     }

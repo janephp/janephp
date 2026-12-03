@@ -38,7 +38,7 @@ class UnspecifiedNormalizer implements DenormalizerInterface, NormalizerInterfac
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\JsonSchema\Tests\DefaultAdditionalPropsFalse\Validator\UnspecifiedConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\JsonSchema\Tests\DefaultAdditionalPropsFalse\Validator\UnspecifiedConstraint::class, static fn() => new \Jane\Component\JsonSchema\Tests\DefaultAdditionalPropsFalse\Validator\UnspecifiedConstraint()));
         }
         if (\array_key_exists('name', $data)) {
             $object->name = $data['name'];
@@ -52,7 +52,7 @@ class UnspecifiedNormalizer implements DenormalizerInterface, NormalizerInterfac
             $dataArray['name'] = $data->name;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\JsonSchema\Tests\DefaultAdditionalPropsFalse\Validator\UnspecifiedConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\JsonSchema\Tests\DefaultAdditionalPropsFalse\Validator\UnspecifiedConstraint::class, static fn() => new \Jane\Component\JsonSchema\Tests\DefaultAdditionalPropsFalse\Validator\UnspecifiedConstraint()));
         }
         return $dataArray;
     }

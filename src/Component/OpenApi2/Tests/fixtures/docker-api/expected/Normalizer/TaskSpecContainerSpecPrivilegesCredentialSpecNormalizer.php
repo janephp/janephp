@@ -38,7 +38,7 @@ class TaskSpecContainerSpecPrivilegesCredentialSpecNormalizer implements Denorma
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\TaskSpecContainerSpecPrivilegesCredentialSpecConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecPrivilegesCredentialSpecConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecPrivilegesCredentialSpecConstraint()));
         }
         if (\array_key_exists('Config', $data)) {
             $object->config = $data['Config'];
@@ -64,7 +64,7 @@ class TaskSpecContainerSpecPrivilegesCredentialSpecNormalizer implements Denorma
             $dataArray['Registry'] = $data->registry;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\TaskSpecContainerSpecPrivilegesCredentialSpecConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecPrivilegesCredentialSpecConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecPrivilegesCredentialSpecConstraint()));
         }
         return $dataArray;
     }

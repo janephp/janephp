@@ -38,7 +38,7 @@ class ServiceSpecModeReplicatedNormalizer implements DenormalizerInterface, Norm
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ServiceSpecModeReplicatedConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServiceSpecModeReplicatedConstraint::class, static fn() => new \Docker\Api\Validator\ServiceSpecModeReplicatedConstraint()));
         }
         if (\array_key_exists('Replicas', $data)) {
             $object->replicas = $data['Replicas'];
@@ -52,7 +52,7 @@ class ServiceSpecModeReplicatedNormalizer implements DenormalizerInterface, Norm
             $dataArray['Replicas'] = $data->replicas;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ServiceSpecModeReplicatedConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ServiceSpecModeReplicatedConstraint::class, static fn() => new \Docker\Api\Validator\ServiceSpecModeReplicatedConstraint()));
         }
         return $dataArray;
     }

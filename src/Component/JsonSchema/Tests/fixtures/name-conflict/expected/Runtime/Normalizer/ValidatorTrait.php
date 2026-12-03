@@ -5,6 +5,16 @@ namespace Jane\Component\JsonSchema\Tests\Expected\NameConflict\Runtime\Normaliz
 use Symfony\Component\Validator\Constraint;
 trait ValidatorTrait
 {
+    /** @var array<class-string<Constraint>, Constraint> */
+    private array $validationConstraints = [];
+    /**
+     * @param class-string<Constraint> $constraintClass
+     * @param callable(): Constraint   $factory
+     */
+    protected function getValidationConstraint(string $constraintClass, callable $factory): Constraint
+    {
+        return $this->validationConstraints[$constraintClass] ??= $factory();
+    }
     protected function validate(array $data, Constraint $constraint): void
     {
         $violations = ValidatorRegistry::get()->validate($data, $constraint);

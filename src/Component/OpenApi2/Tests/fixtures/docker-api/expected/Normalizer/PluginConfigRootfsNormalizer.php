@@ -38,7 +38,7 @@ class PluginConfigRootfsNormalizer implements DenormalizerInterface, NormalizerI
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\PluginConfigRootfsConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginConfigRootfsConstraint::class, static fn() => new \Docker\Api\Validator\PluginConfigRootfsConstraint()));
         }
         if (\array_key_exists('type', $data)) {
             $object->type = $data['type'];
@@ -66,7 +66,7 @@ class PluginConfigRootfsNormalizer implements DenormalizerInterface, NormalizerI
             $dataArray['diff_ids'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\PluginConfigRootfsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\PluginConfigRootfsConstraint::class, static fn() => new \Docker\Api\Validator\PluginConfigRootfsConstraint()));
         }
         return $dataArray;
     }

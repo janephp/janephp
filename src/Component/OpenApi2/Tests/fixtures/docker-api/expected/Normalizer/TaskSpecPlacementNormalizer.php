@@ -38,7 +38,7 @@ class TaskSpecPlacementNormalizer implements DenormalizerInterface, NormalizerIn
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\TaskSpecPlacementConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecPlacementConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecPlacementConstraint()));
         }
         if (\array_key_exists('Constraints', $data)) {
             $values = [];
@@ -96,7 +96,7 @@ class TaskSpecPlacementNormalizer implements DenormalizerInterface, NormalizerIn
             $dataArray['Platforms'] = $values_2;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\TaskSpecPlacementConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecPlacementConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecPlacementConstraint()));
         }
         return $dataArray;
     }

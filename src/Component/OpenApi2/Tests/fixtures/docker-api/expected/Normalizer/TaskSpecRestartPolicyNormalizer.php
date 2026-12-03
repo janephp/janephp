@@ -38,7 +38,7 @@ class TaskSpecRestartPolicyNormalizer implements DenormalizerInterface, Normaliz
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\TaskSpecRestartPolicyConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecRestartPolicyConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecRestartPolicyConstraint()));
         }
         if (\array_key_exists('Condition', $data)) {
             $object->condition = $data['Condition'];
@@ -70,7 +70,7 @@ class TaskSpecRestartPolicyNormalizer implements DenormalizerInterface, Normaliz
             $dataArray['Window'] = $data->window;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\TaskSpecRestartPolicyConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecRestartPolicyConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecRestartPolicyConstraint()));
         }
         return $dataArray;
     }

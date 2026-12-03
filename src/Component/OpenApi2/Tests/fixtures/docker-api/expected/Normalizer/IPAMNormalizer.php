@@ -38,7 +38,7 @@ class IPAMNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\IPAMConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\IPAMConstraint::class, static fn() => new \Docker\Api\Validator\IPAMConstraint()));
         }
         if (\array_key_exists('Driver', $data)) {
             $object->driver = $data['Driver'];
@@ -91,7 +91,7 @@ class IPAMNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
             $dataArray['Options'] = $values_2;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\IPAMConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\IPAMConstraint::class, static fn() => new \Docker\Api\Validator\IPAMConstraint()));
         }
         return $dataArray;
     }

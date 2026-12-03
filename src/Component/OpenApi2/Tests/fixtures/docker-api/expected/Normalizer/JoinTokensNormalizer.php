@@ -38,7 +38,7 @@ class JoinTokensNormalizer implements DenormalizerInterface, NormalizerInterface
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\JoinTokensConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\JoinTokensConstraint::class, static fn() => new \Docker\Api\Validator\JoinTokensConstraint()));
         }
         if (\array_key_exists('Worker', $data)) {
             $object->worker = $data['Worker'];
@@ -58,7 +58,7 @@ class JoinTokensNormalizer implements DenormalizerInterface, NormalizerInterface
             $dataArray['Manager'] = $data->manager;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\JoinTokensConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\JoinTokensConstraint::class, static fn() => new \Docker\Api\Validator\JoinTokensConstraint()));
         }
         return $dataArray;
     }
