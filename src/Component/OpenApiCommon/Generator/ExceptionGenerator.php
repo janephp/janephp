@@ -69,6 +69,10 @@ class ExceptionGenerator
     private array $initialized = [];
     /** @var array<string, array<string, string>> The PHP type of each model an exception receives, keyed by its docblock type */
     private array $modelTypes = [];
+    /** @var array<string, string> The name of the model property of each exception */
+    private array $propertyNames = [];
+    /** @var array<string, true> The exceptions that a content type without a model throws too */
+    private array $modelless = [];
     private readonly BaseExceptionsGenerator $baseExceptionsGenerator;
 
     public function __construct()
@@ -98,6 +102,10 @@ class ExceptionGenerator
         $highLevelExceptionName = $this->createHighLevelException($context, $status);
         $exceptionName = $this->exceptionNaming->generateExceptionName($status, $functionName);
 
+        // Each content type of a response can have its own model, or none. This method runs once
+        // per content type and the last run writes the class, so it accepts the models of all runs.
+        $unique = $schema->getRootName() . $schema->getDirectory() . $exceptionName;
+
         if ($classGuess) {
             $propertyName = lcfirst($classGuess->getName());
             if ($isArray) {
@@ -108,93 +116,18 @@ class ExceptionGenerator
                 $propertyName = \sprintf('%sObject', $propertyName);
             }
 
-            // Each content type of a response can have its own model. This method runs once per
-            // content type and the last run writes the class, so it accepts the models of all runs.
-            $unique = $schema->getRootName() . $schema->getDirectory() . $exceptionName;
             $this->modelTypes[$unique]['\\' . $classFqdn . ($isArray ? '[]' : '')] = $isArray ? 'array' : '\\' . $classFqdn;
-            $typeNames = array_values(array_unique($this->modelTypes[$unique]));
-            $modelType = static fn (): Node\ComplexType|Node\Identifier|Name => 1 === \count($typeNames)
-                ? ($isArray ? new Node\Identifier('array') : new Name('\\' . $classFqdn))
-                : new Node\UnionType(array_map(static fn (string $typeName): Node\Identifier|Name => 'array' === $typeName ? new Node\Identifier('array') : new Name($typeName), $typeNames));
+            $this->propertyNames[$unique] = $propertyName;
 
-            $propertyComment = \sprintf(<<<EOD
-/**
- * @var %s
- */
-EOD, implode('|', array_keys($this->modelTypes[$unique])));
+            return $this->writeModelException($context, $unique, $exceptionName, $highLevelExceptionName, $description);
+        }
 
-            $methodName = 'get' . ucfirst($propertyName);
-            $exception = new Stmt\Namespace_(new Name($schema->getNamespace() . '\\Exception'), [
-                new Stmt\Class_(
-                    $exceptionName,
-                    [
-                        'extends' => new Name($highLevelExceptionName),
-                        'stmts' => [
-                            new Stmt\ClassMethod('__construct', [
-                                'flags' => Modifiers::PUBLIC,
-                                'params' => [
-                                    new Param(
-                                        new Expr\Variable($propertyName),
-                                        null,
-                                        $modelType(),
-                                        false,
-                                        false,
-                                        ['comments' => [new Doc($propertyComment)]],
-                                        Modifiers::PRIVATE | Modifiers::READONLY
-                                    ),
-                                    new Param(
-                                        new Expr\Variable('response'),
-                                        null,
-                                        new Name('\\Symfony\\Contracts\\HttpClient\\ResponseInterface'),
-                                        false,
-                                        false,
-                                        ['comments' => [new Doc(<<<EOD
-/**
- * @var \Symfony\Contracts\HttpClient\ResponseInterface
- */
-EOD
-                                        )]],
-                                        Modifiers::PRIVATE | Modifiers::READONLY
-                                    ),
-                                ],
-                                'stmts' => [
-                                    new Stmt\Expression(new Expr\StaticCall(new Name('parent'), '__construct', [new Node\Arg(new Scalar\String_($description))])),
-                                ],
-                            ]),
-                            new Stmt\ClassMethod($methodName, [
-                                'flags' => Modifiers::PUBLIC,
-                                'stmts' => [
-                                    new Stmt\Return_(
-                                        new Expr\PropertyFetch(
-                                            new Expr\Variable('this'),
-                                            $propertyName
-                                        )
-                                    ),
-                                ],
-                                'returnType' => 1 === \count($typeNames) && $isArray ? null : $modelType(),
-                            ]),
-                            new Stmt\ClassMethod('getResponse', [
-                                'flags' => Modifiers::PUBLIC,
-                                'stmts' => [
-                                    new Stmt\Return_(
-                                        new Expr\PropertyFetch(
-                                            new Expr\Variable('this'),
-                                            'response'
-                                        )
-                                    ),
-                                ],
-                                'returnType' => new Name('\\Symfony\\Contracts\\HttpClient\\ResponseInterface'),
-                            ]),
-                        ],
-                    ]
-                ),
-            ]);
+        // A content type without a model next to a content type with a model: the exception
+        // keeps the model argument, which this content type passes as null.
+        $this->modelless[$unique] = true;
 
-            $file = new File($schema->getDirectory() . '/Exception/' . $exceptionName . '.php', $exception, 'Exception');
-            $schema->addFile($file);
-            $context->dispatch(new FileGeneratedEvent($schema, $file));
-
-            return $exceptionName;
+        if (isset($this->modelTypes[$unique])) {
+            return $this->writeModelException($context, $unique, $exceptionName, $highLevelExceptionName, $description);
         }
 
         $exception = new Stmt\Namespace_(new Name($schema->getNamespace() . '\\Exception'), [
@@ -254,6 +187,110 @@ EOD
     public function createBaseExceptions(Context $context): void
     {
         $this->baseExceptionsGenerator->generate($context->getCurrentSchema(), '', $context);
+    }
+
+    /**
+     * Write the exception that receives the model of the response, typed with the models of
+     * all its content types. A content type without a model makes this model nullable.
+     */
+    private function writeModelException(Context $context, string $unique, string $exceptionName, string $highLevelExceptionName, ?string $description): string
+    {
+        $schema = $context->getCurrentSchema();
+        $propertyName = $this->propertyNames[$unique];
+        $nullable = $this->modelless[$unique] ?? false;
+        $typeNames = array_values(array_unique($this->modelTypes[$unique]));
+        $typeNode = static fn (string $typeName): Node\Identifier|Name => 'array' === $typeName ? new Node\Identifier('array') : new Name($typeName);
+        $modelType = static function () use ($typeNames, $typeNode, $nullable): Node\ComplexType|Node\Identifier|Name {
+            if (1 === \count($typeNames)) {
+                return $nullable ? new Node\NullableType($typeNode($typeNames[0])) : $typeNode($typeNames[0]);
+            }
+
+            $types = array_map($typeNode, $typeNames);
+            if ($nullable) {
+                $types[] = new Node\Identifier('null');
+            }
+
+            return new Node\UnionType($types);
+        };
+
+        $propertyComment = \sprintf(<<<EOD
+/**
+ * @var %s
+ */
+EOD, implode('|', array_keys($this->modelTypes[$unique])) . ($nullable ? '|null' : ''));
+
+        $methodName = 'get' . ucfirst($propertyName);
+        $exception = new Stmt\Namespace_(new Name($schema->getNamespace() . '\\Exception'), [
+            new Stmt\Class_(
+                $exceptionName,
+                [
+                    'extends' => new Name($highLevelExceptionName),
+                    'stmts' => [
+                        new Stmt\ClassMethod('__construct', [
+                            'flags' => Modifiers::PUBLIC,
+                            'params' => [
+                                new Param(
+                                    new Expr\Variable($propertyName),
+                                    null,
+                                    $modelType(),
+                                    false,
+                                    false,
+                                    ['comments' => [new Doc($propertyComment)]],
+                                    Modifiers::PRIVATE | Modifiers::READONLY
+                                ),
+                                new Param(
+                                    new Expr\Variable('response'),
+                                    null,
+                                    new Name('\\Symfony\\Contracts\\HttpClient\\ResponseInterface'),
+                                    false,
+                                    false,
+                                    ['comments' => [new Doc(<<<EOD
+/**
+ * @var \Symfony\Contracts\HttpClient\ResponseInterface
+ */
+EOD
+                                    )]],
+                                    Modifiers::PRIVATE | Modifiers::READONLY
+                                ),
+                            ],
+                            'stmts' => [
+                                new Stmt\Expression(new Expr\StaticCall(new Name('parent'), '__construct', [new Node\Arg(new Scalar\String_($description))])),
+                            ],
+                        ]),
+                        new Stmt\ClassMethod($methodName, [
+                            'flags' => Modifiers::PUBLIC,
+                            'stmts' => [
+                                new Stmt\Return_(
+                                    new Expr\PropertyFetch(
+                                        new Expr\Variable('this'),
+                                        $propertyName
+                                    )
+                                ),
+                            ],
+                            'returnType' => ['array'] === $typeNames && !$nullable ? null : $modelType(),
+                        ]),
+                        new Stmt\ClassMethod('getResponse', [
+                            'flags' => Modifiers::PUBLIC,
+                            'stmts' => [
+                                new Stmt\Return_(
+                                    new Expr\PropertyFetch(
+                                        new Expr\Variable('this'),
+                                        'response'
+                                    )
+                                ),
+                            ],
+                            'returnType' => new Name('\\Symfony\\Contracts\\HttpClient\\ResponseInterface'),
+                        ]),
+                    ],
+                ]
+            ),
+        ]);
+
+        $file = new File($schema->getDirectory() . '/Exception/' . $exceptionName . '.php', $exception, 'Exception');
+        $schema->addFile($file);
+        $context->dispatch(new FileGeneratedEvent($schema, $file));
+
+        return $exceptionName;
     }
 
     private function createHighLevelException(Context $context, int|string $status): string
