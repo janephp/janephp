@@ -42,6 +42,20 @@ class JsonBodyContentGenerator extends AbstractBodyContentGenerator
         $schema = ($content->schema ?? null);
         $classGuess = $this->guessClass->guessClass($schema, $reference . '/schema', $context->getRegistry(), $array);
 
+        // A PHP array with other keys than 0, 1, 2... encodes as a JSON object. A list of models
+        // must go out as a JSON array, so the keys are dropped. The type condition already checked
+        // that the body is an array.
+        if (null !== $classGuess && $array) {
+            $serializeExpr = new Expr\MethodCall(
+                new Expr\Variable('serializer'),
+                'serialize',
+                [
+                    new Arg(new Expr\FuncCall(new Name('array_values'), [new Arg($bodyExpr)])),
+                    new Arg(new Scalar\String_('json')),
+                ]
+            );
+        }
+
         // A named-object payload normalized to an empty PHP array must be sent as a JSON object ('{}'),
         // not as an empty JSON array ('[]') (@see https://github.com/janephp/janephp/issues/680).
         if (null !== $classGuess && !$array) {

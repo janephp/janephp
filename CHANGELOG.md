@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - [OpenApi] Generating a non-body parameter whose schema has no single `type` no longer triggers PHP 8.5's `Using null as an array offset is deprecated` notice
+- [OpenApi] [GH#1181](https://github.com/janephp/janephp/issues/1181) A request body that is an array of models now goes out as a JSON array, whatever the keys of the PHP array are. Before, an array without the key `0`, such as one that `array_filter()` returns, went out without a body and without a `Content-Type`, and an array with other keys went out as a JSON object
+- [OpenApi] [GH#1179](https://github.com/janephp/janephp/issues/1179) An error response with a model for one content type and none for another throws its exception for each content type. The content type without a model threw a `TypeError`. The model argument of the exception and its getter are now nullable, and the content type without a model passes `null`
 
 ## [8.1.3] - 2026-11-20
 ### Security
