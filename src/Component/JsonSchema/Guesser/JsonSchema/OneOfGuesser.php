@@ -4,16 +4,45 @@ namespace Jane\Component\JsonSchema\Guesser\JsonSchema;
 
 use Jane\Component\JsonSchema\Guesser\ChainGuesserAwareInterface;
 use Jane\Component\JsonSchema\Guesser\ChainGuesserAwareTrait;
+use Jane\Component\JsonSchema\Guesser\ClassGuesserInterface;
 use Jane\Component\JsonSchema\Guesser\Guess\MultipleType;
 use Jane\Component\JsonSchema\Guesser\Guess\Type;
 use Jane\Component\JsonSchema\Guesser\GuesserInterface;
 use Jane\Component\JsonSchema\Guesser\TypeGuesserInterface;
 use Jane\Component\JsonSchema\JsonSchema\Model\JsonSchema;
 use Jane\Component\JsonSchema\Registry\Registry;
+use Jane\Component\JsonSchemaRuntime\Reference;
 
-class OneOfGuesser implements ChainGuesserAwareInterface, TypeGuesserInterface, GuesserInterface
+class OneOfGuesser implements ChainGuesserAwareInterface, ClassGuesserInterface, TypeGuesserInterface, GuesserInterface
 {
     use ChainGuesserAwareTrait;
+
+    /**
+     * Give each inline object branch its own model, named by position (`…OneOf0`, `…OneOf1`).
+     */
+    public function guessClass($object, string $name, string $reference, Registry $registry): void
+    {
+        if (!$this->guessesBranchClasses()) {
+            return;
+        }
+
+        foreach (($object->oneOf ?? null ?? []) as $oneOfKey => $oneOf) {
+            if ($oneOf instanceof Reference || 'object' !== ($oneOf->type ?? null)) {
+                continue;
+            }
+
+            $this->chainGuesser->guessClass($oneOf, $name . 'OneOf' . $oneOfKey, $reference . '/oneOf/' . $oneOfKey, $registry);
+        }
+    }
+
+    /**
+     * Whether this guesser gives the inline object branches their model. A subclass whose
+     * branch models come from another guesser turns it off.
+     */
+    protected function guessesBranchClasses(): bool
+    {
+        return true;
+    }
 
     public function supportObject($object): bool
     {

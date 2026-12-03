@@ -43,9 +43,9 @@ class AutoscalePoolCreateNormalizer implements DenormalizerInterface, Normalizer
         }
         if (\array_key_exists('config', $data)) {
             $value = $data['config'];
-            if (is_array($data['config']) and \array_key_exists('target_number_instances', $data['config'])) {
+            if ((is_array($data['config']) and \array_key_exists('target_number_instances', $data['config'])) && ([] !== \array_intersect_key($data['config'], ['target_number_instances' => true]) && [] === \array_intersect_key($data['config'], ['min_instances' => true, 'max_instances' => true, 'target_cpu_utilization' => true, 'target_memory_utilization' => true, 'cooldown_minutes' => true]))) {
                 $value = $this->denormalizer->denormalize($data['config'], \Jane\Generated\DigitalOcean\Model\AutoscalePoolStaticConfig::class, 'json', $context);
-            } elseif (is_array($data['config']) and \array_key_exists('min_instances', $data['config']) and \array_key_exists('max_instances', $data['config'])) {
+            } elseif ((is_array($data['config']) and \array_key_exists('min_instances', $data['config']) and \array_key_exists('max_instances', $data['config'])) && ([] !== \array_intersect_key($data['config'], ['min_instances' => true, 'max_instances' => true, 'target_cpu_utilization' => true, 'target_memory_utilization' => true, 'cooldown_minutes' => true]) && [] === \array_intersect_key($data['config'], ['target_number_instances' => true]))) {
                 $value = $this->denormalizer->denormalize($data['config'], \Jane\Generated\DigitalOcean\Model\AutoscalePoolDynamicConfig::class, 'json', $context);
             }
             $object->config = $value;

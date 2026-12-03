@@ -24,6 +24,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Model\Holder::class => \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Normalizer\HolderNormalizer::class,
         
+        \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Model\HolderInlineObjectsOneOf0::class => \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Normalizer\HolderInlineObjectsOneOf0Normalizer::class,
+        
+        \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Model\HolderInlineObjectsOneOf1::class => \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Normalizer\HolderInlineObjectsOneOf1Normalizer::class,
+        
         \Jane\Component\JsonSchemaRuntime\Reference::class => \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Runtime\Normalizer\ReferenceNormalizer::class,
     ], $normalizersCache = [];
     public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
@@ -56,6 +60,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Normalizer\TypeOneNormalizer::class => new \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Normalizer\TypeOneNormalizer(),
             \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Normalizer\TypeTwoNormalizer::class => new \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Normalizer\TypeTwoNormalizer(),
             \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Normalizer\HolderNormalizer::class => new \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Normalizer\HolderNormalizer(),
+            \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Normalizer\HolderInlineObjectsOneOf0Normalizer::class => new \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Normalizer\HolderInlineObjectsOneOf0Normalizer(),
+            \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Normalizer\HolderInlineObjectsOneOf1Normalizer::class => new \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Normalizer\HolderInlineObjectsOneOf1Normalizer(),
             \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Runtime\Normalizer\ReferenceNormalizer::class => new \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Runtime\Normalizer\ReferenceNormalizer(),
             default => throw new \InvalidArgumentException('Unknown normalizer class: ' . $normalizerClass),
         };

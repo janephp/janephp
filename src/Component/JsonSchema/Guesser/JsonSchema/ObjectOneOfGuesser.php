@@ -31,7 +31,9 @@ class ObjectOneOfGuesser implements GuesserInterface, TypeGuesserInterface, Clas
     public function guessClass($object, string $name, string $reference, Registry $registry): void
     {
         foreach (($object->oneOf ?? null ?? []) as $key => $oneOf) {
-            $oneOfName = $name . 'Sub';
+            // Each branch gets its own model, named by position: sharing one name would
+            // merge the branches into a single generated class.
+            $oneOfName = $name . 'OneOf' . $key;
             $oneOfResolved = $oneOf;
 
             if ($oneOf instanceof Reference) {
@@ -50,7 +52,9 @@ class ObjectOneOfGuesser implements GuesserInterface, TypeGuesserInterface, Clas
         $type = new MultipleType($object);
 
         foreach (($object->oneOf ?? null ?? []) as $key => $oneOf) {
-            $oneOfName = $name . 'Sub';
+            // Each branch gets its own model, named by position: sharing one name would
+            // merge the branches into a single generated class.
+            $oneOfName = $name . 'OneOf' . $key;
             $oneOfResolved = $oneOf;
 
             if ($oneOf instanceof Reference) {

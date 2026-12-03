@@ -21,6 +21,14 @@ class OneOfGuesser extends BaseOneOfGuesser
         $this->schemaClass = $schemaClass;
     }
 
+    /**
+     * The OneOfReferenceGuesser of each OpenAPI version gives the inline object branches their model.
+     */
+    protected function guessesBranchClasses(): bool
+    {
+        return false;
+    }
+
     public function supportObject($object): bool
     {
         $class = $this->getSchemaClass();
@@ -35,7 +43,8 @@ class OneOfGuesser extends BaseOneOfGuesser
      * Whether a `type: object` schema only carries a `oneOf` (no own properties) whose branches are all
      * references or inline non-object schemas: such a schema is a union of its branches, not a map.
      *
-     * Inline object branches are excluded as no class is guessed for them.
+     * Unions with inline object branches are left to the OneOfReferenceGuesser of each version, which gives
+     * these branches their models.
      */
     public static function isObjectTypedUnion($object): bool
     {

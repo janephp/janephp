@@ -49,9 +49,9 @@ class HolderNormalizer implements DenormalizerInterface, NormalizerInterface, De
         }
         if (\array_key_exists('entity', $data)) {
             $value_1 = $data['entity'];
-            if (is_array($data['entity'])) {
+            if (is_array($data['entity']) && ([] !== \array_intersect_key($data['entity'], ['one' => true]) && [] === \array_intersect_key($data['entity'], ['two' => true]))) {
                 $value_1 = $this->denormalizer->denormalize($data['entity'], \Jane\Component\OpenApi31\Tests\Expected\OneOfObjectType\Model\TypeOne::class, 'json', $context);
-            } elseif (is_array($data['entity'])) {
+            } elseif (is_array($data['entity']) && ([] !== \array_intersect_key($data['entity'], ['two' => true]) && [] === \array_intersect_key($data['entity'], ['one' => true]))) {
                 $value_1 = $this->denormalizer->denormalize($data['entity'], \Jane\Component\OpenApi31\Tests\Expected\OneOfObjectType\Model\TypeTwo::class, 'json', $context);
             }
             $object->entity = $value_1;
@@ -59,9 +59,9 @@ class HolderNormalizer implements DenormalizerInterface, NormalizerInterface, De
         }
         if (\array_key_exists('entityReference', $data)) {
             $value_2 = $data['entityReference'];
-            if (is_array($data['entityReference'])) {
+            if (is_array($data['entityReference']) && ([] !== \array_intersect_key($data['entityReference'], ['one' => true]) && [] === \array_intersect_key($data['entityReference'], ['two' => true]))) {
                 $value_2 = $this->denormalizer->denormalize($data['entityReference'], \Jane\Component\OpenApi31\Tests\Expected\OneOfObjectType\Model\TypeOne::class, 'json', $context);
-            } elseif (is_array($data['entityReference'])) {
+            } elseif (is_array($data['entityReference']) && ([] !== \array_intersect_key($data['entityReference'], ['two' => true]) && [] === \array_intersect_key($data['entityReference'], ['one' => true]))) {
                 $value_2 = $this->denormalizer->denormalize($data['entityReference'], \Jane\Component\OpenApi31\Tests\Expected\OneOfObjectType\Model\TypeTwo::class, 'json', $context);
             }
             $object->entityReference = $value_2;
@@ -78,12 +78,18 @@ class HolderNormalizer implements DenormalizerInterface, NormalizerInterface, De
             unset($data['primitiveEntityReference']);
         }
         if (\array_key_exists('inlineObjects', $data)) {
-            $object->inlineObjects = $data['inlineObjects'];
+            $value_4 = $data['inlineObjects'];
+            if (is_array($data['inlineObjects']) && ([] !== \array_intersect_key($data['inlineObjects'], ['one' => true]) && [] === \array_intersect_key($data['inlineObjects'], ['two' => true]))) {
+                $value_4 = $this->denormalizer->denormalize($data['inlineObjects'], \Jane\Component\OpenApi31\Tests\Expected\OneOfObjectType\Model\HolderInlineObjectsOneOf0::class, 'json', $context);
+            } elseif (is_array($data['inlineObjects']) && ([] !== \array_intersect_key($data['inlineObjects'], ['two' => true]) && [] === \array_intersect_key($data['inlineObjects'], ['one' => true]))) {
+                $value_4 = $this->denormalizer->denormalize($data['inlineObjects'], \Jane\Component\OpenApi31\Tests\Expected\OneOfObjectType\Model\HolderInlineObjectsOneOf1::class, 'json', $context);
+            }
+            $object->inlineObjects = $value_4;
             unset($data['inlineObjects']);
         }
-        foreach ($data as $key => $value_4) {
+        foreach ($data as $key => $value_5) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_4;
+                $object[$key] = $value_5;
             }
         }
         return $object;
@@ -132,11 +138,19 @@ class HolderNormalizer implements DenormalizerInterface, NormalizerInterface, De
             $dataArray['primitiveEntityReference'] = $value_3;
         }
         if (array_key_exists('inlineObjects', get_object_vars($data)) && null !== ($data->inlineObjects ?? null)) {
-            $dataArray['inlineObjects'] = $data->inlineObjects;
+            $value_4 = $data->inlineObjects;
+            if (is_object($data->inlineObjects)) {
+                $normalized_4 = $this->normalizer->normalize($data->inlineObjects, 'json', $context);
+                $value_4 = \is_iterable($normalized_4) ? new \Jane\Component\OpenApi31\Tests\Expected\OneOfObjectType\Runtime\JsonObject($normalized_4) : $normalized_4;
+            } elseif (is_object($data->inlineObjects)) {
+                $normalized_5 = $this->normalizer->normalize($data->inlineObjects, 'json', $context);
+                $value_4 = \is_iterable($normalized_5) ? new \Jane\Component\OpenApi31\Tests\Expected\OneOfObjectType\Runtime\JsonObject($normalized_5) : $normalized_5;
+            }
+            $dataArray['inlineObjects'] = $value_4;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_4) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_5) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_4;
+                $dataArray[$key] = $value_5;
             }
         }
         return $dataArray;

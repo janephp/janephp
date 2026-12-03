@@ -382,13 +382,17 @@ EOD
 
     /**
      * The model of a response body, if it has one. An error response falls
-     * back to the first class of a composite schema. Like
+     * back to the first class of a composite schema, and gives all the
+     * classes of that composite schema in $compositeClassGuesses. Like
      * GuessClass::guessClass(), this resolves a reference in $schema.
+     *
+     * @param ClassGuess[]|null $compositeClassGuesses
      */
-    private function guessContentClass(string $status, &$schema, string $reference, Context $context, GuessClass $guessClass, ?bool &$array = null): ?ClassGuess
+    private function guessContentClass(string $status, &$schema, string $reference, Context $context, GuessClass $guessClass, ?bool &$array = null, ?array &$compositeClassGuesses = null): ?ClassGuess
     {
         $originalSchema = $schema;
         $classGuess = $guessClass->guessClass($schema, $reference, $context->getRegistry(), $array);
+        $compositeClassGuesses = [];
 
         /** @var Registry $registry */
         $registry = $context->getRegistry();
@@ -491,10 +495,17 @@ EOD
     private function createContentDenormalizationStatement(string $name, string $status, $schema, Context $context, string $reference, string $description, GuessClass $guessClass, ExceptionGenerator $exceptionGenerator, string $format = 'json', bool $modelIsOptional = false): array
     {
         $originalSchema = $schema;
-        $classGuess = $this->guessContentClass($status, $schema, $reference, $context, $guessClass, $array);
+        $classGuess = $this->guessContentClass($status, $schema, $reference, $context, $guessClass, $array, $compositeClassGuesses);
 
         /** @var Registry $registry */
         $registry = $context->getRegistry();
+
+        // An error response that is a union of several models (the branches of an anyOf / oneOf):
+        // the first branch is not the model of every error, so pick the branch of the body.
+        $branchDispatch = null;
+        if ('json' === $format && \count($compositeClassGuesses) > 1) {
+            $branchDispatch = $this->createErrorBranchDispatch($originalSchema, $reference, $context, $guessClass, $compositeClassGuesses);
+        }
 
         $returnType = 'null';
         $throwType = null;
@@ -555,6 +566,52 @@ EOD
                 ? [new Stmt\Return_($this->createDeserializeListCall($class, $format))]
                 : [new Stmt\Return_($serializeStmt)])
             : [new Stmt\Return_($serializeStmt)]);
+        if ($lowerBound >= 400 && $registry->getGenerateErrorExceptions() && null !== $branchDispatch) {
+            [$property, $cases, $branchClasses] = $branchDispatch;
+            $modelPropertyName = self::branchModelPropertyName($branchClasses);
+            $exceptionName = null;
+
+            // One run per branch model: the exception accepts the union of them, nullable when
+            // another content type of the response has no model.
+            foreach ($branchClasses as [$branchClassGuess, $branchClass]) {
+                $exceptionName = $exceptionGenerator->generate(
+                    $name,
+                    $status,
+                    $context,
+                    $branchClassGuess,
+                    false,
+                    $branchClass,
+                    $description,
+                    modelIsOptional: $modelIsOptional,
+                    modelPropertyName: $modelPropertyName,
+                );
+            }
+
+            $throwType = '\\' . $context->getCurrentSchema()->getNamespace() . '\\Exception\\' . $exceptionName;
+            $throwModel = static fn (Expr $model): Stmt => new Stmt\Expression(new Expr\Throw_(new Expr\New_(new Name($throwType), [
+                new Arg($model), new Arg(new Expr\Variable('response')),
+            ])));
+            $decodedBody = new Expr\Variable('decodedBody');
+
+            // A value that names no branch keeps the historical behaviour: the first branch model.
+            $contentStatement = [
+                new Stmt\If_(new Expr\FuncCall(new Name('is_object'), [new Arg($decodedBody)]), [
+                    'stmts' => [
+                        $this->createDiscriminatorSwitch($decodedBody, $property, $cases, static fn (string $branchClass): array => [
+                            $throwModel(new Expr\MethodCall(new Expr\Variable('serializer'), 'deserialize', [
+                                new Arg(new Expr\Variable('body')),
+                                new Arg(new Scalar\String_($branchClass)),
+                                new Arg(new Scalar\String_($format)),
+                            ])),
+                        ]),
+                    ],
+                ]),
+                $throwModel($serializeStmt),
+            ];
+
+            return [null, $throwType, [$this->wrapInMalformedJsonHandling($contentStatement)]];
+        }
+
         if ($lowerBound >= 400 && $registry->getGenerateErrorExceptions()) {
             $exceptionName = $exceptionGenerator->generate(
                 $name,
@@ -596,11 +653,16 @@ EOD
      * An array response whose items schema is such a oneOf or anyOf gets the same dispatch for
      * each item.
      *
+     * Without a discriminator, the property each branch narrows to its own value acts as the
+     * discriminator (see inferUnionBranchDiscriminator()).
+     *
      * @return array{string, Stmt[]}|null The return types and the statements, or null without a discriminator
      */
     private function createDiscriminatedResponseDispatch($schema, string $reference, Context $context, GuessClass $guessClass, string $format): ?array
     {
-        $branches = $this->guessDiscriminatedClasses($schema, $reference, $context, $guessClass);
+        // Without a discriminator, a property each branch narrows to its own value acts as one.
+        $branches = $this->guessDiscriminatedClasses($schema, $reference, $context, $guessClass)
+            ?? $this->inferUnionBranchDiscriminator($schema, $reference, $context, $guessClass);
 
         if (null !== $branches) {
             [$property, $cases] = $branches;
@@ -631,7 +693,8 @@ EOD
             return null;
         }
 
-        $branches = $this->guessDiscriminatedClasses($items[0], $items[1], $context, $guessClass);
+        $branches = $this->guessDiscriminatedClasses($items[0], $items[1], $context, $guessClass)
+            ?? $this->inferUnionBranchDiscriminator($items[0], $items[1], $context, $guessClass);
 
         if (null === $branches) {
             return null;
@@ -731,6 +794,157 @@ EOD
         }
 
         return [] === $cases ? null : [$property, $cases];
+    }
+
+    /**
+     * Pick the model of each branch of an error response that is a oneOf or anyOf of models.
+     *
+     * An explicit discriminator wins; without one, the property that each branch narrows to its
+     * own value acts as the discriminator (see inferUnionBranchDiscriminator()).
+     *
+     * @param ClassGuess[] $compositeClassGuesses The models of the branches
+     *
+     * @return array{string, array<int|string, string>, list<array{ClassGuess, string}>}|null The property name, the class of each value and the model of each branch, or null when nothing tells the branches apart
+     */
+    private function createErrorBranchDispatch($schema, string $reference, Context $context, GuessClass $guessClass, array $compositeClassGuesses): ?array
+    {
+        $branches = $this->guessDiscriminatedClasses($schema, $reference, $context, $guessClass);
+
+        if (null === $branches) {
+            return $this->inferUnionBranchDiscriminator($schema, $reference, $context, $guessClass);
+        }
+
+        /** @var Registry $registry */
+        $registry = $context->getRegistry();
+        $branchClasses = [];
+
+        // Every branch model, the first one included: a value that names no branch throws with it.
+        foreach ($compositeClassGuesses as $classGuess) {
+            $branchClasses[] = [$classGuess, $registry->getSchema($classGuess->getReference())->getNamespace() . '\\Model' . XNamespaceResolver::subNamespaceSuffix($classGuess) . '\\' . $classGuess->getName()];
+        }
+
+        return [$branches[0], $branches[1], $branchClasses];
+    }
+
+    /**
+     * Infer a discriminator for an anyOf or oneOf schema without one.
+     *
+     * Each branch must have a model and narrow one shared property to a single value, through
+     * `const` or a one-value `enum` (an OAuth error branch narrows `error` to `invalid_grant`, for
+     * example). The values must differ between branches.
+     *
+     * @return array{string, array<int|string, string>, list<array{ClassGuess, string}>}|null The property name, the class of each value and the model of each branch, or null when no property tells the branches apart
+     */
+    private function inferUnionBranchDiscriminator($schema, string $reference, Context $context, GuessClass $guessClass): ?array
+    {
+        $schemaClassName = $this->schemaClassName();
+
+        if ($schema instanceof Reference) {
+            [$reference, $schema] = $guessClass->resolve($schema, $schemaClassName);
+        }
+
+        if (!$schema instanceof $schemaClassName) {
+            return null;
+        }
+
+        $keyword = \is_array($schema->anyOf ?? null) ? 'anyOf' : 'oneOf';
+        $branches = $schema->{$keyword} ?? null;
+
+        if (!\is_array($branches) || \count($branches) < 2) {
+            return null;
+        }
+
+        /** @var Registry $registry */
+        $registry = $context->getRegistry();
+        $branchClasses = [];
+        $narrowedValues = [];
+
+        foreach ($branches as $key => $branch) {
+            $branchReference = $reference . '/' . $keyword . '/' . $key;
+
+            if ($branch instanceof Reference) {
+                $branchReference = (string) $branch->getMergedUri();
+
+                if ($branchReference === (string) $branch->getMergedUri()->withFragment('')) {
+                    $branchReference .= '#';
+                }
+
+                [, $branch] = $guessClass->resolve($branch, $schemaClassName);
+            }
+
+            $classGuess = $registry->getClass($branchReference);
+
+            if (null === $classGuess || !$branch instanceof $schemaClassName) {
+                return null;
+            }
+
+            $branchClasses[] = [$classGuess, $registry->getSchema($classGuess->getReference())->getNamespace() . '\\Model' . XNamespaceResolver::subNamespaceSuffix($classGuess) . '\\' . $classGuess->getName()];
+            $narrowedValues[] = $this->narrowedPropertyValues($branch, $guessClass);
+        }
+
+        foreach (array_keys($narrowedValues[0]) as $property) {
+            $cases = [];
+
+            foreach ($narrowedValues as $index => $values) {
+                if (!\array_key_exists($property, $values) || \array_key_exists($values[$property], $cases)) {
+                    continue 2;
+                }
+
+                $cases[$values[$property]] = $branchClasses[$index][1];
+            }
+
+            return [(string) $property, $cases, $branchClasses];
+        }
+
+        return null;
+    }
+
+    /**
+     * Give the properties of an object schema that allow a single scalar value, with that value.
+     *
+     * @return array<string, int|string>
+     */
+    private function narrowedPropertyValues(object $schema, GuessClass $guessClass): array
+    {
+        $schemaClassName = $this->schemaClassName();
+        $values = [];
+
+        foreach (($schema->properties ?? null) ?? [] as $property => $propertySchema) {
+            if ($propertySchema instanceof Reference) {
+                [, $propertySchema] = $guessClass->resolve($propertySchema, $schemaClassName);
+            }
+
+            if (!$propertySchema instanceof $schemaClassName) {
+                continue;
+            }
+
+            $value = property_exists($propertySchema, 'const') ? ($propertySchema->const ?? null) : null;
+            $enum = $propertySchema->enum ?? null;
+
+            if (null === $value && \is_array($enum) && 1 === \count($enum)) {
+                $value = reset($enum);
+            }
+
+            if (\is_string($value) || \is_int($value)) {
+                $values[(string) $property] = $value;
+            }
+        }
+
+        return $values;
+    }
+
+    /**
+     * Name the exception property holding one of the branch models: the name the branches share
+     * without their position (`TokenPostResponse400AnyOf0` and `…AnyOf1` give
+     * `tokenPostResponse400AnyOf`), or `model` when their names differ otherwise.
+     *
+     * @param list<array{ClassGuess, string}> $branchClasses
+     */
+    private static function branchModelPropertyName(array $branchClasses): string
+    {
+        $names = array_unique(array_map(static fn (array $branchClass): string => (string) preg_replace('/\d+$/', '', $branchClass[0]->getName()), $branchClasses));
+
+        return 1 === \count($names) && '' !== reset($names) ? lcfirst(reset($names)) : 'model';
     }
 
     /**

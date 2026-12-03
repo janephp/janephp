@@ -38,6 +38,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingPayment::class => \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Normalizer\BookingPaymentNormalizer::class,
         
+        \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingPaymentSourceOneOf0::class => \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Normalizer\BookingPaymentSourceOneOf0Normalizer::class,
+        
+        \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingPaymentSourceOneOf1::class => \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Normalizer\BookingPaymentSourceOneOf1Normalizer::class,
+        
         \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\LinksBooking::class => \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Normalizer\LinksBookingNormalizer::class,
         
         \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\StationsGetJsonResponse200::class => \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Normalizer\StationsGetJsonResponse200Normalizer::class,
@@ -119,6 +123,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Normalizer\BookingNormalizer::class => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Normalizer\BookingNormalizer(),
             \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Normalizer\WrapperCollectionNormalizer::class => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Normalizer\WrapperCollectionNormalizer(),
             \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Normalizer\BookingPaymentNormalizer::class => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Normalizer\BookingPaymentNormalizer(),
+            \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Normalizer\BookingPaymentSourceOneOf0Normalizer::class => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Normalizer\BookingPaymentSourceOneOf0Normalizer(),
+            \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Normalizer\BookingPaymentSourceOneOf1Normalizer::class => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Normalizer\BookingPaymentSourceOneOf1Normalizer(),
             \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Normalizer\LinksBookingNormalizer::class => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Normalizer\LinksBookingNormalizer(),
             \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Normalizer\StationsGetJsonResponse200Normalizer::class => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Normalizer\StationsGetJsonResponse200Normalizer(),
             \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Normalizer\StationsGetJsonResponse200LinksNormalizer::class => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Normalizer\StationsGetJsonResponse200LinksNormalizer(),

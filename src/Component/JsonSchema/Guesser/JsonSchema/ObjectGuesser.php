@@ -224,10 +224,81 @@ class ObjectGuesser implements GuesserInterface, PropertiesGuesserInterface, Typ
         }
 
         if ($registry->hasClass($reference) && null !== ($schema = $registry->getSchema($reference))) {
-            return new ObjectType($object, $registry->getClass($reference)->getName(), $schema->getNamespace(), $discriminants, $registry->getClass($reference)->getSubNamespace());
+            return new ObjectType(
+                $object,
+                $registry->getClass($reference)->getName(),
+                $schema->getNamespace(),
+                $discriminants,
+                $registry->getClass($reference)->getSubNamespace(),
+                $this->guessNarrowedPropertyValues($object),
+                $this->guessDeclaredProperties($object),
+            );
         }
 
         return new Type($object, 'object');
+    }
+
+    /**
+     * Give the names of the properties the schema declares, those of its allOf schemas included.
+     *
+     * @param array<int, object> $visited The schemas already read, against reference cycles
+     *
+     * @return string[]
+     */
+    private function guessDeclaredProperties($object, array $visited = []): array
+    {
+        if (\in_array($object, $visited, true)) {
+            return [];
+        }
+
+        $visited[] = $object;
+        $properties = array_map('strval', array_keys((array) ($object->properties ?? [])));
+
+        foreach (($object->allOf ?? null ?? []) as $allOf) {
+            if ($allOf instanceof Reference) {
+                $allOf = $this->resolve($allOf, $this->getSchemaClass());
+            }
+
+            if (\is_object($allOf)) {
+                $properties = [...$properties, ...$this->guessDeclaredProperties($allOf, $visited)];
+            }
+        }
+
+        return array_values(array_unique($properties));
+    }
+
+    /**
+     * Give the properties that the schema narrows to a single scalar value, through `const` or a
+     * one-value `enum`, with that value: in a union, such a property tells the branches apart.
+     *
+     * @return array<string, int|string>
+     */
+    private function guessNarrowedPropertyValues($object): array
+    {
+        $values = [];
+
+        foreach (($object->properties ?? null ?? []) as $key => $property) {
+            if ($property instanceof Reference) {
+                $property = $this->resolve($property, $this->getSchemaClass());
+            }
+
+            if (!\is_object($property)) {
+                continue;
+            }
+
+            $value = property_exists($property, 'const') ? ($property->const ?? null) : null;
+            $enum = $property->enum ?? null;
+
+            if (null === $value && \is_array($enum) && 1 === \count($enum)) {
+                $value = reset($enum);
+            }
+
+            if (\is_string($value) || \is_int($value)) {
+                $values[(string) $key] = $value;
+            }
+        }
+
+        return $values;
     }
 
     protected function getSchemaClass(): string

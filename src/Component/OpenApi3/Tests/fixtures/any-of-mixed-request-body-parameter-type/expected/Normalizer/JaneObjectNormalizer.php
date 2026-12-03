@@ -18,7 +18,9 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
     use ValidatorTrait;
     protected $normalizers = [
         
-        \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Model\FooBarAnyOf::class => \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Normalizer\FooBarAnyOfNormalizer::class,
+        \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Model\FooBarAnyOf0::class => \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Normalizer\FooBarAnyOf0Normalizer::class,
+        
+        \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Model\FooBarAnyOf1::class => \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Normalizer\FooBarAnyOf1Normalizer::class,
         
         \Jane\Component\JsonSchemaRuntime\Reference::class => \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Runtime\Normalizer\ReferenceNormalizer::class,
     ], $normalizersCache = [];
@@ -49,7 +51,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
     private function initNormalizer(string $normalizerClass)
     {
         $normalizer = match ($normalizerClass) {
-            \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Normalizer\FooBarAnyOfNormalizer::class => new \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Normalizer\FooBarAnyOfNormalizer(),
+            \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Normalizer\FooBarAnyOf0Normalizer::class => new \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Normalizer\FooBarAnyOf0Normalizer(),
+            \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Normalizer\FooBarAnyOf1Normalizer::class => new \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Normalizer\FooBarAnyOf1Normalizer(),
             \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Runtime\Normalizer\ReferenceNormalizer::class => new \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Runtime\Normalizer\ReferenceNormalizer(),
             default => throw new \InvalidArgumentException('Unknown normalizer class: ' . $normalizerClass),
         };

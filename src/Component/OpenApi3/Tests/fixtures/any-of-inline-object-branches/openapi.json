@@ -1,0 +1,280 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "OAuth token",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/token": {
+            "post": {
+                "operationId": "tokenPost",
+                "responses": {
+                    "200": {
+                        "description": "Token",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "access_token": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "OAuth error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "type": "object",
+                                            "required": [
+                                                "error"
+                                            ],
+                                            "properties": {
+                                                "error": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "invalid_code"
+                                                    ]
+                                                },
+                                                "error_description": {
+                                                    "type": "string"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "type": "object",
+                                            "required": [
+                                                "error"
+                                            ],
+                                            "properties": {
+                                                "error": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "invalid_grant"
+                                                    ]
+                                                },
+                                                "error_description": {
+                                                    "type": "string"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/grant": {
+            "post": {
+                "operationId": "grantPost",
+                "responses": {
+                    "200": {
+                        "description": "Grant (anyOf success)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "type": "object",
+                                            "required": [
+                                                "token_type"
+                                            ],
+                                            "properties": {
+                                                "token_type": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "bearer"
+                                                    ]
+                                                },
+                                                "access_token": {
+                                                    "type": "string"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "type": "object",
+                                            "required": [
+                                                "token_type"
+                                            ],
+                                            "properties": {
+                                                "token_type": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "mac"
+                                                    ]
+                                                },
+                                                "mac_key": {
+                                                    "type": "string"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/grants": {
+            "get": {
+                "operationId": "grantsGet",
+                "responses": {
+                    "200": {
+                        "description": "Grants (array of anyOf items)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "anyOf": [
+                                            {
+                                                "type": "object",
+                                                "required": [
+                                                    "token_type"
+                                                ],
+                                                "properties": {
+                                                    "token_type": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "bearer"
+                                                        ]
+                                                    },
+                                                    "access_token": {
+                                                        "type": "string"
+                                                    }
+                                                }
+                                            },
+                                            {
+                                                "type": "object",
+                                                "required": [
+                                                    "token_type"
+                                                ],
+                                                "properties": {
+                                                    "token_type": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                            "mac"
+                                                        ]
+                                                    },
+                                                    "mac_key": {
+                                                        "type": "string"
+                                                    }
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/session": {
+            "post": {
+                "operationId": "sessionPost",
+                "responses": {
+                    "200": {
+                        "description": "Session (oneOf success)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "oneOf": [
+                                        {
+                                            "type": "object",
+                                            "required": [
+                                                "status"
+                                            ],
+                                            "properties": {
+                                                "status": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "active"
+                                                    ]
+                                                },
+                                                "expires_in": {
+                                                    "type": "integer"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "type": "object",
+                                            "required": [
+                                                "status"
+                                            ],
+                                            "properties": {
+                                                "status": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "pending"
+                                                    ]
+                                                },
+                                                "retry_after": {
+                                                    "type": "integer"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Session error (oneOf)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "oneOf": [
+                                        {
+                                            "type": "object",
+                                            "required": [
+                                                "error"
+                                            ],
+                                            "properties": {
+                                                "error": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "expired_token"
+                                                    ]
+                                                },
+                                                "error_description": {
+                                                    "type": "string"
+                                                }
+                                            }
+                                        },
+                                        {
+                                            "type": "object",
+                                            "required": [
+                                                "error"
+                                            ],
+                                            "properties": {
+                                                "error": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "slow_down"
+                                                    ]
+                                                },
+                                                "interval": {
+                                                    "type": "integer"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
