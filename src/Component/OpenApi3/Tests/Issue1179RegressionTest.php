@@ -28,25 +28,35 @@ class Issue1179RegressionTest extends TestCase
 {
     private const NAMESPACE = 'Jane\Component\OpenApi3\Tests\Issue1179Generated';
 
+    /**
+     * The generator handles the content types in the order of the spec, so
+     * both orders are tested, each with two schemas that have no model.
+     */
     public static function contentTypeOrderProvider(): \Generator
     {
-        yield 'content type without a model first' => ['ModellessFirst', ['application/json', 'application/problem+json']];
-        yield 'content type without a model last' => ['ModellessLast', ['application/problem+json', 'application/json']];
+        // OpenAPI 3.0 makes a model for an anyOf of objects: a map or a string has none.
+        $map = ['type' => 'object', 'additionalProperties' => ['type' => 'string']];
+        $string = ['type' => 'string'];
+
+        yield 'map without a model first' => ['MapModellessFirst', ['application/json', 'application/problem+json'], $map, '{"error":"invalid_grant"}'];
+        yield 'map without a model last' => ['MapModellessLast', ['application/problem+json', 'application/json'], $map, '{"error":"invalid_grant"}'];
+        yield 'string without a model first' => ['StringModellessFirst', ['application/json', 'application/problem+json'], $string, '"invalid_grant"'];
+        yield 'string without a model last' => ['StringModellessLast', ['application/problem+json', 'application/json'], $string, '"invalid_grant"'];
     }
 
     /**
-     * @param list<string> $contentTypeOrder
+     * @param list<string>         $contentTypeOrder
+     * @param array<string, mixed> $modellessSchema
      */
     #[DataProvider('contentTypeOrderProvider')]
-    public function testErrorResponseWithAndWithoutAModelThrowsItsException(string $suffix, array $contentTypeOrder): void
+    public function testErrorResponseWithAndWithoutAModelThrowsItsException(string $suffix, array $contentTypeOrder, array $modellessSchema, string $modellessBody): void
     {
         $namespace = self::NAMESPACE . '\\' . $suffix;
         $fixtureDirectory = sys_get_temp_dir() . '/jane-openapi3-issue1179-' . bin2hex(random_bytes(8));
         mkdir($fixtureDirectory . '/generated', 0777, true);
 
         $contents = [
-            // OpenAPI 3.0 makes a model for an anyOf of objects: a map has none.
-            'application/json' => ['schema' => ['type' => 'object', 'additionalProperties' => ['type' => 'string']]],
+            'application/json' => ['schema' => $modellessSchema],
             'application/problem+json' => ['schema' => ['$ref' => '#/components/schemas/Problem']],
         ];
 
@@ -106,7 +116,7 @@ class Issue1179RegressionTest extends TestCase
             $problemClass = self::widenedClassName($namespace . '\Model\Problem');
 
             $cases = [
-                'application/json' => ['{"error":"invalid_grant"}', null],
+                'application/json' => [$modellessBody, null],
                 'application/problem+json' => ['{"title":"Malformed request"}', $problemClass],
             ];
 

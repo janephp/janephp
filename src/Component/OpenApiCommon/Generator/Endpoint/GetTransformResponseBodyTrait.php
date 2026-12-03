@@ -3,6 +3,7 @@
 namespace Jane\Component\OpenApiCommon\Generator\Endpoint;
 
 use Jane\Component\JsonSchema\Generator\Context\Context;
+use Jane\Component\JsonSchema\Guesser\Guess\ClassGuess;
 use Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use Jane\Component\OpenApiCommon\Generator\ContentType;
@@ -240,32 +241,45 @@ EOD
         $statements = [];
         $strtolowerCalls = [];
         $rawBodyContentTypes = [];
-        $modellessThrows = [];
-        $hasModelThrow = false;
+
+        // An error response can have a model for one content type and none for another. Its
+        // exception then takes the model as nullable, and a content type without a model passes
+        // null. The generator handles the content types one by one, so it looks at all first.
+        $withModel = false;
+        $withoutModel = false;
+        foreach (($response->content ?? null ?? []) as $contentType => $content) {
+            if (null === $this->contentFormat(ContentType::withoutParameters($contentType))) {
+                continue;
+            }
+
+            $contentSchema = $content->schema ?? null;
+            if (null === $this->guessContentClass($status, $contentSchema, $reference . '/content/' . $contentType . '/schema', $context, $guessClass)) {
+                $withoutModel = true;
+            } else {
+                $withModel = true;
+            }
+        }
 
         foreach (($response->content ?? null ?? []) as $contentType => $content) {
             $baseContentType = ContentType::withoutParameters($contentType);
+            $format = $this->contentFormat($baseContentType);
 
-            if (\in_array($baseContentType, JsonBodyContentGenerator::JSON_TYPES) || str_ends_with($baseContentType, '+json')) {
-                $format = 'json';
-            } elseif ('application/x-www-form-urlencoded' === $baseContentType) {
-                $format = 'form';
-            } elseif ($this->isSuccessStatus($status)) {
-                // A success response's content type that is not JSON or form
-                // data (a PDF, a CSV, a wildcard such as application/*...)
-                // returns the raw body. The branches are appended after the
-                // JSON and form ones so a wildcard never shadows them, the
-                // most specific content types first.
-                $rawBodyContentTypes[] = $baseContentType;
+            if (null === $format) {
+                if ($this->isSuccessStatus($status)) {
+                    // A success response's content type that is not JSON or form
+                    // data (a PDF, a CSV, a wildcard such as application/*...)
+                    // returns the raw body. The branches are appended after the
+                    // JSON and form ones so a wildcard never shadows them, the
+                    // most specific content types first.
+                    $rawBodyContentTypes[] = $baseContentType;
+                }
 
-                continue;
-            } else {
                 // Other statuses (an error response with a raw content type)
                 // keep the historical behavior of the generator.
                 continue;
             }
 
-            [$returnType, $throwType, $returnStatement, $exceptionThrow, $exceptionHasModel] = $this->createContentDenormalizationStatement(
+            [$returnType, $throwType, $returnStatement] = $this->createContentDenormalizationStatement(
                 $name,
                 $status,
                 $content->schema ?? null,
@@ -274,7 +288,8 @@ EOD
                 $description,
                 $guessClass,
                 $exceptionGenerator,
-                $format
+                $format,
+                $withModel && $withoutModel
             );
 
             if ($returnType !== null) {
@@ -283,14 +298,6 @@ EOD
 
             if ($throwType !== null) {
                 $throwTypes[] = $throwType;
-            }
-
-            if (null !== $exceptionThrow) {
-                if ($exceptionHasModel) {
-                    $hasModelThrow = true;
-                } else {
-                    $modellessThrows[] = $exceptionThrow;
-                }
             }
 
             $statements[] = new Stmt\If_(
@@ -307,14 +314,6 @@ EOD
                     'stmts' => $returnStatement,
                 ]
             );
-        }
-
-        // The exception of a response with a model for one content type and none for another
-        // takes the model as its first argument: the content types without a model pass null.
-        if ($hasModelThrow) {
-            foreach ($modellessThrows as $exceptionThrow) {
-                array_unshift($exceptionThrow->args, new Arg(new Expr\ConstFetch(new Name('null'))));
-            }
         }
 
         // Any other content type of a success response (a PDF, a CSV, a
@@ -361,6 +360,44 @@ EOD
                 'stmts' => $statements,
             ]
         )]];
+    }
+
+    /**
+     * The format that a response body of this content type is read with:
+     * 'json', 'form', or null for a content type the generator does not
+     * deserialize.
+     */
+    private function contentFormat(string $baseContentType): ?string
+    {
+        if (\in_array($baseContentType, JsonBodyContentGenerator::JSON_TYPES) || str_ends_with($baseContentType, '+json')) {
+            return 'json';
+        }
+
+        if ('application/x-www-form-urlencoded' === $baseContentType) {
+            return 'form';
+        }
+
+        return null;
+    }
+
+    /**
+     * The model of a response body, if it has one. An error response falls
+     * back to the first class of a composite schema. Like
+     * GuessClass::guessClass(), this resolves a reference in $schema.
+     */
+    private function guessContentClass(string $status, &$schema, string $reference, Context $context, GuessClass $guessClass, ?bool &$array = null): ?ClassGuess
+    {
+        $originalSchema = $schema;
+        $classGuess = $guessClass->guessClass($schema, $reference, $context->getRegistry(), $array);
+
+        /** @var Registry $registry */
+        $registry = $context->getRegistry();
+        if ((int) $status >= 400 && $registry->getGenerateErrorExceptions() && null === $classGuess) {
+            $compositeClassGuesses = $guessClass->guessCompositeClasses($originalSchema, $reference, $context->getRegistry());
+            $classGuess = $compositeClassGuesses[0] ?? null;
+        }
+
+        return $classGuess;
     }
 
     /**
@@ -451,24 +488,19 @@ EOD
         }
     }
 
-    private function createContentDenormalizationStatement(string $name, string $status, $schema, Context $context, string $reference, string $description, GuessClass $guessClass, ExceptionGenerator $exceptionGenerator, string $format = 'json'): array
+    private function createContentDenormalizationStatement(string $name, string $status, $schema, Context $context, string $reference, string $description, GuessClass $guessClass, ExceptionGenerator $exceptionGenerator, string $format = 'json', bool $modelIsOptional = false): array
     {
         $originalSchema = $schema;
-        $classGuess = $guessClass->guessClass($schema, $reference, $context->getRegistry(), $array);
+        $classGuess = $this->guessContentClass($status, $schema, $reference, $context, $guessClass, $array);
 
         /** @var Registry $registry */
         $registry = $context->getRegistry();
-        if ((int) $status >= 400 && $registry->getGenerateErrorExceptions() && null === $classGuess) {
-            $compositeClassGuesses = $guessClass->guessCompositeClasses($originalSchema, $reference, $context->getRegistry());
-            $classGuess = $compositeClassGuesses[0] ?? null;
-        }
 
         $returnType = 'null';
         $throwType = null;
         $serializeStmt = new Expr\ConstFetch(new Name('null'));
         $class = null;
         $isBareJsonDecode = false;
-        $exceptionThrow = null;
 
         if (null !== $classGuess) {
             $class = $context->getRegistry()->getSchema($classGuess->getReference())->getNamespace() . '\\Model' . XNamespaceResolver::subNamespaceSuffix($classGuess) . '\\' . $classGuess->getName();
@@ -531,24 +563,26 @@ EOD
                 $classGuess,
                 $array,
                 $class,
-                $description
+                $description,
+                $modelIsOptional
             );
 
             $returnType = null;
             $throwType = '\\' . $context->getCurrentSchema()->getNamespace() . '\\Exception\\' . $exceptionName;
-            $exceptionThrow = new Expr\New_(new Name($throwType), $classGuess ? [
-                new Arg($serializeStmt), new Arg(new Expr\Variable('response')),
-            ] : [new Arg(new Expr\Variable('response'))]);
-            $contentStatement = [new Stmt\Expression(new Expr\Throw_($exceptionThrow))];
+            // A content type without a model passes null when another content type has one.
+            $arguments = match (true) {
+                null !== $classGuess => [new Arg($serializeStmt), new Arg(new Expr\Variable('response'))],
+                $modelIsOptional => [new Arg(new Expr\ConstFetch(new Name('null'))), new Arg(new Expr\Variable('response'))],
+                default => [new Arg(new Expr\Variable('response'))],
+            };
+            $contentStatement = [new Stmt\Expression(new Expr\Throw_(new Expr\New_(new Name($throwType), $arguments)))];
         }
 
         if ($isBareJsonDecode) {
             $contentStatement = [$this->wrapInMalformedJsonHandling($contentStatement)];
         }
 
-        // The exception construction and whether it receives a model let the caller align the
-        // arguments of the content types of one response.
-        return [$returnType, $throwType, $contentStatement, $exceptionThrow, null !== $classGuess];
+        return [$returnType, $throwType, $contentStatement];
     }
 
     /**
