@@ -27,3 +27,7 @@ site/
 
 # Corpus smoke job (castor qa:corpus): fetched specs and generated output
 .corpus/
+
+# Symfony config reference / JSON schema dumped by the bundle test kernels (differ per Symfony version)
+src/Bundle/*/Tests/Resources/config/reference.php
+src/Bundle/*/Tests/Resources/config/schema.json

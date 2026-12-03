@@ -7,9 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Added
+- [JsonSchema] [OpenApi] Symfony 8.2 support: the CI now tests Symfony 8.1 and 8.2 (PHP 8.4 and 8.5). The existing `^8.0` constraints already allow it, so nothing changes for installs
 - [OpenApi] [GH#1176](https://github.com/janephp/janephp/issues/1176) An array response whose `items` schema is a `oneOf` or `anyOf` of object schemas with a `discriminator` now returns an array with, for each item, the model that the discriminator value names, through the `mapping` or the schema name. The client method documents the models, for example `(\App\Model\Accepted|\App\Model\ProblemDetails)[]`. Before, such a response came back as decoded JSON with `@return array`. An integer value such as `202` matches the mapping key `"202"`. An item whose value names no branch stays the decoded JSON, and an array whose items have no `discriminator` is unchanged
 
 ### Fixed
+- [OpenApi] Generating a non-body parameter whose schema has no single `type` no longer triggers PHP 8.5's `Using null as an array offset is deprecated` notice
 - [OpenApi] [GH#1181](https://github.com/janephp/janephp/issues/1181) A request body that is an array of models now goes out as a JSON array, whatever the keys of the PHP array are. Before, an array without the key `0`, such as one that `array_filter()` returns, went out without a body and without a `Content-Type`, and an array with other keys went out as a JSON object
 - [OpenApi] [GH#1179](https://github.com/janephp/janephp/issues/1179) An error response with a model for one content type and none for another throws its exception for each content type. The content type without a model threw a `TypeError`. The model argument of the exception and its getter are now nullable, and the content type without a model passes `null`
 
