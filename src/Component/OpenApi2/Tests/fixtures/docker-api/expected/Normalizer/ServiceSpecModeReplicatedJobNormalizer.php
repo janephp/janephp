@@ -38,7 +38,7 @@ class ServiceSpecModeReplicatedJobNormalizer implements DenormalizerInterface, N
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ServiceSpecModeReplicatedJobConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServiceSpecModeReplicatedJobConstraint::class, static fn() => new \Docker\Api\Validator\ServiceSpecModeReplicatedJobConstraint()));
         }
         if (\array_key_exists('MaxConcurrent', $data)) {
             $object->maxConcurrent = $data['MaxConcurrent'];
@@ -58,7 +58,7 @@ class ServiceSpecModeReplicatedJobNormalizer implements DenormalizerInterface, N
             $dataArray['TotalCompletions'] = $data->totalCompletions;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ServiceSpecModeReplicatedJobConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ServiceSpecModeReplicatedJobConstraint::class, static fn() => new \Docker\Api\Validator\ServiceSpecModeReplicatedJobConstraint()));
         }
         return $dataArray;
     }

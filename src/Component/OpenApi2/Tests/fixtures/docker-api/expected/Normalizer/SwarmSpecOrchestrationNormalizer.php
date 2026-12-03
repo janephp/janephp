@@ -38,7 +38,7 @@ class SwarmSpecOrchestrationNormalizer implements DenormalizerInterface, Normali
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\SwarmSpecOrchestrationConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmSpecOrchestrationConstraint::class, static fn() => new \Docker\Api\Validator\SwarmSpecOrchestrationConstraint()));
         }
         if (\array_key_exists('TaskHistoryRetentionLimit', $data)) {
             $object->taskHistoryRetentionLimit = $data['TaskHistoryRetentionLimit'];
@@ -52,7 +52,7 @@ class SwarmSpecOrchestrationNormalizer implements DenormalizerInterface, Normali
             $dataArray['TaskHistoryRetentionLimit'] = $data->taskHistoryRetentionLimit;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\SwarmSpecOrchestrationConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\SwarmSpecOrchestrationConstraint::class, static fn() => new \Docker\Api\Validator\SwarmSpecOrchestrationConstraint()));
         }
         return $dataArray;
     }

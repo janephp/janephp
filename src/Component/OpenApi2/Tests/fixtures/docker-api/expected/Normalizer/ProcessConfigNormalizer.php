@@ -44,7 +44,7 @@ class ProcessConfigNormalizer implements DenormalizerInterface, NormalizerInterf
             $data['tty'] = (bool) $data['tty'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ProcessConfigConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ProcessConfigConstraint::class, static fn() => new \Docker\Api\Validator\ProcessConfigConstraint()));
         }
         if (\array_key_exists('privileged', $data)) {
             $object->privileged = $data['privileged'];
@@ -90,7 +90,7 @@ class ProcessConfigNormalizer implements DenormalizerInterface, NormalizerInterf
             $dataArray['arguments'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ProcessConfigConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ProcessConfigConstraint::class, static fn() => new \Docker\Api\Validator\ProcessConfigConstraint()));
         }
         return $dataArray;
     }

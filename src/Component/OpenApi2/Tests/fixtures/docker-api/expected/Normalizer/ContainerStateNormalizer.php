@@ -53,7 +53,7 @@ class ContainerStateNormalizer implements DenormalizerInterface, NormalizerInter
             $data['Dead'] = (bool) $data['Dead'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ContainerStateConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainerStateConstraint::class, static fn() => new \Docker\Api\Validator\ContainerStateConstraint()));
         }
         if (\array_key_exists('Status', $data)) {
             $object->status = $data['Status'];
@@ -134,7 +134,7 @@ class ContainerStateNormalizer implements DenormalizerInterface, NormalizerInter
             $dataArray['Health'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ContainerStateConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ContainerStateConstraint::class, static fn() => new \Docker\Api\Validator\ContainerStateConstraint()));
         }
         return $dataArray;
     }

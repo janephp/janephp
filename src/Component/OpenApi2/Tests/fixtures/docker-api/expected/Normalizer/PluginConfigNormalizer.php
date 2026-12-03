@@ -44,7 +44,7 @@ class PluginConfigNormalizer implements DenormalizerInterface, NormalizerInterfa
             $data['PidHost'] = (bool) $data['PidHost'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\PluginConfigConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginConfigConstraint::class, static fn() => new \Docker\Api\Validator\PluginConfigConstraint()));
         }
         if (\array_key_exists('DockerVersion', $data)) {
             $object->dockerVersion = $data['DockerVersion'];
@@ -163,7 +163,7 @@ class PluginConfigNormalizer implements DenormalizerInterface, NormalizerInterfa
             $dataArray['rootfs'] = \is_iterable($normalized_7) ? new \Docker\Api\Runtime\JsonObject($normalized_7) : $normalized_7;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\PluginConfigConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\PluginConfigConstraint::class, static fn() => new \Docker\Api\Validator\PluginConfigConstraint()));
         }
         return $dataArray;
     }

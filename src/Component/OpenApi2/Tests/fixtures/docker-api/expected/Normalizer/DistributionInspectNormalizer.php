@@ -38,7 +38,7 @@ class DistributionInspectNormalizer implements DenormalizerInterface, Normalizer
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\DistributionInspectConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\DistributionInspectConstraint::class, static fn() => new \Docker\Api\Validator\DistributionInspectConstraint()));
         }
         if (\array_key_exists('Descriptor', $data)) {
             $object->descriptor = $this->denormalizer->denormalize($data['Descriptor'], \Docker\Api\Model\OCIDescriptor::class, 'json', $context);
@@ -67,7 +67,7 @@ class DistributionInspectNormalizer implements DenormalizerInterface, Normalizer
         }
         $dataArray['Platforms'] = $values;
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\DistributionInspectConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\DistributionInspectConstraint::class, static fn() => new \Docker\Api\Validator\DistributionInspectConstraint()));
         }
         return $dataArray;
     }

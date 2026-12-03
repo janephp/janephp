@@ -38,7 +38,7 @@ class PluginDeviceNormalizer implements DenormalizerInterface, NormalizerInterfa
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\PluginDeviceConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginDeviceConstraint::class, static fn() => new \Docker\Api\Validator\PluginDeviceConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -73,7 +73,7 @@ class PluginDeviceNormalizer implements DenormalizerInterface, NormalizerInterfa
         $dataArray['Settable'] = $values;
         $dataArray['Path'] = $data->path;
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\PluginDeviceConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\PluginDeviceConstraint::class, static fn() => new \Docker\Api\Validator\PluginDeviceConstraint()));
         }
         return $dataArray;
     }

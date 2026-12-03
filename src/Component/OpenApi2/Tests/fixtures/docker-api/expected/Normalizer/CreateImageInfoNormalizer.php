@@ -38,7 +38,7 @@ class CreateImageInfoNormalizer implements DenormalizerInterface, NormalizerInte
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\CreateImageInfoConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\CreateImageInfoConstraint::class, static fn() => new \Docker\Api\Validator\CreateImageInfoConstraint()));
         }
         if (\array_key_exists('id', $data)) {
             $object->id = $data['id'];
@@ -77,7 +77,7 @@ class CreateImageInfoNormalizer implements DenormalizerInterface, NormalizerInte
             $dataArray['progressDetail'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\CreateImageInfoConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\CreateImageInfoConstraint::class, static fn() => new \Docker\Api\Validator\CreateImageInfoConstraint()));
         }
         return $dataArray;
     }

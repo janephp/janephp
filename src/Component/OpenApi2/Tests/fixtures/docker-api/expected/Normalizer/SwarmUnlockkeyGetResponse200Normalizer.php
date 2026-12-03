@@ -38,7 +38,7 @@ class SwarmUnlockkeyGetResponse200Normalizer implements DenormalizerInterface, N
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\SwarmUnlockkeyGetResponse200Constraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmUnlockkeyGetResponse200Constraint::class, static fn() => new \Docker\Api\Validator\SwarmUnlockkeyGetResponse200Constraint()));
         }
         if (\array_key_exists('UnlockKey', $data)) {
             $object->unlockKey = $data['UnlockKey'];
@@ -52,7 +52,7 @@ class SwarmUnlockkeyGetResponse200Normalizer implements DenormalizerInterface, N
             $dataArray['UnlockKey'] = $data->unlockKey;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\SwarmUnlockkeyGetResponse200Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\SwarmUnlockkeyGetResponse200Constraint::class, static fn() => new \Docker\Api\Validator\SwarmUnlockkeyGetResponse200Constraint()));
         }
         return $dataArray;
     }

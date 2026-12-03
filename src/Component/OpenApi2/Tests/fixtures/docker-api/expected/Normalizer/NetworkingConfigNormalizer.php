@@ -38,7 +38,7 @@ class NetworkingConfigNormalizer implements DenormalizerInterface, NormalizerInt
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\NetworkingConfigConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NetworkingConfigConstraint::class, static fn() => new \Docker\Api\Validator\NetworkingConfigConstraint()));
         }
         if (\array_key_exists('EndpointsConfig', $data)) {
             $values = new \Docker\Api\Runtime\JsonObject();
@@ -61,7 +61,7 @@ class NetworkingConfigNormalizer implements DenormalizerInterface, NormalizerInt
             $dataArray['EndpointsConfig'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\NetworkingConfigConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\NetworkingConfigConstraint::class, static fn() => new \Docker\Api\Validator\NetworkingConfigConstraint()));
         }
         return $dataArray;
     }

@@ -38,7 +38,7 @@ class DriverNormalizer implements DenormalizerInterface, NormalizerInterface, De
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\DriverConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\DriverConstraint::class, static fn() => new \Docker\Api\Validator\DriverConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -64,7 +64,7 @@ class DriverNormalizer implements DenormalizerInterface, NormalizerInterface, De
             $dataArray['Options'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\DriverConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\DriverConstraint::class, static fn() => new \Docker\Api\Validator\DriverConstraint()));
         }
         return $dataArray;
     }

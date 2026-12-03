@@ -38,7 +38,7 @@ class ContainerSummaryNormalizer implements DenormalizerInterface, NormalizerInt
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ContainerSummaryConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainerSummaryConstraint::class, static fn() => new \Docker\Api\Validator\ContainerSummaryConstraint()));
         }
         if (\array_key_exists('Id', $data)) {
             $object->id = $data['Id'];
@@ -172,7 +172,7 @@ class ContainerSummaryNormalizer implements DenormalizerInterface, NormalizerInt
             $dataArray['Mounts'] = $values_3;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ContainerSummaryConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ContainerSummaryConstraint::class, static fn() => new \Docker\Api\Validator\ContainerSummaryConstraint()));
         }
         return $dataArray;
     }

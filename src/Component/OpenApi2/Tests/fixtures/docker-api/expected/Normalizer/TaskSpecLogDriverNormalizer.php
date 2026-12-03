@@ -38,7 +38,7 @@ class TaskSpecLogDriverNormalizer implements DenormalizerInterface, NormalizerIn
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\TaskSpecLogDriverConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecLogDriverConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecLogDriverConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -66,7 +66,7 @@ class TaskSpecLogDriverNormalizer implements DenormalizerInterface, NormalizerIn
             $dataArray['Options'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\TaskSpecLogDriverConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecLogDriverConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecLogDriverConstraint()));
         }
         return $dataArray;
     }

@@ -38,7 +38,7 @@ class ResourceObjectNormalizer implements DenormalizerInterface, NormalizerInter
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ResourceObjectConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ResourceObjectConstraint::class, static fn() => new \Docker\Api\Validator\ResourceObjectConstraint()));
         }
         if (\array_key_exists('NanoCPUs', $data)) {
             $object->nanoCPUs = $data['NanoCPUs'];
@@ -73,7 +73,7 @@ class ResourceObjectNormalizer implements DenormalizerInterface, NormalizerInter
             $dataArray['GenericResources'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ResourceObjectConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ResourceObjectConstraint::class, static fn() => new \Docker\Api\Validator\ResourceObjectConstraint()));
         }
         return $dataArray;
     }

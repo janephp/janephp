@@ -53,7 +53,7 @@ class ContainersIdExecPostBodyNormalizer implements DenormalizerInterface, Norma
             $data['Privileged'] = (bool) $data['Privileged'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ContainersIdExecPostBodyConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainersIdExecPostBodyConstraint::class, static fn() => new \Docker\Api\Validator\ContainersIdExecPostBodyConstraint()));
         }
         if (\array_key_exists('AttachStdin', $data)) {
             $object->attachStdin = $data['AttachStdin'];
@@ -137,7 +137,7 @@ class ContainersIdExecPostBodyNormalizer implements DenormalizerInterface, Norma
             $dataArray['WorkingDir'] = $data->workingDir;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ContainersIdExecPostBodyConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ContainersIdExecPostBodyConstraint::class, static fn() => new \Docker\Api\Validator\ContainersIdExecPostBodyConstraint()));
         }
         return $dataArray;
     }

@@ -41,7 +41,7 @@ class ServiceSpecUpdateConfigNormalizer implements DenormalizerInterface, Normal
             $data['MaxFailureRatio'] = (float) $data['MaxFailureRatio'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ServiceSpecUpdateConfigConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServiceSpecUpdateConfigConstraint::class, static fn() => new \Docker\Api\Validator\ServiceSpecUpdateConfigConstraint()));
         }
         if (\array_key_exists('Parallelism', $data)) {
             $object->parallelism = $data['Parallelism'];
@@ -85,7 +85,7 @@ class ServiceSpecUpdateConfigNormalizer implements DenormalizerInterface, Normal
             $dataArray['Order'] = $data->order;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ServiceSpecUpdateConfigConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ServiceSpecUpdateConfigConstraint::class, static fn() => new \Docker\Api\Validator\ServiceSpecUpdateConfigConstraint()));
         }
         return $dataArray;
     }

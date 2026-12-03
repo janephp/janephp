@@ -38,7 +38,7 @@ class EventActorNormalizer implements DenormalizerInterface, NormalizerInterface
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\EventActorConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\EventActorConstraint::class, static fn() => new \Docker\Api\Validator\EventActorConstraint()));
         }
         if (\array_key_exists('ID', $data)) {
             $object->iD = $data['ID'];
@@ -66,7 +66,7 @@ class EventActorNormalizer implements DenormalizerInterface, NormalizerInterface
             $dataArray['Attributes'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\EventActorConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\EventActorConstraint::class, static fn() => new \Docker\Api\Validator\EventActorConstraint()));
         }
         return $dataArray;
     }

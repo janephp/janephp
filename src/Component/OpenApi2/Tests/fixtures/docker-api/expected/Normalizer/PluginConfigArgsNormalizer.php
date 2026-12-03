@@ -38,7 +38,7 @@ class PluginConfigArgsNormalizer implements DenormalizerInterface, NormalizerInt
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\PluginConfigArgsConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginConfigArgsConstraint::class, static fn() => new \Docker\Api\Validator\PluginConfigArgsConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -84,7 +84,7 @@ class PluginConfigArgsNormalizer implements DenormalizerInterface, NormalizerInt
         }
         $dataArray['Value'] = $values_1;
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\PluginConfigArgsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\PluginConfigArgsConstraint::class, static fn() => new \Docker\Api\Validator\PluginConfigArgsConstraint()));
         }
         return $dataArray;
     }

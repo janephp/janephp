@@ -41,7 +41,7 @@ class MountBindOptionsNormalizer implements DenormalizerInterface, NormalizerInt
             $data['NonRecursive'] = (bool) $data['NonRecursive'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\MountBindOptionsConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\MountBindOptionsConstraint::class, static fn() => new \Docker\Api\Validator\MountBindOptionsConstraint()));
         }
         if (\array_key_exists('Propagation', $data)) {
             $object->propagation = $data['Propagation'];
@@ -61,7 +61,7 @@ class MountBindOptionsNormalizer implements DenormalizerInterface, NormalizerInt
             $dataArray['NonRecursive'] = $data->nonRecursive;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\MountBindOptionsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\MountBindOptionsConstraint::class, static fn() => new \Docker\Api\Validator\MountBindOptionsConstraint()));
         }
         return $dataArray;
     }

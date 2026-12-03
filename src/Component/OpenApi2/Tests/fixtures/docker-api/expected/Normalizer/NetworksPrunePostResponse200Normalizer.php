@@ -38,7 +38,7 @@ class NetworksPrunePostResponse200Normalizer implements DenormalizerInterface, N
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\NetworksPrunePostResponse200Constraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NetworksPrunePostResponse200Constraint::class, static fn() => new \Docker\Api\Validator\NetworksPrunePostResponse200Constraint()));
         }
         if (\array_key_exists('NetworksDeleted', $data)) {
             $values = [];
@@ -60,7 +60,7 @@ class NetworksPrunePostResponse200Normalizer implements DenormalizerInterface, N
             $dataArray['NetworksDeleted'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\NetworksPrunePostResponse200Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\NetworksPrunePostResponse200Constraint::class, static fn() => new \Docker\Api\Validator\NetworksPrunePostResponse200Constraint()));
         }
         return $dataArray;
     }

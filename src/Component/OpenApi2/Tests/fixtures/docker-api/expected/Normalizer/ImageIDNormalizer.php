@@ -38,7 +38,7 @@ class ImageIDNormalizer implements DenormalizerInterface, NormalizerInterface, D
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ImageIDConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ImageIDConstraint::class, static fn() => new \Docker\Api\Validator\ImageIDConstraint()));
         }
         if (\array_key_exists('ID', $data)) {
             $object->iD = $data['ID'];
@@ -52,7 +52,7 @@ class ImageIDNormalizer implements DenormalizerInterface, NormalizerInterface, D
             $dataArray['ID'] = $data->iD;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ImageIDConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ImageIDConstraint::class, static fn() => new \Docker\Api\Validator\ImageIDConstraint()));
         }
         return $dataArray;
     }

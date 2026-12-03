@@ -41,7 +41,7 @@ class PriceNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             $data['discount'] = (float) $data['discount'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\CustomValidators\Validator\PriceConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\CustomValidators\Validator\PriceConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\CustomValidators\Validator\PriceConstraint()));
         }
         if (\array_key_exists('amount', $data)) {
             $object->amount = $data['amount'];
@@ -87,7 +87,7 @@ class PriceNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\CustomValidators\Validator\PriceConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\CustomValidators\Validator\PriceConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\CustomValidators\Validator\PriceConstraint()));
         }
         return $dataArray;
     }

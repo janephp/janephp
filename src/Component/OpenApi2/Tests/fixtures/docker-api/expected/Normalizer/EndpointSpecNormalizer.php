@@ -38,7 +38,7 @@ class EndpointSpecNormalizer implements DenormalizerInterface, NormalizerInterfa
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\EndpointSpecConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\EndpointSpecConstraint::class, static fn() => new \Docker\Api\Validator\EndpointSpecConstraint()));
         }
         if (\array_key_exists('Mode', $data)) {
             $object->mode = $data['Mode'];
@@ -67,7 +67,7 @@ class EndpointSpecNormalizer implements DenormalizerInterface, NormalizerInterfa
             $dataArray['Ports'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\EndpointSpecConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\EndpointSpecConstraint::class, static fn() => new \Docker\Api\Validator\EndpointSpecConstraint()));
         }
         return $dataArray;
     }

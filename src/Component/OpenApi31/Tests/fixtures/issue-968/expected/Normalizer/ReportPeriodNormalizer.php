@@ -38,7 +38,7 @@ class ReportPeriodNormalizer implements DenormalizerInterface, NormalizerInterfa
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\Issue968\Validator\ReportPeriodConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue968\Validator\ReportPeriodConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue968\Validator\ReportPeriodConstraint()));
         }
         if (\array_key_exists('from', $data) && $data['from'] !== null) {
             $value = $data['from'];
@@ -79,7 +79,7 @@ class ReportPeriodNormalizer implements DenormalizerInterface, NormalizerInterfa
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\Issue968\Validator\ReportPeriodConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue968\Validator\ReportPeriodConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue968\Validator\ReportPeriodConstraint()));
         }
         return $dataArray;
     }

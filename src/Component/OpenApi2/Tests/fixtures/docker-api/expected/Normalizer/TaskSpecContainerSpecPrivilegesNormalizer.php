@@ -38,7 +38,7 @@ class TaskSpecContainerSpecPrivilegesNormalizer implements DenormalizerInterface
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\TaskSpecContainerSpecPrivilegesConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecPrivilegesConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecPrivilegesConstraint()));
         }
         if (\array_key_exists('CredentialSpec', $data)) {
             $object->credentialSpec = $this->denormalizer->denormalize($data['CredentialSpec'], \Docker\Api\Model\TaskSpecContainerSpecPrivilegesCredentialSpec::class, 'json', $context);
@@ -60,7 +60,7 @@ class TaskSpecContainerSpecPrivilegesNormalizer implements DenormalizerInterface
             $dataArray['SELinuxContext'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\TaskSpecContainerSpecPrivilegesConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecPrivilegesConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecPrivilegesConstraint()));
         }
         return $dataArray;
     }

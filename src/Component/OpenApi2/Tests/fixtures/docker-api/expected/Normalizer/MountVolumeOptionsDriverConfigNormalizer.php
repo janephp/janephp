@@ -38,7 +38,7 @@ class MountVolumeOptionsDriverConfigNormalizer implements DenormalizerInterface,
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\MountVolumeOptionsDriverConfigConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\MountVolumeOptionsDriverConfigConstraint::class, static fn() => new \Docker\Api\Validator\MountVolumeOptionsDriverConfigConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -66,7 +66,7 @@ class MountVolumeOptionsDriverConfigNormalizer implements DenormalizerInterface,
             $dataArray['Options'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\MountVolumeOptionsDriverConfigConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\MountVolumeOptionsDriverConfigConstraint::class, static fn() => new \Docker\Api\Validator\MountVolumeOptionsDriverConfigConstraint()));
         }
         return $dataArray;
     }

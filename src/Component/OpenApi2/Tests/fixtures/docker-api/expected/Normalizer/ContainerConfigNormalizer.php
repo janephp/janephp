@@ -62,7 +62,7 @@ class ContainerConfigNormalizer implements DenormalizerInterface, NormalizerInte
             $data['NetworkDisabled'] = (bool) $data['NetworkDisabled'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ContainerConfigConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainerConfigConstraint::class, static fn() => new \Docker\Api\Validator\ContainerConfigConstraint()));
         }
         if (\array_key_exists('Hostname', $data)) {
             $object->hostname = $data['Hostname'];
@@ -285,7 +285,7 @@ class ContainerConfigNormalizer implements DenormalizerInterface, NormalizerInte
             $dataArray['Shell'] = $values_7;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ContainerConfigConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ContainerConfigConstraint::class, static fn() => new \Docker\Api\Validator\ContainerConfigConstraint()));
         }
         return $dataArray;
     }

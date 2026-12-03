@@ -38,7 +38,7 @@ class ContainersCreatePostResponse201Normalizer implements DenormalizerInterface
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ContainersCreatePostResponse201Constraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainersCreatePostResponse201Constraint::class, static fn() => new \Docker\Api\Validator\ContainersCreatePostResponse201Constraint()));
         }
         if (\array_key_exists('Id', $data)) {
             $object->id = $data['Id'];
@@ -65,7 +65,7 @@ class ContainersCreatePostResponse201Normalizer implements DenormalizerInterface
         }
         $dataArray['Warnings'] = $values;
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ContainersCreatePostResponse201Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ContainersCreatePostResponse201Constraint::class, static fn() => new \Docker\Api\Validator\ContainersCreatePostResponse201Constraint()));
         }
         return $dataArray;
     }

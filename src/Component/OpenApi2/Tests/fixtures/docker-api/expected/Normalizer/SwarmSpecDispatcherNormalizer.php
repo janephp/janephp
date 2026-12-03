@@ -38,7 +38,7 @@ class SwarmSpecDispatcherNormalizer implements DenormalizerInterface, Normalizer
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\SwarmSpecDispatcherConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmSpecDispatcherConstraint::class, static fn() => new \Docker\Api\Validator\SwarmSpecDispatcherConstraint()));
         }
         if (\array_key_exists('HeartbeatPeriod', $data)) {
             $object->heartbeatPeriod = $data['HeartbeatPeriod'];
@@ -52,7 +52,7 @@ class SwarmSpecDispatcherNormalizer implements DenormalizerInterface, Normalizer
             $dataArray['HeartbeatPeriod'] = $data->heartbeatPeriod;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\SwarmSpecDispatcherConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\SwarmSpecDispatcherConstraint::class, static fn() => new \Docker\Api\Validator\SwarmSpecDispatcherConstraint()));
         }
         return $dataArray;
     }

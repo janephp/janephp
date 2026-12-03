@@ -38,7 +38,7 @@ class SystemVersionComponentsItemNormalizer implements DenormalizerInterface, No
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\SystemVersionComponentsItemConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SystemVersionComponentsItemConstraint::class, static fn() => new \Docker\Api\Validator\SystemVersionComponentsItemConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -63,7 +63,7 @@ class SystemVersionComponentsItemNormalizer implements DenormalizerInterface, No
             $dataArray['Details'] = $data->details;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\SystemVersionComponentsItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\SystemVersionComponentsItemConstraint::class, static fn() => new \Docker\Api\Validator\SystemVersionComponentsItemConstraint()));
         }
         return $dataArray;
     }

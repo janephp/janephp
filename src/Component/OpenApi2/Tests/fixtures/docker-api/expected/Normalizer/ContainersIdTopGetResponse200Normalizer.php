@@ -38,7 +38,7 @@ class ContainersIdTopGetResponse200Normalizer implements DenormalizerInterface, 
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ContainersIdTopGetResponse200Constraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainersIdTopGetResponse200Constraint::class, static fn() => new \Docker\Api\Validator\ContainersIdTopGetResponse200Constraint()));
         }
         if (\array_key_exists('Titles', $data)) {
             $values = [];
@@ -85,7 +85,7 @@ class ContainersIdTopGetResponse200Normalizer implements DenormalizerInterface, 
             $dataArray['Processes'] = $values_1;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ContainersIdTopGetResponse200Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ContainersIdTopGetResponse200Constraint::class, static fn() => new \Docker\Api\Validator\ContainersIdTopGetResponse200Constraint()));
         }
         return $dataArray;
     }

@@ -38,7 +38,7 @@ class SwarmJoinPostBodyNormalizer implements DenormalizerInterface, NormalizerIn
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\SwarmJoinPostBodyConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmJoinPostBodyConstraint::class, static fn() => new \Docker\Api\Validator\SwarmJoinPostBodyConstraint()));
         }
         if (\array_key_exists('ListenAddr', $data)) {
             $object->listenAddr = $data['ListenAddr'];
@@ -84,7 +84,7 @@ class SwarmJoinPostBodyNormalizer implements DenormalizerInterface, NormalizerIn
             $dataArray['JoinToken'] = $data->joinToken;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\SwarmJoinPostBodyConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\SwarmJoinPostBodyConstraint::class, static fn() => new \Docker\Api\Validator\SwarmJoinPostBodyConstraint()));
         }
         return $dataArray;
     }

@@ -38,7 +38,7 @@ class LimitNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\LimitConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\LimitConstraint::class, static fn() => new \Docker\Api\Validator\LimitConstraint()));
         }
         if (\array_key_exists('NanoCPUs', $data)) {
             $object->nanoCPUs = $data['NanoCPUs'];
@@ -64,7 +64,7 @@ class LimitNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             $dataArray['Pids'] = $data->pids;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\LimitConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\LimitConstraint::class, static fn() => new \Docker\Api\Validator\LimitConstraint()));
         }
         return $dataArray;
     }

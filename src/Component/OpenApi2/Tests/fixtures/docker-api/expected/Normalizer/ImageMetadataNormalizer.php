@@ -38,7 +38,7 @@ class ImageMetadataNormalizer implements DenormalizerInterface, NormalizerInterf
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ImageMetadataConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ImageMetadataConstraint::class, static fn() => new \Docker\Api\Validator\ImageMetadataConstraint()));
         }
         if (\array_key_exists('LastTagTime', $data)) {
             $object->lastTagTime = $data['LastTagTime'];
@@ -52,7 +52,7 @@ class ImageMetadataNormalizer implements DenormalizerInterface, NormalizerInterf
             $dataArray['LastTagTime'] = $data->lastTagTime;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ImageMetadataConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ImageMetadataConstraint::class, static fn() => new \Docker\Api\Validator\ImageMetadataConstraint()));
         }
         return $dataArray;
     }

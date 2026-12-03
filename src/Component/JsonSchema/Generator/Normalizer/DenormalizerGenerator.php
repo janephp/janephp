@@ -192,7 +192,13 @@ trait DenormalizerGenerator
 
         return new Stmt\If_(new Expr\BooleanNot(new Expr\BinaryOp\Coalesce(new Expr\ArrayDimFetch($contextVariable, new Scalar\String_('skip_validation')), new Expr\ConstFetch(new Name('false')))), ['stmts' => [
             new Stmt\Expression(new Expr\MethodCall(new Expr\Variable('this'), 'validate', [
-                new Arg($dataVariable), new Arg(new Expr\New_(new Name('\\' . $constraintFqdn))),
+                new Arg($dataVariable), new Arg(new Expr\MethodCall(new Expr\Variable('this'), 'getValidationConstraint', [
+                    new Arg(new Expr\ClassConstFetch(new Name\FullyQualified($constraintFqdn), 'class')),
+                    new Arg(new Expr\ArrowFunction([
+                        'static' => true,
+                        'expr' => new Expr\New_(new Name\FullyQualified($constraintFqdn)),
+                    ])),
+                ])),
             ])),
         ]]);
     }

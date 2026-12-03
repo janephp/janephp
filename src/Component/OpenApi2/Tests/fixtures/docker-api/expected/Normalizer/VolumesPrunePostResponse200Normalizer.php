@@ -38,7 +38,7 @@ class VolumesPrunePostResponse200Normalizer implements DenormalizerInterface, No
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\VolumesPrunePostResponse200Constraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\VolumesPrunePostResponse200Constraint::class, static fn() => new \Docker\Api\Validator\VolumesPrunePostResponse200Constraint()));
         }
         if (\array_key_exists('VolumesDeleted', $data)) {
             $values = [];
@@ -66,7 +66,7 @@ class VolumesPrunePostResponse200Normalizer implements DenormalizerInterface, No
             $dataArray['SpaceReclaimed'] = $data->spaceReclaimed;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\VolumesPrunePostResponse200Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\VolumesPrunePostResponse200Constraint::class, static fn() => new \Docker\Api\Validator\VolumesPrunePostResponse200Constraint()));
         }
         return $dataArray;
     }

@@ -38,7 +38,7 @@ class ServiceSpecNormalizer implements DenormalizerInterface, NormalizerInterfac
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ServiceSpecConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServiceSpecConstraint::class, static fn() => new \Docker\Api\Validator\ServiceSpecConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -116,7 +116,7 @@ class ServiceSpecNormalizer implements DenormalizerInterface, NormalizerInterfac
             $dataArray['EndpointSpec'] = \is_iterable($normalized_5) ? new \Docker\Api\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ServiceSpecConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ServiceSpecConstraint::class, static fn() => new \Docker\Api\Validator\ServiceSpecConstraint()));
         }
         return $dataArray;
     }

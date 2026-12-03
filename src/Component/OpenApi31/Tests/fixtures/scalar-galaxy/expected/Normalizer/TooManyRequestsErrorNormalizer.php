@@ -38,7 +38,7 @@ class TooManyRequestsErrorNormalizer implements DenormalizerInterface, Normalize
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\TooManyRequestsErrorConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\TooManyRequestsErrorConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\TooManyRequestsErrorConstraint()));
         }
         if (\array_key_exists('type', $data)) {
             $object->type = $data['type'];
@@ -84,7 +84,7 @@ class TooManyRequestsErrorNormalizer implements DenormalizerInterface, Normalize
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\TooManyRequestsErrorConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\TooManyRequestsErrorConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\TooManyRequestsErrorConstraint()));
         }
         return $dataArray;
     }

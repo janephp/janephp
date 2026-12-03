@@ -38,7 +38,7 @@ class ImageNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ImageConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ImageConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ImageConstraint()));
         }
         if (\array_key_exists('url', $data)) {
             $object->url = $data['url'];
@@ -63,7 +63,7 @@ class ImageNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ImageConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ImageConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ImageConstraint()));
         }
         return $dataArray;
     }

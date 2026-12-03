@@ -38,7 +38,7 @@ class OCIDescriptorNormalizer implements DenormalizerInterface, NormalizerInterf
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\OCIDescriptorConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\OCIDescriptorConstraint::class, static fn() => new \Docker\Api\Validator\OCIDescriptorConstraint()));
         }
         if (\array_key_exists('mediaType', $data)) {
             $object->mediaType = $data['mediaType'];
@@ -64,7 +64,7 @@ class OCIDescriptorNormalizer implements DenormalizerInterface, NormalizerInterf
             $dataArray['size'] = $data->size;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\OCIDescriptorConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\OCIDescriptorConstraint::class, static fn() => new \Docker\Api\Validator\OCIDescriptorConstraint()));
         }
         return $dataArray;
     }

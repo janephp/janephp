@@ -44,7 +44,7 @@ class ImagesSearchGetResponse200ItemNormalizer implements DenormalizerInterface,
             $data['is_automated'] = (bool) $data['is_automated'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ImagesSearchGetResponse200ItemConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ImagesSearchGetResponse200ItemConstraint::class, static fn() => new \Docker\Api\Validator\ImagesSearchGetResponse200ItemConstraint()));
         }
         if (\array_key_exists('description', $data)) {
             $object->description = $data['description'];
@@ -82,7 +82,7 @@ class ImagesSearchGetResponse200ItemNormalizer implements DenormalizerInterface,
             $dataArray['star_count'] = $data->starCount;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ImagesSearchGetResponse200ItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ImagesSearchGetResponse200ItemConstraint::class, static fn() => new \Docker\Api\Validator\ImagesSearchGetResponse200ItemConstraint()));
         }
         return $dataArray;
     }

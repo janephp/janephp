@@ -38,7 +38,7 @@ class ErrorDetailNormalizer implements DenormalizerInterface, NormalizerInterfac
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ErrorDetailConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ErrorDetailConstraint::class, static fn() => new \Docker\Api\Validator\ErrorDetailConstraint()));
         }
         if (\array_key_exists('code', $data)) {
             $object->code = $data['code'];
@@ -58,7 +58,7 @@ class ErrorDetailNormalizer implements DenormalizerInterface, NormalizerInterfac
             $dataArray['message'] = $data->message;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ErrorDetailConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ErrorDetailConstraint::class, static fn() => new \Docker\Api\Validator\ErrorDetailConstraint()));
         }
         return $dataArray;
     }

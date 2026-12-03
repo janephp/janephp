@@ -38,7 +38,7 @@ class VolumesGetResponse200Normalizer implements DenormalizerInterface, Normaliz
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\VolumesGetResponse200Constraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\VolumesGetResponse200Constraint::class, static fn() => new \Docker\Api\Validator\VolumesGetResponse200Constraint()));
         }
         if (\array_key_exists('Volumes', $data)) {
             $values = [];
@@ -77,7 +77,7 @@ class VolumesGetResponse200Normalizer implements DenormalizerInterface, Normaliz
         }
         $dataArray['Warnings'] = $values_1;
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\VolumesGetResponse200Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\VolumesGetResponse200Constraint::class, static fn() => new \Docker\Api\Validator\VolumesGetResponse200Constraint()));
         }
         return $dataArray;
     }

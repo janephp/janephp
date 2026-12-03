@@ -38,7 +38,7 @@ class PluginSettingsNormalizer implements DenormalizerInterface, NormalizerInter
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\PluginSettingsConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginSettingsConstraint::class, static fn() => new \Docker\Api\Validator\PluginSettingsConstraint()));
         }
         if (\array_key_exists('Mounts', $data)) {
             $values = [];
@@ -108,7 +108,7 @@ class PluginSettingsNormalizer implements DenormalizerInterface, NormalizerInter
         }
         $dataArray['Devices'] = $values_3;
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\PluginSettingsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\PluginSettingsConstraint::class, static fn() => new \Docker\Api\Validator\PluginSettingsConstraint()));
         }
         return $dataArray;
     }

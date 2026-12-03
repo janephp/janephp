@@ -38,7 +38,7 @@ class ConfigsCreatePostBodyNormalizer implements DenormalizerInterface, Normaliz
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ConfigsCreatePostBodyConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ConfigsCreatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\ConfigsCreatePostBodyConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -79,7 +79,7 @@ class ConfigsCreatePostBodyNormalizer implements DenormalizerInterface, Normaliz
             $dataArray['Templating'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ConfigsCreatePostBodyConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ConfigsCreatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\ConfigsCreatePostBodyConstraint()));
         }
         return $dataArray;
     }

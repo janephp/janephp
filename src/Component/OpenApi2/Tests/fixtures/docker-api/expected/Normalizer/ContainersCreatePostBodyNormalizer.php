@@ -62,7 +62,7 @@ class ContainersCreatePostBodyNormalizer implements DenormalizerInterface, Norma
             $data['NetworkDisabled'] = (bool) $data['NetworkDisabled'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ContainersCreatePostBodyConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainersCreatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\ContainersCreatePostBodyConstraint()));
         }
         if (\array_key_exists('Hostname', $data)) {
             $object->hostname = $data['Hostname'];
@@ -299,7 +299,7 @@ class ContainersCreatePostBodyNormalizer implements DenormalizerInterface, Norma
             $dataArray['NetworkingConfig'] = \is_iterable($normalized_2) ? new \Docker\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ContainersCreatePostBodyConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ContainersCreatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\ContainersCreatePostBodyConstraint()));
         }
         return $dataArray;
     }

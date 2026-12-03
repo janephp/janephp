@@ -103,6 +103,87 @@ class RuntimeGeneratorTest extends TestCase
         $this->assertNotSame($injected, $registry::get(), 'set(null) must restore the default validator');
     }
 
+    public function testGeneratedNormalizersReuseConstraints(): void
+    {
+        $namespace = 'Vendor\CachedConstraints';
+        $schema = new Schema('schema.json', $namespace, '/tmp/generated', 'Client');
+        $schema->addRequiredRuntimeFile($namespace . '\Runtime\Normalizer\ValidatorTrait');
+
+        $generator = new RuntimeGenerator(new Naming(), (new ParserFactory())->createForHostVersion());
+        $generator->generate($schema, 'Client', new Context(new Registry(), true, new EventDispatcher()));
+
+        $printer = new Standard();
+        foreach ($schema->getFiles() as $file) {
+            eval($printer->prettyPrint([$file->getNode()]));
+        }
+
+        $runtime = $namespace . '\Runtime\Normalizer';
+        eval(\sprintf(<<<'PHP'
+            namespace %1$s;
+
+            class PayloadConstraint extends \Symfony\Component\Validator\Constraints\Compound
+            {
+                public static int $constructions = 0;
+
+                protected function getConstraints(array $options): array
+                {
+                    ++self::$constructions;
+
+                    return [new \Symfony\Component\Validator\Constraints\Collection(['name' => new \Symfony\Component\Validator\Constraints\Length(max: 3)])];
+                }
+            }
+
+            class PayloadNormalizer
+            {
+                use \%2$s\ValidatorTrait;
+
+                public function check(array $data): void
+                {
+                    $this->validate($data, $this->getValidationConstraint(PayloadConstraint::class, static fn () => new PayloadConstraint()));
+                }
+
+                public function constraint(string $class, callable $factory): \Symfony\Component\Validator\Constraint
+                {
+                    return $this->getValidationConstraint($class, $factory);
+                }
+            }
+            PHP, $namespace, $runtime));
+
+        $normalizerClass = self::generatedClassName($namespace . '\PayloadNormalizer');
+        $constraintClass = self::generatedClassName($namespace . '\PayloadConstraint');
+        $normalizer = new $normalizerClass();
+        $this->assertSame(0, $constraintClass::$constructions);
+
+        $normalizer->check(['name' => 'abc']);
+        $normalizer->check(['name' => 'ab']);
+        $this->assertSame(1, $constraintClass::$constructions);
+        $factory = static fn () => new $constraintClass();
+        $cached = $normalizer->constraint($constraintClass, $factory);
+        $this->assertSame($cached, $normalizer->constraint($constraintClass, static function (): never {
+            throw new \LogicException('The factory must not run on a cache hit.');
+        }));
+        $this->assertInstanceOf(Assert\NotNull::class, $normalizer->constraint(Assert\NotNull::class, static fn () => new Assert\NotNull()));
+
+        $otherNormalizer = new $normalizerClass();
+        $this->assertNotSame($cached, $otherNormalizer->constraint($constraintClass, $factory));
+        $this->assertSame(2, $constraintClass::$constructions);
+
+        try {
+            $normalizer->check(['name' => 'abcd']);
+            $this->fail('An invalid payload must still fail after the constraint is cached.');
+        } catch (\RuntimeException $exception) {
+            $this->assertInstanceOf(self::generatedClassName($runtime . '\ValidationException'), $exception);
+            if (!method_exists($exception, 'getViolationList')) {
+                $this->fail('The generated ValidationException must expose its violations.');
+            }
+            $this->assertCount(1, $exception->getViolationList());
+            $this->assertSame('[name]', $exception->getViolationList()->get(0)->getPropertyPath());
+        }
+
+        $normalizer->check(['name' => 'abc']);
+        $this->assertSame(2, $constraintClass::$constructions);
+    }
+
     /**
      * Classes evaluated at runtime by the test: keeps static analysis from
      * resolving their names as constant, unknown classes.

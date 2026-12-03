@@ -41,7 +41,7 @@ class MountPointNormalizer implements DenormalizerInterface, NormalizerInterface
             $data['RW'] = (bool) $data['RW'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\MountPointConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\MountPointConstraint::class, static fn() => new \Docker\Api\Validator\MountPointConstraint()));
         }
         if (\array_key_exists('Type', $data)) {
             $object->type = $data['Type'];
@@ -97,7 +97,7 @@ class MountPointNormalizer implements DenormalizerInterface, NormalizerInterface
             $dataArray['Propagation'] = $data->propagation;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\MountPointConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\MountPointConstraint::class, static fn() => new \Docker\Api\Validator\MountPointConstraint()));
         }
         return $dataArray;
     }

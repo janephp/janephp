@@ -38,7 +38,7 @@ class ResourcesBlkioWeightDeviceItemNormalizer implements DenormalizerInterface,
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ResourcesBlkioWeightDeviceItemConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ResourcesBlkioWeightDeviceItemConstraint::class, static fn() => new \Docker\Api\Validator\ResourcesBlkioWeightDeviceItemConstraint()));
         }
         if (\array_key_exists('Path', $data)) {
             $object->path = $data['Path'];
@@ -58,7 +58,7 @@ class ResourcesBlkioWeightDeviceItemNormalizer implements DenormalizerInterface,
             $dataArray['Weight'] = $data->weight;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ResourcesBlkioWeightDeviceItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ResourcesBlkioWeightDeviceItemConstraint::class, static fn() => new \Docker\Api\Validator\ResourcesBlkioWeightDeviceItemConstraint()));
         }
         return $dataArray;
     }

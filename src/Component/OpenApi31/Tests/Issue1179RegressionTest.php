@@ -18,10 +18,9 @@ use Symfony\Component\Serializer\Normalizer\ArrayDenormalizer;
 use Symfony\Component\Serializer\Serializer;
 
 /**
- * An error response with a model for one content type and no model for
- * another throws its exception for both content types. For the content type
- * without a model, the exception holds no model, and the body stays
- * available through getResponse().
+ * An error response with a model for one content type and none for another
+ * throws its exception for each content type. The model argument of the
+ * exception is nullable and the content type without a model passes null.
  *
  * @see https://github.com/janephp/janephp/issues/1179
  */
@@ -29,29 +28,23 @@ class Issue1179RegressionTest extends TestCase
 {
     private const NAMESPACE = 'Jane\Component\OpenApi31\Tests\Issue1179Generated';
 
-    /**
-     * The generator handles the content types in the order of the spec, so
-     * both orders are tested.
-     *
-     * @return iterable<string, array{string, list<string>}>
-     */
-    public static function contentTypeOrders(): iterable
+    public static function contentTypeOrderProvider(): \Generator
     {
-        yield 'content type without a model first' => ['First', ['application/json', 'application/problem+json']];
-        yield 'content type with a model first' => ['Second', ['application/problem+json', 'application/json']];
+        yield 'content type without a model first' => ['ModellessFirst', ['application/json', 'application/problem+json']];
+        yield 'content type without a model last' => ['ModellessLast', ['application/problem+json', 'application/json']];
     }
 
     /**
-     * @param list<string> $order
+     * @param list<string> $contentTypeOrder
      */
-    #[DataProvider('contentTypeOrders')]
-    public function testErrorResponseWithAndWithoutAModelThrowsItsException(string $suffix, array $order): void
+    #[DataProvider('contentTypeOrderProvider')]
+    public function testErrorResponseWithAndWithoutAModelThrowsItsException(string $suffix, array $contentTypeOrder): void
     {
-        $namespace = self::NAMESPACE . $suffix;
+        $namespace = self::NAMESPACE . '\\' . $suffix;
         $fixtureDirectory = sys_get_temp_dir() . '/jane-openapi31-issue1179-' . bin2hex(random_bytes(8));
         mkdir($fixtureDirectory . '/generated', 0777, true);
 
-        $content = [
+        $contents = [
             'application/json' => ['schema' => ['anyOf' => [
                 ['type' => 'object', 'properties' => ['error' => ['type' => 'string', 'const' => 'invalid_code']]],
                 ['type' => 'object', 'properties' => ['error' => ['type' => 'string', 'const' => 'invalid_grant']]],
@@ -69,7 +62,7 @@ class Issue1179RegressionTest extends TestCase
                         '200' => ['description' => 'OK'],
                         '400' => [
                             'description' => 'Bad request',
-                            'content' => array_combine($order, array_map(static fn (string $type): array => $content[$type], $order)),
+                            'content' => array_combine($contentTypeOrder, array_map(static fn (string $contentType): array => $contents[$contentType], $contentTypeOrder)),
                         ],
                     ],
                 ]],
@@ -112,10 +105,11 @@ class Issue1179RegressionTest extends TestCase
             $serializer = new Serializer([new ArrayDenormalizer(), new $normalizerClass()], [new JsonEncoder()]);
             $endpointClass = self::widenedClassName($namespace . '\Endpoint\PostToken');
             $exceptionClass = self::widenedClassName($namespace . '\Exception\PostTokenBadRequestException');
+            $problemClass = self::widenedClassName($namespace . '\Model\Problem');
 
             $cases = [
                 'application/json' => ['{"error":"invalid_grant"}', null],
-                'application/problem+json' => ['{"title":"Bad request"}', self::widenedClassName($namespace . '\Model\Problem')],
+                'application/problem+json' => ['{"title":"Malformed request"}', $problemClass],
             ];
 
             foreach ($cases as $contentType => [$body, $model]) {
@@ -133,16 +127,17 @@ class Issue1179RegressionTest extends TestCase
 
                 $this->assertInstanceOf($exceptionClass, $thrown, $contentType);
                 $problem = method_exists($thrown, 'getProblem') ? $thrown->getProblem() : false;
+                $responseOfException = method_exists($thrown, 'getResponse') ? $thrown->getResponse() : null;
+                $this->assertSame($body, $responseOfException?->getContent(false), $contentType);
 
                 if (null === $model) {
                     $this->assertNull($problem, $contentType);
-                    $this->assertSame($body, $thrown->getResponse()->getContent(false), $contentType);
 
                     continue;
                 }
 
                 $this->assertInstanceOf($model, $problem, $contentType);
-                $this->assertSame('Bad request', $problem->title);
+                $this->assertSame('Malformed request', $problem->title);
             }
         } finally {
             spl_autoload_unregister($autoloader);

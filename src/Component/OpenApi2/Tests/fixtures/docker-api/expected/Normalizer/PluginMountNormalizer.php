@@ -38,7 +38,7 @@ class PluginMountNormalizer implements DenormalizerInterface, NormalizerInterfac
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\PluginMountConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginMountConstraint::class, static fn() => new \Docker\Api\Validator\PluginMountConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -96,7 +96,7 @@ class PluginMountNormalizer implements DenormalizerInterface, NormalizerInterfac
         }
         $dataArray['Options'] = $values_1;
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\PluginMountConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\PluginMountConstraint::class, static fn() => new \Docker\Api\Validator\PluginMountConstraint()));
         }
         return $dataArray;
     }

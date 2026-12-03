@@ -38,7 +38,7 @@ class ServiceUpdateResponseNormalizer implements DenormalizerInterface, Normaliz
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ServiceUpdateResponseConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServiceUpdateResponseConstraint::class, static fn() => new \Docker\Api\Validator\ServiceUpdateResponseConstraint()));
         }
         if (\array_key_exists('Warnings', $data)) {
             $values = [];
@@ -60,7 +60,7 @@ class ServiceUpdateResponseNormalizer implements DenormalizerInterface, Normaliz
             $dataArray['Warnings'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ServiceUpdateResponseConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ServiceUpdateResponseConstraint::class, static fn() => new \Docker\Api\Validator\ServiceUpdateResponseConstraint()));
         }
         return $dataArray;
     }

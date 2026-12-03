@@ -38,7 +38,7 @@ class DeviceRequestNormalizer implements DenormalizerInterface, NormalizerInterf
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\DeviceRequestConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\DeviceRequestConstraint::class, static fn() => new \Docker\Api\Validator\DeviceRequestConstraint()));
         }
         if (\array_key_exists('Driver', $data)) {
             $object->driver = $data['Driver'];
@@ -111,7 +111,7 @@ class DeviceRequestNormalizer implements DenormalizerInterface, NormalizerInterf
             $dataArray['Options'] = $values_3;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\DeviceRequestConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\DeviceRequestConstraint::class, static fn() => new \Docker\Api\Validator\DeviceRequestConstraint()));
         }
         return $dataArray;
     }

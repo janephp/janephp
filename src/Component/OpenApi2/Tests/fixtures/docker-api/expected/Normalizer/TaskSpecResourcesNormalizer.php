@@ -38,7 +38,7 @@ class TaskSpecResourcesNormalizer implements DenormalizerInterface, NormalizerIn
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\TaskSpecResourcesConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecResourcesConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecResourcesConstraint()));
         }
         if (\array_key_exists('Limits', $data)) {
             $object->limits = $this->denormalizer->denormalize($data['Limits'], \Docker\Api\Model\Limit::class, 'json', $context);
@@ -60,7 +60,7 @@ class TaskSpecResourcesNormalizer implements DenormalizerInterface, NormalizerIn
             $dataArray['Reservation'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\TaskSpecResourcesConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecResourcesConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecResourcesConstraint()));
         }
         return $dataArray;
     }

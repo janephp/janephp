@@ -41,7 +41,7 @@ class SwarmInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
             $data['ControlAvailable'] = (bool) $data['ControlAvailable'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\SwarmInfoConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmInfoConstraint::class, static fn() => new \Docker\Api\Validator\SwarmInfoConstraint()));
         }
         if (\array_key_exists('NodeID', $data)) {
             $object->nodeID = $data['NodeID'];
@@ -125,7 +125,7 @@ class SwarmInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
             $dataArray['Cluster'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\SwarmInfoConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\SwarmInfoConstraint::class, static fn() => new \Docker\Api\Validator\SwarmInfoConstraint()));
         }
         return $dataArray;
     }

@@ -38,7 +38,7 @@ class TaskSpecContainerSpecSecretsItemNormalizer implements DenormalizerInterfac
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\TaskSpecContainerSpecSecretsItemConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecSecretsItemConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecSecretsItemConstraint()));
         }
         if (\array_key_exists('File', $data)) {
             $object->file = $this->denormalizer->denormalize($data['File'], \Docker\Api\Model\TaskSpecContainerSpecSecretsItemFile::class, 'json', $context);
@@ -65,7 +65,7 @@ class TaskSpecContainerSpecSecretsItemNormalizer implements DenormalizerInterfac
             $dataArray['SecretName'] = $data->secretName;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\TaskSpecContainerSpecSecretsItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecSecretsItemConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecSecretsItemConstraint()));
         }
         return $dataArray;
     }

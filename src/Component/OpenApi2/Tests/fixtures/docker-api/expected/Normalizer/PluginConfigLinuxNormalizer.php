@@ -41,7 +41,7 @@ class PluginConfigLinuxNormalizer implements DenormalizerInterface, NormalizerIn
             $data['AllowAllDevices'] = (bool) $data['AllowAllDevices'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\PluginConfigLinuxConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginConfigLinuxConstraint::class, static fn() => new \Docker\Api\Validator\PluginConfigLinuxConstraint()));
         }
         if (\array_key_exists('Capabilities', $data)) {
             $values = [];
@@ -84,7 +84,7 @@ class PluginConfigLinuxNormalizer implements DenormalizerInterface, NormalizerIn
         }
         $dataArray['Devices'] = $values_1;
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\PluginConfigLinuxConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\PluginConfigLinuxConstraint::class, static fn() => new \Docker\Api\Validator\PluginConfigLinuxConstraint()));
         }
         return $dataArray;
     }

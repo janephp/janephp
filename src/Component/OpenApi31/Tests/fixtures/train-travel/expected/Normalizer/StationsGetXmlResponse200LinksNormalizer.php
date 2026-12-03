@@ -38,7 +38,7 @@ class StationsGetXmlResponse200LinksNormalizer implements DenormalizerInterface,
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\StationsGetXmlResponse200LinksConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\StationsGetXmlResponse200LinksConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\StationsGetXmlResponse200LinksConstraint()));
         }
         if (\array_key_exists('self', $data)) {
             $object->self = $data['self'];
@@ -77,7 +77,7 @@ class StationsGetXmlResponse200LinksNormalizer implements DenormalizerInterface,
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\StationsGetXmlResponse200LinksConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\StationsGetXmlResponse200LinksConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\StationsGetXmlResponse200LinksConstraint()));
         }
         return $dataArray;
     }

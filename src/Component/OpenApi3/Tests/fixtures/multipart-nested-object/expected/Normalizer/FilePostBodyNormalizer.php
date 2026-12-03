@@ -38,7 +38,7 @@ class FilePostBodyNormalizer implements DenormalizerInterface, NormalizerInterfa
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi3\Tests\Expected\MultipartNestedObject\Validator\FilePostBodyConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi3\Tests\Expected\MultipartNestedObject\Validator\FilePostBodyConstraint::class, static fn() => new \Jane\Component\OpenApi3\Tests\Expected\MultipartNestedObject\Validator\FilePostBodyConstraint()));
         }
         if (\array_key_exists('fichier', $data)) {
             $object->fichier = $data['fichier'];
@@ -71,7 +71,7 @@ class FilePostBodyNormalizer implements DenormalizerInterface, NormalizerInterfa
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi3\Tests\Expected\MultipartNestedObject\Validator\FilePostBodyConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi3\Tests\Expected\MultipartNestedObject\Validator\FilePostBodyConstraint::class, static fn() => new \Jane\Component\OpenApi3\Tests\Expected\MultipartNestedObject\Validator\FilePostBodyConstraint()));
         }
         return $dataArray;
     }

@@ -38,7 +38,7 @@ class ImageSummaryNormalizer implements DenormalizerInterface, NormalizerInterfa
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ImageSummaryConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ImageSummaryConstraint::class, static fn() => new \Docker\Api\Validator\ImageSummaryConstraint()));
         }
         if (\array_key_exists('Id', $data)) {
             $object->id = $data['Id'];
@@ -119,7 +119,7 @@ class ImageSummaryNormalizer implements DenormalizerInterface, NormalizerInterfa
         $dataArray['Labels'] = $values_2;
         $dataArray['Containers'] = $data->containers;
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ImageSummaryConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ImageSummaryConstraint::class, static fn() => new \Docker\Api\Validator\ImageSummaryConstraint()));
         }
         return $dataArray;
     }

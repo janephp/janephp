@@ -38,7 +38,7 @@ class VolumeNormalizer implements DenormalizerInterface, NormalizerInterface, De
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\VolumeConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\VolumeConstraint::class, static fn() => new \Docker\Api\Validator\VolumeConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -122,7 +122,7 @@ class VolumeNormalizer implements DenormalizerInterface, NormalizerInterface, De
             $dataArray['UsageData'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\VolumeConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\VolumeConstraint::class, static fn() => new \Docker\Api\Validator\VolumeConstraint()));
         }
         return $dataArray;
     }

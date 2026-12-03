@@ -38,7 +38,7 @@ class TaskSpecContainerSpecUlimitsItemNormalizer implements DenormalizerInterfac
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\TaskSpecContainerSpecUlimitsItemConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecUlimitsItemConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecUlimitsItemConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -64,7 +64,7 @@ class TaskSpecContainerSpecUlimitsItemNormalizer implements DenormalizerInterfac
             $dataArray['Hard'] = $data->hard;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\TaskSpecContainerSpecUlimitsItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecUlimitsItemConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecUlimitsItemConstraint()));
         }
         return $dataArray;
     }

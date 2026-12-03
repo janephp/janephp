@@ -38,7 +38,7 @@ class ExampleNormalizer implements DenormalizerInterface, NormalizerInterface, D
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi3\Tests\Expected\Issue641\Validator\ExampleConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi3\Tests\Expected\Issue641\Validator\ExampleConstraint::class, static fn() => new \Jane\Component\OpenApi3\Tests\Expected\Issue641\Validator\ExampleConstraint()));
         }
         if (\array_key_exists('property1', $data) && $data['property1'] !== null) {
             $object->property1 = $data['property1'];
@@ -65,7 +65,7 @@ class ExampleNormalizer implements DenormalizerInterface, NormalizerInterface, D
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi3\Tests\Expected\Issue641\Validator\ExampleConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi3\Tests\Expected\Issue641\Validator\ExampleConstraint::class, static fn() => new \Jane\Component\OpenApi3\Tests\Expected\Issue641\Validator\ExampleConstraint()));
         }
         return $dataArray;
     }

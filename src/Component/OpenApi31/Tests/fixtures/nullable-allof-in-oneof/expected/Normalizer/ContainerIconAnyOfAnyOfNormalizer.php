@@ -38,7 +38,7 @@ class ContainerIconAnyOfAnyOfNormalizer implements DenormalizerInterface, Normal
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ContainerIconAnyOfAnyOfConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ContainerIconAnyOfAnyOfConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ContainerIconAnyOfAnyOfConstraint()));
         }
         if (\array_key_exists('url', $data)) {
             $object->url = $data['url'];
@@ -63,7 +63,7 @@ class ContainerIconAnyOfAnyOfNormalizer implements DenormalizerInterface, Normal
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ContainerIconAnyOfAnyOfConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ContainerIconAnyOfAnyOfConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ContainerIconAnyOfAnyOfConstraint()));
         }
         return $dataArray;
     }

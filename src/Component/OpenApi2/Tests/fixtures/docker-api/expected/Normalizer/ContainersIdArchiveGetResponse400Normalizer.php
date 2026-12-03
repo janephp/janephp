@@ -38,7 +38,7 @@ class ContainersIdArchiveGetResponse400Normalizer implements DenormalizerInterfa
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\ContainersIdArchiveGetResponse400Constraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainersIdArchiveGetResponse400Constraint::class, static fn() => new \Docker\Api\Validator\ContainersIdArchiveGetResponse400Constraint()));
         }
         if (\array_key_exists('message', $data)) {
             $object->message = $data['message'];
@@ -52,7 +52,7 @@ class ContainersIdArchiveGetResponse400Normalizer implements DenormalizerInterfa
             $dataArray['message'] = $data->message;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\ContainersIdArchiveGetResponse400Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ContainersIdArchiveGetResponse400Constraint::class, static fn() => new \Docker\Api\Validator\ContainersIdArchiveGetResponse400Constraint()));
         }
         return $dataArray;
     }

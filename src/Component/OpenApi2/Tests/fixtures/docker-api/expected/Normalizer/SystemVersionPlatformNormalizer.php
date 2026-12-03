@@ -38,7 +38,7 @@ class SystemVersionPlatformNormalizer implements DenormalizerInterface, Normaliz
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\SystemVersionPlatformConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SystemVersionPlatformConstraint::class, static fn() => new \Docker\Api\Validator\SystemVersionPlatformConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -50,7 +50,7 @@ class SystemVersionPlatformNormalizer implements DenormalizerInterface, Normaliz
         $dataArray = [];
         $dataArray['Name'] = $data->name;
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\SystemVersionPlatformConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\SystemVersionPlatformConstraint::class, static fn() => new \Docker\Api\Validator\SystemVersionPlatformConstraint()));
         }
         return $dataArray;
     }

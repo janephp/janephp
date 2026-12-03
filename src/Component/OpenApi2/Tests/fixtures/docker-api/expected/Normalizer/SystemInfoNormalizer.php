@@ -83,7 +83,7 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
             $data['LiveRestoreEnabled'] = (bool) $data['LiveRestoreEnabled'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\SystemInfoConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SystemInfoConstraint::class, static fn() => new \Docker\Api\Validator\SystemInfoConstraint()));
         }
         if (\array_key_exists('ID', $data)) {
             $object->iD = $data['ID'];
@@ -542,7 +542,7 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
             $dataArray['Warnings'] = $values_7;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\SystemInfoConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\SystemInfoConstraint::class, static fn() => new \Docker\Api\Validator\SystemInfoConstraint()));
         }
         return $dataArray;
     }

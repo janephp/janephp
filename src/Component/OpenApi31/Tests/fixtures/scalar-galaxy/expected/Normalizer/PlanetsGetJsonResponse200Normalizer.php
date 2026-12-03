@@ -38,7 +38,7 @@ class PlanetsGetJsonResponse200Normalizer implements DenormalizerInterface, Norm
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetsGetJsonResponse200Constraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetsGetJsonResponse200Constraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetsGetJsonResponse200Constraint()));
         }
         if (\array_key_exists('data', $data)) {
             $values = [];
@@ -80,7 +80,7 @@ class PlanetsGetJsonResponse200Normalizer implements DenormalizerInterface, Norm
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetsGetJsonResponse200Constraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetsGetJsonResponse200Constraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetsGetJsonResponse200Constraint()));
         }
         return $dataArray;
     }

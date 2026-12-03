@@ -44,7 +44,7 @@ class IndexInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
             $data['Official'] = (bool) $data['Official'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\IndexInfoConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\IndexInfoConstraint::class, static fn() => new \Docker\Api\Validator\IndexInfoConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -84,7 +84,7 @@ class IndexInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
             $dataArray['Official'] = $data->official;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\IndexInfoConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\IndexInfoConstraint::class, static fn() => new \Docker\Api\Validator\IndexInfoConstraint()));
         }
         return $dataArray;
     }

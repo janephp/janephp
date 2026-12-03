@@ -38,7 +38,7 @@ class SwarmSpecTaskDefaultsLogDriverNormalizer implements DenormalizerInterface,
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\SwarmSpecTaskDefaultsLogDriverConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmSpecTaskDefaultsLogDriverConstraint::class, static fn() => new \Docker\Api\Validator\SwarmSpecTaskDefaultsLogDriverConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
@@ -66,7 +66,7 @@ class SwarmSpecTaskDefaultsLogDriverNormalizer implements DenormalizerInterface,
             $dataArray['Options'] = $values;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\SwarmSpecTaskDefaultsLogDriverConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\SwarmSpecTaskDefaultsLogDriverConstraint::class, static fn() => new \Docker\Api\Validator\SwarmSpecTaskDefaultsLogDriverConstraint()));
         }
         return $dataArray;
     }

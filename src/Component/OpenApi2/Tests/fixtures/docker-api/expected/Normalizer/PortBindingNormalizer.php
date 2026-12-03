@@ -38,7 +38,7 @@ class PortBindingNormalizer implements DenormalizerInterface, NormalizerInterfac
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\PortBindingConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PortBindingConstraint::class, static fn() => new \Docker\Api\Validator\PortBindingConstraint()));
         }
         if (\array_key_exists('HostIp', $data)) {
             $object->hostIp = $data['HostIp'];
@@ -58,7 +58,7 @@ class PortBindingNormalizer implements DenormalizerInterface, NormalizerInterfac
             $dataArray['HostPort'] = $data->hostPort;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\PortBindingConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\PortBindingConstraint::class, static fn() => new \Docker\Api\Validator\PortBindingConstraint()));
         }
         return $dataArray;
     }

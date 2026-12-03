@@ -237,7 +237,7 @@ class NonBodyParameterGenerator extends ParameterGenerator
             'file' => ['string', 'resource'],
         ];
 
-        if (!isset($convertArray[$type])) {
+        if (null === $type || !isset($convertArray[$type])) {
             $message = \sprintf(
                 'Unsupported `type` %s for non-body parameter: expected one of "string", "number", "boolean", "integer", "array", "object" or "file".',
                 null === $type ? 'missing' : \sprintf('"%s"', $type)

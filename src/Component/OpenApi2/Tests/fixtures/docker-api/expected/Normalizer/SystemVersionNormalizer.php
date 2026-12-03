@@ -41,7 +41,7 @@ class SystemVersionNormalizer implements DenormalizerInterface, NormalizerInterf
             $data['Experimental'] = (bool) $data['Experimental'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\SystemVersionConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SystemVersionConstraint::class, static fn() => new \Docker\Api\Validator\SystemVersionConstraint()));
         }
         if (\array_key_exists('Platform', $data)) {
             $object->platform = $this->denormalizer->denormalize($data['Platform'], \Docker\Api\Model\SystemVersionPlatform::class, 'json', $context);
@@ -131,7 +131,7 @@ class SystemVersionNormalizer implements DenormalizerInterface, NormalizerInterf
             $dataArray['BuildTime'] = $data->buildTime;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\SystemVersionConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\SystemVersionConstraint::class, static fn() => new \Docker\Api\Validator\SystemVersionConstraint()));
         }
         return $dataArray;
     }

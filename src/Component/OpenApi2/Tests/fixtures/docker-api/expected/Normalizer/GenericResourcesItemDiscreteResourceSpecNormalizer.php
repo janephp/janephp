@@ -38,7 +38,7 @@ class GenericResourcesItemDiscreteResourceSpecNormalizer implements Denormalizer
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\GenericResourcesItemDiscreteResourceSpecConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\GenericResourcesItemDiscreteResourceSpecConstraint::class, static fn() => new \Docker\Api\Validator\GenericResourcesItemDiscreteResourceSpecConstraint()));
         }
         if (\array_key_exists('Kind', $data)) {
             $object->kind = $data['Kind'];
@@ -58,7 +58,7 @@ class GenericResourcesItemDiscreteResourceSpecNormalizer implements Denormalizer
             $dataArray['Value'] = $data->value;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\GenericResourcesItemDiscreteResourceSpecConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\GenericResourcesItemDiscreteResourceSpecConstraint::class, static fn() => new \Docker\Api\Validator\GenericResourcesItemDiscreteResourceSpecConstraint()));
         }
         return $dataArray;
     }

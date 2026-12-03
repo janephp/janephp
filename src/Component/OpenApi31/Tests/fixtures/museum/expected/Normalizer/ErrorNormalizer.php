@@ -38,7 +38,7 @@ class ErrorNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\ErrorConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\ErrorConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\ErrorConstraint()));
         }
         if (\array_key_exists('type', $data)) {
             $object->type = $data['type'];
@@ -70,7 +70,7 @@ class ErrorNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\ErrorConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\ErrorConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\ErrorConstraint()));
         }
         return $dataArray;
     }

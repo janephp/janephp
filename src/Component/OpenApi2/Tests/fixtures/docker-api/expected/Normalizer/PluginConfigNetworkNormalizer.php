@@ -38,7 +38,7 @@ class PluginConfigNetworkNormalizer implements DenormalizerInterface, Normalizer
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\PluginConfigNetworkConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginConfigNetworkConstraint::class, static fn() => new \Docker\Api\Validator\PluginConfigNetworkConstraint()));
         }
         if (\array_key_exists('Type', $data)) {
             $object->type = $data['Type'];
@@ -50,7 +50,7 @@ class PluginConfigNetworkNormalizer implements DenormalizerInterface, Normalizer
         $dataArray = [];
         $dataArray['Type'] = $data->type;
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\PluginConfigNetworkConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\PluginConfigNetworkConstraint::class, static fn() => new \Docker\Api\Validator\PluginConfigNetworkConstraint()));
         }
         return $dataArray;
     }

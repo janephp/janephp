@@ -41,7 +41,7 @@ class TaskSpecContainerSpecPrivilegesSELinuxContextNormalizer implements Denorma
             $data['Disable'] = (bool) $data['Disable'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\TaskSpecContainerSpecPrivilegesSELinuxContextConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecPrivilegesSELinuxContextConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecPrivilegesSELinuxContextConstraint()));
         }
         if (\array_key_exists('Disable', $data)) {
             $object->disable = $data['Disable'];
@@ -79,7 +79,7 @@ class TaskSpecContainerSpecPrivilegesSELinuxContextNormalizer implements Denorma
             $dataArray['Level'] = $data->level;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\TaskSpecContainerSpecPrivilegesSELinuxContextConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecPrivilegesSELinuxContextConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecPrivilegesSELinuxContextConstraint()));
         }
         return $dataArray;
     }

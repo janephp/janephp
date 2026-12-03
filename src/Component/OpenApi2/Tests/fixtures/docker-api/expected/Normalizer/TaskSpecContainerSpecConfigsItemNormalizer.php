@@ -38,7 +38,7 @@ class TaskSpecContainerSpecConfigsItemNormalizer implements DenormalizerInterfac
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\TaskSpecContainerSpecConfigsItemConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecConfigsItemConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecConfigsItemConstraint()));
         }
         if (\array_key_exists('File', $data)) {
             $object->file = $this->denormalizer->denormalize($data['File'], \Docker\Api\Model\TaskSpecContainerSpecConfigsItemFile::class, 'json', $context);
@@ -71,7 +71,7 @@ class TaskSpecContainerSpecConfigsItemNormalizer implements DenormalizerInterfac
             $dataArray['ConfigName'] = $data->configName;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\TaskSpecContainerSpecConfigsItemConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecConfigsItemConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecConfigsItemConstraint()));
         }
         return $dataArray;
     }

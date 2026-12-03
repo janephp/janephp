@@ -41,7 +41,7 @@ class SpecialEventFieldsNormalizer implements DenormalizerInterface, NormalizerI
             $data['price'] = (float) $data['price'];
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\SpecialEventFieldsConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\SpecialEventFieldsConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\SpecialEventFieldsConstraint()));
         }
         if (\array_key_exists('name', $data)) {
             $object->name = $data['name'];
@@ -106,7 +106,7 @@ class SpecialEventFieldsNormalizer implements DenormalizerInterface, NormalizerI
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\SpecialEventFieldsConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\SpecialEventFieldsConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\SpecialEventFieldsConstraint()));
         }
         return $dataArray;
     }

@@ -38,7 +38,7 @@ class PluginConfigUserNormalizer implements DenormalizerInterface, NormalizerInt
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\PluginConfigUserConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginConfigUserConstraint::class, static fn() => new \Docker\Api\Validator\PluginConfigUserConstraint()));
         }
         if (\array_key_exists('UID', $data)) {
             $object->uID = $data['UID'];
@@ -58,7 +58,7 @@ class PluginConfigUserNormalizer implements DenormalizerInterface, NormalizerInt
             $dataArray['GID'] = $data->gID;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\PluginConfigUserConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\PluginConfigUserConstraint::class, static fn() => new \Docker\Api\Validator\PluginConfigUserConstraint()));
         }
         return $dataArray;
     }

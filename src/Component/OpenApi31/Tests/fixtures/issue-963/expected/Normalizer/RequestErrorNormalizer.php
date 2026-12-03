@@ -38,7 +38,7 @@ class RequestErrorNormalizer implements DenormalizerInterface, NormalizerInterfa
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Jane\Component\OpenApi31\Tests\Expected\Issue963\Validator\RequestErrorConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue963\Validator\RequestErrorConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue963\Validator\RequestErrorConstraint()));
         }
         if (\array_key_exists('reason', $data)) {
             $object->reason = $data['reason'];
@@ -63,7 +63,7 @@ class RequestErrorNormalizer implements DenormalizerInterface, NormalizerInterfa
             }
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Jane\Component\OpenApi31\Tests\Expected\Issue963\Validator\RequestErrorConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue963\Validator\RequestErrorConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue963\Validator\RequestErrorConstraint()));
         }
         return $dataArray;
     }

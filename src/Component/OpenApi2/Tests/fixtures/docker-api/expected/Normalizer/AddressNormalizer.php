@@ -38,7 +38,7 @@ class AddressNormalizer implements DenormalizerInterface, NormalizerInterface, D
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, new \Docker\Api\Validator\AddressConstraint());
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\AddressConstraint::class, static fn() => new \Docker\Api\Validator\AddressConstraint()));
         }
         if (\array_key_exists('Addr', $data)) {
             $object->addr = $data['Addr'];
@@ -58,7 +58,7 @@ class AddressNormalizer implements DenormalizerInterface, NormalizerInterface, D
             $dataArray['PrefixLen'] = $data->prefixLen;
         }
         if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, new \Docker\Api\Validator\AddressConstraint());
+            $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\AddressConstraint::class, static fn() => new \Docker\Api\Validator\AddressConstraint()));
         }
         return $dataArray;
     }
