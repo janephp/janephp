@@ -28,7 +28,7 @@ class BookingPayment implements AdditionalPropertiesInterface
     /**
      * The payment source to take the payment from. This can be a card or a bank account. Some of these properties will be hidden on read to protect PII leaking.
      *
-     * @var mixed
+     * @var BookingPaymentSourceOneOf0|BookingPaymentSourceOneOf1
      */
     public $source;
     /**

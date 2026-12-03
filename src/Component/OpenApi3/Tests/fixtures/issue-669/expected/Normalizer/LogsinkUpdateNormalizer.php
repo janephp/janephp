@@ -39,14 +39,14 @@ class LogsinkUpdateNormalizer implements DenormalizerInterface, NormalizerInterf
         }
         if (\array_key_exists('config', $data)) {
             $value = $data['config'];
-            if (is_array($data['config']) and \array_key_exists('server', $data['config']) and \array_key_exists('port', $data['config']) and \array_key_exists('tls', $data['config']) and (\array_key_exists('format', $data['config']) and ($data['config']['format'] == 'rfc5424' or $data['config']['format'] == 'rfc3164' or $data['config']['format'] == 'custom'))) {
+            if ((is_array($data['config']) and \array_key_exists('server', $data['config']) and \array_key_exists('port', $data['config']) and \array_key_exists('tls', $data['config']) and (\array_key_exists('format', $data['config']) and ($data['config']['format'] == 'rfc5424' or $data['config']['format'] == 'rfc3164' or $data['config']['format'] == 'custom'))) && ([] !== \array_intersect_key($data['config'], ['server' => true, 'port' => true, 'tls' => true, 'format' => true, 'logline' => true, 'sd' => true, 'key' => true, 'cert' => true]) && [] === \array_intersect_key($data['config'], ['site' => true, 'datadog_api_key' => true]))) {
                 $value = $this->denormalizer->denormalize($data['config'], \Jane\Generated\DigitalOcean\Model\RsyslogLogsink::class, 'json', $context);
-            } elseif (is_array($data['config']) and \array_key_exists('url', $data['config']) and \array_key_exists('index_prefix', $data['config'])) {
-                $value = $this->denormalizer->denormalize($data['config'], \Jane\Generated\DigitalOcean\Model\ElasticsearchLogsink::class, 'json', $context);
-            } elseif (is_array($data['config']) and \array_key_exists('url', $data['config']) and \array_key_exists('index_prefix', $data['config'])) {
-                $value = $this->denormalizer->denormalize($data['config'], \Jane\Generated\DigitalOcean\Model\OpensearchLogsink::class, 'json', $context);
-            } elseif (is_array($data['config']) and \array_key_exists('site', $data['config']) and \array_key_exists('datadog_api_key', $data['config'])) {
+            } elseif ((is_array($data['config']) and \array_key_exists('site', $data['config']) and \array_key_exists('datadog_api_key', $data['config'])) && ([] !== \array_intersect_key($data['config'], ['site' => true, 'datadog_api_key' => true]) && [] === \array_intersect_key($data['config'], ['server' => true, 'port' => true, 'tls' => true, 'format' => true, 'logline' => true, 'sd' => true, 'key' => true, 'cert' => true]))) {
                 $value = $this->denormalizer->denormalize($data['config'], \Jane\Generated\DigitalOcean\Model\DatadogLogsink::class, 'json', $context);
+            } elseif ((is_array($data['config']) and \array_key_exists('url', $data['config']) and \array_key_exists('index_prefix', $data['config'])) && [] === \array_intersect_key($data['config'], ['server' => true, 'port' => true, 'tls' => true, 'format' => true, 'logline' => true, 'sd' => true, 'key' => true, 'cert' => true, 'site' => true, 'datadog_api_key' => true])) {
+                $value = $this->denormalizer->denormalize($data['config'], \Jane\Generated\DigitalOcean\Model\ElasticsearchLogsink::class, 'json', $context);
+            } elseif ((is_array($data['config']) and \array_key_exists('url', $data['config']) and \array_key_exists('index_prefix', $data['config'])) && [] === \array_intersect_key($data['config'], ['server' => true, 'port' => true, 'tls' => true, 'format' => true, 'logline' => true, 'sd' => true, 'key' => true, 'cert' => true, 'site' => true, 'datadog_api_key' => true])) {
+                $value = $this->denormalizer->denormalize($data['config'], \Jane\Generated\DigitalOcean\Model\OpensearchLogsink::class, 'json', $context);
             }
             $object->config = $value;
             unset($data['config']);

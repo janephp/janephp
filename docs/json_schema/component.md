@@ -228,6 +228,22 @@ return [
   document fetched over HTTP(S) has no directory on your machine, so a local reference found in it is only
   accepted inside one of these roots.
 
+## `anyOf` and `oneOf`
+
+A property whose schema is an `anyOf` or a `oneOf` is typed with the union of its branches. Each inline object branch
+gets its own model, named by its position (`…AnyOf0`, `…AnyOf1`, `…OneOf0`), and its own enums with
+`enums-as-objects`; a `$ref` branch keeps the model of the schema it references. The branches of a `type: object`
+schema's `oneOf` are named the same way (`…OneOf0`, `…OneOf1`).
+
+> **Changed in 8.x (GH#1187):** the inline `anyOf` branches used to share one `…AnyOf` model, the inline object
+> branches of a `oneOf` got no model (`object`), and the branches of a `type: object` schema's `oneOf` shared one
+> `…Sub` model. Regenerating changes these class names.
+
+When several branches are objects, the normalizer picks the model of the branch the data belongs to: through the
+property that the branches narrow to their own value (`const` or a one-value `enum`), else through the properties that
+only one branch declares (the data has one of them, and none that only another branch declares). Data that no branch
+matches keeps its decoded value instead of losing its fields to the first branch.
+
 ## Using a generated Model
 
 This library generates basics P.O.P.O. objects (Plain Old PHP Objects) with a bunch of setters / getters. It also

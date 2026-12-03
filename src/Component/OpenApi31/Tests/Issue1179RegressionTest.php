@@ -40,17 +40,63 @@ class Issue1179RegressionTest extends TestCase
     #[DataProvider('contentTypeOrderProvider')]
     public function testErrorResponseWithAndWithoutAModelThrowsItsException(string $suffix, array $contentTypeOrder): void
     {
-        $namespace = self::NAMESPACE . '\\' . $suffix;
-        $fixtureDirectory = sys_get_temp_dir() . '/jane-openapi31-issue1179-' . bin2hex(random_bytes(8));
-        mkdir($fixtureDirectory . '/generated', 0777, true);
+        // A union of scalars has no model.
+        $contents = [
+            'application/json' => ['schema' => ['anyOf' => [['type' => 'string'], ['type' => 'integer']]]],
+            'application/problem+json' => ['schema' => ['$ref' => '#/components/schemas/Problem']],
+        ];
 
+        $this->assertThrownModels(self::NAMESPACE . '\\' . $suffix, $contents, $contentTypeOrder, 'getProblem', [
+            'application/json' => ['"invalid_grant"', null],
+            'application/problem+json' => ['{"title":"Malformed request"}', 'Problem'],
+        ]);
+    }
+
+    /**
+     * A content type whose schema is a union of models (the branches of an anyOf) next to a
+     * content type without a model: the exception takes the union of the branch models, nullable.
+     *
+     * @param list<string> $contentTypeOrder
+     */
+    #[DataProvider('contentTypeOrderProvider')]
+    public function testErrorResponseWithAUnionOfModelsAndWithoutAModelThrowsItsException(string $suffix, array $contentTypeOrder): void
+    {
         $contents = [
             'application/json' => ['schema' => ['anyOf' => [
                 ['type' => 'object', 'properties' => ['error' => ['type' => 'string', 'const' => 'invalid_code']]],
                 ['type' => 'object', 'properties' => ['error' => ['type' => 'string', 'const' => 'invalid_grant']]],
             ]]],
-            'application/problem+json' => ['schema' => ['$ref' => '#/components/schemas/Problem']],
+            'application/problem+json' => ['schema' => ['type' => 'string']],
         ];
+
+        $exceptionClass = $this->assertThrownModels(self::NAMESPACE . '\\Union' . $suffix, $contents, array_reverse($contentTypeOrder), 'getTokenPostJsonResponse400AnyOf', [
+            'application/json' => ['{"error":"invalid_grant"}', 'TokenPostJsonResponse400AnyOf1'],
+            'application/problem+json' => ['"Malformed request"', null],
+        ]);
+
+        $type = (new \ReflectionMethod($exceptionClass, 'getTokenPostJsonResponse400AnyOf'))->getReturnType();
+        $this->assertInstanceOf(\ReflectionUnionType::class, $type);
+        $this->assertTrue($type->allowsNull());
+        $this->assertSame(
+            ['TokenPostJsonResponse400AnyOf0', 'TokenPostJsonResponse400AnyOf1', 'null'],
+            array_map(static fn (\ReflectionNamedType $branch): string => substr(strrchr('\\' . $branch->getName(), '\\'), 1), $type->getTypes())
+        );
+    }
+
+    /**
+     * Generate a client whose error response has the given content types, then check the model
+     * that the exception of each body holds.
+     *
+     * @param array<string, array<mixed>>               $contents         The schema of each content type
+     * @param list<string>                              $contentTypeOrder
+     * @param array<string, array{string, string|null}> $cases            The body of each content type and the model it gives, if any
+     *
+     * @return string The exception class
+     */
+    private function assertThrownModels(string $namespace, array $contents, array $contentTypeOrder, string $getter, array $cases): string
+    {
+        $fixtureDirectory = sys_get_temp_dir() . '/jane-openapi31-issue1179-' . bin2hex(random_bytes(8));
+        mkdir($fixtureDirectory . '/generated', 0777, true);
 
         file_put_contents($fixtureDirectory . '/openapi.json', json_encode([
             'openapi' => '3.1.0',
@@ -105,12 +151,6 @@ class Issue1179RegressionTest extends TestCase
             $serializer = new Serializer([new ArrayDenormalizer(), new $normalizerClass()], [new JsonEncoder()]);
             $endpointClass = self::widenedClassName($namespace . '\Endpoint\PostToken');
             $exceptionClass = self::widenedClassName($namespace . '\Exception\PostTokenBadRequestException');
-            $problemClass = self::widenedClassName($namespace . '\Model\Problem');
-
-            $cases = [
-                'application/json' => ['{"error":"invalid_grant"}', null],
-                'application/problem+json' => ['{"title":"Malformed request"}', $problemClass],
-            ];
 
             foreach ($cases as $contentType => [$body, $model]) {
                 $response = (new MockHttpClient(new MockResponse($body, [
@@ -126,19 +166,27 @@ class Issue1179RegressionTest extends TestCase
                 }
 
                 $this->assertInstanceOf($exceptionClass, $thrown, $contentType);
-                $problem = method_exists($thrown, 'getProblem') ? $thrown->getProblem() : false;
+                $thrownModel = method_exists($thrown, $getter) ? $thrown->{$getter}() : false;
                 $responseOfException = method_exists($thrown, 'getResponse') ? $thrown->getResponse() : null;
                 $this->assertSame($body, $responseOfException?->getContent(false), $contentType);
 
                 if (null === $model) {
-                    $this->assertNull($problem, $contentType);
+                    $this->assertNull($thrownModel, $contentType);
 
                     continue;
                 }
 
-                $this->assertInstanceOf($model, $problem, $contentType);
-                $this->assertSame('Malformed request', $problem->title);
+                $this->assertInstanceOf(self::widenedClassName($namespace . '\\Model\\' . $model), $thrownModel, $contentType);
+
+                if ('Problem' === $model) {
+                    $this->assertSame('Malformed request', $thrownModel->title);
+                }
             }
+
+            // Load the exception class before the generated files go away.
+            new \ReflectionClass($exceptionClass);
+
+            return $exceptionClass;
         } finally {
             spl_autoload_unregister($autoloader);
             $this->removeDirectory($fixtureDirectory);

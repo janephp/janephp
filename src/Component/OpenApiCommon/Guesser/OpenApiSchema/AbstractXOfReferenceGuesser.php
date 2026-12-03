@@ -59,10 +59,6 @@ abstract class AbstractXOfReferenceGuesser implements ChainGuesserAwareInterface
 
     public function guessClass($object, string $name, string $reference, Registry $registry): void
     {
-        if (!$this->guessesElementClasses()) {
-            return;
-        }
-
         $union = $this->getUnionElements($object);
         if (null === $union) {
             return;
@@ -70,8 +66,50 @@ abstract class AbstractXOfReferenceGuesser implements ChainGuesserAwareInterface
 
         $unionName = $this->getUnionName();
         foreach ($union as $key => $element) {
-            $this->chainGuesser->guessClass($element, $name . 'AnyOf', $reference . '/' . $unionName . '/' . $key, $registry);
+            // A guesser that guesses no element classes still gives inline
+            // object branches their own model.
+            if (!$this->guessesElementClasses() && !$this->isInlineObjectBranch($element)) {
+                continue;
+            }
+
+            // Each inline branch gets its own model, named by position: sharing
+            // one name would merge the branches into a single generated class.
+            $branchName = $element instanceof Reference
+                ? $name . 'AnyOf'
+                : $name . ucfirst($unionName) . $key;
+            $this->chainGuesser->guessClass($element, $branchName, $reference . '/' . $unionName . '/' . $key, $registry);
         }
+    }
+
+    /**
+     * Whether at least one union element is an inline object schema declaring
+     * its properties (scalar and nullable unions never match).
+     *
+     * @param mixed[] $union
+     */
+    protected function hasInlineObjectBranch(array $union): bool
+    {
+        foreach ($union as $element) {
+            if ($this->isInlineObjectBranch($element)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Whether a union element is an inline object schema declaring its properties.
+     */
+    protected function isInlineObjectBranch(mixed $element): bool
+    {
+        if (!$element instanceof $this->schemaClass || null === ($element->properties ?? null)) {
+            return false;
+        }
+
+        $type = $element->type ?? null;
+
+        return 'object' === $type || (\is_array($type) && \in_array('object', $type, true));
     }
 
     /**
@@ -114,6 +152,10 @@ abstract class AbstractXOfReferenceGuesser implements ChainGuesserAwareInterface
         }
 
         if (!$this->requiresReferenceElement()) {
+            return true;
+        }
+
+        if ($this->hasInlineObjectBranch($union)) {
             return true;
         }
 

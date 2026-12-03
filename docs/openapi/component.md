@@ -393,11 +393,11 @@ Rules:
 - Renaming or removing an `x-namespace` attribute after generation changes the FQCNs of the affected classes and is
   therefore a BC break for consumers of your generated library.
 
-## `oneOf` and union types
+## `anyOf`, `oneOf` and union types
 
-A property whose schema is a `oneOf` becomes a union of its branches: `int|string` for primitive branches,
-`TypeOne|TypeTwo` for `$ref` branches. The normalizer tries the branches in order. The same applies when the `oneOf`
-is declared on a component schema: every property referencing that component gets the union.
+A property whose schema is a `oneOf` or an `anyOf` becomes a union of its branches: `int|string` for primitive
+branches, `TypeOne|TypeTwo` for `$ref` branches. The same applies when the union is declared on a component schema:
+every property referencing that component gets the union.
 
 ```yaml
 components:
@@ -418,16 +418,65 @@ components:
             - $ref: '#/components/schemas/TypeTwo' # TypeOne|TypeTwo
 ```
 
+### Inline object branches
+
+Each inline object branch (a `type: object` schema with `properties`) of an OpenAPI 3.0 / 3.1 `anyOf` or `oneOf` gets
+its own model, named by its position: `…AnyOf0`, `…AnyOf1`, `…OneOf0`. A `$ref` branch keeps the model of the schema
+it references. With `enums-as-objects`, each branch gets its own enums (`…AnyOf0Error`, `…AnyOf1Error`). Scalar and
+nullable unions (`anyOf: [{type: string}, {type: 'null'}]`) are unchanged.
+
+> **Changed in 8.x (GH#1187):** the inline branches of an OpenAPI 3.0 `anyOf` used to share one `…AnyOf` model, and an
+> OpenAPI 3.1 `anyOf` or a `oneOf` of inline objects got no model. Regenerating changes these class names
+> (`…AnyOf` becomes `…AnyOf0`, `…AnyOf1`, …) and the types of the properties, responses and exceptions using them.
+
+### How a branch is picked
+
+When several branches are objects, the normalizer picks the model of the branch the data belongs to:
+
+1. the `discriminator`, when the union declares one;
+2. else the property that the branches narrow to their own value, through `const` or a one-value `enum`
+   (`{"error": "invalid_grant"}`);
+3. else the properties that only one branch declares: the data has one of them, and none that only another branch
+   declares (a key no branch declares does not count). A branch declaring only properties that others declare too
+   takes the data that has no property of another branch.
+
+Data that no branch matches keeps its decoded value instead of losing its fields to the first branch: declare a
+`discriminator` or a narrowed property to make every value land in a model.
+
+### Responses
+
+A response whose schema is a `oneOf` or an `anyOf` of models returns the model of its branch, picked by the
+`discriminator`, else by the property every branch narrows to its own value. For example, with OAuth errors:
+
+```yaml
+'400':
+  content:
+    application/json:
+      schema:
+        anyOf:
+          - type: object
+            properties:
+              error: { type: string, const: invalid_code }
+          - type: object
+            properties:
+              error: { type: string, const: invalid_grant }
+```
+
+a body `{"error": "invalid_grant"}` throws the exception with a `…AnyOf1` model. The constructor parameter and the
+getter of the exception are typed with the union of the branch models and named without the position
+(`getTokenPostResponse400AnyOf()`), or `getModel()` when the branch models have unrelated names; the union is nullable
+when another content type of the response has no model. For an error, a value that names no branch, or a union
+without such a property, uses the first branch model. A success response returns the model of the matching branch
+(each item of an array response too), and the client method documents the union of the branch models; a value that
+names no branch, or a union without such a property, returns the decoded JSON.
+
 Limits:
 
 - No base class is generated for a `oneOf` schema. Use a `discriminator` with a `mapping` to generate a parent class
   with its children.
-- Object branches are told apart by the `discriminator` when there is one, otherwise by the required properties of each
-  branch. Without either, the first object branch wins: declare a `discriminator` for unions of objects.
-- A `type: object` schema with its own `properties`, or whose `oneOf` has inline object branches, keeps being
-  generated as before (a model, or a map of values). Move the branches to `components.schemas` and reference them to
-  get a union.
-- A response whose schema is a `oneOf` is returned as the decoded JSON body, it is not deserialized into a model.
+- In OpenAPI 3.0, a `type: object` schema with its own `properties`, or whose `oneOf` has inline object branches, keeps
+  being generated as before for a property (a model, or a map of values). Move the branches to `components.schemas`
+  and reference them to get a union.
 
 ## Using a generated client
 

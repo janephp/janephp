@@ -70,7 +70,7 @@ class CompletedFreshInvestigationNormalizer implements DenormalizerInterface, No
             foreach ($data['sections'] as $value) {
                 $value_1 = $value;
                 if (is_array($value)) {
-                    $value_1 = $this->denormalizer->denormalize($value, \CreditSafe\API\Model\CompletedFreshInvestigationSectionsItemAnyOf::class, 'json', $context);
+                    $value_1 = $this->denormalizer->denormalize($value, \CreditSafe\API\Model\CompletedFreshInvestigationSectionsItemAnyOf0::class, 'json', $context);
                 }
                 $values[] = $value_1;
             }

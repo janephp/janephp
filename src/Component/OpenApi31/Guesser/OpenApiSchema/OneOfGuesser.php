@@ -9,8 +9,7 @@ use Jane\Component\OpenApiCommon\Guesser\OpenApiSchema\OneOfGuesser as BaseOneOf
 /**
  * OpenAPI 3.1 oneOf guesser for unions not driven by references (e.g. `int|string`).
  *
- * Registered after OneOfReferenceGuesser; unions with inline object branches are left untouched
- * as no class is guessed for those branches.
+ * Registered after OneOfReferenceGuesser, which handles the unions with inline object branches.
  */
 class OneOfGuesser extends BaseOneOfGuesser
 {

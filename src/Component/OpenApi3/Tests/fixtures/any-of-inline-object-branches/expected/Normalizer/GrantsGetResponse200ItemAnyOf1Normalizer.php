@@ -1,0 +1,73 @@
+<?php
+
+namespace Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Normalizer;
+
+use Jane\Component\JsonSchemaRuntime\Reference;
+use Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Runtime\Normalizer\CheckArray;
+use Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Runtime\Normalizer\ValidatorTrait;
+use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
+use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
+use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
+use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
+use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
+use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
+class GrantsGetResponse200ItemAnyOf1Normalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
+    {
+        return $type === \Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\GrantsGetResponse200ItemAnyOf1::class;
+    }
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
+    {
+        return is_object($data) && get_class($data) === \Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\GrantsGetResponse200ItemAnyOf1::class;
+    }
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\GrantsGetResponse200ItemAnyOf1();
+        if (null === $data || false === \is_array($data)) {
+            return $object;
+        }
+        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('token_type', $data)) {
+            $object->tokenType = \Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\GrantsGetResponse200ItemAnyOf1TokenType::from($data['token_type']);
+            unset($data['token_type']);
+        }
+        if (\array_key_exists('mac_key', $data)) {
+            $object->macKey = $data['mac_key'];
+            unset($data['mac_key']);
+        }
+        foreach ($data as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value;
+            }
+        }
+        return $object;
+    }
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        $dataArray['token_type'] = $data->tokenType->value;
+        if (array_key_exists('macKey', get_object_vars($data)) && null !== ($data->macKey ?? null)) {
+            $dataArray['mac_key'] = $data->macKey;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value;
+            }
+        }
+        return $dataArray;
+    }
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\GrantsGetResponse200ItemAnyOf1::class => false];
+    }
+}

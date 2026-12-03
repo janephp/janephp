@@ -20,7 +20,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Model\Container::class => \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Normalizer\ContainerNormalizer::class,
         
-        \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Model\ContainerIconAnyOfAnyOf::class => \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Normalizer\ContainerIconAnyOfAnyOfNormalizer::class,
+        \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Model\ContainerIconAnyOfAnyOf0::class => \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Normalizer\ContainerIconAnyOfAnyOf0Normalizer::class,
         
         \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Model\Image::class => \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Normalizer\ImageNormalizer::class,
         
@@ -54,7 +54,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
     {
         $normalizer = match ($normalizerClass) {
             \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Normalizer\ContainerNormalizer::class => new \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Normalizer\ContainerNormalizer(),
-            \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Normalizer\ContainerIconAnyOfAnyOfNormalizer::class => new \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Normalizer\ContainerIconAnyOfAnyOfNormalizer(),
+            \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Normalizer\ContainerIconAnyOfAnyOf0Normalizer::class => new \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Normalizer\ContainerIconAnyOfAnyOf0Normalizer(),
             \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Normalizer\ImageNormalizer::class => new \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Normalizer\ImageNormalizer(),
             \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Runtime\Normalizer\ReferenceNormalizer::class => new \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Runtime\Normalizer\ReferenceNormalizer(),
             default => throw new \InvalidArgumentException('Unknown normalizer class: ' . $normalizerClass),

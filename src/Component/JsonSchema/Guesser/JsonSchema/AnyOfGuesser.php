@@ -11,6 +11,7 @@ use Jane\Component\JsonSchema\Guesser\GuesserInterface;
 use Jane\Component\JsonSchema\Guesser\TypeGuesserInterface;
 use Jane\Component\JsonSchema\JsonSchema\Model\JsonSchema;
 use Jane\Component\JsonSchema\Registry\Registry;
+use Jane\Component\JsonSchemaRuntime\Reference;
 
 class AnyOfGuesser implements GuesserInterface, ClassGuesserInterface, TypeGuesserInterface, ChainGuesserAwareInterface
 {
@@ -19,7 +20,10 @@ class AnyOfGuesser implements GuesserInterface, ClassGuesserInterface, TypeGuess
     public function guessClass($object, string $name, string $reference, Registry $registry): void
     {
         foreach (($object->anyOf ?? null ?? []) as $anyOfKey => $anyOfObject) {
-            $this->chainGuesser->guessClass($anyOfObject, $name . 'AnyOf', $reference . '/anyOf/' . $anyOfKey, $registry);
+            // Each inline branch gets its own model, named by position: sharing one name would
+            // merge the branches into a single generated class.
+            $anyOfName = $name . 'AnyOf' . ($anyOfObject instanceof Reference ? '' : $anyOfKey);
+            $this->chainGuesser->guessClass($anyOfObject, $anyOfName, $reference . '/anyOf/' . $anyOfKey, $registry);
         }
     }
 

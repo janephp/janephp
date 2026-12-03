@@ -56,10 +56,10 @@ class SalesRetrieveInvoicesRequestFilterNormalizer implements DenormalizerInterf
             $values_1 = [];
             foreach ($data['links'] as $value_1) {
                 $value_2 = $value_1;
-                if (is_array($value_1) and \array_key_exists('discriminator', $value_1)) {
-                    $value_2 = $this->denormalizer->denormalize($value_1, \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Model\LinkLinkBase::class, 'json', $context);
-                } elseif (is_array($value_1) and \array_key_exists('invoiceId', $value_1)) {
+                if ((is_array($value_1) and \array_key_exists('invoiceId', $value_1)) && [] !== \array_intersect_key($value_1, ['invoiceId' => true])) {
                     $value_2 = $this->denormalizer->denormalize($value_1, \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Model\LinkInvoiceLink::class, 'json', $context);
+                } elseif ((is_array($value_1) and \array_key_exists('discriminator', $value_1)) && [] === \array_intersect_key($value_1, ['invoiceId' => true])) {
+                    $value_2 = $this->denormalizer->denormalize($value_1, \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Model\LinkLinkBase::class, 'json', $context);
                 }
                 $values_1[] = $value_2;
             }

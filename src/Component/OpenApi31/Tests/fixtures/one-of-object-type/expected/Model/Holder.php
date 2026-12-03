@@ -24,7 +24,7 @@ class Holder implements AdditionalPropertiesInterface
      */
     public $primitiveEntityReference;
     /**
-     * @var mixed
+     * @var HolderInlineObjectsOneOf0|HolderInlineObjectsOneOf1
      */
     public $inlineObjects;
     public function definedProperties(): array

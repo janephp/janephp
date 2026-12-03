@@ -12,9 +12,9 @@ class Container implements AdditionalPropertiesInterface
      */
     public ?Image $iconOneOf;
     /**
-     * @var ContainerIconAnyOfAnyOf|null
+     * @var ContainerIconAnyOfAnyOf0|null
      */
-    public ?ContainerIconAnyOfAnyOf $iconAnyOf;
+    public ?ContainerIconAnyOfAnyOf0 $iconAnyOf;
     public function definedProperties(): array
     {
         return ['iconOneOf' => 'iconOneOf', 'iconAnyOf' => 'iconAnyOf'];

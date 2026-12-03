@@ -36,7 +36,7 @@ class CompletedFreshInvestigation implements AdditionalPropertiesInterface
      */
     public CompletedFreshInvestigationSearchCriteria $searchCriteria;
     /**
-     * @var list<CompletedFreshInvestigationSectionsItemAnyOf>
+     * @var list<CompletedFreshInvestigationSectionsItemAnyOf0>
      */
     public array $sections;
     /**

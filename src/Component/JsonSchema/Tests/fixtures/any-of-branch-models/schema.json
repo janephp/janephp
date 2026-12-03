@@ -1,0 +1,115 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+        "credentials": {
+            "anyOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "username": {
+                            "type": "string"
+                        },
+                        "password": {
+                            "type": "string"
+                        }
+                    }
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "token": {
+                            "type": "string"
+                        }
+                    }
+                },
+                {
+                    "$ref": "#/definitions/Certificate"
+                }
+            ]
+        },
+        "payment": {
+            "oneOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "method": {
+                            "type": "string",
+                            "enum": [
+                                "card"
+                            ]
+                        },
+                        "number": {
+                            "type": "string"
+                        }
+                    }
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "method": {
+                            "type": "string",
+                            "enum": [
+                                "iban"
+                            ]
+                        },
+                        "iban": {
+                            "type": "string"
+                        }
+                    }
+                },
+                {
+                    "$ref": "#/definitions/Certificate"
+                }
+            ]
+        },
+        "shape": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                }
+            },
+            "oneOf": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": {
+                            "type": "string",
+                            "enum": [
+                                "circle"
+                            ]
+                        },
+                        "radius": {
+                            "type": "number"
+                        }
+                    }
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "kind": {
+                            "type": "string",
+                            "enum": [
+                                "square"
+                            ]
+                        },
+                        "side": {
+                            "type": "number"
+                        }
+                    }
+                }
+            ]
+        }
+    },
+    "definitions": {
+        "Certificate": {
+            "type": "object",
+            "properties": {
+                "fingerprint": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

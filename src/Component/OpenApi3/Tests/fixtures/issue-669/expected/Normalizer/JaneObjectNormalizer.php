@@ -698,6 +698,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Jane\Generated\DigitalOcean\Model\FloatingIpRegion::class => \Jane\Generated\DigitalOcean\Normalizer\FloatingIpRegionNormalizer::class,
         
+        \Jane\Generated\DigitalOcean\Model\FloatingIpCreateOneOf0::class => \Jane\Generated\DigitalOcean\Normalizer\FloatingIpCreateOneOf0Normalizer::class,
+        
+        \Jane\Generated\DigitalOcean\Model\FloatingIpCreateOneOf1::class => \Jane\Generated\DigitalOcean\Normalizer\FloatingIpCreateOneOf1Normalizer::class,
+        
         \Jane\Generated\DigitalOcean\Model\FloatingIPsAction::class => \Jane\Generated\DigitalOcean\Normalizer\FloatingIPsActionNormalizer::class,
         
         \Jane\Generated\DigitalOcean\Model\FloatingIpActionAssign::class => \Jane\Generated\DigitalOcean\Normalizer\FloatingIpActionAssignNormalizer::class,
@@ -906,9 +910,13 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Jane\Generated\DigitalOcean\Model\PartnerAttachmentWritableBgp::class => \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentWritableBgpNormalizer::class,
         
-        \Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOf::class => \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentUpdatableAnyOfNormalizer::class,
+        \Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOf0::class => \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentUpdatableAnyOf0Normalizer::class,
         
-        \Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOfBgp::class => \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentUpdatableAnyOfBgpNormalizer::class,
+        \Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOf1::class => \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentUpdatableAnyOf1Normalizer::class,
+        
+        \Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOf2::class => \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentUpdatableAnyOf2Normalizer::class,
+        
+        \Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOf2Bgp::class => \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentUpdatableAnyOf2BgpNormalizer::class,
         
         \Jane\Generated\DigitalOcean\Model\PartnerAttachmentServiceKey::class => \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentServiceKeyNormalizer::class,
         
@@ -971,6 +979,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \Jane\Generated\DigitalOcean\Model\ReservedIp::class => \Jane\Generated\DigitalOcean\Normalizer\ReservedIpNormalizer::class,
         
         \Jane\Generated\DigitalOcean\Model\ReservedIpRegion::class => \Jane\Generated\DigitalOcean\Normalizer\ReservedIpRegionNormalizer::class,
+        
+        \Jane\Generated\DigitalOcean\Model\ReservedIpCreateOneOf0::class => \Jane\Generated\DigitalOcean\Normalizer\ReservedIpCreateOneOf0Normalizer::class,
+        
+        \Jane\Generated\DigitalOcean\Model\ReservedIpCreateOneOf1::class => \Jane\Generated\DigitalOcean\Normalizer\ReservedIpCreateOneOf1Normalizer::class,
         
         \Jane\Generated\DigitalOcean\Model\ReservedIpActionType::class => \Jane\Generated\DigitalOcean\Normalizer\ReservedIpActionTypeNormalizer::class,
         
@@ -2325,6 +2337,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Jane\Generated\DigitalOcean\Normalizer\HistoryNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\HistoryNormalizer(),
             \Jane\Generated\DigitalOcean\Normalizer\FloatingIpNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\FloatingIpNormalizer(),
             \Jane\Generated\DigitalOcean\Normalizer\FloatingIpRegionNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\FloatingIpRegionNormalizer(),
+            \Jane\Generated\DigitalOcean\Normalizer\FloatingIpCreateOneOf0Normalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\FloatingIpCreateOneOf0Normalizer(),
+            \Jane\Generated\DigitalOcean\Normalizer\FloatingIpCreateOneOf1Normalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\FloatingIpCreateOneOf1Normalizer(),
             \Jane\Generated\DigitalOcean\Normalizer\FloatingIPsActionNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\FloatingIPsActionNormalizer(),
             \Jane\Generated\DigitalOcean\Normalizer\FloatingIpActionAssignNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\FloatingIpActionAssignNormalizer(),
             \Jane\Generated\DigitalOcean\Normalizer\FloatingIpActionUnassignNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\FloatingIpActionUnassignNormalizer(),
@@ -2429,8 +2443,10 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentBgpNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentBgpNormalizer(),
             \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentWritableNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentWritableNormalizer(),
             \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentWritableBgpNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentWritableBgpNormalizer(),
-            \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentUpdatableAnyOfNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentUpdatableAnyOfNormalizer(),
-            \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentUpdatableAnyOfBgpNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentUpdatableAnyOfBgpNormalizer(),
+            \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentUpdatableAnyOf0Normalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentUpdatableAnyOf0Normalizer(),
+            \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentUpdatableAnyOf1Normalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentUpdatableAnyOf1Normalizer(),
+            \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentUpdatableAnyOf2Normalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentUpdatableAnyOf2Normalizer(),
+            \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentUpdatableAnyOf2BgpNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentUpdatableAnyOf2BgpNormalizer(),
             \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentServiceKeyNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentServiceKeyNormalizer(),
             \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentRemoteRouteNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\PartnerAttachmentRemoteRouteNormalizer(),
             \Jane\Generated\DigitalOcean\Normalizer\ProjectBaseNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\ProjectBaseNormalizer(),
@@ -2462,6 +2478,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Jane\Generated\DigitalOcean\Normalizer\NeighborIdsNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\NeighborIdsNormalizer(),
             \Jane\Generated\DigitalOcean\Normalizer\ReservedIpNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\ReservedIpNormalizer(),
             \Jane\Generated\DigitalOcean\Normalizer\ReservedIpRegionNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\ReservedIpRegionNormalizer(),
+            \Jane\Generated\DigitalOcean\Normalizer\ReservedIpCreateOneOf0Normalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\ReservedIpCreateOneOf0Normalizer(),
+            \Jane\Generated\DigitalOcean\Normalizer\ReservedIpCreateOneOf1Normalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\ReservedIpCreateOneOf1Normalizer(),
             \Jane\Generated\DigitalOcean\Normalizer\ReservedIpActionTypeNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\ReservedIpActionTypeNormalizer(),
             \Jane\Generated\DigitalOcean\Normalizer\ReservedIpActionAssignNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\ReservedIpActionAssignNormalizer(),
             \Jane\Generated\DigitalOcean\Normalizer\ReservedIpActionUnassignNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\ReservedIpActionUnassignNormalizer(),

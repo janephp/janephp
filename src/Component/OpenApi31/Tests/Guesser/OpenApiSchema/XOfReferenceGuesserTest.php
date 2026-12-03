@@ -89,6 +89,39 @@ class XOfReferenceGuesserTest extends TestCase
         self::assertCount(1, $type->getTypes());
     }
 
+    /**
+     * @see https://github.com/janephp/janephp/issues/1187
+     */
+    #[DataProvider('guesserProvider')]
+    public function testUnionOfInlineObjectBranchesIsSupported(string $guesserClass, string $keyword): void
+    {
+        $guesser = new $guesserClass($this->createStub(DenormalizerInterface::class), new Naming(), Schema::class);
+
+        $objectBranch = static function (string $error): Schema {
+            $property = new Schema();
+            $property->type = 'string';
+            $property->const = $error;
+
+            $branch = new Schema();
+            $branch->type = 'object';
+            $branch->properties = ['error' => $property];
+
+            return $branch;
+        };
+        $inlineObjects = new Schema();
+        $inlineObjects->{$keyword} = [$objectBranch('invalid_code'), $objectBranch('invalid_grant')];
+
+        $string = new Schema();
+        $string->type = 'string';
+        $null = new Schema();
+        $null->type = 'null';
+        $nullableScalar = new Schema();
+        $nullableScalar->{$keyword} = [$string, $null];
+
+        self::assertTrue($guesser->supportObject($inlineObjects));
+        self::assertFalse($guesser->supportObject($nullableScalar));
+    }
+
     public static function guesserProvider(): iterable
     {
         yield 'anyOf' => [AnyOfReferenceGuesser::class, 'anyOf'];

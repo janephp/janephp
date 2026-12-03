@@ -312,7 +312,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \CreditSafe\API\Model\CompletedFreshInvestigationSearchCriteriaAddress::class => \CreditSafe\API\Normalizer\CompletedFreshInvestigationSearchCriteriaAddressNormalizer::class,
         
-        \CreditSafe\API\Model\CompletedFreshInvestigationSectionsItemAnyOf::class => \CreditSafe\API\Normalizer\CompletedFreshInvestigationSectionsItemAnyOfNormalizer::class,
+        \CreditSafe\API\Model\CompletedFreshInvestigationSectionsItemAnyOf0::class => \CreditSafe\API\Normalizer\CompletedFreshInvestigationSectionsItemAnyOf0Normalizer::class,
         
         \CreditSafe\API\Model\CompletedFreshInvestigationStatus::class => \CreditSafe\API\Normalizer\CompletedFreshInvestigationStatusNormalizer::class,
         
@@ -624,7 +624,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \CreditSafe\API\Normalizer\CompletedFreshInvestigationContactDetailsNormalizer::class => new \CreditSafe\API\Normalizer\CompletedFreshInvestigationContactDetailsNormalizer(),
             \CreditSafe\API\Normalizer\CompletedFreshInvestigationSearchCriteriaNormalizer::class => new \CreditSafe\API\Normalizer\CompletedFreshInvestigationSearchCriteriaNormalizer(),
             \CreditSafe\API\Normalizer\CompletedFreshInvestigationSearchCriteriaAddressNormalizer::class => new \CreditSafe\API\Normalizer\CompletedFreshInvestigationSearchCriteriaAddressNormalizer(),
-            \CreditSafe\API\Normalizer\CompletedFreshInvestigationSectionsItemAnyOfNormalizer::class => new \CreditSafe\API\Normalizer\CompletedFreshInvestigationSectionsItemAnyOfNormalizer(),
+            \CreditSafe\API\Normalizer\CompletedFreshInvestigationSectionsItemAnyOf0Normalizer::class => new \CreditSafe\API\Normalizer\CompletedFreshInvestigationSectionsItemAnyOf0Normalizer(),
             \CreditSafe\API\Normalizer\CompletedFreshInvestigationStatusNormalizer::class => new \CreditSafe\API\Normalizer\CompletedFreshInvestigationStatusNormalizer(),
             \CreditSafe\API\Normalizer\SubmittedFreshInvestigationRepsonseNormalizer::class => new \CreditSafe\API\Normalizer\SubmittedFreshInvestigationRepsonseNormalizer(),
             \CreditSafe\API\Normalizer\AccessCountriesResponseNormalizer::class => new \CreditSafe\API\Normalizer\AccessCountriesResponseNormalizer(),

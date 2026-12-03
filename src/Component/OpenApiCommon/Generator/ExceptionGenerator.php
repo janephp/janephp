@@ -78,10 +78,12 @@ class ExceptionGenerator
     }
 
     /**
-     * @param bool $modelIsOptional Another content type of the same response has a model when this one has none, or the other way
-     *                              around. The exception then takes the model as nullable
+     * @param bool        $modelIsOptional   Another content type of the same response has a model when this one has none, or the other way
+     *                                       around. The exception then takes the model as nullable
+     * @param string|null $modelPropertyName The name of the property holding the model, when several models (the branches of an
+     *                                       anyOf / oneOf response) share it; defaults to the name of the model
      */
-    public function generate(string $functionName, int|string $status, Context $context, ?ClassGuess $classGuess, bool $isArray, ?string $classFqdn, ?string $description, bool $modelIsOptional = false): ?string
+    public function generate(string $functionName, int|string $status, Context $context, ?ClassGuess $classGuess, bool $isArray, ?string $classFqdn, ?string $description, bool $modelIsOptional = false, ?string $modelPropertyName = null): ?string
     {
         $isRange = $this->isStatusCodeRange((string) $status);
         $lowerBound = $isRange ? $this->statusCodeRangeBounds((string) $status)[0] : (int) $status;
@@ -108,7 +110,8 @@ class ExceptionGenerator
         }
 
         if ($classGuess) {
-            $propertyName = lcfirst($classGuess->getName());
+            // The models of an anyOf response share one property, named by the caller.
+            $propertyName = $modelPropertyName ?? lcfirst($classGuess->getName());
             if ($isArray) {
                 $propertyName .= 'List';
             }

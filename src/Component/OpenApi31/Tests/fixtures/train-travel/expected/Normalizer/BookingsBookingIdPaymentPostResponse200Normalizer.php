@@ -56,7 +56,13 @@ class BookingsBookingIdPaymentPostResponse200Normalizer implements DenormalizerI
             unset($data['currency']);
         }
         if (\array_key_exists('source', $data)) {
-            $object->source = $data['source'];
+            $value = $data['source'];
+            if ((is_array($data['source']) and \array_key_exists('name', $data['source']) and \array_key_exists('number', $data['source']) and \array_key_exists('cvc', $data['source']) and \array_key_exists('exp_month', $data['source']) and \array_key_exists('exp_year', $data['source']) and \array_key_exists('address_country', $data['source'])) && ($data['source']['object'] ?? null) === 'card') {
+                $value = $this->denormalizer->denormalize($data['source'], \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingPaymentSourceOneOf0::class, 'json', $context);
+            } elseif ((is_array($data['source']) and \array_key_exists('name', $data['source']) and \array_key_exists('number', $data['source']) and (\array_key_exists('account_type', $data['source']) and ($data['source']['account_type'] == 'individual' or $data['source']['account_type'] == 'company')) and \array_key_exists('bank_name', $data['source']) and \array_key_exists('country', $data['source'])) && ($data['source']['object'] ?? null) === 'bank_account') {
+                $value = $this->denormalizer->denormalize($data['source'], \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingPaymentSourceOneOf1::class, 'json', $context);
+            }
+            $object->source = $value;
             unset($data['source']);
         }
         if (\array_key_exists('status', $data)) {
@@ -67,9 +73,9 @@ class BookingsBookingIdPaymentPostResponse200Normalizer implements DenormalizerI
             $object->links = $this->denormalizer->denormalize($data['links'], \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\LinksBooking::class, 'json', $context);
             unset($data['links']);
         }
-        foreach ($data as $key => $value) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value;
+                $object[$key] = $value_1;
             }
         }
         return $object;
@@ -84,15 +90,23 @@ class BookingsBookingIdPaymentPostResponse200Normalizer implements DenormalizerI
             $dataArray['currency'] = $data->currency;
         }
         if (array_key_exists('source', get_object_vars($data)) && null !== ($data->source ?? null)) {
-            $dataArray['source'] = $data->source;
+            $value = $data->source;
+            if (is_object($data->source)) {
+                $normalized = $this->normalizer->normalize($data->source, 'json', $context);
+                $value = \is_iterable($normalized) ? new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtime\JsonObject($normalized) : $normalized;
+            } elseif (is_object($data->source)) {
+                $normalized_1 = $this->normalizer->normalize($data->source, 'json', $context);
+                $value = \is_iterable($normalized_1) ? new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtime\JsonObject($normalized_1) : $normalized_1;
+            }
+            $dataArray['source'] = $value;
         }
         if (array_key_exists('links', get_object_vars($data)) && null !== ($data->links ?? null)) {
-            $normalized = $this->normalizer->normalize($data->links, 'json', $context);
-            $dataArray['links'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtime\JsonObject($normalized) : $normalized;
+            $normalized_2 = $this->normalizer->normalize($data->links, 'json', $context);
+            $dataArray['links'] = \is_iterable($normalized_2) ? new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value;
+                $dataArray[$key] = $value_1;
             }
         }
         if (!($context['skip_validation'] ?? false)) {

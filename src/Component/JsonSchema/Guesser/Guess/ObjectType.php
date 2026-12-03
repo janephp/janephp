@@ -15,8 +15,10 @@ use PhpParser\Node\Stmt;
 class ObjectType extends Type
 {
     /**
-     * @param array<string, array<string>|null> $discriminants
-     * @param string[]                          $subNamespace  Sub-namespace segments of the model inside "Model"
+     * @param array<string, array<string>|null> $discriminants      Required properties, with the values their enum allows
+     * @param string[]                          $subNamespace       Sub-namespace segments of the model inside "Model"
+     * @param array<string, int|string>         $narrowedValues     Properties the schema narrows to a single value (`const` or a one-value `enum`)
+     * @param string[]|null                     $declaredProperties Properties the schema declares, null when unknown
      */
     public function __construct(
         object $object,
@@ -24,6 +26,8 @@ class ObjectType extends Type
         private readonly string $namespace,
         private readonly array $discriminants = [],
         private readonly array $subNamespace = [],
+        private readonly array $narrowedValues = [],
+        private readonly ?array $declaredProperties = null,
     ) {
         parent::__construct($object, 'object');
     }
@@ -146,6 +150,22 @@ class ObjectType extends Type
     public function getDocTypeHint(string $namespace): Name
     {
         return $this->getTypeHint($namespace);
+    }
+
+    /**
+     * @return array<string, int|string>
+     */
+    public function getNarrowedValues(): array
+    {
+        return $this->narrowedValues;
+    }
+
+    /**
+     * @return string[]|null
+     */
+    public function getDeclaredProperties(): ?array
+    {
+        return $this->declaredProperties;
     }
 
     public function getClassName(): string

@@ -49,9 +49,9 @@ class HolderNormalizer implements DenormalizerInterface, NormalizerInterface, De
         }
         if (\array_key_exists('entity', $data)) {
             $value_1 = $data['entity'];
-            if (is_array($data['entity'])) {
+            if (is_array($data['entity']) && ([] !== \array_intersect_key($data['entity'], ['one' => true]) && [] === \array_intersect_key($data['entity'], ['two' => true]))) {
                 $value_1 = $this->denormalizer->denormalize($data['entity'], \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Model\TypeOne::class, 'json', $context);
-            } elseif (is_array($data['entity'])) {
+            } elseif (is_array($data['entity']) && ([] !== \array_intersect_key($data['entity'], ['two' => true]) && [] === \array_intersect_key($data['entity'], ['one' => true]))) {
                 $value_1 = $this->denormalizer->denormalize($data['entity'], \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Model\TypeTwo::class, 'json', $context);
             }
             $object->entity = $value_1;
@@ -59,9 +59,9 @@ class HolderNormalizer implements DenormalizerInterface, NormalizerInterface, De
         }
         if (\array_key_exists('entityReference', $data)) {
             $value_2 = $data['entityReference'];
-            if (is_array($data['entityReference'])) {
+            if (is_array($data['entityReference']) && ([] !== \array_intersect_key($data['entityReference'], ['one' => true]) && [] === \array_intersect_key($data['entityReference'], ['two' => true]))) {
                 $value_2 = $this->denormalizer->denormalize($data['entityReference'], \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Model\TypeOne::class, 'json', $context);
-            } elseif (is_array($data['entityReference'])) {
+            } elseif (is_array($data['entityReference']) && ([] !== \array_intersect_key($data['entityReference'], ['two' => true]) && [] === \array_intersect_key($data['entityReference'], ['one' => true]))) {
                 $value_2 = $this->denormalizer->denormalize($data['entityReference'], \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Model\TypeTwo::class, 'json', $context);
             }
             $object->entityReference = $value_2;
