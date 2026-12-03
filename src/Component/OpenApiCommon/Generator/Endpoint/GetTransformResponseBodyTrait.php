@@ -240,6 +240,8 @@ EOD
         $statements = [];
         $strtolowerCalls = [];
         $rawBodyContentTypes = [];
+        $modellessThrows = [];
+        $hasModelThrow = false;
 
         foreach (($response->content ?? null ?? []) as $contentType => $content) {
             $baseContentType = ContentType::withoutParameters($contentType);
@@ -263,7 +265,7 @@ EOD
                 continue;
             }
 
-            [$returnType, $throwType, $returnStatement] = $this->createContentDenormalizationStatement(
+            [$returnType, $throwType, $returnStatement, $exceptionThrow, $exceptionHasModel] = $this->createContentDenormalizationStatement(
                 $name,
                 $status,
                 $content->schema ?? null,
@@ -283,6 +285,14 @@ EOD
                 $throwTypes[] = $throwType;
             }
 
+            if (null !== $exceptionThrow) {
+                if ($exceptionHasModel) {
+                    $hasModelThrow = true;
+                } else {
+                    $modellessThrows[] = $exceptionThrow;
+                }
+            }
+
             $statements[] = new Stmt\If_(
                 new Expr\BinaryOp\NotIdentical(
                     new Expr\FuncCall(new Name('stripos'), [
@@ -297,6 +307,14 @@ EOD
                     'stmts' => $returnStatement,
                 ]
             );
+        }
+
+        // The exception of a response with a model for one content type and none for another
+        // takes the model as its first argument: the content types without a model pass null.
+        if ($hasModelThrow) {
+            foreach ($modellessThrows as $exceptionThrow) {
+                array_unshift($exceptionThrow->args, new Arg(new Expr\ConstFetch(new Name('null'))));
+            }
         }
 
         // Any other content type of a success response (a PDF, a CSV, a
@@ -450,6 +468,7 @@ EOD
         $serializeStmt = new Expr\ConstFetch(new Name('null'));
         $class = null;
         $isBareJsonDecode = false;
+        $exceptionThrow = null;
 
         if (null !== $classGuess) {
             $class = $context->getRegistry()->getSchema($classGuess->getReference())->getNamespace() . '\\Model' . XNamespaceResolver::subNamespaceSuffix($classGuess) . '\\' . $classGuess->getName();
@@ -517,16 +536,19 @@ EOD
 
             $returnType = null;
             $throwType = '\\' . $context->getCurrentSchema()->getNamespace() . '\\Exception\\' . $exceptionName;
-            $contentStatement = [new Stmt\Expression(new Expr\Throw_(new Expr\New_(new Name($throwType), $classGuess ? [
+            $exceptionThrow = new Expr\New_(new Name($throwType), $classGuess ? [
                 new Arg($serializeStmt), new Arg(new Expr\Variable('response')),
-            ] : [new Arg(new Expr\Variable('response'))])))];
+            ] : [new Arg(new Expr\Variable('response'))]);
+            $contentStatement = [new Stmt\Expression(new Expr\Throw_($exceptionThrow))];
         }
 
         if ($isBareJsonDecode) {
             $contentStatement = [$this->wrapInMalformedJsonHandling($contentStatement)];
         }
 
-        return [$returnType, $throwType, $contentStatement];
+        // The exception construction and whether it receives a model let the caller align the
+        // arguments of the content types of one response.
+        return [$returnType, $throwType, $contentStatement, $exceptionThrow, null !== $classGuess];
     }
 
     /**
