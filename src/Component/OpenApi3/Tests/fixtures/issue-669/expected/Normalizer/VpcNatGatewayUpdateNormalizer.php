@@ -75,7 +75,13 @@ class VpcNatGatewayUpdateNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\VpcNatGatewayUpdate::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('size', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\VpcNatGatewayUpdate::class, 'size');
+        }
         $dataArray['size'] = $data->size;
         if (array_key_exists('vpcs', get_object_vars($data)) && null !== ($data->vpcs ?? null)) {
             $values = [];

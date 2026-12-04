@@ -76,13 +76,25 @@ class OutputResolveResultNormalizer implements DenormalizerInterface, Normalizer
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['id'] = $data->id;
         }
+        if (!array_key_exists('outputFormatId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\OutputResolveResult::class, 'outputFormatId');
+        }
         $dataArray['outputFormatId'] = $data->outputFormatId;
+        if (!array_key_exists('contentId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\OutputResolveResult::class, 'contentId');
+        }
         $dataArray['contentId'] = $data->contentId;
+        if (!array_key_exists('renderingState', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\OutputResolveResult::class, 'renderingState');
+        }
         $value = $data->renderingState;
         if (is_string($data->renderingState)) {
             $value = $data->renderingState;
         }
         $dataArray['renderingState'] = $value;
+        if (!array_key_exists('dynamicRendering', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\OutputResolveResult::class, 'dynamicRendering');
+        }
         $dataArray['dynamicRendering'] = $data->dynamicRendering;
         if (array_key_exists('fileSize', get_object_vars($data)) && null !== ($data->fileSize ?? null)) {
             $dataArray['fileSize'] = $data->fileSize;

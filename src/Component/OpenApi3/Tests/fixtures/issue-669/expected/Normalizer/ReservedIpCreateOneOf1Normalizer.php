@@ -55,6 +55,9 @@ class ReservedIpCreateOneOf1Normalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('region', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ReservedIpCreateOneOf1::class, 'region');
+        }
         $dataArray['region'] = $data->region;
         if (array_key_exists('projectId', get_object_vars($data)) && null !== ($data->projectId ?? null)) {
             $dataArray['project_id'] = $data->projectId;

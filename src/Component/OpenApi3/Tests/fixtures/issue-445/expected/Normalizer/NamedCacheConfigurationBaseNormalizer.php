@@ -78,7 +78,13 @@ class NamedCacheConfigurationBaseNormalizer implements DenormalizerInterface, No
         if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
             $dataArray['name'] = $data->name;
         }
+        if (!array_key_exists('caseSensitive', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\NamedCacheConfigurationBase::class, 'caseSensitive');
+        }
         $dataArray['caseSensitive'] = $data->caseSensitive;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\NamedCacheConfigurationBase::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         return $dataArray;
     }

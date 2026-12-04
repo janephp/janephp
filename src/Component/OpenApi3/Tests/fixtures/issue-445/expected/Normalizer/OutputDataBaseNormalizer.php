@@ -126,6 +126,9 @@ class OutputDataBaseNormalizer implements DenormalizerInterface, NormalizerInter
         if (array_key_exists('originalFileName', get_object_vars($data)) && null !== ($data->originalFileName ?? null)) {
             $dataArray['originalFileName'] = $data->originalFileName;
         }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\OutputDataBase::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         return $dataArray;
     }

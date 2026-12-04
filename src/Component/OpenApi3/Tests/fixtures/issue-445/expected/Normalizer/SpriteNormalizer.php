@@ -60,11 +60,29 @@ class SpriteNormalizer implements DenormalizerInterface, NormalizerInterface, De
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('width', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Sprite::class, 'width');
+        }
         $dataArray['width'] = $data->width;
+        if (!array_key_exists('height', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Sprite::class, 'height');
+        }
         $dataArray['height'] = $data->height;
+        if (!array_key_exists('y', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Sprite::class, 'y');
+        }
         $dataArray['y'] = $data->y;
+        if (!array_key_exists('x', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Sprite::class, 'x');
+        }
         $dataArray['x'] = $data->x;
+        if (!array_key_exists('start', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Sprite::class, 'start');
+        }
         $dataArray['start'] = $data->start;
+        if (!array_key_exists('end', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Sprite::class, 'end');
+        }
         $dataArray['end'] = $data->end;
         return $dataArray;
     }

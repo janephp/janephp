@@ -60,6 +60,9 @@ class ProfileCreateBridgeProfileNormalizer implements DenormalizerInterface, Nor
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['id'] = $data->id;
         }
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateBridgeProfile::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;

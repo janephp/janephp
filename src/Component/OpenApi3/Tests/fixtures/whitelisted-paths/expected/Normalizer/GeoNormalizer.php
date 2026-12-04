@@ -71,7 +71,13 @@ class GeoNormalizer implements DenormalizerInterface, NormalizerInterface, Denor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\Geo::class, 'type');
+        }
         $dataArray['type'] = $data->type;
+        if (!array_key_exists('bbox', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\Geo::class, 'bbox');
+        }
         $values = null;
         if (null !== $data->bbox) {
             $values = [];
@@ -83,6 +89,9 @@ class GeoNormalizer implements DenormalizerInterface, NormalizerInterface, Denor
         if (array_key_exists('geometry', get_object_vars($data)) && null !== ($data->geometry ?? null)) {
             $normalized = $this->normalizer->normalize($data->geometry, 'json', $context);
             $dataArray['geometry'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Runtime\JsonObject($normalized) : $normalized;
+        }
+        if (!array_key_exists('properties', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\Geo::class, 'properties');
         }
         $values_1 = null;
         if (null !== $data->properties) {

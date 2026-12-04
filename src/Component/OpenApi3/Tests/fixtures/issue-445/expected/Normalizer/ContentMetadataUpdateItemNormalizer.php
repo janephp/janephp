@@ -132,21 +132,33 @@ class ContentMetadataUpdateItemNormalizer implements DenormalizerInterface, Norm
             }
             $dataArray['metadata'] = $values_2;
         }
+        if (!array_key_exists('layerSchemasUpdateOptions', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentMetadataUpdateItem::class, 'layerSchemasUpdateOptions');
+        }
         $value_3 = $data->layerSchemasUpdateOptions;
         if (is_string($data->layerSchemasUpdateOptions)) {
             $value_3 = $data->layerSchemasUpdateOptions;
         }
         $dataArray['layerSchemasUpdateOptions'] = $value_3;
+        if (!array_key_exists('layerFieldsUpdateOptions', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentMetadataUpdateItem::class, 'layerFieldsUpdateOptions');
+        }
         $value_4 = $data->layerFieldsUpdateOptions;
         if (is_string($data->layerFieldsUpdateOptions)) {
             $value_4 = $data->layerFieldsUpdateOptions;
         }
         $dataArray['layerFieldsUpdateOptions'] = $value_4;
+        if (!array_key_exists('contentFieldsUpdateOptions', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentMetadataUpdateItem::class, 'contentFieldsUpdateOptions');
+        }
         $value_5 = $data->contentFieldsUpdateOptions;
         if (is_string($data->contentFieldsUpdateOptions)) {
             $value_5 = $data->contentFieldsUpdateOptions;
         }
         $dataArray['contentFieldsUpdateOptions'] = $value_5;
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentMetadataUpdateItem::class, 'id');
+        }
         $dataArray['id'] = $data->id;
         foreach ($data->additionalPropertyEntries() as $key_2 => $value_6) {
             if (preg_match('/.*/', (string) $key_2)) {

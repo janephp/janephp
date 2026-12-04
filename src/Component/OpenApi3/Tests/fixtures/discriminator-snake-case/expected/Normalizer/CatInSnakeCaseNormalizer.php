@@ -59,8 +59,17 @@ class CatInSnakeCaseNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\DiscriminatorSnakeCase\Model\CatInSnakeCase::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('petType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\DiscriminatorSnakeCase\Model\CatInSnakeCase::class, 'petType');
+        }
         $dataArray['petType'] = $data->petType;
+        if (!array_key_exists('huntingSkill', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\DiscriminatorSnakeCase\Model\CatInSnakeCase::class, 'huntingSkill');
+        }
         $dataArray['huntingSkill'] = $data->huntingSkill;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

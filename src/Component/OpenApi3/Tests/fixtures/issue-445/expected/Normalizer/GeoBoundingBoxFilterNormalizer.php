@@ -71,14 +71,26 @@ class GeoBoundingBoxFilterNormalizer implements DenormalizerInterface, Normalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\GeoBoundingBoxFilter::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
+        if (!array_key_exists('field', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\GeoBoundingBoxFilter::class, 'field');
+        }
         $dataArray['field'] = $data->field;
+        if (!array_key_exists('topLeft', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\GeoBoundingBoxFilter::class, 'topLeft');
+        }
         $value = $data->topLeft;
         if (is_object($data->topLeft)) {
             $normalized = $this->normalizer->normalize($data->topLeft, 'json', $context);
             $value = \is_iterable($normalized) ? new \PicturePark\API\Runtime\JsonObject($normalized) : $normalized;
         }
         $dataArray['topLeft'] = $value;
+        if (!array_key_exists('bottomRight', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\GeoBoundingBoxFilter::class, 'bottomRight');
+        }
         $value_1 = $data->bottomRight;
         if (is_object($data->bottomRight)) {
             $normalized_1 = $this->normalizer->normalize($data->bottomRight, 'json', $context);

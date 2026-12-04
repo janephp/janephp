@@ -55,8 +55,14 @@ class ContextAnnotationNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('domain', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ContextAnnotation::class, 'domain');
+        }
         $normalized = $data->domain === null ? null : $this->normalizer->normalize($data->domain, 'json', $context);
         $dataArray['domain'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('entity', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ContextAnnotation::class, 'entity');
+        }
         $normalized_1 = $data->entity === null ? null : $this->normalizer->normalize($data->entity, 'json', $context);
         $dataArray['entity'] = \is_iterable($normalized_1) ? new \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Runtime\JsonObject($normalized_1) : $normalized_1;
         foreach ($data->additionalPropertyEntries() as $key => $value) {

@@ -63,6 +63,9 @@ class AppVariableDefinitionNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('key', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AppVariableDefinition::class, 'key');
+        }
         $dataArray['key'] = $data->key;
         if (array_key_exists('scope', get_object_vars($data)) && null !== ($data->scope ?? null)) {
             $dataArray['scope'] = $data->scope;

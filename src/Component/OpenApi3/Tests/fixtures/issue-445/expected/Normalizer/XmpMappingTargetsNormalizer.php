@@ -56,6 +56,9 @@ class XmpMappingTargetsNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('xmpFields', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\XmpMappingTargets::class, 'xmpFields');
+        }
         $values = null;
         if (null !== $data->xmpFields) {
             $values = [];
@@ -65,6 +68,9 @@ class XmpMappingTargetsNormalizer implements DenormalizerInterface, NormalizerIn
             }
         }
         $dataArray['xmpFields'] = $values;
+        if (!array_key_exists('metadataFields', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\XmpMappingTargets::class, 'metadataFields');
+        }
         $values_1 = null;
         if (null !== $data->metadataFields) {
             $values_1 = [];

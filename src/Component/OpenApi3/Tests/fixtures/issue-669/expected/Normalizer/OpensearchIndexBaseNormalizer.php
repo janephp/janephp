@@ -56,7 +56,7 @@ class OpensearchIndexBaseNormalizer implements DenormalizerInterface, Normalizer
         if (\array_key_exists('created_time', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['created_time']);
             if (false === $date) {
-                if (is_string($data['created_time']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['created_time'])) {
+                if (is_string($data['created_time']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['created_time'])) {
                     try {
                         $date = new \DateTime($data['created_time']);
                     } catch (\Exception) {
@@ -92,7 +92,7 @@ class OpensearchIndexBaseNormalizer implements DenormalizerInterface, Normalizer
             $dataArray['size'] = $data->size;
         }
         if (array_key_exists('createdTime', get_object_vars($data)) && null !== ($data->createdTime ?? null)) {
-            $dataArray['created_time'] = $data->createdTime->format('Y-m-d\TH:i:sP');
+            $dataArray['created_time'] = $data->createdTime->format('000000' === $data->createdTime->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

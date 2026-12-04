@@ -60,8 +60,17 @@ class ProfileDataPlaneL3RoamingDataNormalizer implements DenormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('key', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileDataPlaneL3RoamingData::class, 'key');
+        }
         $dataArray['key'] = $data->key;
+        if (!array_key_exists('activated', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileDataPlaneL3RoamingData::class, 'activated');
+        }
         $dataArray['activated'] = $data->activated;
+        if (!array_key_exists('value', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileDataPlaneL3RoamingData::class, 'value');
+        }
         $dataArray['value'] = $data->value;
         if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
             $dataArray['name'] = $data->name;

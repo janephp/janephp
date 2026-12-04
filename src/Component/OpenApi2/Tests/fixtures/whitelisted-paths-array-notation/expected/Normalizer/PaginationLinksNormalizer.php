@@ -54,7 +54,13 @@ class PaginationLinksNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('first', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation\Model\PaginationLinks::class, 'first');
+        }
         $dataArray['first'] = $data->first;
+        if (!array_key_exists('last', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation\Model\PaginationLinks::class, 'last');
+        }
         $dataArray['last'] = $data->last;
         if (array_key_exists('previous', get_object_vars($data)) && null !== ($data->previous ?? null)) {
             $dataArray['previous'] = $data->previous;

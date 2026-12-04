@@ -93,6 +93,9 @@ class AssignValueActionNormalizer implements DenormalizerInterface, NormalizerIn
         if (array_key_exists('traceRefId', get_object_vars($data)) && null !== ($data->traceRefId ?? null)) {
             $dataArray['traceRefId'] = $data->traceRefId;
         }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\AssignValueAction::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('path', get_object_vars($data)) && null !== ($data->path ?? null)) {
             $dataArray['path'] = $data->path;

@@ -130,6 +130,9 @@ class ListItemNormalizer implements DenormalizerInterface, NormalizerInterface, 
             }
             $dataArray['audit'] = $value;
         }
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItem::class, 'id');
+        }
         $dataArray['id'] = $data->id;
         if (array_key_exists('contentSchemaId', get_object_vars($data)) && null !== ($data->contentSchemaId ?? null)) {
             $dataArray['contentSchemaId'] = $data->contentSchemaId;
@@ -172,6 +175,9 @@ class ListItemNormalizer implements DenormalizerInterface, NormalizerInterface, 
                 $values_4[] = $value_6;
             }
             $dataArray['brokenIndirectReferenceIds'] = $values_4;
+        }
+        if (!array_key_exists('lifeCycle', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItem::class, 'lifeCycle');
         }
         $value_7 = $data->lifeCycle;
         if (is_string($data->lifeCycle)) {

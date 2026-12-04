@@ -74,7 +74,13 @@ class PortfolioRequestNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\CreditSafe\API\Model\PortfolioRequest::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('isDefault', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\CreditSafe\API\Model\PortfolioRequest::class, 'isDefault');
+        }
         $dataArray['isDefault'] = $data->isDefault;
         if (array_key_exists('emails', get_object_vars($data)) && null !== ($data->emails ?? null)) {
             $normalized = $this->normalizer->normalize($data->emails, 'json', $context);

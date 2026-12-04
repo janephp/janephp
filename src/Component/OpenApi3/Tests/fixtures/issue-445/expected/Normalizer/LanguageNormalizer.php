@@ -74,6 +74,9 @@ class LanguageNormalizer implements DenormalizerInterface, NormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Language::class, 'name');
+        }
         $value = $data->name;
         if (is_iterable($data->name)) {
             $values = new \PicturePark\API\Runtime\JsonObject();
@@ -83,6 +86,9 @@ class LanguageNormalizer implements DenormalizerInterface, NormalizerInterface, 
             $value = $values;
         }
         $dataArray['name'] = $value;
+        if (!array_key_exists('ietf', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Language::class, 'ietf');
+        }
         $dataArray['ietf'] = $data->ietf;
         if (array_key_exists('twoLetterISOLanguageName', get_object_vars($data)) && null !== ($data->twoLetterISOLanguageName ?? null)) {
             $dataArray['twoLetterISOLanguageName'] = $data->twoLetterISOLanguageName;

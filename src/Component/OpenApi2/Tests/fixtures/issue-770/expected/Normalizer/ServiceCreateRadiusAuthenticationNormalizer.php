@@ -136,6 +136,9 @@ class ServiceCreateRadiusAuthenticationNormalizer implements DenormalizerInterfa
         if (array_key_exists('domainId', get_object_vars($data)) && null !== ($data->domainId ?? null)) {
             $dataArray['domainId'] = $data->domainId;
         }
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceCreateRadiusAuthentication::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('friendlyName', get_object_vars($data)) && null !== ($data->friendlyName ?? null)) {
             $dataArray['friendlyName'] = $data->friendlyName;
@@ -148,6 +151,9 @@ class ServiceCreateRadiusAuthenticationNormalizer implements DenormalizerInterfa
         }
         if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null)) {
             $dataArray['type'] = $data->type;
+        }
+        if (!array_key_exists('primary', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceCreateRadiusAuthentication::class, 'primary');
         }
         $normalized = $data->primary === null ? null : $this->normalizer->normalize($data->primary, 'json', $context);
         $dataArray['primary'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized) : $normalized;

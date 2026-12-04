@@ -63,6 +63,9 @@ class ResponseDatabaseBackupsNormalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('backups', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ResponseDatabaseBackups::class, 'backups');
+        }
         $values = null;
         if (null !== $data->backups) {
             $values = [];

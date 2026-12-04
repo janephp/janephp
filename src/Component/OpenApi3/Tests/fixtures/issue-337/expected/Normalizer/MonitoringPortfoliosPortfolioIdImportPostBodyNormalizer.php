@@ -55,6 +55,9 @@ class MonitoringPortfoliosPortfolioIdImportPostBodyNormalizer implements Denorma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('importCsv', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdImportPostBody::class, 'importCsv');
+        }
         $dataArray['importCsv'] = $data->importCsv;
         if (array_key_exists('email', get_object_vars($data)) && null !== ($data->email ?? null)) {
             $dataArray['email'] = $data->email;

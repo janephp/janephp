@@ -130,6 +130,9 @@ class ClarifaiTaggingOptionsNormalizer implements DenormalizerInterface, Normali
         if (array_key_exists('missingKeywordsFieldId', get_object_vars($data)) && null !== ($data->missingKeywordsFieldId ?? null)) {
             $dataArray['missingKeywordsFieldId'] = $data->missingKeywordsFieldId;
         }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ClarifaiTaggingOptions::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('model', get_object_vars($data)) && null !== ($data->model ?? null)) {
             $dataArray['model'] = $data->model;

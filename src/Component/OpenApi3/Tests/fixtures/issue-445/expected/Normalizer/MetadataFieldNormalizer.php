@@ -68,8 +68,17 @@ class MetadataFieldNormalizer implements DenormalizerInterface, NormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('path', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataField::class, 'path');
+        }
         $dataArray['path'] = $data->path;
+        if (!array_key_exists('isWritable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataField::class, 'isWritable');
+        }
         $dataArray['isWritable'] = $data->isWritable;
+        if (!array_key_exists('dataType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataField::class, 'dataType');
+        }
         $value = $data->dataType;
         if (is_string($data->dataType)) {
             $value = $data->dataType;

@@ -48,6 +48,9 @@ class SciModifySciEnabledNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('sciEnabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SciModifySciEnabled::class, 'sciEnabled');
+        }
         $dataArray['sciEnabled'] = $data->sciEnabled;
         return $dataArray;
     }

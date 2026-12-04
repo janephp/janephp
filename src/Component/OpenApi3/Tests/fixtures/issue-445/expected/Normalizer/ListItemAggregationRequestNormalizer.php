@@ -172,7 +172,13 @@ class ListItemAggregationRequestNormalizer implements DenormalizerInterface, Nor
             }
             $dataArray['aggregationFilters'] = $values_1;
         }
+        if (!array_key_exists('includeAllSchemaChildren', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemAggregationRequest::class, 'includeAllSchemaChildren');
+        }
         $dataArray['includeAllSchemaChildren'] = $data->includeAllSchemaChildren;
+        if (!array_key_exists('brokenDependenciesFilter', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemAggregationRequest::class, 'brokenDependenciesFilter');
+        }
         $value_3 = $data->brokenDependenciesFilter;
         if (is_string($data->brokenDependenciesFilter)) {
             $value_3 = $data->brokenDependenciesFilter;
@@ -192,11 +198,17 @@ class ListItemAggregationRequestNormalizer implements DenormalizerInterface, Nor
             }
             $dataArray['searchLanguages'] = $values_3;
         }
+        if (!array_key_exists('lifeCycleFilter', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemAggregationRequest::class, 'lifeCycleFilter');
+        }
         $value_6 = $data->lifeCycleFilter;
         if (is_string($data->lifeCycleFilter)) {
             $value_6 = $data->lifeCycleFilter;
         }
         $dataArray['lifeCycleFilter'] = $value_6;
+        if (!array_key_exists('aggregators', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemAggregationRequest::class, 'aggregators');
+        }
         $values_4 = null;
         if (null !== $data->aggregators) {
             $values_4 = [];

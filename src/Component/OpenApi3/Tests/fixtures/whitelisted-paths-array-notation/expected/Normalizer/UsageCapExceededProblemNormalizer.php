@@ -67,6 +67,9 @@ class UsageCapExceededProblemNormalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\UsageCapExceededProblem::class, 'type');
+        }
         $dataArray['type'] = $data->type;
         if (array_key_exists('period', get_object_vars($data)) && null !== ($data->period ?? null)) {
             $dataArray['period'] = $data->period;
@@ -74,7 +77,13 @@ class UsageCapExceededProblemNormalizer implements DenormalizerInterface, Normal
         if (array_key_exists('scope', get_object_vars($data)) && null !== ($data->scope ?? null)) {
             $dataArray['scope'] = $data->scope;
         }
+        if (!array_key_exists('title', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\UsageCapExceededProblem::class, 'title');
+        }
         $dataArray['title'] = $data->title;
+        if (!array_key_exists('detail', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\UsageCapExceededProblem::class, 'detail');
+        }
         $dataArray['detail'] = $data->detail;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

@@ -78,7 +78,13 @@ class ApmodelCellularSettingsNormalizer implements DenormalizerInterface, Normal
         if (array_key_exists('simCardUsage', get_object_vars($data)) && null !== ($data->simCardUsage ?? null)) {
             $dataArray['simCardUsage'] = $data->simCardUsage;
         }
+        if (!array_key_exists('select3g4g', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApmodelCellularSettings::class, 'select3g4g');
+        }
         $dataArray['select3g4g'] = $data->select3g4g;
+        if (!array_key_exists('select3g4g2', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApmodelCellularSettings::class, 'select3g4g2');
+        }
         $dataArray['select3g4g2'] = $data->select3g4g2;
         if (array_key_exists('dataRoaming', get_object_vars($data)) && null !== ($data->dataRoaming ?? null)) {
             $dataArray['dataRoaming'] = $data->dataRoaming;
@@ -86,7 +92,13 @@ class ApmodelCellularSettingsNormalizer implements DenormalizerInterface, Normal
         if (array_key_exists('dataRoaming2', get_object_vars($data)) && null !== ($data->dataRoaming2 ?? null)) {
             $dataArray['dataRoaming2'] = $data->dataRoaming2;
         }
+        if (!array_key_exists('wanConnection', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApmodelCellularSettings::class, 'wanConnection');
+        }
         $dataArray['wanConnection'] = $data->wanConnection;
+        if (!array_key_exists('wanRecoveryTimer', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApmodelCellularSettings::class, 'wanRecoveryTimer');
+        }
         $dataArray['wanRecoveryTimer'] = $data->wanRecoveryTimer;
         return $dataArray;
     }

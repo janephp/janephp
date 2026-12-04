@@ -51,8 +51,17 @@ class SystemStaticRouteNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('networkAddress', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemStaticRoute::class, 'networkAddress');
+        }
         $dataArray['networkAddress'] = $data->networkAddress;
+        if (!array_key_exists('subnetMask', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemStaticRoute::class, 'subnetMask');
+        }
         $dataArray['subnetMask'] = $data->subnetMask;
+        if (!array_key_exists('gateway', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemStaticRoute::class, 'gateway');
+        }
         $dataArray['gateway'] = $data->gateway;
         return $dataArray;
     }

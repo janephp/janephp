@@ -51,7 +51,7 @@ class SnapshotsNormalizer implements DenormalizerInterface, NormalizerInterface,
         if (\array_key_exists('created_at', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['created_at']);
             if (false === $date) {
-                if (is_string($data['created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['created_at'])) {
+                if (is_string($data['created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['created_at'])) {
                     try {
                         $date = new \DateTime($data['created_at']);
                     } catch (\Exception) {
@@ -110,9 +110,21 @@ class SnapshotsNormalizer implements DenormalizerInterface, NormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Snapshots::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Snapshots::class, 'name');
+        }
         $dataArray['name'] = $data->name;
-        $dataArray['created_at'] = $data->createdAt->format('Y-m-d\TH:i:sP');
+        if (!array_key_exists('createdAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Snapshots::class, 'createdAt');
+        }
+        $dataArray['created_at'] = $data->createdAt->format('000000' === $data->createdAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
+        if (!array_key_exists('regions', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Snapshots::class, 'regions');
+        }
         $values = null;
         if (null !== $data->regions) {
             $values = [];
@@ -121,10 +133,25 @@ class SnapshotsNormalizer implements DenormalizerInterface, NormalizerInterface,
             }
         }
         $dataArray['regions'] = $values;
+        if (!array_key_exists('minDiskSize', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Snapshots::class, 'minDiskSize');
+        }
         $dataArray['min_disk_size'] = $data->minDiskSize;
+        if (!array_key_exists('sizeGigabytes', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Snapshots::class, 'sizeGigabytes');
+        }
         $dataArray['size_gigabytes'] = $data->sizeGigabytes;
+        if (!array_key_exists('resourceId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Snapshots::class, 'resourceId');
+        }
         $dataArray['resource_id'] = $data->resourceId;
+        if (!array_key_exists('resourceType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Snapshots::class, 'resourceType');
+        }
         $dataArray['resource_type'] = $data->resourceType;
+        if (!array_key_exists('tags', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Snapshots::class, 'tags');
+        }
         $values_1 = null;
         if (null !== $data->tags) {
             $values_1 = [];

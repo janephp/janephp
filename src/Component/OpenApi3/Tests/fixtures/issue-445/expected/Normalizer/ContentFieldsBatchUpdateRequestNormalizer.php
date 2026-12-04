@@ -81,6 +81,9 @@ class ContentFieldsBatchUpdateRequestNormalizer implements DenormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('changeCommands', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentFieldsBatchUpdateRequest::class, 'changeCommands');
+        }
         $values = null;
         if (null !== $data->changeCommands) {
             $values = [];
@@ -90,9 +93,21 @@ class ContentFieldsBatchUpdateRequestNormalizer implements DenormalizerInterface
             }
         }
         $dataArray['changeCommands'] = $values;
+        if (!array_key_exists('allowMissingDependencies', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentFieldsBatchUpdateRequest::class, 'allowMissingDependencies');
+        }
         $dataArray['allowMissingDependencies'] = $data->allowMissingDependencies;
+        if (!array_key_exists('notifyProgress', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentFieldsBatchUpdateRequest::class, 'notifyProgress');
+        }
         $dataArray['notifyProgress'] = $data->notifyProgress;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentFieldsBatchUpdateRequest::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
+        if (!array_key_exists('contentIds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentFieldsBatchUpdateRequest::class, 'contentIds');
+        }
         $values_1 = null;
         if (null !== $data->contentIds) {
             $values_1 = [];

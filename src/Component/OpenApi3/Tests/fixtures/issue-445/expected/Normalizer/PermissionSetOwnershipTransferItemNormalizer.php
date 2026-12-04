@@ -59,6 +59,9 @@ class PermissionSetOwnershipTransferItemNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('transferUserId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\PermissionSetOwnershipTransferItem::class, 'transferUserId');
+        }
         $dataArray['transferUserId'] = $data->transferUserId;
         if (array_key_exists('permissionSetId', get_object_vars($data)) && null !== ($data->permissionSetId ?? null)) {
             $dataArray['permissionSetId'] = $data->permissionSetId;

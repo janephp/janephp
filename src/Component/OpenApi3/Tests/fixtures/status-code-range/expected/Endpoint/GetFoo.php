@@ -58,6 +58,6 @@ class GetFoo extends \Jane\Component\OpenApi3\Tests\StatusCodeRange\Runtime\Clie
     }
     public function getTargetClass(): ?string
     {
-        return \Jane\Component\OpenApi3\Tests\StatusCodeRange\Model\Message::class;
+        return null;
     }
 }

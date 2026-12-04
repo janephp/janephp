@@ -75,7 +75,13 @@ class MetadataErrorNormalizer implements DenormalizerInterface, NormalizerInterf
         if (array_key_exists('errorType', get_object_vars($data)) && null !== ($data->errorType ?? null)) {
             $dataArray['errorType'] = $data->errorType;
         }
+        if (!array_key_exists('lineNumber', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataError::class, 'lineNumber');
+        }
         $dataArray['lineNumber'] = $data->lineNumber;
+        if (!array_key_exists('linePosition', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataError::class, 'linePosition');
+        }
         $dataArray['linePosition'] = $data->linePosition;
         if (array_key_exists('path', get_object_vars($data)) && null !== ($data->path ?? null)) {
             $dataArray['path'] = $data->path;

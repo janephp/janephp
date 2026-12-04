@@ -74,6 +74,9 @@ class BooleanConditionNormalizer implements DenormalizerInterface, NormalizerInt
         if (array_key_exists('traceRefId', get_object_vars($data)) && null !== ($data->traceRefId ?? null)) {
             $dataArray['traceRefId'] = $data->traceRefId;
         }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BooleanCondition::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('conditions', get_object_vars($data)) && null !== ($data->conditions ?? null)) {
             $values = [];

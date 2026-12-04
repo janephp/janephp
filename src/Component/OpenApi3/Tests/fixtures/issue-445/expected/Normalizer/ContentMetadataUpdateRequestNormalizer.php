@@ -114,16 +114,25 @@ class ContentMetadataUpdateRequestNormalizer implements DenormalizerInterface, N
             }
             $dataArray['metadata'] = $values_2;
         }
+        if (!array_key_exists('layerSchemasUpdateOptions', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentMetadataUpdateRequest::class, 'layerSchemasUpdateOptions');
+        }
         $value_3 = $data->layerSchemasUpdateOptions;
         if (is_string($data->layerSchemasUpdateOptions)) {
             $value_3 = $data->layerSchemasUpdateOptions;
         }
         $dataArray['layerSchemasUpdateOptions'] = $value_3;
+        if (!array_key_exists('layerFieldsUpdateOptions', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentMetadataUpdateRequest::class, 'layerFieldsUpdateOptions');
+        }
         $value_4 = $data->layerFieldsUpdateOptions;
         if (is_string($data->layerFieldsUpdateOptions)) {
             $value_4 = $data->layerFieldsUpdateOptions;
         }
         $dataArray['layerFieldsUpdateOptions'] = $value_4;
+        if (!array_key_exists('contentFieldsUpdateOptions', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentMetadataUpdateRequest::class, 'contentFieldsUpdateOptions');
+        }
         $value_5 = $data->contentFieldsUpdateOptions;
         if (is_string($data->contentFieldsUpdateOptions)) {
             $value_5 = $data->contentFieldsUpdateOptions;

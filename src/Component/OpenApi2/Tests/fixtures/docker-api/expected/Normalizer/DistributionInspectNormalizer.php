@@ -55,8 +55,14 @@ class DistributionInspectNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('descriptor', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\DistributionInspect::class, 'descriptor');
+        }
         $normalized = $data->descriptor === null ? null : $this->normalizer->normalize($data->descriptor, 'json', $context);
         $dataArray['Descriptor'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('platforms', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\DistributionInspect::class, 'platforms');
+        }
         $values = null;
         if (null !== $data->platforms) {
             $values = [];

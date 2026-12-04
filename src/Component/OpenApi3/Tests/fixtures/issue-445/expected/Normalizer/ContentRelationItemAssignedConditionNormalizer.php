@@ -78,6 +78,9 @@ class ContentRelationItemAssignedConditionNormalizer implements DenormalizerInte
         if (array_key_exists('traceRefId', get_object_vars($data)) && null !== ($data->traceRefId ?? null)) {
             $dataArray['traceRefId'] = $data->traceRefId;
         }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentRelationItemAssignedCondition::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('contentId', get_object_vars($data)) && null !== ($data->contentId ?? null)) {
             $dataArray['contentId'] = $data->contentId;

@@ -6,6 +6,7 @@ use Jane\Component\JsonSchema\Generator\Context\Context;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use Jane\Component\OpenApi2\JsonSchema\Model\BodyParameter;
 use Jane\Component\OpenApi2\JsonSchema\Model\FormDataParameterSubSchema;
+use Jane\Component\OpenApi2\JsonSchema\Model\Schema;
 use Jane\Component\OpenApiCommon\Guesser\Guess\OperationGuess;
 use PhpParser\Modifiers;
 use PhpParser\Node\Arg;
@@ -46,6 +47,11 @@ trait GetGetBodyTrait
                     // A named-object payload normalized to an empty PHP array must be sent as a JSON object
                     // ('{}'), not as an empty JSON array ('[]') (@see https://github.com/janephp/janephp/issues/680).
                     $isObjectBody = !$array;
+                } elseif ($schema instanceof Schema && 'object' === ($schema->type ?? null)) {
+                    // So must a free-form object (`type: object` without a model, a `$ref` to one, a
+                    // map): the body is a \stdClass. guessClass() resolved a reference in $schema.
+                    $isSerializableBody = true;
+                    $isObjectBody = true;
                 }
             }
 

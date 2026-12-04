@@ -61,8 +61,17 @@ class PluginEnvNormalizer implements DenormalizerInterface, NormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginEnv::class, 'name');
+        }
         $dataArray['Name'] = $data->name;
+        if (!array_key_exists('description', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginEnv::class, 'description');
+        }
         $dataArray['Description'] = $data->description;
+        if (!array_key_exists('settable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginEnv::class, 'settable');
+        }
         $values = null;
         if (null !== $data->settable) {
             $values = [];
@@ -71,6 +80,9 @@ class PluginEnvNormalizer implements DenormalizerInterface, NormalizerInterface,
             }
         }
         $dataArray['Settable'] = $values;
+        if (!array_key_exists('value', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginEnv::class, 'value');
+        }
         $dataArray['Value'] = $data->value;
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\PluginEnvConstraint::class, static fn() => new \Docker\Api\Validator\PluginEnvConstraint()));

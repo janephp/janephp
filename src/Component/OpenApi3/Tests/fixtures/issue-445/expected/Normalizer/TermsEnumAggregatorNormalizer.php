@@ -155,6 +155,9 @@ class TermsEnumAggregatorNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\TermsEnumAggregator::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('names', get_object_vars($data)) && null !== ($data->names ?? null)) {
             $value = $data->names;
@@ -183,7 +186,13 @@ class TermsEnumAggregatorNormalizer implements DenormalizerInterface, Normalizer
             }
             $dataArray['filter'] = $value_3;
         }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\TermsEnumAggregator::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
+        if (!array_key_exists('field', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\TermsEnumAggregator::class, 'field');
+        }
         $dataArray['field'] = $data->field;
         if (array_key_exists('size', get_object_vars($data)) && null !== ($data->size ?? null)) {
             $dataArray['size'] = $data->size;
@@ -211,6 +220,9 @@ class TermsEnumAggregatorNormalizer implements DenormalizerInterface, Normalizer
                 $values_4[] = $value_6;
             }
             $dataArray['searchFields'] = $values_4;
+        }
+        if (!array_key_exists('enumType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\TermsEnumAggregator::class, 'enumType');
         }
         $dataArray['enumType'] = $data->enumType;
         foreach ($data->additionalPropertyEntries() as $key_1 => $value_7) {

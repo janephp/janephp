@@ -75,10 +75,25 @@ class AddonsAppMetadataNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsAppMetadata::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsAppMetadata::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('displayName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsAppMetadata::class, 'displayName');
+        }
         $dataArray['display_name'] = $data->displayName;
+        if (!array_key_exists('description', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsAppMetadata::class, 'description');
+        }
         $dataArray['description'] = $data->description;
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsAppMetadata::class, 'type');
+        }
         $dataArray['type'] = $data->type;
         if (array_key_exists('options', get_object_vars($data)) && null !== ($data->options ?? null)) {
             $values = [];

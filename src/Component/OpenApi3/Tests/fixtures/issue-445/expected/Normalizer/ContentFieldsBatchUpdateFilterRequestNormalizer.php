@@ -81,6 +81,9 @@ class ContentFieldsBatchUpdateFilterRequestNormalizer implements DenormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('changeCommands', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentFieldsBatchUpdateFilterRequest::class, 'changeCommands');
+        }
         $values = null;
         if (null !== $data->changeCommands) {
             $values = [];
@@ -90,9 +93,21 @@ class ContentFieldsBatchUpdateFilterRequestNormalizer implements DenormalizerInt
             }
         }
         $dataArray['changeCommands'] = $values;
+        if (!array_key_exists('allowMissingDependencies', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentFieldsBatchUpdateFilterRequest::class, 'allowMissingDependencies');
+        }
         $dataArray['allowMissingDependencies'] = $data->allowMissingDependencies;
+        if (!array_key_exists('notifyProgress', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentFieldsBatchUpdateFilterRequest::class, 'notifyProgress');
+        }
         $dataArray['notifyProgress'] = $data->notifyProgress;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentFieldsBatchUpdateFilterRequest::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
+        if (!array_key_exists('filterRequest', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentFieldsBatchUpdateFilterRequest::class, 'filterRequest');
+        }
         $value_1 = $data->filterRequest;
         if (is_object($data->filterRequest)) {
             $normalized_1 = $this->normalizer->normalize($data->filterRequest, 'json', $context);

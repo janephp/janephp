@@ -79,10 +79,25 @@ class FieldIndexingInfoNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldIndexingInfo::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('index', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldIndexingInfo::class, 'index');
+        }
         $dataArray['index'] = $data->index;
+        if (!array_key_exists('simpleSearch', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldIndexingInfo::class, 'simpleSearch');
+        }
         $dataArray['simpleSearch'] = $data->simpleSearch;
+        if (!array_key_exists('sortable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldIndexingInfo::class, 'sortable');
+        }
         $dataArray['sortable'] = $data->sortable;
+        if (!array_key_exists('boost', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldIndexingInfo::class, 'boost');
+        }
         $dataArray['boost'] = $data->boost;
         if (array_key_exists('relatedSchemaIndexing', get_object_vars($data)) && null !== ($data->relatedSchemaIndexing ?? null)) {
             $value = $data->relatedSchemaIndexing;

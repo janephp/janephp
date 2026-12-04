@@ -48,7 +48,13 @@ class ApSnmpAgentProfileTargetConfigNormalizer implements DenormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('address', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSnmpAgentProfileTargetConfig::class, 'address');
+        }
         $dataArray['address'] = $data->address;
+        if (!array_key_exists('port', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSnmpAgentProfileTargetConfig::class, 'port');
+        }
         $dataArray['port'] = $data->port;
         return $dataArray;
     }

@@ -58,7 +58,7 @@ class DocumentHistoryNormalizer implements DenormalizerInterface, NormalizerInte
         if (\array_key_exists('documentDate', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['documentDate']);
             if (false === $date) {
-                if (is_string($data['documentDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['documentDate'])) {
+                if (is_string($data['documentDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['documentDate'])) {
                     try {
                         $date = new \DateTime($data['documentDate']);
                     } catch (\Exception) {
@@ -79,7 +79,7 @@ class DocumentHistoryNormalizer implements DenormalizerInterface, NormalizerInte
         if (\array_key_exists('timestamp', $data)) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['timestamp']);
             if (false === $date_1) {
-                if (is_string($data['timestamp']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['timestamp'])) {
+                if (is_string($data['timestamp']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['timestamp'])) {
                     try {
                         $date_1 = new \DateTime($data['timestamp']);
                     } catch (\Exception) {
@@ -115,15 +115,24 @@ class DocumentHistoryNormalizer implements DenormalizerInterface, NormalizerInte
         if (array_key_exists('documentId', get_object_vars($data)) && null !== ($data->documentId ?? null)) {
             $dataArray['documentId'] = $data->documentId;
         }
+        if (!array_key_exists('documentVersion', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\DocumentHistory::class, 'documentVersion');
+        }
         $dataArray['documentVersion'] = $data->documentVersion;
         if (array_key_exists('documentType', get_object_vars($data)) && null !== ($data->documentType ?? null)) {
             $dataArray['documentType'] = $data->documentType;
         }
-        $dataArray['documentDate'] = $data->documentDate->format('Y-m-d\TH:i:sP');
+        if (!array_key_exists('documentDate', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\DocumentHistory::class, 'documentDate');
+        }
+        $dataArray['documentDate'] = $data->documentDate->format('000000' === $data->documentDate->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         if (array_key_exists('document', get_object_vars($data)) && null !== ($data->document ?? null)) {
             $dataArray['document'] = $data->document;
         }
-        $dataArray['timestamp'] = $data->timestamp->format('Y-m-d\TH:i:sP');
+        if (!array_key_exists('timestamp', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\DocumentHistory::class, 'timestamp');
+        }
+        $dataArray['timestamp'] = $data->timestamp->format('000000' === $data->timestamp->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         if (array_key_exists('audit', get_object_vars($data)) && null !== ($data->audit ?? null)) {
             $value = $data->audit;
             if (is_object($data->audit)) {
@@ -132,7 +141,13 @@ class DocumentHistoryNormalizer implements DenormalizerInterface, NormalizerInte
             }
             $dataArray['audit'] = $value;
         }
+        if (!array_key_exists('deleted', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\DocumentHistory::class, 'deleted');
+        }
         $dataArray['deleted'] = $data->deleted;
+        if (!array_key_exists('action', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\DocumentHistory::class, 'action');
+        }
         $dataArray['action'] = $data->action;
         return $dataArray;
     }

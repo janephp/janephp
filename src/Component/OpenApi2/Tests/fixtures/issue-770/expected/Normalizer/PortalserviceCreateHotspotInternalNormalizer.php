@@ -76,9 +76,15 @@ class PortalserviceCreateHotspotInternalNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateHotspotInternal::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
+        }
+        if (!array_key_exists('smartClientSupport', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateHotspotInternal::class, 'smartClientSupport');
         }
         $dataArray['smartClientSupport'] = $data->smartClientSupport;
         if (array_key_exists('location', get_object_vars($data)) && null !== ($data->location ?? null)) {
@@ -99,6 +105,9 @@ class PortalserviceCreateHotspotInternalNormalizer implements DenormalizerInterf
                 $values[] = $value;
             }
             $dataArray['walledGardens'] = $values;
+        }
+        if (!array_key_exists('macAddressFormat', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateHotspotInternal::class, 'macAddressFormat');
         }
         $dataArray['macAddressFormat'] = $data->macAddressFormat;
         if (array_key_exists('httpsRedirect', get_object_vars($data)) && null !== ($data->httpsRedirect ?? null)) {

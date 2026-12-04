@@ -64,7 +64,7 @@ class TripsGetJsonResponse200DataItemNormalizer implements DenormalizerInterface
         if (\array_key_exists('departure_time', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['departure_time']);
             if (false === $date) {
-                if (is_string($data['departure_time']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['departure_time'])) {
+                if (is_string($data['departure_time']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['departure_time'])) {
                     try {
                         $date = new \DateTime($data['departure_time']);
                     } catch (\Exception) {
@@ -80,7 +80,7 @@ class TripsGetJsonResponse200DataItemNormalizer implements DenormalizerInterface
         if (\array_key_exists('arrival_time', $data)) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['arrival_time']);
             if (false === $date_1) {
-                if (is_string($data['arrival_time']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['arrival_time'])) {
+                if (is_string($data['arrival_time']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['arrival_time'])) {
                     try {
                         $date_1 = new \DateTime($data['arrival_time']);
                     } catch (\Exception) {
@@ -133,10 +133,10 @@ class TripsGetJsonResponse200DataItemNormalizer implements DenormalizerInterface
             $dataArray['destination'] = $data->destination;
         }
         if (array_key_exists('departureTime', get_object_vars($data)) && null !== ($data->departureTime ?? null)) {
-            $dataArray['departure_time'] = $data->departureTime->format('Y-m-d\TH:i:sP');
+            $dataArray['departure_time'] = $data->departureTime->format('000000' === $data->departureTime->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('arrivalTime', get_object_vars($data)) && null !== ($data->arrivalTime ?? null)) {
-            $dataArray['arrival_time'] = $data->arrivalTime->format('Y-m-d\TH:i:sP');
+            $dataArray['arrival_time'] = $data->arrivalTime->format('000000' === $data->arrivalTime->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('operator', get_object_vars($data)) && null !== ($data->operator ?? null)) {
             $dataArray['operator'] = $data->operator;

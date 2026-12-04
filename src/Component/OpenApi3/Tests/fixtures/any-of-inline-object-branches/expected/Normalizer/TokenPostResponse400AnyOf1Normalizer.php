@@ -55,6 +55,9 @@ class TokenPostResponse400AnyOf1Normalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('error', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\TokenPostResponse400AnyOf1::class, 'error');
+        }
         $dataArray['error'] = $data->error->value;
         if (array_key_exists('errorDescription', get_object_vars($data)) && null !== ($data->errorDescription ?? null)) {
             $dataArray['error_description'] = $data->errorDescription;

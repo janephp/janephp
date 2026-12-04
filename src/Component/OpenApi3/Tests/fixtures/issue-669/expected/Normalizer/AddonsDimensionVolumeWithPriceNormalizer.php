@@ -63,9 +63,21 @@ class AddonsDimensionVolumeWithPriceNormalizer implements DenormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsDimensionVolumeWithPrice::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('lowVolume', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsDimensionVolumeWithPrice::class, 'lowVolume');
+        }
         $dataArray['low_volume'] = $data->lowVolume;
+        if (!array_key_exists('maxVolume', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsDimensionVolumeWithPrice::class, 'maxVolume');
+        }
         $dataArray['max_volume'] = $data->maxVolume;
+        if (!array_key_exists('pricePerUnit', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsDimensionVolumeWithPrice::class, 'pricePerUnit');
+        }
         $dataArray['price_per_unit'] = $data->pricePerUnit;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

@@ -90,8 +90,9 @@ meaning anything.
 
 > **Important:** a few fixtures are *executed* by functional tests (their classes are loaded at runtime, through the
 > composer classmap or explicit `require_once`). Those fixtures keep their full `expected/` trees, including `Runtime/`
-> copies: currently `multi-namespace` (JsonSchema), `docker-api`, `issue-793`, `bad-response-exception`,
-> `multipart-boolean`, `multipart-nested-object` and `issue-680` (OpenAPI 2 / 3).
+> copies: currently `multi-namespace` and `serializer-runtime` (JsonSchema), `docker-api`, `issue-793`,
+> `bad-response-exception`, `multipart-boolean`, `multipart-nested-object` and `issue-680` (OpenAPI 2 / 3), and
+> `lazy-runtime` / `lazy-runtime-lenient` (OpenAPI 2, 3.0 and 3.1).
 
 ### Corpus smoke job
 

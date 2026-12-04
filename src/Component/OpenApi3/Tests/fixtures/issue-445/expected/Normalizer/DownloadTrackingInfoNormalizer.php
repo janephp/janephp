@@ -81,6 +81,9 @@ class DownloadTrackingInfoNormalizer implements DenormalizerInterface, Normalize
         if (array_key_exists('height', get_object_vars($data)) && null !== ($data->height ?? null)) {
             $dataArray['height'] = $data->height;
         }
+        if (!array_key_exists('contentDisposition', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\DownloadTrackingInfo::class, 'contentDisposition');
+        }
         $dataArray['contentDisposition'] = $data->contentDisposition;
         return $dataArray;
     }

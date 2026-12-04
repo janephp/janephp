@@ -67,10 +67,25 @@ class MetadataValuesSchemaItemRemoveCommandNormalizer implements DenormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('schemaId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataValuesSchemaItemRemoveCommand::class, 'schemaId');
+        }
         $dataArray['schemaId'] = $data->schemaId;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataValuesSchemaItemRemoveCommand::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
+        if (!array_key_exists('fieldPath', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataValuesSchemaItemRemoveCommand::class, 'fieldPath');
+        }
         $dataArray['fieldPath'] = $data->fieldPath;
+        if (!array_key_exists('fieldNamespace', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataValuesSchemaItemRemoveCommand::class, 'fieldNamespace');
+        }
         $dataArray['fieldNamespace'] = $data->fieldNamespace;
+        if (!array_key_exists('referenceId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataValuesSchemaItemRemoveCommand::class, 'referenceId');
+        }
         $dataArray['referenceId'] = $data->referenceId;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

@@ -90,6 +90,9 @@ class AppDatabaseSpecNormalizer implements DenormalizerInterface, NormalizerInte
         if (array_key_exists('engine', get_object_vars($data)) && null !== ($data->engine ?? null)) {
             $dataArray['engine'] = $data->engine;
         }
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AppDatabaseSpec::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('production', get_object_vars($data)) && null !== ($data->production ?? null)) {
             $dataArray['production'] = $data->production;

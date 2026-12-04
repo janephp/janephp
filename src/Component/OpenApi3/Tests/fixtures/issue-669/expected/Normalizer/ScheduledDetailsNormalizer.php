@@ -59,6 +59,9 @@ class ScheduledDetailsNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('cron', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ScheduledDetails::class, 'cron');
+        }
         $dataArray['cron'] = $data->cron;
         if (array_key_exists('body', get_object_vars($data)) && null !== ($data->body ?? null)) {
             $normalized = $this->normalizer->normalize($data->body, 'json', $context);

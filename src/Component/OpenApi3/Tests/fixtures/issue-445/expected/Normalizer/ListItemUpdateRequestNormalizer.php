@@ -66,6 +66,9 @@ class ListItemUpdateRequestNormalizer implements DenormalizerInterface, Normaliz
             }
             $dataArray['content'] = $values;
         }
+        if (!array_key_exists('contentFieldsUpdateOptions', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemUpdateRequest::class, 'contentFieldsUpdateOptions');
+        }
         $value_1 = $data->contentFieldsUpdateOptions;
         if (is_string($data->contentFieldsUpdateOptions)) {
             $value_1 = $data->contentFieldsUpdateOptions;

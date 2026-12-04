@@ -139,6 +139,9 @@ class ServiceCreateLDAPAuthenticationNormalizer implements DenormalizerInterface
         if (array_key_exists('domainId', get_object_vars($data)) && null !== ($data->domainId ?? null)) {
             $dataArray['domainId'] = $data->domainId;
         }
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceCreateLDAPAuthentication::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('friendlyName', get_object_vars($data)) && null !== ($data->friendlyName ?? null)) {
             $dataArray['friendlyName'] = $data->friendlyName;
@@ -149,16 +152,40 @@ class ServiceCreateLDAPAuthenticationNormalizer implements DenormalizerInterface
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
         }
+        if (!array_key_exists('tlsEnabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceCreateLDAPAuthentication::class, 'tlsEnabled');
+        }
         $dataArray['tlsEnabled'] = $data->tlsEnabled;
         if (array_key_exists('cnIdentity', get_object_vars($data)) && null !== ($data->cnIdentity ?? null)) {
             $dataArray['cnIdentity'] = $data->cnIdentity;
         }
+        if (!array_key_exists('ip', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceCreateLDAPAuthentication::class, 'ip');
+        }
         $dataArray['ip'] = $data->ip;
+        if (!array_key_exists('port', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceCreateLDAPAuthentication::class, 'port');
+        }
         $dataArray['port'] = $data->port;
+        if (!array_key_exists('baseDomainName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceCreateLDAPAuthentication::class, 'baseDomainName');
+        }
         $dataArray['baseDomainName'] = $data->baseDomainName;
+        if (!array_key_exists('adminDomainName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceCreateLDAPAuthentication::class, 'adminDomainName');
+        }
         $dataArray['adminDomainName'] = $data->adminDomainName;
+        if (!array_key_exists('password', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceCreateLDAPAuthentication::class, 'password');
+        }
         $dataArray['password'] = $data->password;
+        if (!array_key_exists('keyAttribute', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceCreateLDAPAuthentication::class, 'keyAttribute');
+        }
         $dataArray['keyAttribute'] = $data->keyAttribute;
+        if (!array_key_exists('searchFilter', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceCreateLDAPAuthentication::class, 'searchFilter');
+        }
         $dataArray['searchFilter'] = $data->searchFilter;
         if (array_key_exists('mappings', get_object_vars($data)) && null !== ($data->mappings ?? null)) {
             $values = [];

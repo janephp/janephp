@@ -57,8 +57,17 @@ class CommonHealthCheckPolicyNormalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('responseWindow', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonHealthCheckPolicy::class, 'responseWindow');
+        }
         $dataArray['responseWindow'] = $data->responseWindow;
+        if (!array_key_exists('reviveInterval', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonHealthCheckPolicy::class, 'reviveInterval');
+        }
         $dataArray['reviveInterval'] = $data->reviveInterval;
+        if (!array_key_exists('zombiePeriod', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonHealthCheckPolicy::class, 'zombiePeriod');
+        }
         $dataArray['zombiePeriod'] = $data->zombiePeriod;
         if (array_key_exists('responseFail', get_object_vars($data)) && null !== ($data->responseFail ?? null)) {
             $dataArray['responseFail'] = $data->responseFail;

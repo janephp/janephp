@@ -83,7 +83,7 @@ class LiveStreamMessageNormalizer implements DenormalizerInterface, NormalizerIn
         if (\array_key_exists('timestamp', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['timestamp']);
             if (false === $date) {
-                if (is_string($data['timestamp']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['timestamp'])) {
+                if (is_string($data['timestamp']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['timestamp'])) {
                     try {
                         $date = new \DateTime($data['timestamp']);
                     } catch (\Exception) {
@@ -141,9 +141,21 @@ class LiveStreamMessageNormalizer implements DenormalizerInterface, NormalizerIn
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['id'] = $data->id;
         }
+        if (!array_key_exists('retries', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\LiveStreamMessage::class, 'retries');
+        }
         $dataArray['retries'] = $data->retries;
+        if (!array_key_exists('priority', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\LiveStreamMessage::class, 'priority');
+        }
         $dataArray['priority'] = $data->priority;
+        if (!array_key_exists('deduplicate', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\LiveStreamMessage::class, 'deduplicate');
+        }
         $dataArray['deduplicate'] = $data->deduplicate;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\LiveStreamMessage::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('customerId', get_object_vars($data)) && null !== ($data->customerId ?? null)) {
             $dataArray['customerId'] = $data->customerId;
@@ -152,7 +164,7 @@ class LiveStreamMessageNormalizer implements DenormalizerInterface, NormalizerIn
             $dataArray['customerAlias'] = $data->customerAlias;
         }
         if (array_key_exists('timestamp', get_object_vars($data)) && null !== ($data->timestamp ?? null)) {
-            $dataArray['timestamp'] = $data->timestamp->format('Y-m-d\TH:i:sP');
+            $dataArray['timestamp'] = $data->timestamp->format('000000' === $data->timestamp->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('scope', get_object_vars($data)) && null !== ($data->scope ?? null)) {
             $dataArray['scope'] = $data->scope;

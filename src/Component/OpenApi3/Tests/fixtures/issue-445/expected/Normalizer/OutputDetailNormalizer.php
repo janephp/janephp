@@ -79,7 +79,7 @@ class OutputDetailNormalizer implements DenormalizerInterface, NormalizerInterfa
         if (\array_key_exists('backupTimestamp', $data) && $data['backupTimestamp'] !== null) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['backupTimestamp']);
             if (false === $date) {
-                if (is_string($data['backupTimestamp']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['backupTimestamp'])) {
+                if (is_string($data['backupTimestamp']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['backupTimestamp'])) {
                     try {
                         $date = new \DateTime($data['backupTimestamp']);
                     } catch (\Exception) {
@@ -125,8 +125,17 @@ class OutputDetailNormalizer implements DenormalizerInterface, NormalizerInterfa
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['id'] = $data->id;
         }
+        if (!array_key_exists('outputFormatId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\OutputDetail::class, 'outputFormatId');
+        }
         $dataArray['outputFormatId'] = $data->outputFormatId;
+        if (!array_key_exists('contentId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\OutputDetail::class, 'contentId');
+        }
         $dataArray['contentId'] = $data->contentId;
+        if (!array_key_exists('renderingState', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\OutputDetail::class, 'renderingState');
+        }
         $value = $data->renderingState;
         if (is_string($data->renderingState)) {
             $value = $data->renderingState;
@@ -141,11 +150,23 @@ class OutputDetailNormalizer implements DenormalizerInterface, NormalizerInterfa
             $dataArray['detail'] = $value_1;
         }
         if (array_key_exists('backupTimestamp', get_object_vars($data)) && null !== ($data->backupTimestamp ?? null)) {
-            $dataArray['backupTimestamp'] = $data->backupTimestamp?->format('Y-m-d\TH:i:sP');
+            $dataArray['backupTimestamp'] = $data->backupTimestamp?->format('000000' === $data->backupTimestamp?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
+        }
+        if (!array_key_exists('attemptsLeft', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\OutputDetail::class, 'attemptsLeft');
         }
         $dataArray['attemptsLeft'] = $data->attemptsLeft;
+        if (!array_key_exists('fileVersion', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\OutputDetail::class, 'fileVersion');
+        }
         $dataArray['fileVersion'] = $data->fileVersion;
+        if (!array_key_exists('dynamicRendering', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\OutputDetail::class, 'dynamicRendering');
+        }
         $dataArray['dynamicRendering'] = $data->dynamicRendering;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\OutputDetail::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {

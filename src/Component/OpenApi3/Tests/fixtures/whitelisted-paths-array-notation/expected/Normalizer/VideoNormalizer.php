@@ -80,8 +80,17 @@ class VideoNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         if (array_key_exists('durationMs', get_object_vars($data)) && null !== ($data->durationMs ?? null)) {
             $dataArray['duration_ms'] = $data->durationMs;
         }
+        if (!array_key_exists('mediaKey', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\Video::class, 'mediaKey');
+        }
         $dataArray['media_key'] = $data->mediaKey;
+        if (!array_key_exists('height', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\Video::class, 'height');
+        }
         $dataArray['height'] = $data->height;
+        if (!array_key_exists('width', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\Video::class, 'width');
+        }
         $dataArray['width'] = $data->width;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

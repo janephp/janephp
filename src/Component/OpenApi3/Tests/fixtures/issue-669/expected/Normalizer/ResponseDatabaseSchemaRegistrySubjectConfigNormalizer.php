@@ -55,7 +55,13 @@ class ResponseDatabaseSchemaRegistrySubjectConfigNormalizer implements Denormali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('subjectName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ResponseDatabaseSchemaRegistrySubjectConfig::class, 'subjectName');
+        }
         $dataArray['subject_name'] = $data->subjectName;
+        if (!array_key_exists('compatibilityLevel', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ResponseDatabaseSchemaRegistrySubjectConfig::class, 'compatibilityLevel');
+        }
         $dataArray['compatibility_level'] = $data->compatibilityLevel;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

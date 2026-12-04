@@ -96,7 +96,7 @@ class ShareDetailNormalizer implements DenormalizerInterface, NormalizerInterfac
         if (\array_key_exists('expirationDate', $data) && $data['expirationDate'] !== null) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['expirationDate']);
             if (false === $date) {
-                if (is_string($data['expirationDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['expirationDate'])) {
+                if (is_string($data['expirationDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['expirationDate'])) {
                     try {
                         $date = new \DateTime($data['expirationDate']);
                     } catch (\Exception) {
@@ -143,10 +143,19 @@ class ShareDetailNormalizer implements DenormalizerInterface, NormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareDetail::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareDetail::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
+        }
+        if (!array_key_exists('creator', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareDetail::class, 'creator');
         }
         $value = $data->creator;
         if (is_object($data->creator)) {
@@ -154,12 +163,18 @@ class ShareDetailNormalizer implements DenormalizerInterface, NormalizerInterfac
             $value = \is_iterable($normalized) ? new \PicturePark\API\Runtime\JsonObject($normalized) : $normalized;
         }
         $dataArray['creator'] = $value;
+        if (!array_key_exists('audit', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareDetail::class, 'audit');
+        }
         $value_1 = $data->audit;
         if (is_object($data->audit)) {
             $normalized_1 = $this->normalizer->normalize($data->audit, 'json', $context);
             $value_1 = \is_iterable($normalized_1) ? new \PicturePark\API\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         $dataArray['audit'] = $value_1;
+        if (!array_key_exists('contentSelections', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareDetail::class, 'contentSelections');
+        }
         $values = null;
         if (null !== $data->contentSelections) {
             $values = [];
@@ -185,14 +200,23 @@ class ShareDetailNormalizer implements DenormalizerInterface, NormalizerInterfac
             $dataArray['data'] = $value_4;
         }
         if (array_key_exists('expirationDate', get_object_vars($data)) && null !== ($data->expirationDate ?? null)) {
-            $dataArray['expirationDate'] = $data->expirationDate?->format('Y-m-d\TH:i:sP');
+            $dataArray['expirationDate'] = $data->expirationDate?->format('000000' === $data->expirationDate?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
+        }
+        if (!array_key_exists('expired', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareDetail::class, 'expired');
         }
         $dataArray['expired'] = $data->expired;
+        if (!array_key_exists('outputAccess', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareDetail::class, 'outputAccess');
+        }
         $value_5 = $data->outputAccess;
         if (is_string($data->outputAccess)) {
             $value_5 = $data->outputAccess;
         }
         $dataArray['outputAccess'] = $value_5;
+        if (!array_key_exists('shareType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareDetail::class, 'shareType');
+        }
         $value_6 = $data->shareType;
         if (is_string($data->shareType)) {
             $value_6 = $data->shareType;

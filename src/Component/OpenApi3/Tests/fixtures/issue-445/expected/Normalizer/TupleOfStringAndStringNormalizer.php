@@ -48,7 +48,13 @@ class TupleOfStringAndStringNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('item1', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\TupleOfStringAndString::class, 'item1');
+        }
         $dataArray['item1'] = $data->item1;
+        if (!array_key_exists('item2', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\TupleOfStringAndString::class, 'item2');
+        }
         $dataArray['item2'] = $data->item2;
         return $dataArray;
     }

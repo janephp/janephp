@@ -218,6 +218,9 @@ class SchemaUpdateRequestNormalizer implements DenormalizerInterface, Normalizer
             }
             $dataArray['sort'] = $values_6;
         }
+        if (!array_key_exists('viewForAll', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SchemaUpdateRequest::class, 'viewForAll');
+        }
         $dataArray['viewForAll'] = $data->viewForAll;
         if (array_key_exists('schemaPermissionSetIds', get_object_vars($data)) && null !== ($data->schemaPermissionSetIds ?? null)) {
             $values_7 = [];

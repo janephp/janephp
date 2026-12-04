@@ -66,15 +66,15 @@ class TestNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
     {
         $dataArray = [];
         if (array_key_exists('date', get_object_vars($data)) && null !== ($data->date ?? null)) {
-            $dataArray['date'] = $data->date->format('Y-m-d\TH:i:sP');
+            $dataArray['date'] = $data->date->format('000000' === $data->date->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('dateOrNull', get_object_vars($data)) && null !== ($data->dateOrNull ?? null)) {
-            $dataArray['dateOrNull'] = $data->dateOrNull?->format('Y-m-d\TH:i:sP');
+            $dataArray['dateOrNull'] = $data->dateOrNull?->format('000000' === $data->dateOrNull?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('dateOrNullOrInt', get_object_vars($data)) && null !== ($data->dateOrNullOrInt ?? null)) {
             $value = $data->dateOrNullOrInt;
             if (is_object($data->dateOrNullOrInt)) {
-                $value = $data->dateOrNullOrInt->format('Y-m-d\TH:i:sP');
+                $value = $data->dateOrNullOrInt->format('000000' === $data->dateOrNullOrInt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
             } elseif (is_null($data->dateOrNullOrInt)) {
                 $value = $data->dateOrNullOrInt;
             } elseif (is_int($data->dateOrNullOrInt)) {

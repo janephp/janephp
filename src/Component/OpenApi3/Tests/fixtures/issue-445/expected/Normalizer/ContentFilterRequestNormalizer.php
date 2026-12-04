@@ -124,6 +124,9 @@ class ContentFilterRequestNormalizer implements DenormalizerInterface, Normalize
         if (array_key_exists('searchString', get_object_vars($data)) && null !== ($data->searchString ?? null)) {
             $dataArray['searchString'] = $data->searchString;
         }
+        if (!array_key_exists('searchType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentFilterRequest::class, 'searchType');
+        }
         $value_1 = $data->searchType;
         if (is_string($data->searchType)) {
             $value_1 = $data->searchType;
@@ -140,11 +143,17 @@ class ContentFilterRequestNormalizer implements DenormalizerInterface, Normalize
             }
             $dataArray['filter'] = $value_2;
         }
+        if (!array_key_exists('lifeCycleFilter', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentFilterRequest::class, 'lifeCycleFilter');
+        }
         $value_3 = $data->lifeCycleFilter;
         if (is_string($data->lifeCycleFilter)) {
             $value_3 = $data->lifeCycleFilter;
         }
         $dataArray['lifeCycleFilter'] = $value_3;
+        if (!array_key_exists('brokenDependenciesFilter', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentFilterRequest::class, 'brokenDependenciesFilter');
+        }
         $value_4 = $data->brokenDependenciesFilter;
         if (is_string($data->brokenDependenciesFilter)) {
             $value_4 = $data->brokenDependenciesFilter;

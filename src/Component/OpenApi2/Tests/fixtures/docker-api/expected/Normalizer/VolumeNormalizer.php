@@ -87,8 +87,17 @@ class VolumeNormalizer implements DenormalizerInterface, NormalizerInterface, De
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\Volume::class, 'name');
+        }
         $dataArray['Name'] = $data->name;
+        if (!array_key_exists('driver', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\Volume::class, 'driver');
+        }
         $dataArray['Driver'] = $data->driver;
+        if (!array_key_exists('mountpoint', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\Volume::class, 'mountpoint');
+        }
         $dataArray['Mountpoint'] = $data->mountpoint;
         if (array_key_exists('createdAt', get_object_vars($data)) && null !== ($data->createdAt ?? null)) {
             $dataArray['CreatedAt'] = $data->createdAt;
@@ -100,6 +109,9 @@ class VolumeNormalizer implements DenormalizerInterface, NormalizerInterface, De
             }
             $dataArray['Status'] = $values;
         }
+        if (!array_key_exists('labels', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\Volume::class, 'labels');
+        }
         $values_1 = null;
         if (null !== $data->labels) {
             $values_1 = new \Docker\Api\Runtime\JsonObject();
@@ -108,7 +120,13 @@ class VolumeNormalizer implements DenormalizerInterface, NormalizerInterface, De
             }
         }
         $dataArray['Labels'] = $values_1;
+        if (!array_key_exists('scope', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\Volume::class, 'scope');
+        }
         $dataArray['Scope'] = $data->scope;
+        if (!array_key_exists('options', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\Volume::class, 'options');
+        }
         $values_2 = null;
         if (null !== $data->options) {
             $values_2 = new \Docker\Api\Runtime\JsonObject();

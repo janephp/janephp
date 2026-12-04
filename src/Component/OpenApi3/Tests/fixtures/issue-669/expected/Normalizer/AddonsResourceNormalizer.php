@@ -102,19 +102,37 @@ class AddonsResourceNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('uuid', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsResource::class, 'uuid');
+        }
         $dataArray['uuid'] = $data->uuid;
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsResource::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('state', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsResource::class, 'state');
+        }
         $dataArray['state'] = $data->state;
         if (array_key_exists('appName', get_object_vars($data)) && null !== ($data->appName ?? null)) {
             $dataArray['app_name'] = $data->appName;
+        }
+        if (!array_key_exists('appSlug', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsResource::class, 'appSlug');
         }
         $dataArray['app_slug'] = $data->appSlug;
         if (array_key_exists('planName', get_object_vars($data)) && null !== ($data->planName ?? null)) {
             $dataArray['plan_name'] = $data->planName;
         }
+        if (!array_key_exists('planSlug', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsResource::class, 'planSlug');
+        }
         $dataArray['plan_slug'] = $data->planSlug;
         if (array_key_exists('planPricePerMonth', get_object_vars($data)) && null !== ($data->planPricePerMonth ?? null)) {
             $dataArray['plan_price_per_month'] = $data->planPricePerMonth;
+        }
+        if (!array_key_exists('hasConfig', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsResource::class, 'hasConfig');
         }
         $dataArray['has_config'] = $data->hasConfig;
         if (array_key_exists('metadata', get_object_vars($data)) && null !== ($data->metadata ?? null)) {

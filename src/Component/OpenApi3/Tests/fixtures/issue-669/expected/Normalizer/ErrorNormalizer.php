@@ -59,7 +59,13 @@ class ErrorNormalizer implements DenormalizerInterface, NormalizerInterface, Den
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Error::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('message', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Error::class, 'message');
+        }
         $dataArray['message'] = $data->message;
         if (array_key_exists('requestId', get_object_vars($data)) && null !== ($data->requestId ?? null)) {
             $dataArray['request_id'] = $data->requestId;

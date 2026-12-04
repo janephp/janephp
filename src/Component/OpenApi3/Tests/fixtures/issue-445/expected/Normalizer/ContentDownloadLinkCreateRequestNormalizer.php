@@ -55,6 +55,9 @@ class ContentDownloadLinkCreateRequestNormalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('contents', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentDownloadLinkCreateRequest::class, 'contents');
+        }
         $values = null;
         if (null !== $data->contents) {
             $values = [];
@@ -64,6 +67,9 @@ class ContentDownloadLinkCreateRequestNormalizer implements DenormalizerInterfac
             }
         }
         $dataArray['contents'] = $values;
+        if (!array_key_exists('notifyProgress', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentDownloadLinkCreateRequest::class, 'notifyProgress');
+        }
         $dataArray['notifyProgress'] = $data->notifyProgress;
         return $dataArray;
     }

@@ -51,8 +51,17 @@ class ProfileEspProposalNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('encAlg', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileEspProposal::class, 'encAlg');
+        }
         $dataArray['encAlg'] = $data->encAlg;
+        if (!array_key_exists('authAlg', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileEspProposal::class, 'authAlg');
+        }
         $dataArray['authAlg'] = $data->authAlg;
+        if (!array_key_exists('dhGroup', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileEspProposal::class, 'dhGroup');
+        }
         $dataArray['dhGroup'] = $data->dhGroup;
         return $dataArray;
     }

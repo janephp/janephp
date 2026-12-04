@@ -73,7 +73,13 @@ class XmpMappingEntryConfigurationTagboxNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\XmpMappingEntryConfigurationTagbox::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
+        if (!array_key_exists('keyFieldIds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\XmpMappingEntryConfigurationTagbox::class, 'keyFieldIds');
+        }
         $values = null;
         if (null !== $data->keyFieldIds) {
             $values = [];
@@ -82,7 +88,13 @@ class XmpMappingEntryConfigurationTagboxNormalizer implements DenormalizerInterf
             }
         }
         $dataArray['keyFieldIds'] = $values;
+        if (!array_key_exists('caseSensitive', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\XmpMappingEntryConfigurationTagbox::class, 'caseSensitive');
+        }
         $dataArray['caseSensitive'] = $data->caseSensitive;
+        if (!array_key_exists('includeAllSchemaChildren', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\XmpMappingEntryConfigurationTagbox::class, 'includeAllSchemaChildren');
+        }
         $dataArray['includeAllSchemaChildren'] = $data->includeAllSchemaChildren;
         foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {

@@ -87,7 +87,7 @@ class DropletNormalizer implements DenormalizerInterface, NormalizerInterface, D
         if (\array_key_exists('created_at', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['created_at']);
             if (false === $date) {
-                if (is_string($data['created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['created_at'])) {
+                if (is_string($data['created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['created_at'])) {
                     try {
                         $date = new \DateTime($data['created_at']);
                     } catch (\Exception) {
@@ -182,10 +182,25 @@ class DropletNormalizer implements DenormalizerInterface, NormalizerInterface, D
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Droplet::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Droplet::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('memory', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Droplet::class, 'memory');
+        }
         $dataArray['memory'] = $data->memory;
+        if (!array_key_exists('vcpus', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Droplet::class, 'vcpus');
+        }
         $dataArray['vcpus'] = $data->vcpus;
+        if (!array_key_exists('disk', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Droplet::class, 'disk');
+        }
         $dataArray['disk'] = $data->disk;
         if (array_key_exists('diskInfo', get_object_vars($data)) && null !== ($data->diskInfo ?? null)) {
             $values = [];
@@ -195,13 +210,25 @@ class DropletNormalizer implements DenormalizerInterface, NormalizerInterface, D
             }
             $dataArray['disk_info'] = $values;
         }
+        if (!array_key_exists('locked', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Droplet::class, 'locked');
+        }
         $dataArray['locked'] = $data->locked;
+        if (!array_key_exists('status', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Droplet::class, 'status');
+        }
         $dataArray['status'] = $data->status;
         if (array_key_exists('kernel', get_object_vars($data)) && null !== ($data->kernel ?? null)) {
             $normalized_1 = $this->normalizer->normalize($data->kernel, 'json', $context);
             $dataArray['kernel'] = \is_iterable($normalized_1) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        $dataArray['created_at'] = $data->createdAt->format('Y-m-d\TH:i:sP');
+        if (!array_key_exists('createdAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Droplet::class, 'createdAt');
+        }
+        $dataArray['created_at'] = $data->createdAt->format('000000' === $data->createdAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
+        if (!array_key_exists('features', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Droplet::class, 'features');
+        }
         $values_1 = null;
         if (null !== $data->features) {
             $values_1 = [];
@@ -210,6 +237,9 @@ class DropletNormalizer implements DenormalizerInterface, NormalizerInterface, D
             }
         }
         $dataArray['features'] = $values_1;
+        if (!array_key_exists('backupIds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Droplet::class, 'backupIds');
+        }
         $values_2 = null;
         if (null !== $data->backupIds) {
             $values_2 = [];
@@ -218,8 +248,14 @@ class DropletNormalizer implements DenormalizerInterface, NormalizerInterface, D
             }
         }
         $dataArray['backup_ids'] = $values_2;
+        if (!array_key_exists('nextBackupWindow', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Droplet::class, 'nextBackupWindow');
+        }
         $normalized_2 = $data->nextBackupWindow === null ? null : $this->normalizer->normalize($data->nextBackupWindow, 'json', $context);
         $dataArray['next_backup_window'] = \is_iterable($normalized_2) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized_2) : $normalized_2;
+        if (!array_key_exists('snapshotIds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Droplet::class, 'snapshotIds');
+        }
         $values_3 = null;
         if (null !== $data->snapshotIds) {
             $values_3 = [];
@@ -228,8 +264,14 @@ class DropletNormalizer implements DenormalizerInterface, NormalizerInterface, D
             }
         }
         $dataArray['snapshot_ids'] = $values_3;
+        if (!array_key_exists('image', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Droplet::class, 'image');
+        }
         $normalized_3 = $data->image === null ? null : $this->normalizer->normalize($data->image, 'json', $context);
         $dataArray['image'] = \is_iterable($normalized_3) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized_3) : $normalized_3;
+        if (!array_key_exists('volumeIds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Droplet::class, 'volumeIds');
+        }
         $values_4 = null;
         if (null !== $data->volumeIds) {
             $values_4 = [];
@@ -238,13 +280,28 @@ class DropletNormalizer implements DenormalizerInterface, NormalizerInterface, D
             }
         }
         $dataArray['volume_ids'] = $values_4;
+        if (!array_key_exists('size', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Droplet::class, 'size');
+        }
         $normalized_4 = $data->size === null ? null : $this->normalizer->normalize($data->size, 'json', $context);
         $dataArray['size'] = \is_iterable($normalized_4) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized_4) : $normalized_4;
+        if (!array_key_exists('sizeSlug', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Droplet::class, 'sizeSlug');
+        }
         $dataArray['size_slug'] = $data->sizeSlug;
+        if (!array_key_exists('networks', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Droplet::class, 'networks');
+        }
         $normalized_5 = $data->networks === null ? null : $this->normalizer->normalize($data->networks, 'json', $context);
         $dataArray['networks'] = \is_iterable($normalized_5) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized_5) : $normalized_5;
+        if (!array_key_exists('region', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Droplet::class, 'region');
+        }
         $normalized_6 = $data->region === null ? null : $this->normalizer->normalize($data->region, 'json', $context);
         $dataArray['region'] = \is_iterable($normalized_6) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized_6) : $normalized_6;
+        if (!array_key_exists('tags', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Droplet::class, 'tags');
+        }
         $values_5 = null;
         if (null !== $data->tags) {
             $values_5 = [];

@@ -77,7 +77,13 @@ class SchemaTagboxFilterLookupNamedCacheConfigurationNormalizer implements Denor
         if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
             $dataArray['name'] = $data->name;
         }
+        if (!array_key_exists('caseSensitive', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SchemaTagboxFilterLookupNamedCacheConfiguration::class, 'caseSensitive');
+        }
         $dataArray['caseSensitive'] = $data->caseSensitive;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SchemaTagboxFilterLookupNamedCacheConfiguration::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('schemaId', get_object_vars($data)) && null !== ($data->schemaId ?? null)) {
             $dataArray['schemaId'] = $data->schemaId;

@@ -66,6 +66,9 @@ class IndexFieldsSearchBySchemaIdsRequestNormalizer implements DenormalizerInter
             }
             $dataArray['schemaIds'] = $values;
         }
+        if (!array_key_exists('searchMode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\IndexFieldsSearchBySchemaIdsRequest::class, 'searchMode');
+        }
         $value_1 = $data->searchMode;
         if (is_string($data->searchMode)) {
             $value_1 = $data->searchMode;

@@ -75,9 +75,21 @@ class AddonsResourceNewNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('appSlug', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsResourceNew::class, 'appSlug');
+        }
         $dataArray['app_slug'] = $data->appSlug;
+        if (!array_key_exists('planSlug', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsResourceNew::class, 'planSlug');
+        }
         $dataArray['plan_slug'] = $data->planSlug;
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsResourceNew::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('metadata', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsResourceNew::class, 'metadata');
+        }
         $values = null;
         if (null !== $data->metadata) {
             $values = [];

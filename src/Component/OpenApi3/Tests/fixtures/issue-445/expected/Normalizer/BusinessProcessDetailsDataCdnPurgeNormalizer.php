@@ -63,8 +63,17 @@ class BusinessProcessDetailsDataCdnPurgeNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcessDetailsDataCdnPurge::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
+        if (!array_key_exists('serializedCdnConfiguration', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcessDetailsDataCdnPurge::class, 'serializedCdnConfiguration');
+        }
         $dataArray['serializedCdnConfiguration'] = $data->serializedCdnConfiguration;
+        if (!array_key_exists('jobs', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcessDetailsDataCdnPurge::class, 'jobs');
+        }
         $values = null;
         if (null !== $data->jobs) {
             $values = [];

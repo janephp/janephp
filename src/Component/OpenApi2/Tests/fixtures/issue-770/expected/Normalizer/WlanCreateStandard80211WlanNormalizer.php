@@ -214,7 +214,13 @@ class WlanCreateStandard80211WlanNormalizer implements DenormalizerInterface, No
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateStandard80211Wlan::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('ssid', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateStandard80211Wlan::class, 'ssid');
+        }
         $dataArray['ssid'] = $data->ssid;
         if (array_key_exists('hessid', get_object_vars($data)) && null !== ($data->hessid ?? null)) {
             $dataArray['hessid'] = $data->hessid;
@@ -251,6 +257,9 @@ class WlanCreateStandard80211WlanNormalizer implements DenormalizerInterface, No
         if (array_key_exists('encryption', get_object_vars($data)) && null !== ($data->encryption ?? null)) {
             $normalized_2 = $this->normalizer->normalize($data->encryption, 'json', $context);
             $dataArray['encryption'] = \is_iterable($normalized_2) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_2) : $normalized_2;
+        }
+        if (!array_key_exists('authServiceOrProfile', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateStandard80211Wlan::class, 'authServiceOrProfile');
         }
         $normalized_3 = $data->authServiceOrProfile === null ? null : $this->normalizer->normalize($data->authServiceOrProfile, 'json', $context);
         $dataArray['authServiceOrProfile'] = \is_iterable($normalized_3) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_3) : $normalized_3;

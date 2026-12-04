@@ -89,7 +89,7 @@ class AddonsPlanNormalizer implements DenormalizerInterface, NormalizerInterface
         if (\array_key_exists('created_at', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['created_at']);
             if (false === $date) {
-                if (is_string($data['created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['created_at'])) {
+                if (is_string($data['created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['created_at'])) {
                     try {
                         $date = new \DateTime($data['created_at']);
                     } catch (\Exception) {
@@ -105,7 +105,7 @@ class AddonsPlanNormalizer implements DenormalizerInterface, NormalizerInterface
         if (\array_key_exists('updated_at', $data)) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['updated_at']);
             if (false === $date_1) {
-                if (is_string($data['updated_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['updated_at'])) {
+                if (is_string($data['updated_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['updated_at'])) {
                     try {
                         $date_1 = new \DateTime($data['updated_at']);
                     } catch (\Exception) {
@@ -148,15 +148,36 @@ class AddonsPlanNormalizer implements DenormalizerInterface, NormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsPlan::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('appId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsPlan::class, 'appId');
+        }
         $dataArray['app_id'] = $data->appId;
+        if (!array_key_exists('displayName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsPlan::class, 'displayName');
+        }
         $dataArray['display_name'] = $data->displayName;
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
         }
+        if (!array_key_exists('slug', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsPlan::class, 'slug');
+        }
         $dataArray['slug'] = $data->slug;
+        if (!array_key_exists('pricePerMonth', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsPlan::class, 'pricePerMonth');
+        }
         $dataArray['price_per_month'] = $data->pricePerMonth;
+        if (!array_key_exists('active', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsPlan::class, 'active');
+        }
         $dataArray['active'] = $data->active;
+        if (!array_key_exists('state', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsPlan::class, 'state');
+        }
         $dataArray['state'] = $data->state;
         if (array_key_exists('features', get_object_vars($data)) && null !== ($data->features ?? null)) {
             $values = [];
@@ -166,10 +187,25 @@ class AddonsPlanNormalizer implements DenormalizerInterface, NormalizerInterface
             }
             $dataArray['features'] = $values;
         }
-        $dataArray['created_at'] = $data->createdAt->format('Y-m-d\TH:i:sP');
-        $dataArray['updated_at'] = $data->updatedAt->format('Y-m-d\TH:i:sP');
+        if (!array_key_exists('createdAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsPlan::class, 'createdAt');
+        }
+        $dataArray['created_at'] = $data->createdAt->format('000000' === $data->createdAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
+        if (!array_key_exists('updatedAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsPlan::class, 'updatedAt');
+        }
+        $dataArray['updated_at'] = $data->updatedAt->format('000000' === $data->updatedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
+        if (!array_key_exists('available', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsPlan::class, 'available');
+        }
         $dataArray['available'] = $data->available;
+        if (!array_key_exists('uuid', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsPlan::class, 'uuid');
+        }
         $dataArray['uuid'] = $data->uuid;
+        if (!array_key_exists('byDefault', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsPlan::class, 'byDefault');
+        }
         $dataArray['by_default'] = $data->byDefault;
         if (array_key_exists('dimensions', get_object_vars($data)) && null !== ($data->dimensions ?? null)) {
             $values_1 = [];

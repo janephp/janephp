@@ -71,6 +71,9 @@ class UserRoleAssignManyRequestNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('userIds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserRoleAssignManyRequest::class, 'userIds');
+        }
         $values = null;
         if (null !== $data->userIds) {
             $values = [];
@@ -79,6 +82,9 @@ class UserRoleAssignManyRequestNormalizer implements DenormalizerInterface, Norm
             }
         }
         $dataArray['userIds'] = $values;
+        if (!array_key_exists('userRoleIds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserRoleAssignManyRequest::class, 'userRoleIds');
+        }
         $values_1 = null;
         if (null !== $data->userRoleIds) {
             $values_1 = [];
@@ -87,6 +93,9 @@ class UserRoleAssignManyRequestNormalizer implements DenormalizerInterface, Norm
             }
         }
         $dataArray['userRoleIds'] = $values_1;
+        if (!array_key_exists('operation', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserRoleAssignManyRequest::class, 'operation');
+        }
         $value_2 = $data->operation;
         if (is_string($data->operation)) {
             $value_2 = $data->operation;

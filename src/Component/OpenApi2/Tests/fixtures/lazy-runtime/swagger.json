@@ -1,0 +1,257 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "title": "Lazy runtime and serializer",
+        "version": "1.0.0"
+    },
+    "host": "example.com",
+    "schemes": [
+        "https"
+    ],
+    "consumes": [
+        "application/json"
+    ],
+    "produces": [
+        "application/json"
+    ],
+    "paths": {
+        "/extras": {
+            "get": {
+                "operationId": "getExtras",
+                "responses": {
+                    "200": {
+                        "description": "A model with additional properties",
+                        "schema": {
+                            "$ref": "#/definitions/Extras"
+                        }
+                    }
+                }
+            }
+        },
+        "/pets/{id}": {
+            "get": {
+                "operationId": "getPet",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "A pet, one of its subclasses",
+                        "schema": {
+                            "$ref": "#/definitions/Pet"
+                        }
+                    }
+                }
+            }
+        },
+        "/cached": {
+            "get": {
+                "operationId": "getCached",
+                "responses": {
+                    "200": {
+                        "description": "A model",
+                        "schema": {
+                            "$ref": "#/definitions/Extras"
+                        }
+                    },
+                    "304": {
+                        "description": "Not modified"
+                    }
+                }
+            }
+        },
+        "/status": {
+            "get": {
+                "operationId": "getStatus",
+                "responses": {
+                    "200": {
+                        "description": "A top-level enum",
+                        "schema": {
+                            "$ref": "#/definitions/Status"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "operationId": "putStatus",
+                "parameters": [
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/Status"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The status",
+                        "schema": {
+                            "$ref": "#/definitions/Status"
+                        }
+                    }
+                }
+            }
+        },
+        "/free-form": {
+            "post": {
+                "operationId": "postFreeForm",
+                "parameters": [
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Sent"
+                    }
+                }
+            }
+        },
+        "/alias": {
+            "post": {
+                "operationId": "postAlias",
+                "parameters": [
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/FreeForm"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Sent"
+                    }
+                }
+            }
+        },
+        "/map": {
+            "post": {
+                "operationId": "postMap",
+                "parameters": [
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Sent"
+                    }
+                }
+            }
+        },
+        "/events": {
+            "post": {
+                "operationId": "postEvent",
+                "parameters": [
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/Event"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The event",
+                        "schema": {
+                            "$ref": "#/definitions/Event"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "Extras": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                }
+            },
+            "additionalProperties": true
+        },
+        "Pet": {
+            "type": "object",
+            "discriminator": "petType",
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "petType": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "name",
+                "petType"
+            ]
+        },
+        "Dog": {
+            "allOf": [
+                {
+                    "$ref": "#/definitions/Pet"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "packSize": {
+                            "type": "integer"
+                        }
+                    }
+                }
+            ]
+        },
+        "Status": {
+            "type": "string",
+            "enum": [
+                "active",
+                "inactive"
+            ]
+        },
+        "FreeForm": {
+            "type": "object"
+        },
+        "Event": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "at": {
+                    "type": "string",
+                    "format": "date-time"
+                }
+            },
+            "required": [
+                "name",
+                "at"
+            ]
+        }
+    }
+}

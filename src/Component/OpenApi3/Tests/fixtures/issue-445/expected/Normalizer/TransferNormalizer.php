@@ -77,13 +77,25 @@ class TransferNormalizer implements DenormalizerInterface, NormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Transfer::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Transfer::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('state', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Transfer::class, 'state');
+        }
         $value = $data->state;
         if (is_string($data->state)) {
             $value = $data->state;
         }
         $dataArray['state'] = $value;
+        if (!array_key_exists('transferType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Transfer::class, 'transferType');
+        }
         $value_1 = $data->transferType;
         if (is_string($data->transferType)) {
             $value_1 = $data->transferType;
@@ -91,6 +103,9 @@ class TransferNormalizer implements DenormalizerInterface, NormalizerInterface, 
         $dataArray['transferType'] = $value_1;
         if (array_key_exists('businessProcessId', get_object_vars($data)) && null !== ($data->businessProcessId ?? null)) {
             $dataArray['businessProcessId'] = $data->businessProcessId;
+        }
+        if (!array_key_exists('fileTransferCount', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Transfer::class, 'fileTransferCount');
         }
         $dataArray['fileTransferCount'] = $data->fileTransferCount;
         if (array_key_exists('collectionId', get_object_vars($data)) && null !== ($data->collectionId ?? null)) {

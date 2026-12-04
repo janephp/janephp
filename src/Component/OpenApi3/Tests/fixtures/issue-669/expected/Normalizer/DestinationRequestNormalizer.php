@@ -62,7 +62,13 @@ class DestinationRequestNormalizer implements DenormalizerInterface, NormalizerI
         if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
             $dataArray['name'] = $data->name;
         }
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\DestinationRequest::class, 'type');
+        }
         $dataArray['type'] = $data->type;
+        if (!array_key_exists('config', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\DestinationRequest::class, 'config');
+        }
         $normalized = $data->config === null ? null : $this->normalizer->normalize($data->config, 'json', $context);
         $dataArray['config'] = \is_iterable($normalized) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized) : $normalized;
         foreach ($data->additionalPropertyEntries() as $key => $value) {

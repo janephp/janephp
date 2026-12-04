@@ -55,7 +55,13 @@ class GbCompanyReportExampleResponseReportCompanySummaryCreditRatingCreditLimitN
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('currency', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\CreditSafe\API\Model\GbCompanyReportExampleResponseReportCompanySummaryCreditRatingCreditLimit::class, 'currency');
+        }
         $dataArray['currency'] = $data->currency;
+        if (!array_key_exists('value', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\CreditSafe\API\Model\GbCompanyReportExampleResponseReportCompanySummaryCreditRatingCreditLimit::class, 'value');
+        }
         $dataArray['value'] = $data->value;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

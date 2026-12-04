@@ -55,7 +55,13 @@ class V2VpcsVpcIdPeeringsPostBodyNormalizer implements DenormalizerInterface, No
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\V2VpcsVpcIdPeeringsPostBody::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('vpcId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\V2VpcsVpcIdPeeringsPostBody::class, 'vpcId');
+        }
         $dataArray['vpc_id'] = $data->vpcId;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

@@ -63,16 +63,25 @@ class BusinessRuleTriggerPointNormalizer implements DenormalizerInterface, Norma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('executionScope', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessRuleTriggerPoint::class, 'executionScope');
+        }
         $value = $data->executionScope;
         if (is_string($data->executionScope)) {
             $value = $data->executionScope;
         }
         $dataArray['executionScope'] = $value;
+        if (!array_key_exists('documentType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessRuleTriggerPoint::class, 'documentType');
+        }
         $value_1 = $data->documentType;
         if (is_string($data->documentType)) {
             $value_1 = $data->documentType;
         }
         $dataArray['documentType'] = $value_1;
+        if (!array_key_exists('action', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessRuleTriggerPoint::class, 'action');
+        }
         $value_2 = $data->action;
         if (is_string($data->action)) {
             $value_2 = $data->action;

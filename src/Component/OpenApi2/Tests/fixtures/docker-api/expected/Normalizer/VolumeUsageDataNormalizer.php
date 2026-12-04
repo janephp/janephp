@@ -51,7 +51,13 @@ class VolumeUsageDataNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('size', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\VolumeUsageData::class, 'size');
+        }
         $dataArray['Size'] = $data->size;
+        if (!array_key_exists('refCount', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\VolumeUsageData::class, 'refCount');
+        }
         $dataArray['RefCount'] = $data->refCount;
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\VolumeUsageDataConstraint::class, static fn() => new \Docker\Api\Validator\VolumeUsageDataConstraint()));

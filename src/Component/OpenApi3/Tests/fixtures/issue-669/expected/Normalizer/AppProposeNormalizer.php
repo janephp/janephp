@@ -55,6 +55,9 @@ class AppProposeNormalizer implements DenormalizerInterface, NormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('spec', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AppPropose::class, 'spec');
+        }
         $normalized = $data->spec === null ? null : $this->normalizer->normalize($data->spec, 'json', $context);
         $dataArray['spec'] = \is_iterable($normalized) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized) : $normalized;
         if (array_key_exists('appId', get_object_vars($data)) && null !== ($data->appId ?? null)) {

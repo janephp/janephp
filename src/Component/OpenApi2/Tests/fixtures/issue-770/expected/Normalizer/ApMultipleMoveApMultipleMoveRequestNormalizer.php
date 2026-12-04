@@ -55,9 +55,15 @@ class ApMultipleMoveApMultipleMoveRequestNormalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('targetZoneId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApMultipleMoveApMultipleMoveRequest::class, 'targetZoneId');
+        }
         $dataArray['targetZoneId'] = $data->targetZoneId;
         if (array_key_exists('targetApGroupId', get_object_vars($data)) && null !== ($data->targetApGroupId ?? null)) {
             $dataArray['targetApGroupId'] = $data->targetApGroupId;
+        }
+        if (!array_key_exists('apMacs', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApMultipleMoveApMultipleMoveRequest::class, 'apMacs');
         }
         $values = null;
         if (null !== $data->apMacs) {

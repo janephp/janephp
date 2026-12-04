@@ -131,8 +131,17 @@ class ChannelNormalizer implements DenormalizerInterface, NormalizerInterface, D
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Channel::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('sortOrder', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Channel::class, 'sortOrder');
+        }
         $dataArray['sortOrder'] = $data->sortOrder;
+        if (!array_key_exists('searchIndexId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Channel::class, 'searchIndexId');
+        }
         $dataArray['searchIndexId'] = $data->searchIndexId;
         if (array_key_exists('filter', get_object_vars($data)) && null !== ($data->filter ?? null)) {
             $value = $data->filter;
@@ -141,6 +150,9 @@ class ChannelNormalizer implements DenormalizerInterface, NormalizerInterface, D
                 $value = \is_iterable($normalized) ? new \PicturePark\API\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['filter'] = $value;
+        }
+        if (!array_key_exists('names', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Channel::class, 'names');
         }
         $value_1 = $data->names;
         if (is_iterable($data->names)) {
@@ -151,6 +163,9 @@ class ChannelNormalizer implements DenormalizerInterface, NormalizerInterface, D
             $value_1 = $values;
         }
         $dataArray['names'] = $value_1;
+        if (!array_key_exists('sort', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Channel::class, 'sort');
+        }
         $values_1 = null;
         if (null !== $data->sort) {
             $values_1 = [];
@@ -160,6 +175,9 @@ class ChannelNormalizer implements DenormalizerInterface, NormalizerInterface, D
             }
         }
         $dataArray['sort'] = $values_1;
+        if (!array_key_exists('sortFields', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Channel::class, 'sortFields');
+        }
         $values_2 = null;
         if (null !== $data->sortFields) {
             $values_2 = [];
@@ -169,6 +187,9 @@ class ChannelNormalizer implements DenormalizerInterface, NormalizerInterface, D
             }
         }
         $dataArray['sortFields'] = $values_2;
+        if (!array_key_exists('aggregations', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Channel::class, 'aggregations');
+        }
         $values_3 = null;
         if (null !== $data->aggregations) {
             $values_3 = [];
@@ -178,6 +199,9 @@ class ChannelNormalizer implements DenormalizerInterface, NormalizerInterface, D
             }
         }
         $dataArray['aggregations'] = $values_3;
+        if (!array_key_exists('extendedSimpleSearchFields', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Channel::class, 'extendedSimpleSearchFields');
+        }
         $values_4 = null;
         if (null !== $data->extendedSimpleSearchFields) {
             $values_4 = [];
@@ -186,6 +210,9 @@ class ChannelNormalizer implements DenormalizerInterface, NormalizerInterface, D
             }
         }
         $dataArray['extendedSimpleSearchFields'] = $values_4;
+        if (!array_key_exists('grantedUserRoleIds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Channel::class, 'grantedUserRoleIds');
+        }
         $values_5 = null;
         if (null !== $data->grantedUserRoleIds) {
             $values_5 = [];
@@ -194,6 +221,9 @@ class ChannelNormalizer implements DenormalizerInterface, NormalizerInterface, D
             }
         }
         $dataArray['grantedUserRoleIds'] = $values_5;
+        if (!array_key_exists('missingResultsDisplayPatterns', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Channel::class, 'missingResultsDisplayPatterns');
+        }
         $value_8 = $data->missingResultsDisplayPatterns;
         if (is_iterable($data->missingResultsDisplayPatterns)) {
             $values_6 = new \PicturePark\API\Runtime\JsonObject();
@@ -203,12 +233,18 @@ class ChannelNormalizer implements DenormalizerInterface, NormalizerInterface, D
             $value_8 = $values_6;
         }
         $dataArray['missingResultsDisplayPatterns'] = $value_8;
+        if (!array_key_exists('audit', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Channel::class, 'audit');
+        }
         $value_10 = $data->audit;
         if (is_object($data->audit)) {
             $normalized_4 = $this->normalizer->normalize($data->audit, 'json', $context);
             $value_10 = \is_iterable($normalized_4) ? new \PicturePark\API\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
         $dataArray['audit'] = $value_10;
+        if (!array_key_exists('viewForAll', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Channel::class, 'viewForAll');
+        }
         $dataArray['viewForAll'] = $data->viewForAll;
         return $dataArray;
     }

@@ -59,6 +59,9 @@ class MultiregistryCreateNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\MultiregistryCreate::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('subscriptionTierSlug', get_object_vars($data)) && null !== ($data->subscriptionTierSlug ?? null)) {
             $dataArray['subscription_tier_slug'] = $data->subscriptionTierSlug;

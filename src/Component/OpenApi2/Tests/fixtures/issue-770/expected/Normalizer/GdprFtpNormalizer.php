@@ -60,7 +60,13 @@ class GdprFtpNormalizer implements DenormalizerInterface, NormalizerInterface, D
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('ftpHost', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\GdprFtp::class, 'ftpHost');
+        }
         $dataArray['ftpHost'] = $data->ftpHost;
+        if (!array_key_exists('ftpPort', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\GdprFtp::class, 'ftpPort');
+        }
         $dataArray['ftpPort'] = $data->ftpPort;
         if (array_key_exists('ftpRemoteDirectory', get_object_vars($data)) && null !== ($data->ftpRemoteDirectory ?? null)) {
             $dataArray['ftpRemoteDirectory'] = $data->ftpRemoteDirectory;

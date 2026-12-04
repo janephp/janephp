@@ -75,6 +75,9 @@ class AdministrationLdapServerNormalizer implements DenormalizerInterface, Norma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('realm', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationLdapServer::class, 'realm');
+        }
         $dataArray['realm'] = $data->realm;
         if (array_key_exists('tlsEnabled', get_object_vars($data)) && null !== ($data->tlsEnabled ?? null)) {
             $dataArray['tlsEnabled'] = $data->tlsEnabled;
@@ -82,12 +85,33 @@ class AdministrationLdapServerNormalizer implements DenormalizerInterface, Norma
         if (array_key_exists('cnIdentity', get_object_vars($data)) && null !== ($data->cnIdentity ?? null)) {
             $dataArray['cnIdentity'] = $data->cnIdentity;
         }
+        if (!array_key_exists('ip', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationLdapServer::class, 'ip');
+        }
         $dataArray['ip'] = $data->ip;
+        if (!array_key_exists('port', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationLdapServer::class, 'port');
+        }
         $dataArray['port'] = $data->port;
+        if (!array_key_exists('baseDomainName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationLdapServer::class, 'baseDomainName');
+        }
         $dataArray['baseDomainName'] = $data->baseDomainName;
+        if (!array_key_exists('adminDomainName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationLdapServer::class, 'adminDomainName');
+        }
         $dataArray['adminDomainName'] = $data->adminDomainName;
+        if (!array_key_exists('adminPassword', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationLdapServer::class, 'adminPassword');
+        }
         $dataArray['adminPassword'] = $data->adminPassword;
+        if (!array_key_exists('keyAttribute', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationLdapServer::class, 'keyAttribute');
+        }
         $dataArray['keyAttribute'] = $data->keyAttribute;
+        if (!array_key_exists('searchFilter', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationLdapServer::class, 'searchFilter');
+        }
         $dataArray['searchFilter'] = $data->searchFilter;
         return $dataArray;
     }

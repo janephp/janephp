@@ -51,7 +51,13 @@ class ItemNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('status', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi2\Tests\EnumAsObjects\Model\Item::class, 'status');
+        }
         $dataArray['status'] = $data->status->value;
+        if (!array_key_exists('priority', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi2\Tests\EnumAsObjects\Model\Item::class, 'priority');
+        }
         $dataArray['priority'] = $data->priority->value;
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi2\Tests\EnumAsObjects\Validator\ItemConstraint::class, static fn() => new \Jane\Component\OpenApi2\Tests\EnumAsObjects\Validator\ItemConstraint()));

@@ -114,6 +114,9 @@ class MaximumTransferSizeExceptionNormalizer implements DenormalizerInterface, N
         if (array_key_exists('exceptionMessage', get_object_vars($data)) && null !== ($data->exceptionMessage ?? null)) {
             $dataArray['exceptionMessage'] = $data->exceptionMessage;
         }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MaximumTransferSizeException::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('transferSize', get_object_vars($data)) && null !== ($data->transferSize ?? null)) {
             $dataArray['transferSize'] = $data->transferSize;

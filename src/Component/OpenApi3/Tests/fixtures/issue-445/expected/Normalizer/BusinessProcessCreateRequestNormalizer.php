@@ -61,6 +61,9 @@ class BusinessProcessCreateRequestNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('supportsCancellation', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcessCreateRequest::class, 'supportsCancellation');
+        }
         $dataArray['supportsCancellation'] = $data->supportsCancellation;
         if (array_key_exists('notification', get_object_vars($data)) && null !== ($data->notification ?? null)) {
             $value = $data->notification;
@@ -69,6 +72,9 @@ class BusinessProcessCreateRequestNormalizer implements DenormalizerInterface, N
                 $value = \is_iterable($normalized) ? new \PicturePark\API\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['notification'] = $value;
+        }
+        if (!array_key_exists('initialState', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcessCreateRequest::class, 'initialState');
         }
         $dataArray['initialState'] = $data->initialState;
         return $dataArray;

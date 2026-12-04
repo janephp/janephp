@@ -66,7 +66,13 @@ class ApmodelLanPortSettingNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('portName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApmodelLanPortSetting::class, 'portName');
+        }
         $dataArray['portName'] = $data->portName;
+        if (!array_key_exists('enabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApmodelLanPortSetting::class, 'enabled');
+        }
         $dataArray['enabled'] = $data->enabled;
         if (array_key_exists('overwriteVlanEnabled', get_object_vars($data)) && null !== ($data->overwriteVlanEnabled ?? null)) {
             $dataArray['overwriteVlanEnabled'] = $data->overwriteVlanEnabled;

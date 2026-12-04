@@ -43,7 +43,7 @@ class BusinessProcessStateNormalizer implements DenormalizerInterface, Normalize
         if (\array_key_exists('timestamp', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['timestamp']);
             if (false === $date) {
-                if (is_string($data['timestamp']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['timestamp'])) {
+                if (is_string($data['timestamp']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['timestamp'])) {
                     try {
                         $date = new \DateTime($data['timestamp']);
                     } catch (\Exception) {
@@ -70,8 +70,14 @@ class BusinessProcessStateNormalizer implements DenormalizerInterface, Normalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('state', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcessState::class, 'state');
+        }
         $dataArray['state'] = $data->state;
-        $dataArray['timestamp'] = $data->timestamp->format('Y-m-d\TH:i:sP');
+        if (!array_key_exists('timestamp', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcessState::class, 'timestamp');
+        }
+        $dataArray['timestamp'] = $data->timestamp->format('000000' === $data->timestamp->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         if (array_key_exists('error', get_object_vars($data)) && null !== ($data->error ?? null)) {
             $value = $data->error;
             if (is_object($data->error)) {

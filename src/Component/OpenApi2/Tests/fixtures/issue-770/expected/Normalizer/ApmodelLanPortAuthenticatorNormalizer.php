@@ -71,6 +71,9 @@ class ApmodelLanPortAuthenticatorNormalizer implements DenormalizerInterface, No
             $normalized_1 = $this->normalizer->normalize($data->accounting, 'json', $context);
             $dataArray['accounting'] = \is_iterable($normalized_1) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
+        if (!array_key_exists('macAuthByPassEnabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApmodelLanPortAuthenticator::class, 'macAuthByPassEnabled');
+        }
         $dataArray['macAuthByPassEnabled'] = $data->macAuthByPassEnabled;
         return $dataArray;
     }

@@ -90,7 +90,13 @@ class IdentityCreateUserNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('firstName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityCreateUser::class, 'firstName');
+        }
         $dataArray['firstName'] = $data->firstName;
+        if (!array_key_exists('lastName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityCreateUser::class, 'lastName');
+        }
         $dataArray['lastName'] = $data->lastName;
         if (array_key_exists('email', get_object_vars($data)) && null !== ($data->email ?? null)) {
             $dataArray['email'] = $data->email;
@@ -116,11 +122,20 @@ class IdentityCreateUserNormalizer implements DenormalizerInterface, NormalizerI
         if (array_key_exists('countryShortName', get_object_vars($data)) && null !== ($data->countryShortName ?? null)) {
             $dataArray['countryShortName'] = $data->countryShortName;
         }
+        if (!array_key_exists('isDisabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityCreateUser::class, 'isDisabled');
+        }
         $dataArray['isDisabled'] = $data->isDisabled;
         if (array_key_exists('remark', get_object_vars($data)) && null !== ($data->remark ?? null)) {
             $dataArray['remark'] = $data->remark;
         }
+        if (!array_key_exists('userName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityCreateUser::class, 'userName');
+        }
         $dataArray['userName'] = $data->userName;
+        if (!array_key_exists('password', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityCreateUser::class, 'password');
+        }
         $dataArray['password'] = $data->password;
         if (array_key_exists('domainId', get_object_vars($data)) && null !== ($data->domainId ?? null)) {
             $dataArray['domainId'] = $data->domainId;

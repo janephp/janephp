@@ -48,7 +48,13 @@ class L2AccessControlUserDefinedEtherTypeObjectNormalizer implements Denormalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('etherType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\L2AccessControlUserDefinedEtherTypeObject::class, 'etherType');
+        }
         $dataArray['etherType'] = $data->etherType;
+        if (!array_key_exists('protocolName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\L2AccessControlUserDefinedEtherTypeObject::class, 'protocolName');
+        }
         $dataArray['protocolName'] = $data->protocolName;
         return $dataArray;
     }

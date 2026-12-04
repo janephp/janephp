@@ -66,8 +66,17 @@ class MuseumDailyHoursNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('date', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\Museum\Model\MuseumDailyHours::class, 'date');
+        }
         $dataArray['date'] = $data->date->format('Y-m-d');
+        if (!array_key_exists('timeOpen', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\Museum\Model\MuseumDailyHours::class, 'timeOpen');
+        }
         $dataArray['timeOpen'] = $data->timeOpen;
+        if (!array_key_exists('timeClose', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\Museum\Model\MuseumDailyHours::class, 'timeClose');
+        }
         $dataArray['timeClose'] = $data->timeClose;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

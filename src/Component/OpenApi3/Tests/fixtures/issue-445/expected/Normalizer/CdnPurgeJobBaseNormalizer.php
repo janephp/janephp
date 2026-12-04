@@ -66,8 +66,17 @@ class CdnPurgeJobBaseNormalizer implements DenormalizerInterface, NormalizerInte
         if (null !== ($data->kind ?? null) and 'CdnPurgeJobByUri' === $data->kind) {
             return $this->normalizer->normalize($data, $format, $context);
         }
+        if (!array_key_exists('success', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CdnPurgeJobBase::class, 'success');
+        }
         $dataArray['success'] = $data->success;
+        if (!array_key_exists('retriesLeft', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CdnPurgeJobBase::class, 'retriesLeft');
+        }
         $dataArray['retriesLeft'] = $data->retriesLeft;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CdnPurgeJobBase::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         return $dataArray;
     }

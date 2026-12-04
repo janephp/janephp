@@ -66,12 +66,18 @@ class ProfileCreateRtlsProfileNormalizer implements DenormalizerInterface, Norma
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['id'] = $data->id;
         }
+        if (!array_key_exists('ekahauEnabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateRtlsProfile::class, 'ekahauEnabled');
+        }
         $dataArray['ekahauEnabled'] = $data->ekahauEnabled;
         if (array_key_exists('ekahauIp', get_object_vars($data)) && null !== ($data->ekahauIp ?? null)) {
             $dataArray['ekahauIp'] = $data->ekahauIp;
         }
         if (array_key_exists('ekahauPort', get_object_vars($data)) && null !== ($data->ekahauPort ?? null)) {
             $dataArray['ekahauPort'] = $data->ekahauPort;
+        }
+        if (!array_key_exists('stanleyEnabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateRtlsProfile::class, 'stanleyEnabled');
         }
         $dataArray['stanleyEnabled'] = $data->stanleyEnabled;
         return $dataArray;

@@ -48,7 +48,13 @@ class LinkInvoiceLinkNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('invoiceId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Model\LinkInvoiceLink::class, 'invoiceId');
+        }
         $dataArray['invoiceId'] = $data->invoiceId;
+        if (!array_key_exists('discriminator', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Model\LinkInvoiceLink::class, 'discriminator');
+        }
         $dataArray['discriminator'] = $data->discriminator;
         return $dataArray;
     }

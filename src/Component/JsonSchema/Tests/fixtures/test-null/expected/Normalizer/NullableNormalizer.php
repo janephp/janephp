@@ -87,7 +87,13 @@ class NullableNormalizer implements DenormalizerInterface, NormalizerInterface, 
             }
             $dataArray['nullOrString'] = $value;
         }
+        if (!array_key_exists('required', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\JsonSchema\Tests\Expected\TestNull\Model\Nullable::class, 'required');
+        }
         $dataArray['required'] = $data->required;
+        if (!array_key_exists('requiredNull', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\JsonSchema\Tests\Expected\TestNull\Model\Nullable::class, 'requiredNull');
+        }
         $value_1 = $data->requiredNull;
         if (is_string($data->requiredNull)) {
             $value_1 = $data->requiredNull;

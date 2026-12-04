@@ -58,6 +58,9 @@ class PluginConfigInterfaceNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('types', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfigInterface::class, 'types');
+        }
         $values = null;
         if (null !== $data->types) {
             $values = [];
@@ -67,6 +70,9 @@ class PluginConfigInterfaceNormalizer implements DenormalizerInterface, Normaliz
             }
         }
         $dataArray['Types'] = $values;
+        if (!array_key_exists('socket', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfigInterface::class, 'socket');
+        }
         $dataArray['Socket'] = $data->socket;
         if (array_key_exists('protocolScheme', get_object_vars($data)) && null !== ($data->protocolScheme ?? null)) {
             $dataArray['ProtocolScheme'] = $data->protocolScheme;

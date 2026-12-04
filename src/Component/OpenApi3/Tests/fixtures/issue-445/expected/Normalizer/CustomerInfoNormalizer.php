@@ -99,7 +99,7 @@ class CustomerInfoNormalizer implements DenormalizerInterface, NormalizerInterfa
         if (\array_key_exists('modificationDate', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['modificationDate']);
             if (false === $date) {
-                if (is_string($data['modificationDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['modificationDate'])) {
+                if (is_string($data['modificationDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['modificationDate'])) {
                     try {
                         $date = new \DateTime($data['modificationDate']);
                     } catch (\Exception) {
@@ -122,18 +122,42 @@ class CustomerInfoNormalizer implements DenormalizerInterface, NormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('customerId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CustomerInfo::class, 'customerId');
+        }
         $dataArray['customerId'] = $data->customerId;
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CustomerInfo::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('customerAlias', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CustomerInfo::class, 'customerAlias');
+        }
         $dataArray['customerAlias'] = $data->customerAlias;
+        if (!array_key_exists('identityServerUrl', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CustomerInfo::class, 'identityServerUrl');
+        }
         $dataArray['identityServerUrl'] = $data->identityServerUrl;
+        if (!array_key_exists('apiUrl', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CustomerInfo::class, 'apiUrl');
+        }
         $dataArray['apiUrl'] = $data->apiUrl;
+        if (!array_key_exists('enableQueryDetails', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CustomerInfo::class, 'enableQueryDetails');
+        }
         $dataArray['enableQueryDetails'] = $data->enableQueryDetails;
+        if (!array_key_exists('languageConfiguration', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CustomerInfo::class, 'languageConfiguration');
+        }
         $value = $data->languageConfiguration;
         if (is_object($data->languageConfiguration)) {
             $normalized = $this->normalizer->normalize($data->languageConfiguration, 'json', $context);
             $value = \is_iterable($normalized) ? new \PicturePark\API\Runtime\JsonObject($normalized) : $normalized;
         }
         $dataArray['languageConfiguration'] = $value;
+        if (!array_key_exists('languages', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CustomerInfo::class, 'languages');
+        }
         $values = null;
         if (null !== $data->languages) {
             $values = [];
@@ -143,6 +167,9 @@ class CustomerInfoNormalizer implements DenormalizerInterface, NormalizerInterfa
             }
         }
         $dataArray['languages'] = $values;
+        if (!array_key_exists('outputFormats', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CustomerInfo::class, 'outputFormats');
+        }
         $values_1 = null;
         if (null !== $data->outputFormats) {
             $values_1 = [];
@@ -152,6 +179,9 @@ class CustomerInfoNormalizer implements DenormalizerInterface, NormalizerInterfa
             }
         }
         $dataArray['outputFormats'] = $values_1;
+        if (!array_key_exists('boostValues', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CustomerInfo::class, 'boostValues');
+        }
         $values_2 = null;
         if (null !== $data->boostValues) {
             $values_2 = [];
@@ -168,8 +198,17 @@ class CustomerInfoNormalizer implements DenormalizerInterface, NormalizerInterfa
             }
             $dataArray['apps'] = $values_3;
         }
-        $dataArray['modificationDate'] = $data->modificationDate->format('Y-m-d\TH:i:sP');
+        if (!array_key_exists('modificationDate', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CustomerInfo::class, 'modificationDate');
+        }
+        $dataArray['modificationDate'] = $data->modificationDate->format('000000' === $data->modificationDate->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
+        if (!array_key_exists('baseUrl', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CustomerInfo::class, 'baseUrl');
+        }
         $dataArray['baseUrl'] = $data->baseUrl;
+        if (!array_key_exists('logosUrl', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CustomerInfo::class, 'logosUrl');
+        }
         $dataArray['logosUrl'] = $data->logosUrl;
         return $dataArray;
     }

@@ -71,8 +71,17 @@ class SchemaImportResultNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('importedSchemaCount', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SchemaImportResult::class, 'importedSchemaCount');
+        }
         $dataArray['importedSchemaCount'] = $data->importedSchemaCount;
+        if (!array_key_exists('skippedSchemaCount', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SchemaImportResult::class, 'skippedSchemaCount');
+        }
         $dataArray['skippedSchemaCount'] = $data->skippedSchemaCount;
+        if (!array_key_exists('totalSchemaCount', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SchemaImportResult::class, 'totalSchemaCount');
+        }
         $dataArray['totalSchemaCount'] = $data->totalSchemaCount;
         if (array_key_exists('skippedSchemaIds', get_object_vars($data)) && null !== ($data->skippedSchemaIds ?? null)) {
             $values = [];

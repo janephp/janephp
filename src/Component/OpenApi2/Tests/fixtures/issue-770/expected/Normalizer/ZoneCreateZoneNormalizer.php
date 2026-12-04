@@ -313,6 +313,9 @@ class ZoneCreateZoneNormalizer implements DenormalizerInterface, NormalizerInter
         if (array_key_exists('enforcePriorityDpGroupEnable', get_object_vars($data)) && null !== ($data->enforcePriorityDpGroupEnable ?? null)) {
             $dataArray['enforcePriorityDpGroupEnable'] = $data->enforcePriorityDpGroupEnable;
         }
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneCreateZone::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
@@ -322,6 +325,9 @@ class ZoneCreateZoneNormalizer implements DenormalizerInterface, NormalizerInter
         }
         if (array_key_exists('countryCode', get_object_vars($data)) && null !== ($data->countryCode ?? null)) {
             $dataArray['countryCode'] = $data->countryCode;
+        }
+        if (!array_key_exists('login', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneCreateZone::class, 'login');
         }
         $normalized = $data->login === null ? null : $this->normalizer->normalize($data->login, 'json', $context);
         $dataArray['login'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized) : $normalized;

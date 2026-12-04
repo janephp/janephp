@@ -58,7 +58,13 @@ class OutputFormatSetXmpWritebackStateRequestItemNormalizer implements Denormali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('enabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\OutputFormatSetXmpWritebackStateRequestItem::class, 'enabled');
+        }
         $dataArray['enabled'] = $data->enabled;
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\OutputFormatSetXmpWritebackStateRequestItem::class, 'id');
+        }
         $dataArray['id'] = $data->id;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

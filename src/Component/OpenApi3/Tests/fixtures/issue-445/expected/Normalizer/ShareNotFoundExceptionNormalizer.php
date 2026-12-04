@@ -138,6 +138,9 @@ class ShareNotFoundExceptionNormalizer implements DenormalizerInterface, Normali
         if (array_key_exists('exceptionMessage', get_object_vars($data)) && null !== ($data->exceptionMessage ?? null)) {
             $dataArray['exceptionMessage'] = $data->exceptionMessage;
         }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareNotFoundException::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('customerId', get_object_vars($data)) && null !== ($data->customerId ?? null)) {
             $dataArray['customerId'] = $data->customerId;

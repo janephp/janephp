@@ -75,6 +75,9 @@ class AnalyzerBaseNormalizer implements DenormalizerInterface, NormalizerInterfa
         if (null !== ($data->kind ?? null) and 'SimpleAnalyzer' === $data->kind) {
             return $this->normalizer->normalize($data, $format, $context);
         }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\AnalyzerBase::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         return $dataArray;
     }

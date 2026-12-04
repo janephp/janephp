@@ -4,6 +4,7 @@ namespace Jane\Component\OpenApiCommon\Generator\Endpoint;
 
 use Jane\Component\JsonSchema\Generator\Context\Context;
 use Jane\Component\JsonSchema\Guesser\Guess\ClassGuess;
+use Jane\Component\JsonSchema\Guesser\Guess\EnumGuess;
 use Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use Jane\Component\OpenApiCommon\Generator\ContentType;
@@ -12,6 +13,7 @@ use Jane\Component\OpenApiCommon\Generator\RequestBodyContent\JsonBodyContentGen
 use Jane\Component\OpenApiCommon\Generator\Traits\OpenApiNumberTypeResolverTrait;
 use Jane\Component\OpenApiCommon\Generator\Traits\StatusCodeRangeTrait;
 use Jane\Component\OpenApiCommon\Guesser\Guess\OperationGuess;
+use Jane\Component\OpenApiCommon\Guesser\Guess\ParentClass;
 use Jane\Component\OpenApiCommon\Guesser\GuessClass;
 use Jane\Component\OpenApiCommon\Naming\XNamespaceResolver;
 use Jane\Component\OpenApiCommon\Registry\Registry;
@@ -32,6 +34,14 @@ trait GetTransformResponseBodyTrait
     use UnmatchedResponseStatementTrait;
 
     /**
+     * False once a success response of the operation being generated parses
+     * to something a lazy ghost proxy of its model class cannot hold: an enum
+     * case, a subclass picked by a discriminator, or the branch picked by a
+     * union dispatch (another model or the decoded JSON).
+     */
+    private bool $ghostableResponseBody = true;
+
+    /**
      * The version specific schema model class (e.g. OpenApi3 Schema or the
      * JSON Schema based OpenApi31 Schema).
      */
@@ -47,8 +57,14 @@ trait GetTransformResponseBodyTrait
      */
     abstract protected function responseNormalizerClassName(): string;
 
+    /**
+     * @return array{Stmt\ClassMethod, string[], string[], bool} The method, its return types, its throw types, and whether its
+     *                                                           success responses can be held by a lazy ghost proxy of their model
+     */
     public function getTransformResponseBody(OperationGuess $operation, string $endpointName, GuessClass $guessClass, ExceptionGenerator $exceptionGenerator, Context $context): array
     {
+        $this->ghostableResponseBody = true;
+
         $outputStatements = [
             new Stmt\Expression(new Expr\Assign(new Expr\Variable('status'), new Expr\MethodCall(new Expr\Variable('response'), 'getStatusCode'))),
             new Stmt\Expression(new Expr\Assign(new Expr\Variable('body'), new Expr\MethodCall(new Expr\Variable('response'), 'getContent', [new Arg(new Expr\ConstFetch(new Name('false')))]))),
@@ -203,7 +219,7 @@ EOD
                 . $returnDoc . "\n"
                 . ' */'
             ),
-            ], ]), $outputTypes, $throwTypes];
+            ], ]), $outputTypes, $throwTypes, $this->ghostableResponseBody];
     }
 
     private function createResponseDenormalizationStatement(string $name, string $status, $response, Context $context, string $reference, string $description, GuessClass $guessClass, ExceptionGenerator $exceptionGenerator): array
@@ -530,6 +546,13 @@ EOD
                     new Arg(new Scalar\String_($format)),
                 ]
             );
+
+            // An enum (enums-as-objects) is read from the decoded JSON value, like an enum
+            // property of a model: the serializer may have no enum denormalizer.
+            if ($classGuess instanceof EnumGuess && !$array && 'json' === $format) {
+                $isBareJsonDecode = true;
+                $serializeStmt = new Expr\StaticCall(new Name\FullyQualified($class), 'from', [new Arg(new Expr\Variable('decodedBody'))]);
+            }
         } elseif ($schema instanceof ($schemaClassName = $this->schemaClassName())) {
             $isBareJsonDecode = true;
             $serializeStmt = new Expr\Variable('decodedBody');
@@ -543,6 +566,12 @@ EOD
 
         $lowerBound = $this->isStatusCodeRange($status) ? $this->statusCodeRangeBounds($status)[0] : (int) $status;
 
+        // The denormalizer of an enum gives a case, and the one of a discriminator parent
+        // may give a subclass: no lazy ghost proxy of that class can hold the result.
+        if ($lowerBound < 400 && ($classGuess instanceof EnumGuess || ($classGuess instanceof ParentClass && [] !== $classGuess->getChildEntryKeys()))) {
+            $this->ghostableResponseBody = false;
+        }
+
         // A oneOf or anyOf response has no class of its own. With a discriminator, the response
         // picks the model of the branch that the discriminator value names. An array response
         // whose items are such a oneOf or anyOf picks the model of each item.
@@ -553,6 +582,8 @@ EOD
             if (null !== $dispatch) {
                 [$returnType, $dispatchStatements] = $dispatch;
                 $isBareJsonDecode = true;
+                // The branch model, or the decoded JSON when no branch matches.
+                $this->ghostableResponseBody = false;
             }
         }
 

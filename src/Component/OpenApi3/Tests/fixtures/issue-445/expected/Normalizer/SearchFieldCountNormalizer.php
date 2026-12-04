@@ -51,8 +51,17 @@ class SearchFieldCountNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('indexedField', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SearchFieldCount::class, 'indexedField');
+        }
         $dataArray['indexedField'] = $data->indexedField;
+        if (!array_key_exists('simpleSearchField', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SearchFieldCount::class, 'simpleSearchField');
+        }
         $dataArray['simpleSearchField'] = $data->simpleSearchField;
+        if (!array_key_exists('sortableField', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SearchFieldCount::class, 'sortableField');
+        }
         $dataArray['sortableField'] = $data->sortableField;
         return $dataArray;
     }

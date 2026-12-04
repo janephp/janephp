@@ -51,7 +51,7 @@ class ImageUploadedMessageNormalizer implements DenormalizerInterface, Normalize
         if (\array_key_exists('uploadedAt', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['uploadedAt']);
             if (false === $date) {
-                if (is_string($data['uploadedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['uploadedAt'])) {
+                if (is_string($data['uploadedAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['uploadedAt'])) {
                     try {
                         $date = new \DateTime($data['uploadedAt']);
                     } catch (\Exception) {
@@ -89,7 +89,7 @@ class ImageUploadedMessageNormalizer implements DenormalizerInterface, Normalize
             $dataArray['imageUrl'] = $data->imageUrl;
         }
         if (array_key_exists('uploadedAt', get_object_vars($data)) && null !== ($data->uploadedAt ?? null)) {
-            $dataArray['uploadedAt'] = $data->uploadedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['uploadedAt'] = $data->uploadedAt->format('000000' === $data->uploadedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('fileSize', get_object_vars($data)) && null !== ($data->fileSize ?? null)) {
             $dataArray['fileSize'] = $data->fileSize;

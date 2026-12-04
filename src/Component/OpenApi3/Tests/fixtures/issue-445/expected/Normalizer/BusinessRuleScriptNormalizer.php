@@ -136,6 +136,9 @@ class BusinessRuleScriptNormalizer implements DenormalizerInterface, NormalizerI
             }
             $dataArray['triggerPoint'] = $value;
         }
+        if (!array_key_exists('isEnabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessRuleScript::class, 'isEnabled');
+        }
         $dataArray['isEnabled'] = $data->isEnabled;
         if (array_key_exists('names', get_object_vars($data)) && null !== ($data->names ?? null)) {
             $value_1 = $data->names;
@@ -159,7 +162,13 @@ class BusinessRuleScriptNormalizer implements DenormalizerInterface, NormalizerI
             }
             $dataArray['description'] = $value_3;
         }
+        if (!array_key_exists('enableTracing', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessRuleScript::class, 'enableTracing');
+        }
         $dataArray['enableTracing'] = $data->enableTracing;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessRuleScript::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('script', get_object_vars($data)) && null !== ($data->script ?? null)) {
             $dataArray['script'] = $data->script;

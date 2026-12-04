@@ -96,8 +96,17 @@ class IndoorMapBasicIndoorMapNormalizer implements DenormalizerInterface, Normal
         if (array_key_exists('zoneId', get_object_vars($data)) && null !== ($data->zoneId ?? null)) {
             $dataArray['zoneId'] = $data->zoneId;
         }
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IndoorMapBasicIndoorMap::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('description', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IndoorMapBasicIndoorMap::class, 'description');
+        }
         $dataArray['description'] = $data->description;
+        if (!array_key_exists('groupType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IndoorMapBasicIndoorMap::class, 'groupType');
+        }
         $dataArray['groupType'] = $data->groupType;
         if (array_key_exists('address', get_object_vars($data)) && null !== ($data->address ?? null)) {
             $dataArray['address'] = $data->address;

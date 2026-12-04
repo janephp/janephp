@@ -58,6 +58,9 @@ class VpcNatGatewayCreateVpcsItemNormalizer implements DenormalizerInterface, No
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('vpcUuid', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\VpcNatGatewayCreateVpcsItem::class, 'vpcUuid');
+        }
         $dataArray['vpc_uuid'] = $data->vpcUuid;
         if (array_key_exists('defaultGateway', get_object_vars($data)) && null !== ($data->defaultGateway ?? null)) {
             $dataArray['default_gateway'] = $data->defaultGateway;

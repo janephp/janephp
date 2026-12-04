@@ -40,7 +40,7 @@ class DocumentHistorySearchRequestNormalizer implements DenormalizerInterface, N
         if (\array_key_exists('from', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['from']);
             if (false === $date) {
-                if (is_string($data['from']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['from'])) {
+                if (is_string($data['from']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['from'])) {
                     try {
                         $date = new \DateTime($data['from']);
                     } catch (\Exception) {
@@ -55,7 +55,7 @@ class DocumentHistorySearchRequestNormalizer implements DenormalizerInterface, N
         if (\array_key_exists('to', $data)) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['to']);
             if (false === $date_1) {
-                if (is_string($data['to']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['to'])) {
+                if (is_string($data['to']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['to'])) {
                     try {
                         $date_1 = new \DateTime($data['to']);
                     } catch (\Exception) {
@@ -106,14 +106,26 @@ class DocumentHistorySearchRequestNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['from'] = $data->from->format('Y-m-d\TH:i:sP');
-        $dataArray['to'] = $data->to->format('Y-m-d\TH:i:sP');
+        if (!array_key_exists('from', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\DocumentHistorySearchRequest::class, 'from');
+        }
+        $dataArray['from'] = $data->from->format('000000' === $data->from->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
+        if (!array_key_exists('to', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\DocumentHistorySearchRequest::class, 'to');
+        }
+        $dataArray['to'] = $data->to->format('000000' === $data->to->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
+        if (!array_key_exists('limit', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\DocumentHistorySearchRequest::class, 'limit');
+        }
         $dataArray['limit'] = $data->limit;
         if (array_key_exists('pageToken', get_object_vars($data)) && null !== ($data->pageToken ?? null)) {
             $dataArray['pageToken'] = $data->pageToken;
         }
         if (array_key_exists('documentId', get_object_vars($data)) && null !== ($data->documentId ?? null)) {
             $dataArray['documentId'] = $data->documentId;
+        }
+        if (!array_key_exists('documentVersion', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\DocumentHistorySearchRequest::class, 'documentVersion');
         }
         $dataArray['documentVersion'] = $data->documentVersion;
         if (array_key_exists('documentType', get_object_vars($data)) && null !== ($data->documentType ?? null)) {

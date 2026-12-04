@@ -111,6 +111,9 @@ class NumericRangeAggregatorNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\NumericRangeAggregator::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('names', get_object_vars($data)) && null !== ($data->names ?? null)) {
             $value = $data->names;
@@ -139,9 +142,15 @@ class NumericRangeAggregatorNormalizer implements DenormalizerInterface, Normali
             }
             $dataArray['filter'] = $value_3;
         }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\NumericRangeAggregator::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('field', get_object_vars($data)) && null !== ($data->field ?? null)) {
             $dataArray['field'] = $data->field;
+        }
+        if (!array_key_exists('ranges', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\NumericRangeAggregator::class, 'ranges');
         }
         $values_2 = null;
         if (null !== $data->ranges) {

@@ -97,11 +97,26 @@ class AlertPolicyRequestNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('alerts', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AlertPolicyRequest::class, 'alerts');
+        }
         $normalized = $data->alerts === null ? null : $this->normalizer->normalize($data->alerts, 'json', $context);
         $dataArray['alerts'] = \is_iterable($normalized) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('compare', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AlertPolicyRequest::class, 'compare');
+        }
         $dataArray['compare'] = $data->compare;
+        if (!array_key_exists('description', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AlertPolicyRequest::class, 'description');
+        }
         $dataArray['description'] = $data->description;
+        if (!array_key_exists('enabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AlertPolicyRequest::class, 'enabled');
+        }
         $dataArray['enabled'] = $data->enabled;
+        if (!array_key_exists('entities', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AlertPolicyRequest::class, 'entities');
+        }
         $values = null;
         if (null !== $data->entities) {
             $values = [];
@@ -110,6 +125,9 @@ class AlertPolicyRequestNormalizer implements DenormalizerInterface, NormalizerI
             }
         }
         $dataArray['entities'] = $values;
+        if (!array_key_exists('tags', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AlertPolicyRequest::class, 'tags');
+        }
         $values_1 = null;
         if (null !== $data->tags) {
             $values_1 = [];
@@ -118,8 +136,17 @@ class AlertPolicyRequestNormalizer implements DenormalizerInterface, NormalizerI
             }
         }
         $dataArray['tags'] = $values_1;
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AlertPolicyRequest::class, 'type');
+        }
         $dataArray['type'] = $data->type;
+        if (!array_key_exists('value', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AlertPolicyRequest::class, 'value');
+        }
         $dataArray['value'] = $data->value;
+        if (!array_key_exists('window', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AlertPolicyRequest::class, 'window');
+        }
         $dataArray['window'] = $data->window;
         foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {

@@ -54,7 +54,13 @@ class AaaGroupAttrIdentityUserRoleMappingNormalizer implements DenormalizerInter
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['id'] = $data->id;
         }
+        if (!array_key_exists('groupAttr', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AaaGroupAttrIdentityUserRoleMapping::class, 'groupAttr');
+        }
         $dataArray['groupAttr'] = $data->groupAttr;
+        if (!array_key_exists('userRole', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AaaGroupAttrIdentityUserRoleMapping::class, 'userRole');
+        }
         $normalized = $data->userRole === null ? null : $this->normalizer->normalize($data->userRole, 'json', $context);
         $dataArray['userRole'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized) : $normalized;
         return $dataArray;

@@ -48,6 +48,9 @@ class IdResponseNormalizer implements DenormalizerInterface, NormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\IdResponse::class, 'id');
+        }
         $dataArray['Id'] = $data->id;
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\IdResponseConstraint::class, static fn() => new \Docker\Api\Validator\IdResponseConstraint()));

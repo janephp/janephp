@@ -71,7 +71,7 @@ class SchemaNormalizer implements DenormalizerInterface, NormalizerInterface, De
         if (\array_key_exists('dateProperty', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['dateProperty']);
             if (false === $date) {
-                if (is_string($data['dateProperty']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['dateProperty'])) {
+                if (is_string($data['dateProperty']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['dateProperty'])) {
                     try {
                         $date = new \DateTime($data['dateProperty']);
                     } catch (\Exception) {
@@ -87,7 +87,7 @@ class SchemaNormalizer implements DenormalizerInterface, NormalizerInterface, De
         if (\array_key_exists('dateNullableProperty', $data) && $data['dateNullableProperty'] !== null) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['dateNullableProperty']);
             if (false === $date_1) {
-                if (is_string($data['dateNullableProperty']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['dateNullableProperty'])) {
+                if (is_string($data['dateNullableProperty']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['dateNullableProperty'])) {
                     try {
                         $date_1 = new \DateTime($data['dateNullableProperty']);
                     } catch (\Exception) {
@@ -146,7 +146,13 @@ class SchemaNormalizer implements DenormalizerInterface, NormalizerInterface, De
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('attribute1', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\IncludeNullValue\Model\Schema::class, 'attribute1');
+        }
         $dataArray['attribute1'] = $data->attribute1;
+        if (!array_key_exists('attribute2', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\IncludeNullValue\Model\Schema::class, 'attribute2');
+        }
         $dataArray['attribute2'] = $data->attribute2;
         if (array_key_exists('attribute3', get_object_vars($data))) {
             $dataArray['attribute3'] = $data->attribute3;
@@ -158,10 +164,10 @@ class SchemaNormalizer implements DenormalizerInterface, NormalizerInterface, De
             $dataArray['stringProperty'] = $data->stringProperty;
         }
         if (array_key_exists('dateProperty', get_object_vars($data))) {
-            $dataArray['dateProperty'] = $data->dateProperty->format('Y-m-d\TH:i:sP');
+            $dataArray['dateProperty'] = $data->dateProperty->format('000000' === $data->dateProperty->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('dateNullableProperty', get_object_vars($data))) {
-            $dataArray['dateNullableProperty'] = $data->dateNullableProperty?->format('Y-m-d\TH:i:sP');
+            $dataArray['dateNullableProperty'] = $data->dateNullableProperty?->format('000000' === $data->dateNullableProperty?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('integerProperty', get_object_vars($data))) {
             $dataArray['integerProperty'] = $data->integerProperty;

@@ -48,7 +48,13 @@ class ServiceModifyGroupAttrIdentityUserRoleMappingNormalizer implements Denorma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('groupAttr', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceModifyGroupAttrIdentityUserRoleMapping::class, 'groupAttr');
+        }
         $dataArray['groupAttr'] = $data->groupAttr;
+        if (!array_key_exists('userRole', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceModifyGroupAttrIdentityUserRoleMapping::class, 'userRole');
+        }
         $normalized = $data->userRole === null ? null : $this->normalizer->normalize($data->userRole, 'json', $context);
         $dataArray['userRole'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized) : $normalized;
         return $dataArray;

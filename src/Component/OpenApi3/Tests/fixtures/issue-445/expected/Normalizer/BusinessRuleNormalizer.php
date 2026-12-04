@@ -124,6 +124,9 @@ class BusinessRuleNormalizer implements DenormalizerInterface, NormalizerInterfa
             }
             $dataArray['triggerPoint'] = $value;
         }
+        if (!array_key_exists('isEnabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessRule::class, 'isEnabled');
+        }
         $dataArray['isEnabled'] = $data->isEnabled;
         if (array_key_exists('names', get_object_vars($data)) && null !== ($data->names ?? null)) {
             $value_1 = $data->names;
@@ -147,7 +150,13 @@ class BusinessRuleNormalizer implements DenormalizerInterface, NormalizerInterfa
             }
             $dataArray['description'] = $value_3;
         }
+        if (!array_key_exists('enableTracing', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessRule::class, 'enableTracing');
+        }
         $dataArray['enableTracing'] = $data->enableTracing;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessRule::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         return $dataArray;
     }

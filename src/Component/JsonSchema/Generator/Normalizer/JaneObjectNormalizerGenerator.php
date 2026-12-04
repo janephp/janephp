@@ -135,6 +135,40 @@ trait JaneObjectNormalizerGenerator
         ]);
     }
 
+    /**
+     * Emit the setNormalizer() and setDenormalizer() overrides: each Serializer the normalizer
+     * is registered in calls them, and the cached child normalizers hold the previous one, so
+     * they are dropped and wired again with the new one on next use.
+     *
+     * @return Stmt\ClassMethod[]
+     */
+    protected function createBaseNormalizerAwareSetters(): array
+    {
+        $setters = [];
+
+        foreach (['normalizer' => 'NormalizerInterface', 'denormalizer' => 'DenormalizerInterface'] as $property => $interface) {
+            $setters[] = new Stmt\ClassMethod('set' . ucfirst($property), [
+                'flags' => Modifiers::PUBLIC,
+                'returnType' => new Identifier('void'),
+                'params' => [
+                    new Param(new Expr\Variable($property), type: new Name($interface)),
+                ],
+                'stmts' => [
+                    new Stmt\Expression(new Expr\Assign(
+                        new Expr\PropertyFetch(new Expr\Variable('this'), $property),
+                        new Expr\Variable($property)
+                    )),
+                    new Stmt\Expression(new Expr\Assign(
+                        new Expr\PropertyFetch(new Expr\Variable('this'), 'normalizersCache'),
+                        new Expr\Array_()
+                    )),
+                ],
+            ]);
+        }
+
+        return $setters;
+    }
+
     protected function createBaseNormalizerGetNormalizer(): Stmt\ClassMethod
     {
         return new Stmt\ClassMethod('getNormalizer', [

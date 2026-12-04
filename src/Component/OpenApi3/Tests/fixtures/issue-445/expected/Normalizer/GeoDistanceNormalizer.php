@@ -73,6 +73,9 @@ class GeoDistanceNormalizer implements DenormalizerInterface, NormalizerInterfac
             }
             $dataArray['names'] = $value;
         }
+        if (!array_key_exists('distance', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\GeoDistance::class, 'distance');
+        }
         $dataArray['distance'] = $data->distance;
         return $dataArray;
     }

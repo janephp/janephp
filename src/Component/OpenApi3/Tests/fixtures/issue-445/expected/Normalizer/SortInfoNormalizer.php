@@ -58,6 +58,9 @@ class SortInfoNormalizer implements DenormalizerInterface, NormalizerInterface, 
         if (array_key_exists('field', get_object_vars($data)) && null !== ($data->field ?? null)) {
             $dataArray['field'] = $data->field;
         }
+        if (!array_key_exists('direction', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SortInfo::class, 'direction');
+        }
         $value = $data->direction;
         if (is_string($data->direction)) {
             $value = $data->direction;

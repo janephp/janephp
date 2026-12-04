@@ -76,6 +76,9 @@ class MetadataValuesChangeRequestBaseNormalizer implements DenormalizerInterface
         if (null !== ($data->kind ?? null) and 'ContentFieldsBatchUpdateRequest' === $data->kind) {
             return $this->normalizer->normalize($data, $format, $context);
         }
+        if (!array_key_exists('changeCommands', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataValuesChangeRequestBase::class, 'changeCommands');
+        }
         $values = null;
         if (null !== $data->changeCommands) {
             $values = [];
@@ -85,8 +88,17 @@ class MetadataValuesChangeRequestBaseNormalizer implements DenormalizerInterface
             }
         }
         $dataArray['changeCommands'] = $values;
+        if (!array_key_exists('allowMissingDependencies', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataValuesChangeRequestBase::class, 'allowMissingDependencies');
+        }
         $dataArray['allowMissingDependencies'] = $data->allowMissingDependencies;
+        if (!array_key_exists('notifyProgress', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataValuesChangeRequestBase::class, 'notifyProgress');
+        }
         $dataArray['notifyProgress'] = $data->notifyProgress;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataValuesChangeRequestBase::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         return $dataArray;
     }

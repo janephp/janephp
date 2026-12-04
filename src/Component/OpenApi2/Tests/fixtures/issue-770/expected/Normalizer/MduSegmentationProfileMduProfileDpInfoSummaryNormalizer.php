@@ -114,6 +114,9 @@ class MduSegmentationProfileMduProfileDpInfoSummaryNormalizer implements Denorma
         if (array_key_exists('dpName', get_object_vars($data)) && null !== ($data->dpName ?? null)) {
             $dataArray['dpName'] = $data->dpName;
         }
+        if (!array_key_exists('dpId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\MduSegmentationProfileMduProfileDpInfoSummary::class, 'dpId');
+        }
         $dataArray['dpId'] = $data->dpId;
         if (array_key_exists('vniRange', get_object_vars($data)) && null !== ($data->vniRange ?? null)) {
             $dataArray['vniRange'] = $data->vniRange;

@@ -63,6 +63,9 @@ class BusinessRuleTracedActionNormalizer implements DenormalizerInterface, Norma
         if (array_key_exists('traceRefId', get_object_vars($data)) && null !== ($data->traceRefId ?? null)) {
             $dataArray['traceRefId'] = $data->traceRefId;
         }
+        if (!array_key_exists('documentModified', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessRuleTracedAction::class, 'documentModified');
+        }
         $dataArray['documentModified'] = $data->documentModified;
         if (array_key_exists('text', get_object_vars($data)) && null !== ($data->text ?? null)) {
             $dataArray['text'] = $data->text;

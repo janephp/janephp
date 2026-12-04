@@ -63,8 +63,17 @@ class ConnectionPoolUpdateNormalizer implements DenormalizerInterface, Normalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('mode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ConnectionPoolUpdate::class, 'mode');
+        }
         $dataArray['mode'] = $data->mode;
+        if (!array_key_exists('size', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ConnectionPoolUpdate::class, 'size');
+        }
         $dataArray['size'] = $data->size;
+        if (!array_key_exists('db', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ConnectionPoolUpdate::class, 'db');
+        }
         $dataArray['db'] = $data->db;
         if (array_key_exists('user', get_object_vars($data)) && null !== ($data->user ?? null)) {
             $dataArray['user'] = $data->user;

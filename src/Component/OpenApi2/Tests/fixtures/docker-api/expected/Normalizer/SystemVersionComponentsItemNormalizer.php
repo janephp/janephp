@@ -57,7 +57,13 @@ class SystemVersionComponentsItemNormalizer implements DenormalizerInterface, No
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\SystemVersionComponentsItem::class, 'name');
+        }
         $dataArray['Name'] = $data->name;
+        if (!array_key_exists('version', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\SystemVersionComponentsItem::class, 'version');
+        }
         $dataArray['Version'] = $data->version;
         if (array_key_exists('details', get_object_vars($data)) && null !== ($data->details ?? null)) {
             $dataArray['Details'] = $data->details;

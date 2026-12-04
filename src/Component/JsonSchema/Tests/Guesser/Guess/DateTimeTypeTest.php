@@ -53,7 +53,7 @@ class DateTimeTypeTest extends TestCase
         self::assertStringContainsString("\\DateTime::createFromFormat('Y-m-d\\TH:i:sP', \$input)", $code);
         // ...then a lenient fallback gated on a strict RFC 3339 shape (Z / fractional seconds)...
         self::assertStringContainsString('new \\DateTime($input)', $code);
-        self::assertStringContainsString("1 === preg_match('/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})\$/', \$input)", $code);
+        self::assertStringContainsString("1 === preg_match('/^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})\$/', \$input)", $code);
         // ...and malformed input still gets the clean exception.
         self::assertStringContainsString('throw new \\Jane\\Test\\Runtime\\Normalizer\\InvalidDateException($input, \'Y-m-d\\TH:i:sP\');', $code);
         self::assertInstanceOf(Variable::class, $output);
@@ -83,7 +83,7 @@ class DateTimeTypeTest extends TestCase
         self::assertStringContainsString("false !== \\DateTime::createFromFormat('Y-m-d\\TH:i:sP', \$input)", $code);
         // ...OR a regex gate for Z / fractional seconds (no `new \DateTime` in the condition:
         // it would throw on malformed strings and accept relative dates).
-        self::assertStringContainsString("1 === preg_match('/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})\$/', \$input)", $code);
+        self::assertStringContainsString("1 === preg_match('/^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:[Zz]|[+-]\\d{2}:\\d{2})\$/', \$input)", $code);
         self::assertStringNotContainsString('new \\DateTime(', $code);
     }
 
@@ -107,5 +107,39 @@ class DateTimeTypeTest extends TestCase
 
         self::assertCount(0, $statements);
         self::assertStringNotContainsString('throw', (new Standard())->prettyPrintExpr($output));
+    }
+
+    public function testRfc3339NormalizationKeepsFractionalSeconds(): void
+    {
+        $type = new DateTimeType(new JsonSchema(), \DateTimeInterface::RFC3339);
+
+        [, $output] = $type->createNormalizationStatement($this->context, new Variable('input'));
+        $code = (new Standard())->prettyPrintExpr($output);
+
+        self::assertSame("\$input->format('000000' === \$input->format('u') ? 'Y-m-d\\TH:i:sP' : 'Y-m-d\\TH:i:s.uP')", $code);
+
+        $normalize = eval('return static fn (\DateTimeInterface $input): string => ' . $code . ';');
+        self::assertSame('2024-01-01T10:00:00.123456+00:00', $normalize(new \DateTimeImmutable('2024-01-01T10:00:00.123456+00:00')));
+        self::assertSame('2024-01-01T10:00:00+00:00', $normalize(new \DateTimeImmutable('2024-01-01T10:00:00+00:00')), 'a date without fractional seconds keeps the historical wire format.');
+    }
+
+    public function testCustomNormalizationFormatIsKept(): void
+    {
+        $type = new DateTimeType(new JsonSchema(), 'Y-m-d H:i');
+
+        [, $output] = $type->createNormalizationStatement($this->context, new Variable('input'));
+
+        self::assertSame("\$input->format('Y-m-d H:i')", (new Standard())->prettyPrintExpr($output));
+    }
+
+    public function testLenientPatternAcceptsLowercaseSeparatorAndDesignator(): void
+    {
+        foreach (['2024-01-01t10:00:00z', '2024-01-01T10:00:00z', '2024-01-01t10:00:00.5+02:00', '2024-01-01T10:00:00.123456Z'] as $value) {
+            self::assertSame(1, preg_match(DateTimeType::RFC3339_LENIENT_PATTERN, $value), $value);
+        }
+
+        foreach (['2024-01-01 10:00:00Z', 'tomorrow', '2024-01-01x10:00:00Z', '2024-01-01T10:00:00y'] as $value) {
+            self::assertSame(0, preg_match(DateTimeType::RFC3339_LENIENT_PATTERN, $value), $value);
+        }
     }
 }

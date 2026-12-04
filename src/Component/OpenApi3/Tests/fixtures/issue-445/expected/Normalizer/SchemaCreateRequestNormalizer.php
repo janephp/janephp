@@ -172,6 +172,9 @@ class SchemaCreateRequestNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SchemaCreateRequest::class, 'id');
+        }
         $dataArray['id'] = $data->id;
         if (array_key_exists('parentSchemaId', get_object_vars($data)) && null !== ($data->parentSchemaId ?? null)) {
             $dataArray['parentSchemaId'] = $data->parentSchemaId;
@@ -204,6 +207,9 @@ class SchemaCreateRequestNormalizer implements DenormalizerInterface, Normalizer
                 $value_3 = $values_2;
             }
             $dataArray['descriptions'] = $value_3;
+        }
+        if (!array_key_exists('displayPatterns', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SchemaCreateRequest::class, 'displayPatterns');
         }
         $values_3 = null;
         if (null !== $data->displayPatterns) {
@@ -245,6 +251,9 @@ class SchemaCreateRequestNormalizer implements DenormalizerInterface, Normalizer
                 $values_7[] = \is_iterable($normalized_4) ? new \PicturePark\API\Runtime\JsonObject($normalized_4) : $normalized_4;
             }
             $dataArray['sort'] = $values_7;
+        }
+        if (!array_key_exists('viewForAll', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SchemaCreateRequest::class, 'viewForAll');
         }
         $dataArray['viewForAll'] = $data->viewForAll;
         if (array_key_exists('schemaPermissionSetIds', get_object_vars($data)) && null !== ($data->schemaPermissionSetIds ?? null)) {

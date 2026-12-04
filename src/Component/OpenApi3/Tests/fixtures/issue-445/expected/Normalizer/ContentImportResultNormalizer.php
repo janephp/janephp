@@ -73,12 +73,18 @@ class ContentImportResultNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('fileTransferId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentImportResult::class, 'fileTransferId');
+        }
         $dataArray['fileTransferId'] = $data->fileTransferId;
         if (array_key_exists('contentId', get_object_vars($data)) && null !== ($data->contentId ?? null)) {
             $dataArray['contentId'] = $data->contentId;
         }
         if (array_key_exists('state', get_object_vars($data)) && null !== ($data->state ?? null)) {
             $dataArray['state'] = $data->state;
+        }
+        if (!array_key_exists('succeeded', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentImportResult::class, 'succeeded');
         }
         $dataArray['succeeded'] = $data->succeeded;
         if (array_key_exists('error', get_object_vars($data)) && null !== ($data->error ?? null)) {

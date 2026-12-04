@@ -70,6 +70,9 @@ class ContentPermissionsUpdateItemNormalizer implements DenormalizerInterface, N
             }
             $dataArray['contentPermissionSetIds'] = $values;
         }
+        if (!array_key_exists('contentId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentPermissionsUpdateItem::class, 'contentId');
+        }
         $dataArray['contentId'] = $data->contentId;
         foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {

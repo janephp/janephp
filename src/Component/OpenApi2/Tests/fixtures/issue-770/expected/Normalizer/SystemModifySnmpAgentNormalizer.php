@@ -62,6 +62,9 @@ class SystemModifySnmpAgentNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('snmpNotificationEnabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemModifySnmpAgent::class, 'snmpNotificationEnabled');
+        }
         $dataArray['snmpNotificationEnabled'] = $data->snmpNotificationEnabled;
         if (array_key_exists('snmpV2Agent', get_object_vars($data)) && null !== ($data->snmpV2Agent ?? null)) {
             $values = [];

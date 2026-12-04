@@ -46,7 +46,7 @@ class SchemaNormalizer implements DenormalizerInterface, NormalizerInterface, De
         if (\array_key_exists('dateProperty', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['dateProperty']);
             if (false === $date) {
-                if (is_string($data['dateProperty']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['dateProperty'])) {
+                if (is_string($data['dateProperty']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['dateProperty'])) {
                     try {
                         $date = new \DateTime($data['dateProperty']);
                     } catch (\Exception) {
@@ -93,7 +93,7 @@ class SchemaNormalizer implements DenormalizerInterface, NormalizerInterface, De
             $dataArray['stringProperty'] = $data->stringProperty;
         }
         if (array_key_exists('dateProperty', get_object_vars($data)) && null !== ($data->dateProperty ?? null)) {
-            $dataArray['dateProperty'] = $data->dateProperty->format('Y-m-d\TH:i:sP');
+            $dataArray['dateProperty'] = $data->dateProperty->format('000000' === $data->dateProperty->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('integerProperty', get_object_vars($data)) && null !== ($data->integerProperty ?? null)) {
             $dataArray['integerProperty'] = $data->integerProperty;

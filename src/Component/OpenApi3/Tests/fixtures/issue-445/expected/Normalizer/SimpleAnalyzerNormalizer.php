@@ -67,6 +67,9 @@ class SimpleAnalyzerNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SimpleAnalyzer::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null)) {
             $value = $data->type;

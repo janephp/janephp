@@ -74,16 +74,31 @@ class PortalserviceCreateWechatNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateWechat::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
         }
+        if (!array_key_exists('authUrl', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateWechat::class, 'authUrl');
+        }
         $dataArray['authUrl'] = $data->authUrl;
+        if (!array_key_exists('dnatDestination', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateWechat::class, 'dnatDestination');
+        }
         $dataArray['dnatDestination'] = $data->dnatDestination;
         if (array_key_exists('gracePeriod', get_object_vars($data)) && null !== ($data->gracePeriod ?? null)) {
             $dataArray['gracePeriod'] = $data->gracePeriod;
         }
+        if (!array_key_exists('blackList', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateWechat::class, 'blackList');
+        }
         $dataArray['blackList'] = $data->blackList;
+        if (!array_key_exists('whiteList', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateWechat::class, 'whiteList');
+        }
         $values = null;
         if (null !== $data->whiteList) {
             $values = [];

@@ -81,6 +81,9 @@ class TransferWebLinkNormalizer implements DenormalizerInterface, NormalizerInte
         if (array_key_exists('requestId', get_object_vars($data)) && null !== ($data->requestId ?? null)) {
             $dataArray['requestId'] = $data->requestId;
         }
+        if (!array_key_exists('url', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\TransferWebLink::class, 'url');
+        }
         $dataArray['url'] = $data->url;
         if (array_key_exists('fileName', get_object_vars($data)) && null !== ($data->fileName ?? null)) {
             $dataArray['fileName'] = $data->fileName;

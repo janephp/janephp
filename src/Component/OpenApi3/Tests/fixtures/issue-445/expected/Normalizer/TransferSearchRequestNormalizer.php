@@ -93,6 +93,9 @@ class TransferSearchRequestNormalizer implements DenormalizerInterface, Normaliz
             }
             $dataArray['searchBehaviors'] = $values;
         }
+        if (!array_key_exists('limit', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\TransferSearchRequest::class, 'limit');
+        }
         $dataArray['limit'] = $data->limit;
         if (array_key_exists('pageToken', get_object_vars($data)) && null !== ($data->pageToken ?? null)) {
             $dataArray['pageToken'] = $data->pageToken;
@@ -104,6 +107,9 @@ class TransferSearchRequestNormalizer implements DenormalizerInterface, Normaliz
                 $value_1 = \is_iterable($normalized) ? new \PicturePark\API\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['filter'] = $value_1;
+        }
+        if (!array_key_exists('debugMode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\TransferSearchRequest::class, 'debugMode');
         }
         $dataArray['debugMode'] = $data->debugMode;
         return $dataArray;

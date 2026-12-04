@@ -90,7 +90,7 @@ class ApiEvaluationRunNormalizer implements DenormalizerInterface, NormalizerInt
         if (\array_key_exists('finished_at', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['finished_at']);
             if (false === $date) {
-                if (is_string($data['finished_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['finished_at'])) {
+                if (is_string($data['finished_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['finished_at'])) {
                     try {
                         $date = new \DateTime($data['finished_at']);
                     } catch (\Exception) {
@@ -110,7 +110,7 @@ class ApiEvaluationRunNormalizer implements DenormalizerInterface, NormalizerInt
         if (\array_key_exists('queued_at', $data)) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['queued_at']);
             if (false === $date_1) {
-                if (is_string($data['queued_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['queued_at'])) {
+                if (is_string($data['queued_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['queued_at'])) {
                     try {
                         $date_1 = new \DateTime($data['queued_at']);
                     } catch (\Exception) {
@@ -142,7 +142,7 @@ class ApiEvaluationRunNormalizer implements DenormalizerInterface, NormalizerInt
         if (\array_key_exists('started_at', $data)) {
             $date_2 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['started_at']);
             if (false === $date_2) {
-                if (is_string($data['started_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['started_at'])) {
+                if (is_string($data['started_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['started_at'])) {
                     try {
                         $date_2 = new \DateTime($data['started_at']);
                     } catch (\Exception) {
@@ -219,13 +219,13 @@ class ApiEvaluationRunNormalizer implements DenormalizerInterface, NormalizerInt
             $dataArray['evaluation_test_case_workspace_uuid'] = $data->evaluationTestCaseWorkspaceUuid;
         }
         if (array_key_exists('finishedAt', get_object_vars($data)) && null !== ($data->finishedAt ?? null)) {
-            $dataArray['finished_at'] = $data->finishedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['finished_at'] = $data->finishedAt->format('000000' === $data->finishedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('passStatus', get_object_vars($data)) && null !== ($data->passStatus ?? null)) {
             $dataArray['pass_status'] = $data->passStatus;
         }
         if (array_key_exists('queuedAt', get_object_vars($data)) && null !== ($data->queuedAt ?? null)) {
-            $dataArray['queued_at'] = $data->queuedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['queued_at'] = $data->queuedAt->format('000000' === $data->queuedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('runLevelMetricResults', get_object_vars($data)) && null !== ($data->runLevelMetricResults ?? null)) {
             $values = [];
@@ -243,7 +243,7 @@ class ApiEvaluationRunNormalizer implements DenormalizerInterface, NormalizerInt
             $dataArray['star_metric_result'] = \is_iterable($normalized_1) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('startedAt', get_object_vars($data)) && null !== ($data->startedAt ?? null)) {
-            $dataArray['started_at'] = $data->startedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['started_at'] = $data->startedAt->format('000000' === $data->startedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('status', get_object_vars($data)) && null !== ($data->status ?? null)) {
             $dataArray['status'] = $data->status;

@@ -62,6 +62,9 @@ class DatabaseAutoscaleParamsStorageNormalizer implements DenormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('enabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\DatabaseAutoscaleParamsStorage::class, 'enabled');
+        }
         $dataArray['enabled'] = $data->enabled;
         if (array_key_exists('thresholdPercent', get_object_vars($data)) && null !== ($data->thresholdPercent ?? null)) {
             $dataArray['threshold_percent'] = $data->thresholdPercent;

@@ -61,6 +61,9 @@ class ContentDeleteManyRequestNormalizer implements DenormalizerInterface, Norma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('contentIds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentDeleteManyRequest::class, 'contentIds');
+        }
         $values = null;
         if (null !== $data->contentIds) {
             $values = [];
@@ -69,7 +72,13 @@ class ContentDeleteManyRequestNormalizer implements DenormalizerInterface, Norma
             }
         }
         $dataArray['contentIds'] = $values;
+        if (!array_key_exists('forceReferenceRemoval', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentDeleteManyRequest::class, 'forceReferenceRemoval');
+        }
         $dataArray['forceReferenceRemoval'] = $data->forceReferenceRemoval;
+        if (!array_key_exists('notifyProgress', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentDeleteManyRequest::class, 'notifyProgress');
+        }
         $dataArray['notifyProgress'] = $data->notifyProgress;
         return $dataArray;
     }

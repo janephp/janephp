@@ -75,14 +75,32 @@ class ProfileCreateDhcpProfileNormalizer implements DenormalizerInterface, Norma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateDhcpProfile::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
         }
+        if (!array_key_exists('vlanId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateDhcpProfile::class, 'vlanId');
+        }
         $dataArray['vlanId'] = $data->vlanId;
+        if (!array_key_exists('subnetNetworkIp', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateDhcpProfile::class, 'subnetNetworkIp');
+        }
         $dataArray['subnetNetworkIp'] = $data->subnetNetworkIp;
+        if (!array_key_exists('subnetMask', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateDhcpProfile::class, 'subnetMask');
+        }
         $dataArray['subnetMask'] = $data->subnetMask;
+        if (!array_key_exists('poolStartIp', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateDhcpProfile::class, 'poolStartIp');
+        }
         $dataArray['poolStartIp'] = $data->poolStartIp;
+        if (!array_key_exists('poolEndIp', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateDhcpProfile::class, 'poolEndIp');
+        }
         $dataArray['poolEndIp'] = $data->poolEndIp;
         if (array_key_exists('primaryDnsIp', get_object_vars($data)) && null !== ($data->primaryDnsIp ?? null)) {
             $dataArray['primaryDnsIp'] = $data->primaryDnsIp;
@@ -90,7 +108,13 @@ class ProfileCreateDhcpProfileNormalizer implements DenormalizerInterface, Norma
         if (array_key_exists('secondaryDnsIp', get_object_vars($data)) && null !== ($data->secondaryDnsIp ?? null)) {
             $dataArray['secondaryDnsIp'] = $data->secondaryDnsIp;
         }
+        if (!array_key_exists('leaseTimeHours', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateDhcpProfile::class, 'leaseTimeHours');
+        }
         $dataArray['leaseTimeHours'] = $data->leaseTimeHours;
+        if (!array_key_exists('leaseTimeMinutes', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateDhcpProfile::class, 'leaseTimeMinutes');
+        }
         $dataArray['leaseTimeMinutes'] = $data->leaseTimeMinutes;
         return $dataArray;
     }

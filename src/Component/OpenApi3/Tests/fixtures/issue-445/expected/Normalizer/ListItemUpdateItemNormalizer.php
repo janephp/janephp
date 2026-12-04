@@ -78,11 +78,17 @@ class ListItemUpdateItemNormalizer implements DenormalizerInterface, NormalizerI
             }
             $dataArray['content'] = $values;
         }
+        if (!array_key_exists('contentFieldsUpdateOptions', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemUpdateItem::class, 'contentFieldsUpdateOptions');
+        }
         $value_1 = $data->contentFieldsUpdateOptions;
         if (is_string($data->contentFieldsUpdateOptions)) {
             $value_1 = $data->contentFieldsUpdateOptions;
         }
         $dataArray['contentFieldsUpdateOptions'] = $value_1;
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemUpdateItem::class, 'id');
+        }
         $dataArray['id'] = $data->id;
         foreach ($data->additionalPropertyEntries() as $key_1 => $value_2) {
             if (preg_match('/.*/', (string) $key_1)) {

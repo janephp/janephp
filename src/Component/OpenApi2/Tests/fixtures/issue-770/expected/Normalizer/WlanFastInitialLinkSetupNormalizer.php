@@ -54,7 +54,13 @@ class WlanFastInitialLinkSetupNormalizer implements DenormalizerInterface, Norma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('encryptionType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanFastInitialLinkSetup::class, 'encryptionType');
+        }
         $dataArray['encryptionType'] = $data->encryptionType;
+        if (!array_key_exists('dhcpServerIp', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanFastInitialLinkSetup::class, 'dhcpServerIp');
+        }
         $dataArray['dhcpServerIp'] = $data->dhcpServerIp;
         if (array_key_exists('hlpTimeout', get_object_vars($data)) && null !== ($data->hlpTimeout ?? null)) {
             $dataArray['hlpTimeout'] = $data->hlpTimeout;

@@ -48,7 +48,13 @@ class ApLoginNormalizer implements DenormalizerInterface, NormalizerInterface, D
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('apLoginName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApLogin::class, 'apLoginName');
+        }
         $dataArray['apLoginName'] = $data->apLoginName;
+        if (!array_key_exists('apLoginPassword', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApLogin::class, 'apLoginPassword');
+        }
         $dataArray['apLoginPassword'] = $data->apLoginPassword;
         return $dataArray;
     }

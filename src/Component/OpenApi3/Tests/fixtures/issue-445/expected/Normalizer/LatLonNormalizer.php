@@ -54,7 +54,13 @@ class LatLonNormalizer implements DenormalizerInterface, NormalizerInterface, De
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('lat', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\LatLon::class, 'lat');
+        }
         $dataArray['lat'] = $data->lat;
+        if (!array_key_exists('lon', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\LatLon::class, 'lon');
+        }
         $dataArray['lon'] = $data->lon;
         return $dataArray;
     }

@@ -95,7 +95,13 @@ class PermissionSetDetailOfContentRightNormalizer implements DenormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\PermissionSetDetailOfContentRight::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('names', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\PermissionSetDetailOfContentRight::class, 'names');
+        }
         $value = $data->names;
         if (is_iterable($data->names)) {
             $values = new \PicturePark\API\Runtime\JsonObject();
@@ -121,7 +127,13 @@ class PermissionSetDetailOfContentRightNormalizer implements DenormalizerInterfa
             }
             $dataArray['userRolesPermissionSetRights'] = $values_2;
         }
+        if (!array_key_exists('exclusive', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\PermissionSetDetailOfContentRight::class, 'exclusive');
+        }
         $dataArray['exclusive'] = $data->exclusive;
+        if (!array_key_exists('ownerTokenId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\PermissionSetDetailOfContentRight::class, 'ownerTokenId');
+        }
         $dataArray['ownerTokenId'] = $data->ownerTokenId;
         if (array_key_exists('audit', get_object_vars($data)) && null !== ($data->audit ?? null)) {
             $value_4 = $data->audit;

@@ -43,7 +43,7 @@ class HealthcheckResultNormalizer implements DenormalizerInterface, NormalizerIn
         if (\array_key_exists('Start', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['Start']);
             if (false === $date) {
-                if (is_string($data['Start']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['Start'])) {
+                if (is_string($data['Start']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['Start'])) {
                     try {
                         $date = new \DateTime($data['Start']);
                     } catch (\Exception) {
@@ -70,7 +70,7 @@ class HealthcheckResultNormalizer implements DenormalizerInterface, NormalizerIn
     {
         $dataArray = [];
         if (array_key_exists('start', get_object_vars($data)) && null !== ($data->start ?? null)) {
-            $dataArray['Start'] = $data->start->format('Y-m-d\TH:i:sP');
+            $dataArray['Start'] = $data->start->format('000000' === $data->start->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('end', get_object_vars($data)) && null !== ($data->end ?? null)) {
             $dataArray['End'] = $data->end;

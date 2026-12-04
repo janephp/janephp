@@ -48,7 +48,13 @@ class DownloadLinkNormalizer implements DenormalizerInterface, NormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('downloadToken', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\DownloadLink::class, 'downloadToken');
+        }
         $dataArray['downloadToken'] = $data->downloadToken;
+        if (!array_key_exists('downloadUrl', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\DownloadLink::class, 'downloadUrl');
+        }
         $dataArray['downloadUrl'] = $data->downloadUrl;
         return $dataArray;
     }

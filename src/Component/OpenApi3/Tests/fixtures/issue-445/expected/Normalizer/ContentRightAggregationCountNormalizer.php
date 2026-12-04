@@ -52,11 +52,17 @@ class ContentRightAggregationCountNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('contentRight', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentRightAggregationCount::class, 'contentRight');
+        }
         $value = $data->contentRight;
         if (is_string($data->contentRight)) {
             $value = $data->contentRight;
         }
         $dataArray['contentRight'] = $value;
+        if (!array_key_exists('count', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentRightAggregationCount::class, 'count');
+        }
         $dataArray['count'] = $data->count;
         return $dataArray;
     }

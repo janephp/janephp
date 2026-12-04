@@ -44,7 +44,7 @@ class ResourceNormalizer implements DenormalizerInterface, NormalizerInterface, 
         if (\array_key_exists('assigned_at', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['assigned_at']);
             if (false === $date) {
-                if (is_string($data['assigned_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['assigned_at'])) {
+                if (is_string($data['assigned_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['assigned_at'])) {
                     try {
                         $date = new \DateTime($data['assigned_at']);
                     } catch (\Exception) {
@@ -79,7 +79,7 @@ class ResourceNormalizer implements DenormalizerInterface, NormalizerInterface, 
             $dataArray['urn'] = $data->urn;
         }
         if (array_key_exists('assignedAt', get_object_vars($data)) && null !== ($data->assignedAt ?? null)) {
-            $dataArray['assigned_at'] = $data->assignedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['assigned_at'] = $data->assignedAt->format('000000' === $data->assignedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('links', get_object_vars($data)) && null !== ($data->links ?? null)) {
             $normalized = $this->normalizer->normalize($data->links, 'json', $context);

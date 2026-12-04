@@ -61,6 +61,9 @@ class AggregationResultNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\AggregationResult::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('sumOtherDocCount', get_object_vars($data)) && null !== ($data->sumOtherDocCount ?? null)) {
             $dataArray['sumOtherDocCount'] = $data->sumOtherDocCount;

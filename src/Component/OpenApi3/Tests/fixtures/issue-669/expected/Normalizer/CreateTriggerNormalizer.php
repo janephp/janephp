@@ -70,10 +70,25 @@ class CreateTriggerNormalizer implements DenormalizerInterface, NormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\CreateTrigger::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('function', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\CreateTrigger::class, 'function');
+        }
         $dataArray['function'] = $data->function;
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\CreateTrigger::class, 'type');
+        }
         $dataArray['type'] = $data->type;
+        if (!array_key_exists('isEnabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\CreateTrigger::class, 'isEnabled');
+        }
         $dataArray['is_enabled'] = $data->isEnabled;
+        if (!array_key_exists('scheduledDetails', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\CreateTrigger::class, 'scheduledDetails');
+        }
         $normalized = $data->scheduledDetails === null ? null : $this->normalizer->normalize($data->scheduledDetails, 'json', $context);
         $dataArray['scheduled_details'] = \is_iterable($normalized) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized) : $normalized;
         foreach ($data->additionalPropertyEntries() as $key => $value) {

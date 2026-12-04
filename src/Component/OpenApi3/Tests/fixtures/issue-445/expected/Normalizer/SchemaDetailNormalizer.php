@@ -211,10 +211,19 @@ class SchemaDetailNormalizer implements DenormalizerInterface, NormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SchemaDetail::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('schemaNamespace', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SchemaDetail::class, 'schemaNamespace');
+        }
         $dataArray['schemaNamespace'] = $data->schemaNamespace;
         if (array_key_exists('parentSchemaId', get_object_vars($data)) && null !== ($data->parentSchemaId ?? null)) {
             $dataArray['parentSchemaId'] = $data->parentSchemaId;
+        }
+        if (!array_key_exists('types', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SchemaDetail::class, 'types');
         }
         $values = null;
         if (null !== $data->types) {
@@ -252,6 +261,9 @@ class SchemaDetailNormalizer implements DenormalizerInterface, NormalizerInterfa
                 $values_3[] = $value_5;
             }
             $dataArray['layerSchemaIds'] = $values_3;
+        }
+        if (!array_key_exists('displayPatterns', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SchemaDetail::class, 'displayPatterns');
         }
         $values_4 = null;
         if (null !== $data->displayPatterns) {
@@ -294,8 +306,17 @@ class SchemaDetailNormalizer implements DenormalizerInterface, NormalizerInterfa
             }
             $dataArray['aggregations'] = $values_8;
         }
+        if (!array_key_exists('system', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SchemaDetail::class, 'system');
+        }
         $dataArray['system'] = $data->system;
+        if (!array_key_exists('ownerTokenId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SchemaDetail::class, 'ownerTokenId');
+        }
         $dataArray['ownerTokenId'] = $data->ownerTokenId;
+        if (!array_key_exists('viewForAll', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SchemaDetail::class, 'viewForAll');
+        }
         $dataArray['viewForAll'] = $data->viewForAll;
         if (array_key_exists('schemaPermissionSetIds', get_object_vars($data)) && null !== ($data->schemaPermissionSetIds ?? null)) {
             $values_9 = [];

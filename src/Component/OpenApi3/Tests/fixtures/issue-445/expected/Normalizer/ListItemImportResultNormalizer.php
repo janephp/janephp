@@ -71,8 +71,17 @@ class ListItemImportResultNormalizer implements DenormalizerInterface, Normalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('importedListItemCount', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemImportResult::class, 'importedListItemCount');
+        }
         $dataArray['importedListItemCount'] = $data->importedListItemCount;
+        if (!array_key_exists('skippedListItemCount', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemImportResult::class, 'skippedListItemCount');
+        }
         $dataArray['skippedListItemCount'] = $data->skippedListItemCount;
+        if (!array_key_exists('totalListItemCount', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemImportResult::class, 'totalListItemCount');
+        }
         $dataArray['totalListItemCount'] = $data->totalListItemCount;
         if (array_key_exists('skippedListItemIds', get_object_vars($data)) && null !== ($data->skippedListItemIds ?? null)) {
             $values = [];

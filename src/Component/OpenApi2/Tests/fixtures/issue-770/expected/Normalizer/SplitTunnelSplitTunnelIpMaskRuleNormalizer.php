@@ -48,7 +48,13 @@ class SplitTunnelSplitTunnelIpMaskRuleNormalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('destinationIp', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SplitTunnelSplitTunnelIpMaskRule::class, 'destinationIp');
+        }
         $dataArray['destinationIp'] = $data->destinationIp;
+        if (!array_key_exists('destinationIpMask', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SplitTunnelSplitTunnelIpMaskRule::class, 'destinationIpMask');
+        }
         $dataArray['destinationIpMask'] = $data->destinationIpMask;
         return $dataArray;
     }

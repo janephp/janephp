@@ -66,6 +66,9 @@ class UserRoleAssignmentNormalizer implements DenormalizerInterface, NormalizerI
             }
             $dataArray['userRole'] = $value;
         }
+        if (!array_key_exists('isFederated', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserRoleAssignment::class, 'isFederated');
+        }
         $dataArray['isFederated'] = $data->isFederated;
         return $dataArray;
     }

@@ -106,6 +106,9 @@ class OutputDataVectorNormalizer implements DenormalizerInterface, NormalizerInt
         if (array_key_exists('originalFileName', get_object_vars($data)) && null !== ($data->originalFileName ?? null)) {
             $dataArray['originalFileName'] = $data->originalFileName;
         }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\OutputDataVector::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

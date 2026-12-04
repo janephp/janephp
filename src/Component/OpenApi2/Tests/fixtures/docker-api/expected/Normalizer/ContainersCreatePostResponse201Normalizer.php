@@ -55,7 +55,13 @@ class ContainersCreatePostResponse201Normalizer implements DenormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\ContainersCreatePostResponse201::class, 'id');
+        }
         $dataArray['Id'] = $data->id;
+        if (!array_key_exists('warnings', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\ContainersCreatePostResponse201::class, 'warnings');
+        }
         $values = null;
         if (null !== $data->warnings) {
             $values = [];

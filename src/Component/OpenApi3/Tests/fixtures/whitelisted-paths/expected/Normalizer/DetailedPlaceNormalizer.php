@@ -90,11 +90,29 @@ class DetailedPlaceNormalizer implements DenormalizerInterface, NormalizerInterf
         if (array_key_exists('format', get_object_vars($data)) && null !== ($data->format ?? null)) {
             $dataArray['format'] = $data->format;
         }
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\DetailedPlace::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\DetailedPlace::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('countryCode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\DetailedPlace::class, 'countryCode');
+        }
         $dataArray['country_code'] = $data->countryCode;
+        if (!array_key_exists('placeType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\DetailedPlace::class, 'placeType');
+        }
         $dataArray['place_type'] = $data->placeType;
+        if (!array_key_exists('fullName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\DetailedPlace::class, 'fullName');
+        }
         $dataArray['full_name'] = $data->fullName;
+        if (!array_key_exists('country', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\DetailedPlace::class, 'country');
+        }
         $dataArray['country'] = $data->country;
         if (array_key_exists('containedWithin', get_object_vars($data)) && null !== ($data->containedWithin ?? null)) {
             $values = [];

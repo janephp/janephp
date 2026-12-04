@@ -77,6 +77,9 @@ class BusinessProcessNotificationUpdateNormalizer implements DenormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('title', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcessNotificationUpdate::class, 'title');
+        }
         $value = $data->title;
         if (is_iterable($data->title)) {
             $values = new \PicturePark\API\Runtime\JsonObject();
@@ -86,6 +89,9 @@ class BusinessProcessNotificationUpdateNormalizer implements DenormalizerInterfa
             $value = $values;
         }
         $dataArray['title'] = $value;
+        if (!array_key_exists('message', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcessNotificationUpdate::class, 'message');
+        }
         $value_2 = $data->message;
         if (is_iterable($data->message)) {
             $values_1 = new \PicturePark\API\Runtime\JsonObject();
@@ -97,6 +103,9 @@ class BusinessProcessNotificationUpdateNormalizer implements DenormalizerInterfa
         $dataArray['message'] = $value_2;
         if (array_key_exists('navigationLink', get_object_vars($data)) && null !== ($data->navigationLink ?? null)) {
             $dataArray['navigationLink'] = $data->navigationLink;
+        }
+        if (!array_key_exists('eventType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcessNotificationUpdate::class, 'eventType');
         }
         $value_4 = $data->eventType;
         if (is_string($data->eventType)) {

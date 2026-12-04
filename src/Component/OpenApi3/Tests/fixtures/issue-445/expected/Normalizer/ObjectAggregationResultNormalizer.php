@@ -74,7 +74,13 @@ class ObjectAggregationResultNormalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('elapsedMilliseconds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ObjectAggregationResult::class, 'elapsedMilliseconds');
+        }
         $dataArray['elapsedMilliseconds'] = $data->elapsedMilliseconds;
+        if (!array_key_exists('aggregationResults', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ObjectAggregationResult::class, 'aggregationResults');
+        }
         $values = null;
         if (null !== $data->aggregationResults) {
             $values = [];
@@ -86,6 +92,9 @@ class ObjectAggregationResultNormalizer implements DenormalizerInterface, Normal
         $dataArray['aggregationResults'] = $values;
         if (array_key_exists('searchString', get_object_vars($data)) && null !== ($data->searchString ?? null)) {
             $dataArray['searchString'] = $data->searchString;
+        }
+        if (!array_key_exists('isSearchStringRewritten', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ObjectAggregationResult::class, 'isSearchStringRewritten');
         }
         $dataArray['isSearchStringRewritten'] = $data->isSearchStringRewritten;
         if (array_key_exists('queryDebugInformation', get_object_vars($data)) && null !== ($data->queryDebugInformation ?? null)) {

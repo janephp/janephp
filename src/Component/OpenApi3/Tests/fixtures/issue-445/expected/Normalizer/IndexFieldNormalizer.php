@@ -127,7 +127,13 @@ class IndexFieldNormalizer implements DenormalizerInterface, NormalizerInterface
             }
             $dataArray['simpleSearchFields'] = $values_1;
         }
+        if (!array_key_exists('boost', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\IndexField::class, 'boost');
+        }
         $dataArray['boost'] = $data->boost;
+        if (!array_key_exists('ignoreForSearch', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\IndexField::class, 'ignoreForSearch');
+        }
         $dataArray['ignoreForSearch'] = $data->ignoreForSearch;
         if (array_key_exists('nestedPath', get_object_vars($data)) && null !== ($data->nestedPath ?? null)) {
             $dataArray['nestedPath'] = $data->nestedPath;

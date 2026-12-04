@@ -66,7 +66,13 @@ class TweetWithheldNormalizer implements DenormalizerInterface, NormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('copyright', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\TweetWithheld::class, 'copyright');
+        }
         $dataArray['copyright'] = $data->copyright;
+        if (!array_key_exists('countryCodes', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\TweetWithheld::class, 'countryCodes');
+        }
         $values = null;
         if (null !== $data->countryCodes) {
             $values = [];

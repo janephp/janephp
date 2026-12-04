@@ -70,7 +70,13 @@ class DatabaseMaintenanceWindowNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('day', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\DatabaseMaintenanceWindow::class, 'day');
+        }
         $dataArray['day'] = $data->day;
+        if (!array_key_exists('hour', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\DatabaseMaintenanceWindow::class, 'hour');
+        }
         $dataArray['hour'] = $data->hour;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

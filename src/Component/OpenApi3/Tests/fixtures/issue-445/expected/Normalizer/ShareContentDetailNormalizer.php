@@ -106,6 +106,9 @@ class ShareContentDetailNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('contentSchemaId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareContentDetail::class, 'contentSchemaId');
+        }
         $dataArray['contentSchemaId'] = $data->contentSchemaId;
         if (array_key_exists('layerSchemaIds', get_object_vars($data)) && null !== ($data->layerSchemaIds ?? null)) {
             $values = [];
@@ -113,6 +116,9 @@ class ShareContentDetailNormalizer implements DenormalizerInterface, NormalizerI
                 $values[] = $value;
             }
             $dataArray['layerSchemaIds'] = $values;
+        }
+        if (!array_key_exists('content', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareContentDetail::class, 'content');
         }
         $values_1 = null;
         if (null !== $data->content) {
@@ -129,7 +135,13 @@ class ShareContentDetailNormalizer implements DenormalizerInterface, NormalizerI
             }
             $dataArray['metadata'] = $values_2;
         }
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareContentDetail::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('outputs', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareContentDetail::class, 'outputs');
+        }
         $values_3 = null;
         if (null !== $data->outputs) {
             $values_3 = [];
@@ -139,11 +151,17 @@ class ShareContentDetailNormalizer implements DenormalizerInterface, NormalizerI
             }
         }
         $dataArray['outputs'] = $values_3;
+        if (!array_key_exists('contentType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareContentDetail::class, 'contentType');
+        }
         $value_4 = $data->contentType;
         if (is_string($data->contentType)) {
             $value_4 = $data->contentType;
         }
         $dataArray['contentType'] = $value_4;
+        if (!array_key_exists('displayValues', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareContentDetail::class, 'displayValues');
+        }
         $value_5 = $data->displayValues;
         if (is_iterable($data->displayValues)) {
             $values_4 = new \PicturePark\API\Runtime\JsonObject();

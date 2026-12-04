@@ -87,8 +87,17 @@ class ImageSummaryNormalizer implements DenormalizerInterface, NormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\ImageSummary::class, 'id');
+        }
         $dataArray['Id'] = $data->id;
+        if (!array_key_exists('parentId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\ImageSummary::class, 'parentId');
+        }
         $dataArray['ParentId'] = $data->parentId;
+        if (!array_key_exists('repoTags', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\ImageSummary::class, 'repoTags');
+        }
         $values = null;
         if (null !== $data->repoTags) {
             $values = [];
@@ -97,6 +106,9 @@ class ImageSummaryNormalizer implements DenormalizerInterface, NormalizerInterfa
             }
         }
         $dataArray['RepoTags'] = $values;
+        if (!array_key_exists('repoDigests', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\ImageSummary::class, 'repoDigests');
+        }
         $values_1 = null;
         if (null !== $data->repoDigests) {
             $values_1 = [];
@@ -105,10 +117,25 @@ class ImageSummaryNormalizer implements DenormalizerInterface, NormalizerInterfa
             }
         }
         $dataArray['RepoDigests'] = $values_1;
+        if (!array_key_exists('created', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\ImageSummary::class, 'created');
+        }
         $dataArray['Created'] = $data->created;
+        if (!array_key_exists('size', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\ImageSummary::class, 'size');
+        }
         $dataArray['Size'] = $data->size;
+        if (!array_key_exists('sharedSize', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\ImageSummary::class, 'sharedSize');
+        }
         $dataArray['SharedSize'] = $data->sharedSize;
+        if (!array_key_exists('virtualSize', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\ImageSummary::class, 'virtualSize');
+        }
         $dataArray['VirtualSize'] = $data->virtualSize;
+        if (!array_key_exists('labels', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\ImageSummary::class, 'labels');
+        }
         $values_2 = null;
         if (null !== $data->labels) {
             $values_2 = new \Docker\Api\Runtime\JsonObject();
@@ -117,6 +144,9 @@ class ImageSummaryNormalizer implements DenormalizerInterface, NormalizerInterfa
             }
         }
         $dataArray['Labels'] = $values_2;
+        if (!array_key_exists('containers', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\ImageSummary::class, 'containers');
+        }
         $dataArray['Containers'] = $data->containers;
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ImageSummaryConstraint::class, static fn() => new \Docker\Api\Validator\ImageSummaryConstraint()));

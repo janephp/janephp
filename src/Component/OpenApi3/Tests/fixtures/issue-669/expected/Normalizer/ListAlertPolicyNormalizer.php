@@ -55,6 +55,9 @@ class ListAlertPolicyNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('policies', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ListAlertPolicy::class, 'policies');
+        }
         $values = null;
         if (null !== $data->policies) {
             $values = [];

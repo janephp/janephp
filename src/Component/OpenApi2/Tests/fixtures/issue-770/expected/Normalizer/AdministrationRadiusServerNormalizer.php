@@ -78,9 +78,15 @@ class AdministrationRadiusServerNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('realm', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationRadiusServer::class, 'realm');
+        }
         $dataArray['realm'] = $data->realm;
         if (array_key_exists('ip', get_object_vars($data)) && null !== ($data->ip ?? null)) {
             $dataArray['ip'] = $data->ip;
+        }
+        if (!array_key_exists('port', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationRadiusServer::class, 'port');
         }
         $dataArray['port'] = $data->port;
         if (array_key_exists('protocol', get_object_vars($data)) && null !== ($data->protocol ?? null)) {
@@ -88,6 +94,9 @@ class AdministrationRadiusServerNormalizer implements DenormalizerInterface, Nor
         }
         if (array_key_exists('sharedSecret', get_object_vars($data)) && null !== ($data->sharedSecret ?? null)) {
             $dataArray['sharedSecret'] = $data->sharedSecret;
+        }
+        if (!array_key_exists('ipFqdn', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationRadiusServer::class, 'ipFqdn');
         }
         $dataArray['ipFqdn'] = $data->ipFqdn;
         if (array_key_exists('secondaryRadiusServer', get_object_vars($data)) && null !== ($data->secondaryRadiusServer ?? null)) {

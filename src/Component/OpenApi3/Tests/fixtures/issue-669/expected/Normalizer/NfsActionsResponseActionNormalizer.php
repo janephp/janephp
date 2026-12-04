@@ -52,7 +52,7 @@ class NfsActionsResponseActionNormalizer implements DenormalizerInterface, Norma
         if (\array_key_exists('started_at', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['started_at']);
             if (false === $date) {
-                if (is_string($data['started_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['started_at'])) {
+                if (is_string($data['started_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['started_at'])) {
                     try {
                         $date = new \DateTime($data['started_at']);
                     } catch (\Exception) {
@@ -83,11 +83,29 @@ class NfsActionsResponseActionNormalizer implements DenormalizerInterface, Norma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('regionSlug', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\NfsActionsResponseAction::class, 'regionSlug');
+        }
         $dataArray['region_slug'] = $data->regionSlug;
+        if (!array_key_exists('resourceId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\NfsActionsResponseAction::class, 'resourceId');
+        }
         $dataArray['resource_id'] = $data->resourceId;
+        if (!array_key_exists('resourceType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\NfsActionsResponseAction::class, 'resourceType');
+        }
         $dataArray['resource_type'] = $data->resourceType;
-        $dataArray['started_at'] = $data->startedAt->format('Y-m-d\TH:i:sP');
+        if (!array_key_exists('startedAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\NfsActionsResponseAction::class, 'startedAt');
+        }
+        $dataArray['started_at'] = $data->startedAt->format('000000' === $data->startedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
+        if (!array_key_exists('status', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\NfsActionsResponseAction::class, 'status');
+        }
         $dataArray['status'] = $data->status;
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\NfsActionsResponseAction::class, 'type');
+        }
         $dataArray['type'] = $data->type;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

@@ -57,7 +57,7 @@ class NotificationEventNormalizer implements DenormalizerInterface, NormalizerIn
         if (\array_key_exists('eventDate', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['eventDate']);
             if (false === $date) {
-                if (is_string($data['eventDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['eventDate'])) {
+                if (is_string($data['eventDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['eventDate'])) {
                     try {
                         $date = new \DateTime($data['eventDate']);
                     } catch (\Exception) {
@@ -108,7 +108,7 @@ class NotificationEventNormalizer implements DenormalizerInterface, NormalizerIn
             $dataArray['eventId'] = $data->eventId;
         }
         if (array_key_exists('eventDate', get_object_vars($data)) && null !== ($data->eventDate ?? null)) {
-            $dataArray['eventDate'] = $data->eventDate->format('Y-m-d\TH:i:sP');
+            $dataArray['eventDate'] = $data->eventDate->format('000000' === $data->eventDate->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('newValue', get_object_vars($data)) && null !== ($data->newValue ?? null)) {
             $dataArray['newValue'] = $data->newValue;

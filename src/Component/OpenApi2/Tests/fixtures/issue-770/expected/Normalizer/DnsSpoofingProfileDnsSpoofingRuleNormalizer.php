@@ -52,7 +52,13 @@ class DnsSpoofingProfileDnsSpoofingRuleNormalizer implements DenormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('domainName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DnsSpoofingProfileDnsSpoofingRule::class, 'domainName');
+        }
         $dataArray['domainName'] = $data->domainName;
+        if (!array_key_exists('ipList', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DnsSpoofingProfileDnsSpoofingRule::class, 'ipList');
+        }
         $values = null;
         if (null !== $data->ipList) {
             $values = [];

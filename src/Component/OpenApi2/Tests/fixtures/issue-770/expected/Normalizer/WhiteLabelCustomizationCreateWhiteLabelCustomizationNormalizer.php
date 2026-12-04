@@ -54,7 +54,13 @@ class WhiteLabelCustomizationCreateWhiteLabelCustomizationNormalizer implements 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('domainId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WhiteLabelCustomizationCreateWhiteLabelCustomization::class, 'domainId');
+        }
         $dataArray['domainId'] = $data->domainId;
+        if (!array_key_exists('companyName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WhiteLabelCustomizationCreateWhiteLabelCustomization::class, 'companyName');
+        }
         $dataArray['companyName'] = $data->companyName;
         if (array_key_exists('favIconImage', get_object_vars($data)) && null !== ($data->favIconImage ?? null)) {
             $dataArray['favIconImage'] = $data->favIconImage;

@@ -80,7 +80,7 @@ class PlanetNormalizer implements DenormalizerInterface, NormalizerInterface, De
         if (\array_key_exists('discoveredAt', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['discoveredAt']);
             if (false === $date) {
-                if (is_string($data['discoveredAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['discoveredAt'])) {
+                if (is_string($data['discoveredAt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['discoveredAt'])) {
                     try {
                         $date = new \DateTime($data['discoveredAt']);
                     } catch (\Exception) {
@@ -124,7 +124,7 @@ class PlanetNormalizer implements DenormalizerInterface, NormalizerInterface, De
         if (\array_key_exists('lastUpdated', $data)) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['lastUpdated']);
             if (false === $date_1) {
-                if (is_string($data['lastUpdated']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['lastUpdated'])) {
+                if (is_string($data['lastUpdated']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['lastUpdated'])) {
                     try {
                         $date_1 = new \DateTime($data['lastUpdated']);
                     } catch (\Exception) {
@@ -147,6 +147,9 @@ class PlanetNormalizer implements DenormalizerInterface, NormalizerInterface, De
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Planet::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $value = $data->description;
@@ -176,7 +179,7 @@ class PlanetNormalizer implements DenormalizerInterface, NormalizerInterface, De
             $dataArray['atmosphere'] = $values;
         }
         if (array_key_exists('discoveredAt', get_object_vars($data)) && null !== ($data->discoveredAt ?? null)) {
-            $dataArray['discoveredAt'] = $data->discoveredAt->format('Y-m-d\TH:i:sP');
+            $dataArray['discoveredAt'] = $data->discoveredAt->format('000000' === $data->discoveredAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('image', get_object_vars($data)) && null !== ($data->image ?? null)) {
             $value_2 = $data->image;

@@ -66,6 +66,9 @@ class BusinessProcessWaitForLifeCycleResultNormalizer implements DenormalizerInt
             }
             $dataArray['lifeCycleHit'] = $value;
         }
+        if (!array_key_exists('businessProcess', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcessWaitForLifeCycleResult::class, 'businessProcess');
+        }
         $value_1 = $data->businessProcess;
         if (is_object($data->businessProcess)) {
             $normalized = $this->normalizer->normalize($data->businessProcess, 'json', $context);

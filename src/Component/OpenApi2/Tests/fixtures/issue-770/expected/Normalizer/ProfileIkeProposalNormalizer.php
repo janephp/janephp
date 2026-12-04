@@ -54,10 +54,19 @@ class ProfileIkeProposalNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('encAlg', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileIkeProposal::class, 'encAlg');
+        }
         $dataArray['encAlg'] = $data->encAlg;
+        if (!array_key_exists('authAlg', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileIkeProposal::class, 'authAlg');
+        }
         $dataArray['authAlg'] = $data->authAlg;
         if (array_key_exists('prfAlg', get_object_vars($data)) && null !== ($data->prfAlg ?? null)) {
             $dataArray['prfAlg'] = $data->prfAlg;
+        }
+        if (!array_key_exists('dhGroup', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileIkeProposal::class, 'dhGroup');
         }
         $dataArray['dhGroup'] = $data->dhGroup;
         return $dataArray;

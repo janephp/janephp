@@ -55,6 +55,9 @@ class SessionPostResponse400OneOf1Normalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('error', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\SessionPostResponse400OneOf1::class, 'error');
+        }
         $dataArray['error'] = $data->error->value;
         if (array_key_exists('interval', get_object_vars($data)) && null !== ($data->interval ?? null)) {
             $dataArray['interval'] = $data->interval;

@@ -119,13 +119,28 @@ class FileTransferDetailNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FileTransferDetail::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FileTransferDetail::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('identifier', get_object_vars($data)) && null !== ($data->identifier ?? null)) {
             $dataArray['identifier'] = $data->identifier;
         }
+        if (!array_key_exists('requestId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FileTransferDetail::class, 'requestId');
+        }
         $dataArray['requestId'] = $data->requestId;
+        if (!array_key_exists('transferId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FileTransferDetail::class, 'transferId');
+        }
         $dataArray['transferId'] = $data->transferId;
+        if (!array_key_exists('state', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FileTransferDetail::class, 'state');
+        }
         $value = $data->state;
         if (is_string($data->state)) {
             $value = $data->state;
@@ -133,6 +148,9 @@ class FileTransferDetailNormalizer implements DenormalizerInterface, NormalizerI
         $dataArray['state'] = $value;
         if (array_key_exists('contentId', get_object_vars($data)) && null !== ($data->contentId ?? null)) {
             $dataArray['contentId'] = $data->contentId;
+        }
+        if (!array_key_exists('audit', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FileTransferDetail::class, 'audit');
         }
         $value_1 = $data->audit;
         if (is_object($data->audit)) {

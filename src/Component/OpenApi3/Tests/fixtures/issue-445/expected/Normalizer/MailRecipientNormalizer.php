@@ -61,6 +61,9 @@ class MailRecipientNormalizer implements DenormalizerInterface, NormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('userEmail', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MailRecipient::class, 'userEmail');
+        }
         $value = $data->userEmail;
         if (is_object($data->userEmail)) {
             $normalized = $this->normalizer->normalize($data->userEmail, 'json', $context);

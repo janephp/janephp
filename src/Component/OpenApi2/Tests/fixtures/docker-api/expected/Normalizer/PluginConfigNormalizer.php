@@ -114,10 +114,22 @@ class PluginConfigNormalizer implements DenormalizerInterface, NormalizerInterfa
         if (array_key_exists('dockerVersion', get_object_vars($data)) && null !== ($data->dockerVersion ?? null)) {
             $dataArray['DockerVersion'] = $data->dockerVersion;
         }
+        if (!array_key_exists('description', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfig::class, 'description');
+        }
         $dataArray['Description'] = $data->description;
+        if (!array_key_exists('documentation', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfig::class, 'documentation');
+        }
         $dataArray['Documentation'] = $data->documentation;
+        if (!array_key_exists('interface', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfig::class, 'interface');
+        }
         $normalized = $data->interface === null ? null : $this->normalizer->normalize($data->interface, 'json', $context);
         $dataArray['Interface'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('entrypoint', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfig::class, 'entrypoint');
+        }
         $values = null;
         if (null !== $data->entrypoint) {
             $values = [];
@@ -126,18 +138,39 @@ class PluginConfigNormalizer implements DenormalizerInterface, NormalizerInterfa
             }
         }
         $dataArray['Entrypoint'] = $values;
+        if (!array_key_exists('workDir', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfig::class, 'workDir');
+        }
         $dataArray['WorkDir'] = $data->workDir;
         if (array_key_exists('user', get_object_vars($data)) && null !== ($data->user ?? null)) {
             $normalized_1 = $this->normalizer->normalize($data->user, 'json', $context);
             $dataArray['User'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
+        if (!array_key_exists('network', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfig::class, 'network');
+        }
         $normalized_2 = $data->network === null ? null : $this->normalizer->normalize($data->network, 'json', $context);
         $dataArray['Network'] = \is_iterable($normalized_2) ? new \Docker\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
+        if (!array_key_exists('linux', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfig::class, 'linux');
+        }
         $normalized_3 = $data->linux === null ? null : $this->normalizer->normalize($data->linux, 'json', $context);
         $dataArray['Linux'] = \is_iterable($normalized_3) ? new \Docker\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
+        if (!array_key_exists('propagatedMount', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfig::class, 'propagatedMount');
+        }
         $dataArray['PropagatedMount'] = $data->propagatedMount;
+        if (!array_key_exists('ipcHost', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfig::class, 'ipcHost');
+        }
         $dataArray['IpcHost'] = $data->ipcHost;
+        if (!array_key_exists('pidHost', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfig::class, 'pidHost');
+        }
         $dataArray['PidHost'] = $data->pidHost;
+        if (!array_key_exists('mounts', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfig::class, 'mounts');
+        }
         $values_1 = null;
         if (null !== $data->mounts) {
             $values_1 = [];
@@ -147,6 +180,9 @@ class PluginConfigNormalizer implements DenormalizerInterface, NormalizerInterfa
             }
         }
         $dataArray['Mounts'] = $values_1;
+        if (!array_key_exists('env', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfig::class, 'env');
+        }
         $values_2 = null;
         if (null !== $data->env) {
             $values_2 = [];
@@ -156,6 +192,9 @@ class PluginConfigNormalizer implements DenormalizerInterface, NormalizerInterfa
             }
         }
         $dataArray['Env'] = $values_2;
+        if (!array_key_exists('args', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfig::class, 'args');
+        }
         $normalized_6 = $data->args === null ? null : $this->normalizer->normalize($data->args, 'json', $context);
         $dataArray['Args'] = \is_iterable($normalized_6) ? new \Docker\Api\Runtime\JsonObject($normalized_6) : $normalized_6;
         if (array_key_exists('rootfs', get_object_vars($data)) && null !== ($data->rootfs ?? null)) {

@@ -65,6 +65,9 @@ class PluginConfigLinuxNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('capabilities', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfigLinux::class, 'capabilities');
+        }
         $values = null;
         if (null !== $data->capabilities) {
             $values = [];
@@ -73,7 +76,13 @@ class PluginConfigLinuxNormalizer implements DenormalizerInterface, NormalizerIn
             }
         }
         $dataArray['Capabilities'] = $values;
+        if (!array_key_exists('allowAllDevices', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfigLinux::class, 'allowAllDevices');
+        }
         $dataArray['AllowAllDevices'] = $data->allowAllDevices;
+        if (!array_key_exists('devices', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfigLinux::class, 'devices');
+        }
         $values_1 = null;
         if (null !== $data->devices) {
             $values_1 = [];

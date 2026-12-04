@@ -78,8 +78,17 @@ class RegionNormalizer implements DenormalizerInterface, NormalizerInterface, De
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Region::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('slug', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Region::class, 'slug');
+        }
         $dataArray['slug'] = $data->slug;
+        if (!array_key_exists('features', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Region::class, 'features');
+        }
         $values = null;
         if (null !== $data->features) {
             $values = [];
@@ -88,7 +97,13 @@ class RegionNormalizer implements DenormalizerInterface, NormalizerInterface, De
             }
         }
         $dataArray['features'] = $values;
+        if (!array_key_exists('available', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Region::class, 'available');
+        }
         $dataArray['available'] = $data->available;
+        if (!array_key_exists('sizes', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Region::class, 'sizes');
+        }
         $values_1 = null;
         if (null !== $data->sizes) {
             $values_1 = [];

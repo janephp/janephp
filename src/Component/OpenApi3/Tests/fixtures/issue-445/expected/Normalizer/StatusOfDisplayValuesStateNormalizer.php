@@ -54,6 +54,9 @@ class StatusOfDisplayValuesStateNormalizer implements DenormalizerInterface, Nor
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['id'] = $data->id;
         }
+        if (!array_key_exists('state', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\StatusOfDisplayValuesState::class, 'state');
+        }
         $dataArray['state'] = $data->state;
         return $dataArray;
     }

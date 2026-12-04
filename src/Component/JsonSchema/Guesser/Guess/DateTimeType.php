@@ -19,12 +19,13 @@ class DateTimeType extends ObjectType
     /**
      * RFC 3339 strings come in slightly different shapes that the strict
      * \DateTimeInterface::RFC3339 format cannot all parse: an explicit `Z`
-     * designator instead of a numeric offset, and optional fractional seconds.
-     * This pattern recognizes exactly those shapes, without ever accepting
-     * relative date strings ("tomorrow", "now", ...) that a bare
-     * `new \DateTime($input)` would happily parse.
+     * designator instead of a numeric offset, optional fractional seconds, and
+     * a lowercase `t` separator or `z` designator (RFC 3339 §5.6). This
+     * pattern recognizes exactly those shapes, without ever accepting relative
+     * date strings ("tomorrow", "now", ...) that a bare `new \DateTime($input)`
+     * would happily parse.
      */
-    public const RFC3339_LENIENT_PATTERN = '/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/';
+    public const RFC3339_LENIENT_PATTERN = '/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/';
 
     /**
      * Format of the date to use when normalized.
@@ -103,12 +104,12 @@ class DateTimeType extends ObjectType
 
     /**
      * When the strict parse of the RFC 3339 input format fails, retry with a
-     * bare `new \DateTime($input)`, which accepts the `Z` designator and
-     * fractional seconds that the strict format rejects. The retry is gated on
-     * the strict RFC 3339 shape regex so that a bare `new \DateTime` cannot
-     * accept relative date strings ("tomorrow", "now", ...) or any other
-     * non-RFC 3339 shape. Values failing the gate keep the clean
-     * InvalidDateException. Note that well-shaped but impossible values
+     * bare `new \DateTime($input)`, which accepts the `Z` designator,
+     * fractional seconds and the lowercase `t` / `z` that the strict format
+     * rejects. The retry is gated on the strict RFC 3339 shape regex so that a
+     * bare `new \DateTime` cannot accept relative date strings ("tomorrow",
+     * "now", ...) or any other non-RFC 3339 shape. Values failing the gate
+     * keep the clean InvalidDateException. Note that well-shaped but impossible values
      * ("2026-02-30T25:61:61Z") are rolled over by `new \DateTime` the same way
      * they are by any parser without explicit calendar validation; the
      * deny-by-shape regex used by the validation generator has the same
@@ -154,17 +155,23 @@ class DateTimeType extends ObjectType
 
     protected function createNormalizationValueStatement(Context $context, Expr $input, bool $normalizerFromObject = true, bool $inputMayBeNull = true): Expr
     {
-        if ($this->isNullable($this->object)) {
-            // $object?->format($format);
-            return new Expr\NullsafeMethodCall($input, 'format', [
-                new Arg(new Scalar\String_($this->outputFormat)),
-            ]);
+        // $object->format($format), or $object?->format($format) for a nullable date
+        $formatCall = fn (Expr $format): Expr => $this->isNullable($this->object)
+            ? new Expr\NullsafeMethodCall($input, 'format', [new Arg($format)])
+            : new Expr\MethodCall($input, 'format', [new Arg($format)]);
+
+        if (\DateTimeInterface::RFC3339 !== $this->outputFormat) {
+            return $formatCall(new Scalar\String_($this->outputFormat));
         }
 
-        // $object->format($format);
-        return new Expr\MethodCall($input, 'format', [
-            new Arg(new Scalar\String_($this->outputFormat)),
-        ]);
+        // The RFC 3339 output keeps the fractional seconds of a date that has some, and
+        // writes a date without any as before:
+        // $object->format('000000' === $object->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP')
+        return $formatCall(new Expr\Ternary(
+            new Expr\BinaryOp\Identical(new Scalar\String_('000000'), $formatCall(new Scalar\String_('u'))),
+            new Scalar\String_(\DateTimeInterface::RFC3339),
+            new Scalar\String_('Y-m-d\\TH:i:s.uP')
+        ));
     }
 
     public function createConditionStatement(Expr $input): Expr

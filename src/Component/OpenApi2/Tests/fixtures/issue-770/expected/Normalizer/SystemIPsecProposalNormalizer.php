@@ -48,7 +48,13 @@ class SystemIPsecProposalNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('encAlg', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemIPsecProposal::class, 'encAlg');
+        }
         $dataArray['encAlg'] = $data->encAlg;
+        if (!array_key_exists('authAlg', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemIPsecProposal::class, 'authAlg');
+        }
         $dataArray['authAlg'] = $data->authAlg;
         return $dataArray;
     }

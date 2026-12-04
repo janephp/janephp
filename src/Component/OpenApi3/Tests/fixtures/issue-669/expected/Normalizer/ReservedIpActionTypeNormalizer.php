@@ -63,6 +63,9 @@ class ReservedIpActionTypeNormalizer implements DenormalizerInterface, Normalize
         if (null !== ($data->type ?? null) and 'unassign' === $data->type) {
             return $this->normalizer->normalize($data, $format, $context);
         }
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ReservedIpActionType::class, 'type');
+        }
         $dataArray['type'] = $data->type;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

@@ -40,7 +40,7 @@ class TestNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
         if (\array_key_exists('date', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['date']);
             if (false === $date) {
-                if (is_string($data['date']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['date'])) {
+                if (is_string($data['date']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['date'])) {
                     try {
                         $date = new \DateTime($data['date']);
                     } catch (\Exception) {
@@ -55,7 +55,7 @@ class TestNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
         if (\array_key_exists('dateOrNull', $data) && $data['dateOrNull'] !== null) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['dateOrNull']);
             if (false === $date_1) {
-                if (is_string($data['dateOrNull']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['dateOrNull'])) {
+                if (is_string($data['dateOrNull']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['dateOrNull'])) {
                     try {
                         $date_1 = new \DateTime($data['dateOrNull']);
                     } catch (\Exception) {
@@ -72,10 +72,10 @@ class TestNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
         }
         if (\array_key_exists('dateOrNullOrInt', $data) && $data['dateOrNullOrInt'] !== null) {
             $value = $data['dateOrNullOrInt'];
-            if (is_string($data['dateOrNullOrInt']) and false !== \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['dateOrNullOrInt']) or is_string($data['dateOrNullOrInt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['dateOrNullOrInt'])) {
+            if (is_string($data['dateOrNullOrInt']) and false !== \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['dateOrNullOrInt']) or is_string($data['dateOrNullOrInt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['dateOrNullOrInt'])) {
                 $date_2 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['dateOrNullOrInt']);
                 if (false === $date_2) {
-                    if (is_string($data['dateOrNullOrInt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['dateOrNullOrInt'])) {
+                    if (is_string($data['dateOrNullOrInt']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['dateOrNullOrInt'])) {
                         try {
                             $date_2 = new \DateTime($data['dateOrNullOrInt']);
                         } catch (\Exception) {
@@ -106,15 +106,15 @@ class TestNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
     {
         $dataArray = [];
         if (array_key_exists('date', get_object_vars($data)) && null !== ($data->date ?? null)) {
-            $dataArray['date'] = $data->date->format('Y-m-d\TH:i:sP');
+            $dataArray['date'] = $data->date->format('000000' === $data->date->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('dateOrNull', get_object_vars($data)) && null !== ($data->dateOrNull ?? null)) {
-            $dataArray['dateOrNull'] = $data->dateOrNull?->format('Y-m-d\TH:i:sP');
+            $dataArray['dateOrNull'] = $data->dateOrNull?->format('000000' === $data->dateOrNull?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('dateOrNullOrInt', get_object_vars($data)) && null !== ($data->dateOrNullOrInt ?? null)) {
             $value = $data->dateOrNullOrInt;
             if (is_object($data->dateOrNullOrInt)) {
-                $value = $data->dateOrNullOrInt->format('Y-m-d\TH:i:sP');
+                $value = $data->dateOrNullOrInt->format('000000' === $data->dateOrNullOrInt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
             } elseif (is_null($data->dateOrNullOrInt)) {
                 $value = $data->dateOrNullOrInt;
             } elseif (is_int($data->dateOrNullOrInt)) {

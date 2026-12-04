@@ -62,7 +62,13 @@ class UserSettingsAclItemNormalizer implements DenormalizerInterface, Normalizer
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['id'] = $data->id;
         }
+        if (!array_key_exists('topic', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\UserSettingsAclItem::class, 'topic');
+        }
         $dataArray['topic'] = $data->topic;
+        if (!array_key_exists('permission', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\UserSettingsAclItem::class, 'permission');
+        }
         $dataArray['permission'] = $data->permission;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

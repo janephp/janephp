@@ -63,6 +63,9 @@ class FileTransferOutputNormalizer implements DenormalizerInterface, NormalizerI
         if (array_key_exists('filePath', get_object_vars($data)) && null !== ($data->filePath ?? null)) {
             $dataArray['filePath'] = $data->filePath;
         }
+        if (!array_key_exists('outputSource', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FileTransferOutput::class, 'outputSource');
+        }
         $dataArray['outputSource'] = $data->outputSource;
         return $dataArray;
     }

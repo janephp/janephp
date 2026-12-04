@@ -61,6 +61,9 @@ class InternalRecipientNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('recipient', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\InternalRecipient::class, 'recipient');
+        }
         $value = $data->recipient;
         if (is_object($data->recipient)) {
             $normalized = $this->normalizer->normalize($data->recipient, 'json', $context);

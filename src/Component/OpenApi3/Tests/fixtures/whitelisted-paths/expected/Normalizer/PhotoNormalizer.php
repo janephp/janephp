@@ -73,8 +73,17 @@ class PhotoNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         if (array_key_exists('url', get_object_vars($data)) && null !== ($data->url ?? null)) {
             $dataArray['url'] = $data->url;
         }
+        if (!array_key_exists('mediaKey', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\Photo::class, 'mediaKey');
+        }
         $dataArray['media_key'] = $data->mediaKey;
+        if (!array_key_exists('height', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\Photo::class, 'height');
+        }
         $dataArray['height'] = $data->height;
+        if (!array_key_exists('width', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\Photo::class, 'width');
+        }
         $dataArray['width'] = $data->width;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

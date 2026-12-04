@@ -51,8 +51,17 @@ class CommonRateLimitingNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('maxOutstandingRequestsPerServer', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonRateLimiting::class, 'maxOutstandingRequestsPerServer');
+        }
         $dataArray['maxOutstandingRequestsPerServer'] = $data->maxOutstandingRequestsPerServer;
+        if (!array_key_exists('threshold', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonRateLimiting::class, 'threshold');
+        }
         $dataArray['threshold'] = $data->threshold;
+        if (!array_key_exists('sanityTimer', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonRateLimiting::class, 'sanityTimer');
+        }
         $dataArray['sanityTimer'] = $data->sanityTimer;
         return $dataArray;
     }

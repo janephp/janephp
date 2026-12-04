@@ -97,6 +97,9 @@ class MetadataStatusNormalizer implements DenormalizerInterface, NormalizerInter
             }
             $dataArray['listSchemaIds'] = $values_1;
         }
+        if (!array_key_exists('state', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataStatus::class, 'state');
+        }
         $value_2 = $data->state;
         if (is_string($data->state)) {
             $value_2 = $data->state;

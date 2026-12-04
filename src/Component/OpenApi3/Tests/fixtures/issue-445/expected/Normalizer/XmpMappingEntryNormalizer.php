@@ -90,14 +90,29 @@ class XmpMappingEntryNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('direction', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\XmpMappingEntry::class, 'direction');
+        }
         $value = $data->direction;
         if (is_string($data->direction)) {
             $value = $data->direction;
         }
         $dataArray['direction'] = $value;
+        if (!array_key_exists('priority', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\XmpMappingEntry::class, 'priority');
+        }
         $dataArray['priority'] = $data->priority;
+        if (!array_key_exists('stopProcessing', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\XmpMappingEntry::class, 'stopProcessing');
+        }
         $dataArray['stopProcessing'] = $data->stopProcessing;
+        if (!array_key_exists('xmpPath', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\XmpMappingEntry::class, 'xmpPath');
+        }
         $dataArray['xmpPath'] = $data->xmpPath;
+        if (!array_key_exists('metadataPath', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\XmpMappingEntry::class, 'metadataPath');
+        }
         $dataArray['metadataPath'] = $data->metadataPath;
         if (array_key_exists('configuration', get_object_vars($data)) && null !== ($data->configuration ?? null)) {
             $value_1 = $data->configuration;
@@ -106,6 +121,9 @@ class XmpMappingEntryNormalizer implements DenormalizerInterface, NormalizerInte
                 $value_1 = \is_iterable($normalized) ? new \PicturePark\API\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['configuration'] = $value_1;
+        }
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\XmpMappingEntry::class, 'id');
         }
         $dataArray['id'] = $data->id;
         foreach ($data->additionalPropertyEntries() as $key => $value_2) {

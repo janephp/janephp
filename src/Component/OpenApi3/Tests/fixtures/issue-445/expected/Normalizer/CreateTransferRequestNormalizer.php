@@ -84,7 +84,13 @@ class CreateTransferRequestNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CreateTransferRequest::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('transferType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CreateTransferRequest::class, 'transferType');
+        }
         $value = $data->transferType;
         if (is_string($data->transferType)) {
             $value = $data->transferType;
@@ -108,6 +114,9 @@ class CreateTransferRequestNormalizer implements DenormalizerInterface, Normaliz
         }
         if (array_key_exists('collectionName', get_object_vars($data)) && null !== ($data->collectionName ?? null)) {
             $dataArray['collectionName'] = $data->collectionName;
+        }
+        if (!array_key_exists('createCollection', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CreateTransferRequest::class, 'createCollection');
         }
         $dataArray['createCollection'] = $data->createCollection;
         return $dataArray;

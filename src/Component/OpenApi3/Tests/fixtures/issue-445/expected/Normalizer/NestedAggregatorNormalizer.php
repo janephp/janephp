@@ -99,6 +99,9 @@ class NestedAggregatorNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\NestedAggregator::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('names', get_object_vars($data)) && null !== ($data->names ?? null)) {
             $value = $data->names;
@@ -127,7 +130,13 @@ class NestedAggregatorNormalizer implements DenormalizerInterface, NormalizerInt
             }
             $dataArray['filter'] = $value_3;
         }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\NestedAggregator::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
+        if (!array_key_exists('path', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\NestedAggregator::class, 'path');
+        }
         $dataArray['path'] = $data->path;
         foreach ($data->additionalPropertyEntries() as $key_1 => $value_4) {
             if (preg_match('/.*/', (string) $key_1)) {

@@ -51,6 +51,9 @@ class ApmodelLanPort8021XNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApmodelLanPort8021X::class, 'type');
+        }
         $dataArray['type'] = $data->type;
         if (array_key_exists('authenticator', get_object_vars($data)) && null !== ($data->authenticator ?? null)) {
             $normalized = $this->normalizer->normalize($data->authenticator, 'json', $context);

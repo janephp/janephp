@@ -66,6 +66,9 @@ class AprulesCreateApRuleNormalizer implements DenormalizerInterface, Normalizer
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
         }
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AprulesCreateApRule::class, 'type');
+        }
         $dataArray['type'] = $data->type;
         if (array_key_exists('ipAddressRange', get_object_vars($data)) && null !== ($data->ipAddressRange ?? null)) {
             $normalized = $this->normalizer->normalize($data->ipAddressRange, 'json', $context);
@@ -81,6 +84,9 @@ class AprulesCreateApRuleNormalizer implements DenormalizerInterface, Normalizer
         }
         if (array_key_exists('provisionTag', get_object_vars($data)) && null !== ($data->provisionTag ?? null)) {
             $dataArray['provisionTag'] = $data->provisionTag;
+        }
+        if (!array_key_exists('mobilityZone', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AprulesCreateApRule::class, 'mobilityZone');
         }
         $normalized_3 = $data->mobilityZone === null ? null : $this->normalizer->normalize($data->mobilityZone, 'json', $context);
         $dataArray['mobilityZone'] = \is_iterable($normalized_3) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_3) : $normalized_3;

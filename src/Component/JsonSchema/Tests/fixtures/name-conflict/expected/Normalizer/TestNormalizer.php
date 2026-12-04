@@ -48,6 +48,9 @@ class TestNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('msgref', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\JsonSchema\Tests\Expected\NameConflict\Model\Test::class, 'msgref');
+        }
         $dataArray['msgref'] = $data->msgref;
         if (array_key_exists('msgRef2', get_object_vars($data)) && null !== ($data->msgRef2 ?? null)) {
             $dataArray['msg_ref'] = $data->msgRef2;

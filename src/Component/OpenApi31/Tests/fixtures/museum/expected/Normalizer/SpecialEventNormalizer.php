@@ -88,9 +88,21 @@ class SpecialEventNormalizer implements DenormalizerInterface, NormalizerInterfa
         if (array_key_exists('eventId', get_object_vars($data)) && null !== ($data->eventId ?? null)) {
             $dataArray['eventId'] = $data->eventId;
         }
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\Museum\Model\SpecialEvent::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('location', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\Museum\Model\SpecialEvent::class, 'location');
+        }
         $dataArray['location'] = $data->location;
+        if (!array_key_exists('eventDescription', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\Museum\Model\SpecialEvent::class, 'eventDescription');
+        }
         $dataArray['eventDescription'] = $data->eventDescription;
+        if (!array_key_exists('dates', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\Museum\Model\SpecialEvent::class, 'dates');
+        }
         $values = null;
         if (null !== $data->dates) {
             $values = [];
@@ -99,6 +111,9 @@ class SpecialEventNormalizer implements DenormalizerInterface, NormalizerInterfa
             }
         }
         $dataArray['dates'] = $values;
+        if (!array_key_exists('price', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\Museum\Model\SpecialEvent::class, 'price');
+        }
         $dataArray['price'] = $data->price;
         foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {

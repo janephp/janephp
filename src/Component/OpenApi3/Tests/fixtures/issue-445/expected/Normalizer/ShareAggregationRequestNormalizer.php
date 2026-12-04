@@ -125,6 +125,9 @@ class ShareAggregationRequestNormalizer implements DenormalizerInterface, Normal
             }
             $dataArray['aggregationFilters'] = $values_1;
         }
+        if (!array_key_exists('aggregators', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareAggregationRequest::class, 'aggregators');
+        }
         $values_2 = null;
         if (null !== $data->aggregators) {
             $values_2 = [];

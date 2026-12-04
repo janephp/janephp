@@ -44,7 +44,7 @@ class DatabaseBackupNormalizer implements DenormalizerInterface, NormalizerInter
         if (\array_key_exists('backup_created_at', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['backup_created_at']);
             if (false === $date) {
-                if (is_string($data['backup_created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['backup_created_at'])) {
+                if (is_string($data['backup_created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['backup_created_at'])) {
                     try {
                         $date = new \DateTime($data['backup_created_at']);
                     } catch (\Exception) {
@@ -67,9 +67,12 @@ class DatabaseBackupNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('databaseName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\DatabaseBackup::class, 'databaseName');
+        }
         $dataArray['database_name'] = $data->databaseName;
         if (array_key_exists('backupCreatedAt', get_object_vars($data)) && null !== ($data->backupCreatedAt ?? null)) {
-            $dataArray['backup_created_at'] = $data->backupCreatedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['backup_created_at'] = $data->backupCreatedAt->format('000000' === $data->backupCreatedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

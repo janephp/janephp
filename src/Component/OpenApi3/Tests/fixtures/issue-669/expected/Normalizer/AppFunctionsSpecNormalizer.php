@@ -119,6 +119,9 @@ class AppFunctionsSpecNormalizer implements DenormalizerInterface, NormalizerInt
             }
             $dataArray['routes'] = $values;
         }
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AppFunctionsSpec::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('sourceDir', get_object_vars($data)) && null !== ($data->sourceDir ?? null)) {
             $dataArray['source_dir'] = $data->sourceDir;

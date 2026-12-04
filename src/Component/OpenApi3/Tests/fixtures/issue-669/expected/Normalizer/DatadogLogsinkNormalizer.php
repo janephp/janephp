@@ -55,7 +55,13 @@ class DatadogLogsinkNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('site', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\DatadogLogsink::class, 'site');
+        }
         $dataArray['site'] = $data->site;
+        if (!array_key_exists('datadogApiKey', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\DatadogLogsink::class, 'datadogApiKey');
+        }
         $dataArray['datadog_api_key'] = $data->datadogApiKey;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

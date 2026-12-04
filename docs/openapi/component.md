@@ -686,8 +686,8 @@ return [
 
 `lazy` and `preload` methods return a **lazy ghost proxy** — an actual instance of the endpoint's generated model
 class whose properties are uninitialized until first access. Reading any property (method, `foreach`, `instanceof`,
-cloning, serializing: everything works as on a plain model) performs the request + parse and copies the parsed
-model's properties onto the proxy:
+cloning, serializing: everything works as on a plain model) performs the request + parse and copies every property
+of the parsed model onto the proxy, its additional properties included:
 
 ```php
 $pet = $apiClient->getPet('pet-1'); // x-fetch-mode: lazy
@@ -699,6 +699,12 @@ $pet->name; // sends the request, parses the response — then returns "Rex"
 Status-code mapping is fully preserved: on a 4xx/5xx response, the documented exception is thrown when the proxy
 is first accessed instead of at call time. Dropping an unconsumed lazy proxy aborts its transfer too
 (GC = drop-to-cancel), and an unconsumed proxy registers nothing (lazy) or an abortable transfer (preload).
+
+The class of a proxy is fixed before the request is sent, so it can never become another class nor `null`. When
+the response parses to anything else than an object of exactly that class, the first access throws a
+`Jane\Component\OpenApiRuntime\Client\Exception\LazyResponseMismatchException`, whose `getValue()` gives the parsed
+value. Regenerated clients never get there: such endpoints run eagerly (see below). The exception protects clients
+generated before: use the `eager` fetch mode on the endpoint, or regenerate the client.
 
 Ghosting relies on PHP native lazy objects, available since **PHP 8.4**: on older PHP versions deferred methods
 fall back to the eager behavior at runtime. State introspection:
@@ -720,7 +726,12 @@ The non-ghostable shapes are:
 - JSON **maps** and additional-properties objects (the runtime `JsonObject` / map value objects);
 - scalar bodies (`type: string`, `integer`, `number`, `boolean`, enums...);
 - no-content responses (`204`, `HEAD`...);
-- endpoints returning **several distinct model classes** across statuses, or several content types per status.
+- endpoints returning **several distinct model classes** across statuses, or several content types per status;
+- endpoints whose response can be **`null`**: a declared status without a schema (a `304`, a `404` without
+  `generate-error-exceptions`...), or any undeclared status with `throw-unexpected-status-code: false`;
+- **enums** (`enums-as-objects`), whose denormalizer gives an enum case;
+- models with a **discriminator** whose denormalizer can give a subclass, and **unions** (`oneOf` / `anyOf`) whose
+  response picks the model of its branch or falls back to the decoded JSON.
 
 The runtime `Client::stream()` batching keeps working on raw responses only: batch them with
 `executeRawEndpoint()` and parse each response yourself afterwards. Or use `preload` with `eager`-like non-ghostable
