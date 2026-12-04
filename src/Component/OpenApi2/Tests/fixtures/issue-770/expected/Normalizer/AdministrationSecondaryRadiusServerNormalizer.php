@@ -73,7 +73,7 @@ class AdministrationSecondaryRadiusServerNormalizer implements DenormalizerInter
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationSecondaryRadiusServer::class, 'port');
         }
         $dataArray['port'] = $data->port;
-        if (array_key_exists('protocol', get_object_vars($data)) && null !== ($data->protocol ?? null)) {
+        if (array_key_exists('protocol', get_object_vars($data)) && null !== ($data->protocol ?? null) && $data->protocol !== 'PAP') {
             $dataArray['protocol'] = $data->protocol;
         }
         if (!array_key_exists('sharedSecret', get_object_vars($data))) {

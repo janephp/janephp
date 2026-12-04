@@ -78,10 +78,10 @@ class ElasticsearchLogsinkNormalizer implements DenormalizerInterface, Normalize
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ElasticsearchLogsink::class, 'indexPrefix');
         }
         $dataArray['index_prefix'] = $data->indexPrefix;
-        if (array_key_exists('indexDaysMax', get_object_vars($data)) && null !== ($data->indexDaysMax ?? null)) {
+        if (array_key_exists('indexDaysMax', get_object_vars($data)) && null !== ($data->indexDaysMax ?? null) && $data->indexDaysMax !== 7) {
             $dataArray['index_days_max'] = $data->indexDaysMax;
         }
-        if (array_key_exists('timeout', get_object_vars($data)) && null !== ($data->timeout ?? null)) {
+        if (array_key_exists('timeout', get_object_vars($data)) && null !== ($data->timeout ?? null) && $data->timeout !== 10.0) {
             $dataArray['timeout'] = $data->timeout;
         }
         if (array_key_exists('ca', get_object_vars($data)) && null !== ($data->ca ?? null)) {

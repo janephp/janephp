@@ -55,7 +55,7 @@ class ApiGetKnowledgeBaseOutputNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('databaseStatus', get_object_vars($data)) && null !== ($data->databaseStatus ?? null)) {
+        if (array_key_exists('databaseStatus', get_object_vars($data)) && null !== ($data->databaseStatus ?? null) && $data->databaseStatus !== 'CREATING') {
             $dataArray['database_status'] = $data->databaseStatus;
         }
         if (array_key_exists('knowledgeBase', get_object_vars($data)) && null !== ($data->knowledgeBase ?? null)) {

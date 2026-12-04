@@ -112,7 +112,7 @@ class AaaModifyLDAPServerNormalizer implements DenormalizerInterface, Normalizer
         if (array_key_exists('ip', get_object_vars($data)) && null !== ($data->ip ?? null)) {
             $dataArray['ip'] = $data->ip;
         }
-        if (array_key_exists('port', get_object_vars($data)) && null !== ($data->port ?? null)) {
+        if (array_key_exists('port', get_object_vars($data)) && null !== ($data->port ?? null) && $data->port !== 389) {
             $dataArray['port'] = $data->port;
         }
         if (array_key_exists('baseDomainName', get_object_vars($data)) && null !== ($data->baseDomainName ?? null)) {

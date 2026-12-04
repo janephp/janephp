@@ -66,7 +66,7 @@ class IPAMNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('driver', get_object_vars($data)) && null !== ($data->driver ?? null)) {
+        if (array_key_exists('driver', get_object_vars($data)) && null !== ($data->driver ?? null) && $data->driver !== 'default') {
             $dataArray['Driver'] = $data->driver;
         }
         if (array_key_exists('config', get_object_vars($data)) && null !== ($data->config ?? null)) {

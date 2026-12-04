@@ -45,7 +45,7 @@ class ZoneBandBalancingNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('wifi24Percentage', get_object_vars($data)) && null !== ($data->wifi24Percentage ?? null)) {
+        if (array_key_exists('wifi24Percentage', get_object_vars($data)) && null !== ($data->wifi24Percentage ?? null) && $data->wifi24Percentage !== 25) {
             $dataArray['wifi24Percentage'] = $data->wifi24Percentage;
         }
         return $dataArray;

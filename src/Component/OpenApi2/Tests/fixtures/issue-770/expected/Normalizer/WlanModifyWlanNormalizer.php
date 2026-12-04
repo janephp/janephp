@@ -302,7 +302,7 @@ class WlanModifyWlanNormalizer implements DenormalizerInterface, NormalizerInter
         if (array_key_exists('firewallProfileId', get_object_vars($data)) && null !== ($data->firewallProfileId ?? null)) {
             $dataArray['firewallProfileId'] = $data->firewallProfileId;
         }
-        if (array_key_exists('firewallWlanSpecificEnabled', get_object_vars($data)) && null !== ($data->firewallWlanSpecificEnabled ?? null)) {
+        if (array_key_exists('firewallWlanSpecificEnabled', get_object_vars($data)) && null !== ($data->firewallWlanSpecificEnabled ?? null) && $data->firewallWlanSpecificEnabled !== false) {
             $dataArray['firewallWlanSpecificEnabled'] = $data->firewallWlanSpecificEnabled;
         }
         if (array_key_exists('firewallUplinkRateLimitingMbps', get_object_vars($data)) && null !== ($data->firewallUplinkRateLimitingMbps ?? null)) {
@@ -402,10 +402,10 @@ class WlanModifyWlanNormalizer implements DenormalizerInterface, NormalizerInter
             $normalized_21 = $this->normalizer->normalize($data->flexiVpnProfile, 'json', $context);
             $dataArray['flexiVpnProfile'] = \is_iterable($normalized_21) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_21) : $normalized_21;
         }
-        if (array_key_exists('wifiAgileMultibandEnabled', get_object_vars($data)) && null !== ($data->wifiAgileMultibandEnabled ?? null)) {
+        if (array_key_exists('wifiAgileMultibandEnabled', get_object_vars($data)) && null !== ($data->wifiAgileMultibandEnabled ?? null) && $data->wifiAgileMultibandEnabled !== false) {
             $dataArray['wifiAgileMultibandEnabled'] = $data->wifiAgileMultibandEnabled;
         }
-        if (array_key_exists('apHostNameAdvertisementEnabled', get_object_vars($data)) && null !== ($data->apHostNameAdvertisementEnabled ?? null)) {
+        if (array_key_exists('apHostNameAdvertisementEnabled', get_object_vars($data)) && null !== ($data->apHostNameAdvertisementEnabled ?? null) && $data->apHostNameAdvertisementEnabled !== false) {
             $dataArray['apHostNameAdvertisementEnabled'] = $data->apHostNameAdvertisementEnabled;
         }
         return $dataArray;

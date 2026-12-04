@@ -1221,7 +1221,9 @@ class JsonSchemaNormalizer implements DenormalizerInterface, NormalizerInterface
             $dataArray['minItems'] = null;
         }
         if (array_key_exists('uniqueItems', get_object_vars($data)) && null !== ($data->uniqueItems ?? null)) {
-            $dataArray['uniqueItems'] = $data->uniqueItems;
+            if ($data->uniqueItems !== false) {
+                $dataArray['uniqueItems'] = $data->uniqueItems;
+            }
         }
         else {
             $dataArray['uniqueItems'] = null;
@@ -1251,11 +1253,13 @@ class JsonSchemaNormalizer implements DenormalizerInterface, NormalizerInterface
             $dataArray['minProperties'] = null;
         }
         if (array_key_exists('required', get_object_vars($data)) && null !== ($data->required ?? null)) {
-            $values_12 = [];
-            foreach ($data->required as $value_32) {
-                $values_12[] = $value_32;
+            if ($data->required !== array()) {
+                $values_12 = [];
+                foreach ($data->required as $value_32) {
+                    $values_12[] = $value_32;
+                }
+                $dataArray['required'] = $values_12;
             }
-            $dataArray['required'] = $values_12;
         }
         else {
             $dataArray['required'] = null;
@@ -1296,19 +1300,25 @@ class JsonSchemaNormalizer implements DenormalizerInterface, NormalizerInterface
             $dataArray['default'] = null;
         }
         if (array_key_exists('deprecated', get_object_vars($data)) && null !== ($data->deprecated ?? null)) {
-            $dataArray['deprecated'] = $data->deprecated;
+            if ($data->deprecated !== false) {
+                $dataArray['deprecated'] = $data->deprecated;
+            }
         }
         else {
             $dataArray['deprecated'] = null;
         }
         if (array_key_exists('readOnly', get_object_vars($data)) && null !== ($data->readOnly ?? null)) {
-            $dataArray['readOnly'] = $data->readOnly;
+            if ($data->readOnly !== false) {
+                $dataArray['readOnly'] = $data->readOnly;
+            }
         }
         else {
             $dataArray['readOnly'] = null;
         }
         if (array_key_exists('writeOnly', get_object_vars($data)) && null !== ($data->writeOnly ?? null)) {
-            $dataArray['writeOnly'] = $data->writeOnly;
+            if ($data->writeOnly !== false) {
+                $dataArray['writeOnly'] = $data->writeOnly;
+            }
         }
         else {
             $dataArray['writeOnly'] = null;
@@ -1395,7 +1405,9 @@ class JsonSchemaNormalizer implements DenormalizerInterface, NormalizerInterface
             $dataArray['dependencies'] = null;
         }
         if (array_key_exists('dollarRecursiveAnchor', get_object_vars($data)) && null !== ($data->dollarRecursiveAnchor ?? null)) {
-            $dataArray['$recursiveAnchor'] = $data->dollarRecursiveAnchor;
+            if ($data->dollarRecursiveAnchor !== false) {
+                $dataArray['$recursiveAnchor'] = $data->dollarRecursiveAnchor;
+            }
         }
         else {
             $dataArray['$recursiveAnchor'] = null;

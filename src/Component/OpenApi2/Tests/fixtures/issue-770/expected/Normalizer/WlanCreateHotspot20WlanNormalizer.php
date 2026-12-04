@@ -281,7 +281,7 @@ class WlanCreateHotspot20WlanNormalizer implements DenormalizerInterface, Normal
         if (array_key_exists('firewallProfileId', get_object_vars($data)) && null !== ($data->firewallProfileId ?? null)) {
             $dataArray['firewallProfileId'] = $data->firewallProfileId;
         }
-        if (array_key_exists('firewallWlanSpecificEnabled', get_object_vars($data)) && null !== ($data->firewallWlanSpecificEnabled ?? null)) {
+        if (array_key_exists('firewallWlanSpecificEnabled', get_object_vars($data)) && null !== ($data->firewallWlanSpecificEnabled ?? null) && $data->firewallWlanSpecificEnabled !== false) {
             $dataArray['firewallWlanSpecificEnabled'] = $data->firewallWlanSpecificEnabled;
         }
         if (array_key_exists('firewallUplinkRateLimitingMbps', get_object_vars($data)) && null !== ($data->firewallUplinkRateLimitingMbps ?? null)) {
@@ -374,10 +374,10 @@ class WlanCreateHotspot20WlanNormalizer implements DenormalizerInterface, Normal
         if (array_key_exists('portalDetectionProfileId', get_object_vars($data)) && null !== ($data->portalDetectionProfileId ?? null)) {
             $dataArray['portalDetectionProfileId'] = $data->portalDetectionProfileId;
         }
-        if (array_key_exists('wifiAgileMultibandEnabled', get_object_vars($data)) && null !== ($data->wifiAgileMultibandEnabled ?? null)) {
+        if (array_key_exists('wifiAgileMultibandEnabled', get_object_vars($data)) && null !== ($data->wifiAgileMultibandEnabled ?? null) && $data->wifiAgileMultibandEnabled !== false) {
             $dataArray['wifiAgileMultibandEnabled'] = $data->wifiAgileMultibandEnabled;
         }
-        if (array_key_exists('apHostNameAdvertisementEnabled', get_object_vars($data)) && null !== ($data->apHostNameAdvertisementEnabled ?? null)) {
+        if (array_key_exists('apHostNameAdvertisementEnabled', get_object_vars($data)) && null !== ($data->apHostNameAdvertisementEnabled ?? null) && $data->apHostNameAdvertisementEnabled !== false) {
             $dataArray['apHostNameAdvertisementEnabled'] = $data->apHostNameAdvertisementEnabled;
         }
         return $dataArray;

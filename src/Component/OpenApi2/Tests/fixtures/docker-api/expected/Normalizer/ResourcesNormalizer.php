@@ -192,7 +192,7 @@ class ResourcesNormalizer implements DenormalizerInterface, NormalizerInterface,
         if (array_key_exists('cpuShares', get_object_vars($data)) && null !== ($data->cpuShares ?? null)) {
             $dataArray['CpuShares'] = $data->cpuShares;
         }
-        if (array_key_exists('memory', get_object_vars($data)) && null !== ($data->memory ?? null)) {
+        if (array_key_exists('memory', get_object_vars($data)) && null !== ($data->memory ?? null) && $data->memory !== 0) {
             $dataArray['Memory'] = $data->memory;
         }
         if (array_key_exists('cgroupParent', get_object_vars($data)) && null !== ($data->cgroupParent ?? null)) {

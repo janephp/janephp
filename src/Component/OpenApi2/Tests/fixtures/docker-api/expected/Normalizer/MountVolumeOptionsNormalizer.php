@@ -61,7 +61,7 @@ class MountVolumeOptionsNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('noCopy', get_object_vars($data)) && null !== ($data->noCopy ?? null)) {
+        if (array_key_exists('noCopy', get_object_vars($data)) && null !== ($data->noCopy ?? null) && $data->noCopy !== false) {
             $dataArray['NoCopy'] = $data->noCopy;
         }
         if (array_key_exists('labels', get_object_vars($data)) && null !== ($data->labels ?? null)) {

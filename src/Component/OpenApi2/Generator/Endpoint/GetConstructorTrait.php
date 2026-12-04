@@ -51,12 +51,15 @@ trait GetConstructorTrait
             if ($parameter instanceof PathParameterSubSchema) {
                 $pathPropertyName = $pathPropertyNames[$key];
                 $pathVariableName = $pathVariableNames[$key];
-                if (null === ($parameter->default ?? null)) {
-                    $pathParams[] = $nonBodyParameterGenerator->generateMethodParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key, $pathVariableName);
-                    $pathParamsDoc[] = $nonBodyParameterGenerator->generateMethodDocParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key, $pathVariableName);
+                $pathParam = $nonBodyParameterGenerator->generateMethodParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key, $pathVariableName);
+                $pathParamDoc = $nonBodyParameterGenerator->generateMethodDocParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key, $pathVariableName);
+                // A parameter with a default, also null for an optional one, goes after the required ones.
+                if (null === $pathParam->default) {
+                    $pathParams[] = $pathParam;
+                    $pathParamsDoc[] = $pathParamDoc;
                 } else {
-                    $pathParamsWithDefaultValue[] = $nonBodyParameterGenerator->generateMethodParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key, $pathVariableName);
-                    $pathParamsWithDefaultValueDoc[] = $nonBodyParameterGenerator->generateMethodDocParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key, $pathVariableName);
+                    $pathParamsWithDefaultValue[] = $pathParam;
+                    $pathParamsWithDefaultValueDoc[] = $pathParamDoc;
                 }
 
                 $methodStatements[] = new Stmt\Expression(new Expr\Assign(new Expr\PropertyFetch(new Expr\Variable('this'), $pathPropertyName), new Expr\Variable($pathVariableName)));

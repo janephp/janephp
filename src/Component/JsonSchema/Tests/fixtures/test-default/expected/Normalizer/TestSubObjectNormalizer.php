@@ -48,7 +48,7 @@ class TestSubObjectNormalizer implements DenormalizerInterface, NormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('foo', get_object_vars($data)) && null !== ($data->foo ?? null)) {
+        if (array_key_exists('foo', get_object_vars($data)) && null !== ($data->foo ?? null) && $data->foo !== 'subContent') {
             $dataArray['foo'] = $data->foo;
         }
         return $dataArray;

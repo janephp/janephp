@@ -139,7 +139,7 @@ class AaaCreateActiveDirectoryServerNormalizer implements DenormalizerInterface,
             }
             $dataArray['mappings'] = $values;
         }
-        if (array_key_exists('standbyServerEnabled', get_object_vars($data)) && null !== ($data->standbyServerEnabled ?? null)) {
+        if (array_key_exists('standbyServerEnabled', get_object_vars($data)) && null !== ($data->standbyServerEnabled ?? null) && $data->standbyServerEnabled !== false) {
             $dataArray['standbyServerEnabled'] = $data->standbyServerEnabled;
         }
         if (array_key_exists('standbyIp', get_object_vars($data)) && null !== ($data->standbyIp ?? null)) {

@@ -63,7 +63,7 @@ class AppsUpdateAppRequestNormalizer implements DenormalizerInterface, Normalize
         }
         $normalized = $data->spec === null ? null : $this->normalizer->normalize($data->spec, 'json', $context);
         $dataArray['spec'] = \is_iterable($normalized) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized) : $normalized;
-        if (array_key_exists('updateAllSourceVersions', get_object_vars($data)) && null !== ($data->updateAllSourceVersions ?? null)) {
+        if (array_key_exists('updateAllSourceVersions', get_object_vars($data)) && null !== ($data->updateAllSourceVersions ?? null) && $data->updateAllSourceVersions !== false) {
             $dataArray['update_all_source_versions'] = $data->updateAllSourceVersions;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {

@@ -62,7 +62,7 @@ class WlanFastInitialLinkSetupNormalizer implements DenormalizerInterface, Norma
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanFastInitialLinkSetup::class, 'dhcpServerIp');
         }
         $dataArray['dhcpServerIp'] = $data->dhcpServerIp;
-        if (array_key_exists('hlpTimeout', get_object_vars($data)) && null !== ($data->hlpTimeout ?? null)) {
+        if (array_key_exists('hlpTimeout', get_object_vars($data)) && null !== ($data->hlpTimeout ?? null) && $data->hlpTimeout !== 30) {
             $dataArray['hlpTimeout'] = $data->hlpTimeout;
         }
         if (array_key_exists('realmProfileId', get_object_vars($data)) && null !== ($data->realmProfileId ?? null)) {

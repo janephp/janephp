@@ -109,7 +109,7 @@ class SwarmNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         if (array_key_exists('rootRotationInProgress', get_object_vars($data)) && null !== ($data->rootRotationInProgress ?? null)) {
             $dataArray['RootRotationInProgress'] = $data->rootRotationInProgress;
         }
-        if (array_key_exists('dataPathPort', get_object_vars($data)) && null !== ($data->dataPathPort ?? null)) {
+        if (array_key_exists('dataPathPort', get_object_vars($data)) && null !== ($data->dataPathPort ?? null) && $data->dataPathPort !== 4789) {
             $dataArray['DataPathPort'] = $data->dataPathPort;
         }
         if (array_key_exists('defaultAddrPool', get_object_vars($data)) && null !== ($data->defaultAddrPool ?? null)) {
@@ -119,7 +119,7 @@ class SwarmNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             }
             $dataArray['DefaultAddrPool'] = $values;
         }
-        if (array_key_exists('subnetSize', get_object_vars($data)) && null !== ($data->subnetSize ?? null)) {
+        if (array_key_exists('subnetSize', get_object_vars($data)) && null !== ($data->subnetSize ?? null) && $data->subnetSize !== 24) {
             $dataArray['SubnetSize'] = $data->subnetSize;
         }
         if (array_key_exists('joinTokens', get_object_vars($data)) && null !== ($data->joinTokens ?? null)) {

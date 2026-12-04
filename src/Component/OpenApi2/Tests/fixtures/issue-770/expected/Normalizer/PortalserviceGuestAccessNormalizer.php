@@ -152,7 +152,7 @@ class PortalserviceGuestAccessNormalizer implements DenormalizerInterface, Norma
             $normalized_3 = $this->normalizer->normalize($data->userSession, 'json', $context);
             $dataArray['userSession'] = \is_iterable($normalized_3) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        if (array_key_exists('selfRegistration', get_object_vars($data)) && null !== ($data->selfRegistration ?? null)) {
+        if (array_key_exists('selfRegistration', get_object_vars($data)) && null !== ($data->selfRegistration ?? null) && $data->selfRegistration !== false) {
             $dataArray['selfRegistration'] = $data->selfRegistration;
         }
         if (array_key_exists('smtpServerEnabled', get_object_vars($data)) && null !== ($data->smtpServerEnabled ?? null)) {

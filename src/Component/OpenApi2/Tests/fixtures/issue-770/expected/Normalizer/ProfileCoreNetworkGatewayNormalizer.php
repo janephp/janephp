@@ -69,13 +69,13 @@ class ProfileCoreNetworkGatewayNormalizer implements DenormalizerInterface, Norm
         if (array_key_exists('tunnelMTU', get_object_vars($data)) && null !== ($data->tunnelMTU ?? null)) {
             $dataArray['tunnelMTU'] = $data->tunnelMTU;
         }
-        if (array_key_exists('tunnelMTUSize', get_object_vars($data)) && null !== ($data->tunnelMTUSize ?? null)) {
+        if (array_key_exists('tunnelMTUSize', get_object_vars($data)) && null !== ($data->tunnelMTUSize ?? null) && $data->tunnelMTUSize !== 1500) {
             $dataArray['tunnelMTUSize'] = $data->tunnelMTUSize;
         }
-        if (array_key_exists('keepAlivePeriod', get_object_vars($data)) && null !== ($data->keepAlivePeriod ?? null)) {
+        if (array_key_exists('keepAlivePeriod', get_object_vars($data)) && null !== ($data->keepAlivePeriod ?? null) && $data->keepAlivePeriod !== 10) {
             $dataArray['keepAlivePeriod'] = $data->keepAlivePeriod;
         }
-        if (array_key_exists('keepAliveRetry', get_object_vars($data)) && null !== ($data->keepAliveRetry ?? null)) {
+        if (array_key_exists('keepAliveRetry', get_object_vars($data)) && null !== ($data->keepAliveRetry ?? null) && $data->keepAliveRetry !== 3) {
             $dataArray['keepAliveRetry'] = $data->keepAliveRetry;
         }
         return $dataArray;

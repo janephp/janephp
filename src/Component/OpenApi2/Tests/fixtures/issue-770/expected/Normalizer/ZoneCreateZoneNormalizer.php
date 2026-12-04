@@ -355,7 +355,7 @@ class ZoneCreateZoneNormalizer implements DenormalizerInterface, NormalizerInter
             $normalized_6 = $this->normalizer->normalize($data->clientAdmissionControl50, 'json', $context);
             $dataArray['clientAdmissionControl50'] = \is_iterable($normalized_6) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_6) : $normalized_6;
         }
-        if (array_key_exists('tunnelType', get_object_vars($data)) && null !== ($data->tunnelType ?? null)) {
+        if (array_key_exists('tunnelType', get_object_vars($data)) && null !== ($data->tunnelType ?? null) && $data->tunnelType !== 'RuckusGRE') {
             $dataArray['tunnelType'] = $data->tunnelType;
         }
         if (array_key_exists('tunnelProfile', get_object_vars($data)) && null !== ($data->tunnelProfile ?? null)) {
@@ -373,13 +373,13 @@ class ZoneCreateZoneNormalizer implements DenormalizerInterface, NormalizerInter
         if (array_key_exists('dosBarringEnable', get_object_vars($data)) && null !== ($data->dosBarringEnable ?? null)) {
             $dataArray['dosBarringEnable'] = $data->dosBarringEnable;
         }
-        if (array_key_exists('dosBarringPeriod', get_object_vars($data)) && null !== ($data->dosBarringPeriod ?? null)) {
+        if (array_key_exists('dosBarringPeriod', get_object_vars($data)) && null !== ($data->dosBarringPeriod ?? null) && $data->dosBarringPeriod !== 60) {
             $dataArray['dosBarringPeriod'] = $data->dosBarringPeriod;
         }
-        if (array_key_exists('dosBarringThreshold', get_object_vars($data)) && null !== ($data->dosBarringThreshold ?? null)) {
+        if (array_key_exists('dosBarringThreshold', get_object_vars($data)) && null !== ($data->dosBarringThreshold ?? null) && $data->dosBarringThreshold !== 5) {
             $dataArray['dosBarringThreshold'] = $data->dosBarringThreshold;
         }
-        if (array_key_exists('dosBarringCheckPeriod', get_object_vars($data)) && null !== ($data->dosBarringCheckPeriod ?? null)) {
+        if (array_key_exists('dosBarringCheckPeriod', get_object_vars($data)) && null !== ($data->dosBarringCheckPeriod ?? null) && $data->dosBarringCheckPeriod !== 30) {
             $dataArray['dosBarringCheckPeriod'] = $data->dosBarringCheckPeriod;
         }
         if (array_key_exists('locationBasedService', get_object_vars($data)) && null !== ($data->locationBasedService ?? null)) {
@@ -417,7 +417,7 @@ class ZoneCreateZoneNormalizer implements DenormalizerInterface, NormalizerInter
             $normalized_14 = $this->normalizer->normalize($data->venueProfile, 'json', $context);
             $dataArray['venueProfile'] = \is_iterable($normalized_14) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_14) : $normalized_14;
         }
-        if (array_key_exists('channelEvaluationInterval', get_object_vars($data)) && null !== ($data->channelEvaluationInterval ?? null)) {
+        if (array_key_exists('channelEvaluationInterval', get_object_vars($data)) && null !== ($data->channelEvaluationInterval ?? null) && $data->channelEvaluationInterval !== 600) {
             $dataArray['channelEvaluationInterval'] = $data->channelEvaluationInterval;
         }
         if (array_key_exists('apMgmtVlan', get_object_vars($data)) && null !== ($data->apMgmtVlan ?? null)) {
@@ -454,7 +454,7 @@ class ZoneCreateZoneNormalizer implements DenormalizerInterface, NormalizerInter
             $normalized_21 = $this->normalizer->normalize($data->recoverySsid, 'json', $context);
             $dataArray['recoverySsid'] = \is_iterable($normalized_21) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_21) : $normalized_21;
         }
-        if (array_key_exists('clusterRedundancyEnabled', get_object_vars($data)) && null !== ($data->clusterRedundancyEnabled ?? null)) {
+        if (array_key_exists('clusterRedundancyEnabled', get_object_vars($data)) && null !== ($data->clusterRedundancyEnabled ?? null) && $data->clusterRedundancyEnabled !== false) {
             $dataArray['clusterRedundancyEnabled'] = $data->clusterRedundancyEnabled;
         }
         if (array_key_exists('rogueApReportThreshold', get_object_vars($data)) && null !== ($data->rogueApReportThreshold ?? null)) {
@@ -463,22 +463,22 @@ class ZoneCreateZoneNormalizer implements DenormalizerInterface, NormalizerInter
         if (array_key_exists('rogueApAggressivenessMode', get_object_vars($data)) && null !== ($data->rogueApAggressivenessMode ?? null)) {
             $dataArray['rogueApAggressivenessMode'] = $data->rogueApAggressivenessMode;
         }
-        if (array_key_exists('rogueApJammingDetection', get_object_vars($data)) && null !== ($data->rogueApJammingDetection ?? null)) {
+        if (array_key_exists('rogueApJammingDetection', get_object_vars($data)) && null !== ($data->rogueApJammingDetection ?? null) && $data->rogueApJammingDetection !== false) {
             $dataArray['rogueApJammingDetection'] = $data->rogueApJammingDetection;
         }
         if (array_key_exists('rogueApJammingThreshold', get_object_vars($data)) && null !== ($data->rogueApJammingThreshold ?? null)) {
             $dataArray['rogueApJammingThreshold'] = $data->rogueApJammingThreshold;
         }
-        if (array_key_exists('directedMulticastFromWiredClientEnabled', get_object_vars($data)) && null !== ($data->directedMulticastFromWiredClientEnabled ?? null)) {
+        if (array_key_exists('directedMulticastFromWiredClientEnabled', get_object_vars($data)) && null !== ($data->directedMulticastFromWiredClientEnabled ?? null) && $data->directedMulticastFromWiredClientEnabled !== true) {
             $dataArray['directedMulticastFromWiredClientEnabled'] = $data->directedMulticastFromWiredClientEnabled;
         }
-        if (array_key_exists('directedMulticastFromWirelessClientEnabled', get_object_vars($data)) && null !== ($data->directedMulticastFromWirelessClientEnabled ?? null)) {
+        if (array_key_exists('directedMulticastFromWirelessClientEnabled', get_object_vars($data)) && null !== ($data->directedMulticastFromWirelessClientEnabled ?? null) && $data->directedMulticastFromWirelessClientEnabled !== true) {
             $dataArray['directedMulticastFromWirelessClientEnabled'] = $data->directedMulticastFromWirelessClientEnabled;
         }
-        if (array_key_exists('directedMulticastFromNetworkEnabled', get_object_vars($data)) && null !== ($data->directedMulticastFromNetworkEnabled ?? null)) {
+        if (array_key_exists('directedMulticastFromNetworkEnabled', get_object_vars($data)) && null !== ($data->directedMulticastFromNetworkEnabled ?? null) && $data->directedMulticastFromNetworkEnabled !== true) {
             $dataArray['directedMulticastFromNetworkEnabled'] = $data->directedMulticastFromNetworkEnabled;
         }
-        if (array_key_exists('healthCheckSitesEnabled', get_object_vars($data)) && null !== ($data->healthCheckSitesEnabled ?? null)) {
+        if (array_key_exists('healthCheckSitesEnabled', get_object_vars($data)) && null !== ($data->healthCheckSitesEnabled ?? null) && $data->healthCheckSitesEnabled !== false) {
             $dataArray['healthCheckSitesEnabled'] = $data->healthCheckSitesEnabled;
         }
         if (array_key_exists('healthCheckSites', get_object_vars($data)) && null !== ($data->healthCheckSites ?? null)) {
@@ -511,10 +511,10 @@ class ZoneCreateZoneNormalizer implements DenormalizerInterface, NormalizerInter
         if (array_key_exists('ipsecTunnelMode', get_object_vars($data)) && null !== ($data->ipsecTunnelMode ?? null)) {
             $dataArray['ipsecTunnelMode'] = $data->ipsecTunnelMode;
         }
-        if (array_key_exists('rksGreForwardBroadcast', get_object_vars($data)) && null !== ($data->rksGreForwardBroadcast ?? null)) {
+        if (array_key_exists('rksGreForwardBroadcast', get_object_vars($data)) && null !== ($data->rksGreForwardBroadcast ?? null) && $data->rksGreForwardBroadcast !== false) {
             $dataArray['rksGreForwardBroadcast'] = $data->rksGreForwardBroadcast;
         }
-        if (array_key_exists('sshTunnelEncryption', get_object_vars($data)) && null !== ($data->sshTunnelEncryption ?? null)) {
+        if (array_key_exists('sshTunnelEncryption', get_object_vars($data)) && null !== ($data->sshTunnelEncryption ?? null) && $data->sshTunnelEncryption !== 'AES128') {
             $dataArray['sshTunnelEncryption'] = $data->sshTunnelEncryption;
         }
         if (array_key_exists('lteBandLockChannels', get_object_vars($data)) && null !== ($data->lteBandLockChannels ?? null)) {
@@ -528,10 +528,10 @@ class ZoneCreateZoneNormalizer implements DenormalizerInterface, NormalizerInter
         if (array_key_exists('paloAltoFirewallProfileId', get_object_vars($data)) && null !== ($data->paloAltoFirewallProfileId ?? null)) {
             $dataArray['paloAltoFirewallProfileId'] = $data->paloAltoFirewallProfileId;
         }
-        if (array_key_exists('apHccdEnabled', get_object_vars($data)) && null !== ($data->apHccdEnabled ?? null)) {
+        if (array_key_exists('apHccdEnabled', get_object_vars($data)) && null !== ($data->apHccdEnabled ?? null) && $data->apHccdEnabled !== false) {
             $dataArray['apHccdEnabled'] = $data->apHccdEnabled;
         }
-        if (array_key_exists('apHccdPersist', get_object_vars($data)) && null !== ($data->apHccdPersist ?? null)) {
+        if (array_key_exists('apHccdPersist', get_object_vars($data)) && null !== ($data->apHccdPersist ?? null) && $data->apHccdPersist !== true) {
             $dataArray['apHccdPersist'] = $data->apHccdPersist;
         }
         if (array_key_exists('myRuckusConfig', get_object_vars($data)) && null !== ($data->myRuckusConfig ?? null)) {
@@ -541,7 +541,7 @@ class ZoneCreateZoneNormalizer implements DenormalizerInterface, NormalizerInter
         if (array_key_exists('apHttp2CertChkEnable', get_object_vars($data)) && null !== ($data->apHttp2CertChkEnable ?? null)) {
             $dataArray['apHttp2CertChkEnable'] = $data->apHttp2CertChkEnable;
         }
-        if (array_key_exists('bssColoringEnable', get_object_vars($data)) && null !== ($data->bssColoringEnable ?? null)) {
+        if (array_key_exists('bssColoringEnable', get_object_vars($data)) && null !== ($data->bssColoringEnable ?? null) && $data->bssColoringEnable !== true) {
             $dataArray['bssColoringEnable'] = $data->bssColoringEnable;
         }
         if (array_key_exists('radioConfig', get_object_vars($data)) && null !== ($data->radioConfig ?? null)) {

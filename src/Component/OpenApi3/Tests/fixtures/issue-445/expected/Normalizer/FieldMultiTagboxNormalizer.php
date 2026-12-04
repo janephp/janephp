@@ -283,7 +283,7 @@ class FieldMultiTagboxNormalizer implements DenormalizerInterface, NormalizerInt
         if (array_key_exists('listItemCreateTemplate', get_object_vars($data)) && null !== ($data->listItemCreateTemplate ?? null)) {
             $dataArray['listItemCreateTemplate'] = $data->listItemCreateTemplate;
         }
-        if (array_key_exists('viewModeDisplayPatternType', get_object_vars($data)) && null !== ($data->viewModeDisplayPatternType ?? null)) {
+        if (array_key_exists('viewModeDisplayPatternType', get_object_vars($data)) && null !== ($data->viewModeDisplayPatternType ?? null) && $data->viewModeDisplayPatternType !== 'Name') {
             $value_6 = $data->viewModeDisplayPatternType;
             if (is_string($data->viewModeDisplayPatternType)) {
                 $value_6 = $data->viewModeDisplayPatternType;

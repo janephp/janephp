@@ -130,7 +130,7 @@ class ApmodelApModelNormalizer implements DenormalizerInterface, NormalizerInter
         if (array_key_exists('poeModeSetting', get_object_vars($data)) && null !== ($data->poeModeSetting ?? null)) {
             $dataArray['poeModeSetting'] = $data->poeModeSetting;
         }
-        if (array_key_exists('poeTxChain', get_object_vars($data)) && null !== ($data->poeTxChain ?? null)) {
+        if (array_key_exists('poeTxChain', get_object_vars($data)) && null !== ($data->poeTxChain ?? null) && $data->poeTxChain !== 2) {
             $dataArray['poeTxChain'] = $data->poeTxChain;
         }
         if (array_key_exists('radioBand', get_object_vars($data)) && null !== ($data->radioBand ?? null)) {

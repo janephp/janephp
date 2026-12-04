@@ -48,7 +48,7 @@ class CommonApLatencyIntervalNormalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('pingEnabled', get_object_vars($data)) && null !== ($data->pingEnabled ?? null)) {
+        if (array_key_exists('pingEnabled', get_object_vars($data)) && null !== ($data->pingEnabled ?? null) && $data->pingEnabled !== true) {
             $dataArray['pingEnabled'] = $data->pingEnabled;
         }
         return $dataArray;

@@ -108,19 +108,19 @@ class ApSyslogServerProfileCreateApSyslogServerProfileNormalizer implements Deno
         if (array_key_exists('secondaryPort', get_object_vars($data)) && null !== ($data->secondaryPort ?? null)) {
             $dataArray['secondaryPort'] = $data->secondaryPort;
         }
-        if (array_key_exists('secondaryProtocol', get_object_vars($data)) && null !== ($data->secondaryProtocol ?? null)) {
+        if (array_key_exists('secondaryProtocol', get_object_vars($data)) && null !== ($data->secondaryProtocol ?? null) && $data->secondaryProtocol !== 'IPPROTO_TCP') {
             $dataArray['secondaryProtocol'] = $data->secondaryProtocol;
         }
-        if (array_key_exists('redundancyMode', get_object_vars($data)) && null !== ($data->redundancyMode ?? null)) {
+        if (array_key_exists('redundancyMode', get_object_vars($data)) && null !== ($data->redundancyMode ?? null) && $data->redundancyMode !== 'ACTIVE_ACTIVE') {
             $dataArray['redundancyMode'] = $data->redundancyMode;
         }
-        if (array_key_exists('flowLevel', get_object_vars($data)) && null !== ($data->flowLevel ?? null)) {
+        if (array_key_exists('flowLevel', get_object_vars($data)) && null !== ($data->flowLevel ?? null) && $data->flowLevel !== 'GENERAL_LOGS') {
             $dataArray['flowLevel'] = $data->flowLevel;
         }
-        if (array_key_exists('facility', get_object_vars($data)) && null !== ($data->facility ?? null)) {
+        if (array_key_exists('facility', get_object_vars($data)) && null !== ($data->facility ?? null) && $data->facility !== 'KEEP_ORIGINAL') {
             $dataArray['facility'] = $data->facility;
         }
-        if (array_key_exists('priority', get_object_vars($data)) && null !== ($data->priority ?? null)) {
+        if (array_key_exists('priority', get_object_vars($data)) && null !== ($data->priority ?? null) && $data->priority !== 'ERROR') {
             $dataArray['priority'] = $data->priority;
         }
         return $dataArray;

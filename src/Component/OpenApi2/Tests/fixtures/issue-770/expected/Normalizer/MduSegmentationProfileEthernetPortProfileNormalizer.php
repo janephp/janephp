@@ -135,16 +135,16 @@ class MduSegmentationProfileEthernetPortProfileNormalizer implements Denormalize
         if (array_key_exists('dhcpRequestRateLimit', get_object_vars($data)) && null !== ($data->dhcpRequestRateLimit ?? null)) {
             $dataArray['dhcpRequestRateLimit'] = $data->dhcpRequestRateLimit;
         }
-        if (array_key_exists('userSidePortEnabled', get_object_vars($data)) && null !== ($data->userSidePortEnabled ?? null)) {
+        if (array_key_exists('userSidePortEnabled', get_object_vars($data)) && null !== ($data->userSidePortEnabled ?? null) && $data->userSidePortEnabled !== false) {
             $dataArray['userSidePortEnabled'] = $data->userSidePortEnabled;
         }
-        if (array_key_exists('userSidePortMaxClient', get_object_vars($data)) && null !== ($data->userSidePortMaxClient ?? null)) {
+        if (array_key_exists('userSidePortMaxClient', get_object_vars($data)) && null !== ($data->userSidePortMaxClient ?? null) && $data->userSidePortMaxClient !== 8) {
             $dataArray['userSidePortMaxClient'] = $data->userSidePortMaxClient;
         }
-        if (array_key_exists('userSidePortUplinkLimit', get_object_vars($data)) && null !== ($data->userSidePortUplinkLimit ?? null)) {
+        if (array_key_exists('userSidePortUplinkLimit', get_object_vars($data)) && null !== ($data->userSidePortUplinkLimit ?? null) && $data->userSidePortUplinkLimit !== 0) {
             $dataArray['userSidePortUplinkLimit'] = $data->userSidePortUplinkLimit;
         }
-        if (array_key_exists('userSidePortDownlinkLimit', get_object_vars($data)) && null !== ($data->userSidePortDownlinkLimit ?? null)) {
+        if (array_key_exists('userSidePortDownlinkLimit', get_object_vars($data)) && null !== ($data->userSidePortDownlinkLimit ?? null) && $data->userSidePortDownlinkLimit !== 0) {
             $dataArray['userSidePortDownlinkLimit'] = $data->userSidePortDownlinkLimit;
         }
         if (array_key_exists('n8021X', get_object_vars($data)) && null !== ($data->n8021X ?? null)) {

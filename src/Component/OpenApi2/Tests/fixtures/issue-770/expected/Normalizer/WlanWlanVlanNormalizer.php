@@ -63,7 +63,7 @@ class WlanWlanVlanNormalizer implements DenormalizerInterface, NormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('accessVlan', get_object_vars($data)) && null !== ($data->accessVlan ?? null)) {
+        if (array_key_exists('accessVlan', get_object_vars($data)) && null !== ($data->accessVlan ?? null) && $data->accessVlan !== 1) {
             $dataArray['accessVlan'] = $data->accessVlan;
         }
         if (array_key_exists('aaaVlanOverride', get_object_vars($data)) && null !== ($data->aaaVlanOverride ?? null)) {

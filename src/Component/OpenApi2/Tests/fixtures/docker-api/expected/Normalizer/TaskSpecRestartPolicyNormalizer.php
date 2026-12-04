@@ -63,10 +63,10 @@ class TaskSpecRestartPolicyNormalizer implements DenormalizerInterface, Normaliz
         if (array_key_exists('delay', get_object_vars($data)) && null !== ($data->delay ?? null)) {
             $dataArray['Delay'] = $data->delay;
         }
-        if (array_key_exists('maxAttempts', get_object_vars($data)) && null !== ($data->maxAttempts ?? null)) {
+        if (array_key_exists('maxAttempts', get_object_vars($data)) && null !== ($data->maxAttempts ?? null) && $data->maxAttempts !== 0) {
             $dataArray['MaxAttempts'] = $data->maxAttempts;
         }
-        if (array_key_exists('window', get_object_vars($data)) && null !== ($data->window ?? null)) {
+        if (array_key_exists('window', get_object_vars($data)) && null !== ($data->window ?? null) && $data->window !== 0) {
             $dataArray['Window'] = $data->window;
         }
         if (!($context['skip_validation'] ?? false)) {

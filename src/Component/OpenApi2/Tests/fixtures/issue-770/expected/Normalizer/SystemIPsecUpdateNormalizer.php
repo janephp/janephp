@@ -181,7 +181,7 @@ class SystemIPsecUpdateNormalizer implements DenormalizerInterface, NormalizerIn
         if (array_key_exists('ocspEnabled', get_object_vars($data)) && null !== ($data->ocspEnabled ?? null)) {
             $dataArray['ocspEnabled'] = $data->ocspEnabled;
         }
-        if (array_key_exists('ocspAction', get_object_vars($data)) && null !== ($data->ocspAction ?? null)) {
+        if (array_key_exists('ocspAction', get_object_vars($data)) && null !== ($data->ocspAction ?? null) && $data->ocspAction !== 'CERT_FIRST') {
             $dataArray['ocspAction'] = $data->ocspAction;
         }
         if (array_key_exists('trustChainProfileId', get_object_vars($data)) && null !== ($data->trustChainProfileId ?? null)) {

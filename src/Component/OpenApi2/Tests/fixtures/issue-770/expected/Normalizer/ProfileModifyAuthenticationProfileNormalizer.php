@@ -103,7 +103,7 @@ class ProfileModifyAuthenticationProfileNormalizer implements DenormalizerInterf
             }
             $dataArray['realmMappings'] = $values;
         }
-        if (array_key_exists('gppSuppportEnabled', get_object_vars($data)) && null !== ($data->gppSuppportEnabled ?? null)) {
+        if (array_key_exists('gppSuppportEnabled', get_object_vars($data)) && null !== ($data->gppSuppportEnabled ?? null) && $data->gppSuppportEnabled !== false) {
             $dataArray['gppSuppportEnabled'] = $data->gppSuppportEnabled;
         }
         if (array_key_exists('h20SuppportEnabled', get_object_vars($data)) && null !== ($data->h20SuppportEnabled ?? null)) {

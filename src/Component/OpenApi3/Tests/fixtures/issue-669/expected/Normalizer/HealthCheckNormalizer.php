@@ -75,25 +75,25 @@ class HealthCheckNormalizer implements DenormalizerInterface, NormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('protocol', get_object_vars($data)) && null !== ($data->protocol ?? null)) {
+        if (array_key_exists('protocol', get_object_vars($data)) && null !== ($data->protocol ?? null) && $data->protocol !== 'http') {
             $dataArray['protocol'] = $data->protocol;
         }
-        if (array_key_exists('port', get_object_vars($data)) && null !== ($data->port ?? null)) {
+        if (array_key_exists('port', get_object_vars($data)) && null !== ($data->port ?? null) && $data->port !== 80) {
             $dataArray['port'] = $data->port;
         }
-        if (array_key_exists('path', get_object_vars($data)) && null !== ($data->path ?? null)) {
+        if (array_key_exists('path', get_object_vars($data)) && null !== ($data->path ?? null) && $data->path !== '/') {
             $dataArray['path'] = $data->path;
         }
-        if (array_key_exists('checkIntervalSeconds', get_object_vars($data)) && null !== ($data->checkIntervalSeconds ?? null)) {
+        if (array_key_exists('checkIntervalSeconds', get_object_vars($data)) && null !== ($data->checkIntervalSeconds ?? null) && $data->checkIntervalSeconds !== 10) {
             $dataArray['check_interval_seconds'] = $data->checkIntervalSeconds;
         }
-        if (array_key_exists('responseTimeoutSeconds', get_object_vars($data)) && null !== ($data->responseTimeoutSeconds ?? null)) {
+        if (array_key_exists('responseTimeoutSeconds', get_object_vars($data)) && null !== ($data->responseTimeoutSeconds ?? null) && $data->responseTimeoutSeconds !== 5) {
             $dataArray['response_timeout_seconds'] = $data->responseTimeoutSeconds;
         }
-        if (array_key_exists('unhealthyThreshold', get_object_vars($data)) && null !== ($data->unhealthyThreshold ?? null)) {
+        if (array_key_exists('unhealthyThreshold', get_object_vars($data)) && null !== ($data->unhealthyThreshold ?? null) && $data->unhealthyThreshold !== 5) {
             $dataArray['unhealthy_threshold'] = $data->unhealthyThreshold;
         }
-        if (array_key_exists('healthyThreshold', get_object_vars($data)) && null !== ($data->healthyThreshold ?? null)) {
+        if (array_key_exists('healthyThreshold', get_object_vars($data)) && null !== ($data->healthyThreshold ?? null) && $data->healthyThreshold !== 3) {
             $dataArray['healthy_threshold'] = $data->healthyThreshold;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {

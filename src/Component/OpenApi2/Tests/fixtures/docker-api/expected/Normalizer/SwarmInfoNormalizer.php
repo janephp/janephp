@@ -91,19 +91,19 @@ class SwarmInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('nodeID', get_object_vars($data)) && null !== ($data->nodeID ?? null)) {
+        if (array_key_exists('nodeID', get_object_vars($data)) && null !== ($data->nodeID ?? null) && $data->nodeID !== '') {
             $dataArray['NodeID'] = $data->nodeID;
         }
-        if (array_key_exists('nodeAddr', get_object_vars($data)) && null !== ($data->nodeAddr ?? null)) {
+        if (array_key_exists('nodeAddr', get_object_vars($data)) && null !== ($data->nodeAddr ?? null) && $data->nodeAddr !== '') {
             $dataArray['NodeAddr'] = $data->nodeAddr;
         }
-        if (array_key_exists('localNodeState', get_object_vars($data)) && null !== ($data->localNodeState ?? null)) {
+        if (array_key_exists('localNodeState', get_object_vars($data)) && null !== ($data->localNodeState ?? null) && $data->localNodeState !== '') {
             $dataArray['LocalNodeState'] = $data->localNodeState;
         }
-        if (array_key_exists('controlAvailable', get_object_vars($data)) && null !== ($data->controlAvailable ?? null)) {
+        if (array_key_exists('controlAvailable', get_object_vars($data)) && null !== ($data->controlAvailable ?? null) && $data->controlAvailable !== false) {
             $dataArray['ControlAvailable'] = $data->controlAvailable;
         }
-        if (array_key_exists('error', get_object_vars($data)) && null !== ($data->error ?? null)) {
+        if (array_key_exists('error', get_object_vars($data)) && null !== ($data->error ?? null) && $data->error !== '') {
             $dataArray['Error'] = $data->error;
         }
         if (array_key_exists('remoteManagers', get_object_vars($data)) && null !== ($data->remoteManagers ?? null)) {

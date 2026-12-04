@@ -75,7 +75,7 @@ class ApiCreateKnowledgeBaseDataSourceInputPublicNormalizer implements Denormali
             $normalized = $this->normalizer->normalize($data->awsDataSource, 'json', $context);
             $dataArray['aws_data_source'] = \is_iterable($normalized) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized) : $normalized;
         }
-        if (array_key_exists('chunkingAlgorithm', get_object_vars($data)) && null !== ($data->chunkingAlgorithm ?? null)) {
+        if (array_key_exists('chunkingAlgorithm', get_object_vars($data)) && null !== ($data->chunkingAlgorithm ?? null) && $data->chunkingAlgorithm !== 'CHUNKING_ALGORITHM_SECTION_BASED') {
             $dataArray['chunking_algorithm'] = $data->chunkingAlgorithm;
         }
         if (array_key_exists('chunkingOptions', get_object_vars($data)) && null !== ($data->chunkingOptions ?? null)) {

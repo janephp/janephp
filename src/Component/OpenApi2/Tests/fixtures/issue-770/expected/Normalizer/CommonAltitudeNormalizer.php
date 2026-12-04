@@ -48,7 +48,7 @@ class CommonAltitudeNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('altitudeUnit', get_object_vars($data)) && null !== ($data->altitudeUnit ?? null)) {
+        if (array_key_exists('altitudeUnit', get_object_vars($data)) && null !== ($data->altitudeUnit ?? null) && $data->altitudeUnit !== 'meters') {
             $dataArray['altitudeUnit'] = $data->altitudeUnit;
         }
         if (array_key_exists('altitudeValue', get_object_vars($data)) && null !== ($data->altitudeValue ?? null)) {

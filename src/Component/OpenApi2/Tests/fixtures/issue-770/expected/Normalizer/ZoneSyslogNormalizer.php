@@ -75,37 +75,37 @@ class ZoneSyslogNormalizer implements DenormalizerInterface, NormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('syslogConfigType', get_object_vars($data)) && null !== ($data->syslogConfigType ?? null)) {
+        if (array_key_exists('syslogConfigType', get_object_vars($data)) && null !== ($data->syslogConfigType ?? null) && $data->syslogConfigType !== 'CUSTOM') {
             $dataArray['syslogConfigType'] = $data->syslogConfigType;
         }
         if (array_key_exists('syslogServerProfileId', get_object_vars($data)) && null !== ($data->syslogServerProfileId ?? null)) {
             $dataArray['syslogServerProfileId'] = $data->syslogServerProfileId;
         }
-        if (array_key_exists('flowLevel', get_object_vars($data)) && null !== ($data->flowLevel ?? null)) {
+        if (array_key_exists('flowLevel', get_object_vars($data)) && null !== ($data->flowLevel ?? null) && $data->flowLevel !== 'GENERAL_LOGS') {
             $dataArray['flowLevel'] = $data->flowLevel;
         }
         if (array_key_exists('address', get_object_vars($data)) && null !== ($data->address ?? null)) {
             $dataArray['address'] = $data->address;
         }
-        if (array_key_exists('port', get_object_vars($data)) && null !== ($data->port ?? null)) {
+        if (array_key_exists('port', get_object_vars($data)) && null !== ($data->port ?? null) && $data->port !== 514) {
             $dataArray['port'] = $data->port;
         }
-        if (array_key_exists('protocol', get_object_vars($data)) && null !== ($data->protocol ?? null)) {
+        if (array_key_exists('protocol', get_object_vars($data)) && null !== ($data->protocol ?? null) && $data->protocol !== 'IPPROTO_TCP') {
             $dataArray['protocol'] = $data->protocol;
         }
         if (array_key_exists('secondaryAddress', get_object_vars($data)) && null !== ($data->secondaryAddress ?? null)) {
             $dataArray['secondaryAddress'] = $data->secondaryAddress;
         }
-        if (array_key_exists('secondaryPort', get_object_vars($data)) && null !== ($data->secondaryPort ?? null)) {
+        if (array_key_exists('secondaryPort', get_object_vars($data)) && null !== ($data->secondaryPort ?? null) && $data->secondaryPort !== 514) {
             $dataArray['secondaryPort'] = $data->secondaryPort;
         }
-        if (array_key_exists('secondaryProtocol', get_object_vars($data)) && null !== ($data->secondaryProtocol ?? null)) {
+        if (array_key_exists('secondaryProtocol', get_object_vars($data)) && null !== ($data->secondaryProtocol ?? null) && $data->secondaryProtocol !== 'IPPROTO_TCP') {
             $dataArray['secondaryProtocol'] = $data->secondaryProtocol;
         }
-        if (array_key_exists('facility', get_object_vars($data)) && null !== ($data->facility ?? null)) {
+        if (array_key_exists('facility', get_object_vars($data)) && null !== ($data->facility ?? null) && $data->facility !== 'Keep_Original') {
             $dataArray['facility'] = $data->facility;
         }
-        if (array_key_exists('priority', get_object_vars($data)) && null !== ($data->priority ?? null)) {
+        if (array_key_exists('priority', get_object_vars($data)) && null !== ($data->priority ?? null) && $data->priority !== 'Error') {
             $dataArray['priority'] = $data->priority;
         }
         return $dataArray;

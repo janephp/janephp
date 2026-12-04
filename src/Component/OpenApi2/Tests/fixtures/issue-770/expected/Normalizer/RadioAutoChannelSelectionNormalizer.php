@@ -58,13 +58,13 @@ class RadioAutoChannelSelectionNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('channelSelectMode', get_object_vars($data)) && null !== ($data->channelSelectMode ?? null)) {
+        if (array_key_exists('channelSelectMode', get_object_vars($data)) && null !== ($data->channelSelectMode ?? null) && $data->channelSelectMode !== 'BackgroundScanning') {
             $dataArray['channelSelectMode'] = $data->channelSelectMode;
         }
-        if (array_key_exists('channelFlyMtbc', get_object_vars($data)) && null !== ($data->channelFlyMtbc ?? null)) {
+        if (array_key_exists('channelFlyMtbc', get_object_vars($data)) && null !== ($data->channelFlyMtbc ?? null) && $data->channelFlyMtbc !== 480) {
             $dataArray['channelFlyMtbc'] = $data->channelFlyMtbc;
         }
-        if (array_key_exists('channelFlyChangeFrequency', get_object_vars($data)) && null !== ($data->channelFlyChangeFrequency ?? null)) {
+        if (array_key_exists('channelFlyChangeFrequency', get_object_vars($data)) && null !== ($data->channelFlyChangeFrequency ?? null) && $data->channelFlyChangeFrequency !== 33) {
             $dataArray['channelFlyChangeFrequency'] = $data->channelFlyChangeFrequency;
         }
         if (array_key_exists('channelFlyOptimizationTimePeriod', get_object_vars($data)) && null !== ($data->channelFlyOptimizationTimePeriod ?? null)) {

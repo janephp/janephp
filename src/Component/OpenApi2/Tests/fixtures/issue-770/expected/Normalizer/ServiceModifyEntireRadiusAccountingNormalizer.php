@@ -153,7 +153,7 @@ class ServiceModifyEntireRadiusAccountingNormalizer implements DenormalizerInter
             $normalized_4 = $this->normalizer->normalize($data->standbyPrimary, 'json', $context);
             $dataArray['standbyPrimary'] = \is_iterable($normalized_4) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
-        if (array_key_exists('standbyServerEnabled', get_object_vars($data)) && null !== ($data->standbyServerEnabled ?? null)) {
+        if (array_key_exists('standbyServerEnabled', get_object_vars($data)) && null !== ($data->standbyServerEnabled ?? null) && $data->standbyServerEnabled !== false) {
             $dataArray['standbyServerEnabled'] = $data->standbyServerEnabled;
         }
         if (array_key_exists('tlsEnabled', get_object_vars($data)) && null !== ($data->tlsEnabled ?? null)) {

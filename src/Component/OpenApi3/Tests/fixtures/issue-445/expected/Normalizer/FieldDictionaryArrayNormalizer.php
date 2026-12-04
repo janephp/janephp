@@ -217,7 +217,7 @@ class FieldDictionaryArrayNormalizer implements DenormalizerInterface, Normalize
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldDictionaryArray::class, 'kind');
         }
         $dataArray['kind'] = $data->kind;
-        if (array_key_exists('boost', get_object_vars($data)) && null !== ($data->boost ?? null)) {
+        if (array_key_exists('boost', get_object_vars($data)) && null !== ($data->boost ?? null) && $data->boost !== 1.0) {
             $dataArray['boost'] = $data->boost;
         }
         if (array_key_exists('maximumItems', get_object_vars($data)) && null !== ($data->maximumItems ?? null)) {

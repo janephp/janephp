@@ -217,13 +217,13 @@ class LoadBalancerNormalizer implements DenormalizerInterface, NormalizerInterfa
         if (array_key_exists('projectId', get_object_vars($data)) && null !== ($data->projectId ?? null)) {
             $dataArray['project_id'] = $data->projectId;
         }
-        if (array_key_exists('sizeUnit', get_object_vars($data)) && null !== ($data->sizeUnit ?? null)) {
+        if (array_key_exists('sizeUnit', get_object_vars($data)) && null !== ($data->sizeUnit ?? null) && $data->sizeUnit !== 1) {
             $dataArray['size_unit'] = $data->sizeUnit;
         }
-        if (array_key_exists('size', get_object_vars($data)) && null !== ($data->size ?? null)) {
+        if (array_key_exists('size', get_object_vars($data)) && null !== ($data->size ?? null) && $data->size !== 'lb-small') {
             $dataArray['size'] = $data->size;
         }
-        if (array_key_exists('algorithm', get_object_vars($data)) && null !== ($data->algorithm ?? null)) {
+        if (array_key_exists('algorithm', get_object_vars($data)) && null !== ($data->algorithm ?? null) && $data->algorithm !== 'round_robin') {
             $dataArray['algorithm'] = $data->algorithm;
         }
         if (!array_key_exists('forwardingRules', get_object_vars($data))) {
@@ -246,35 +246,35 @@ class LoadBalancerNormalizer implements DenormalizerInterface, NormalizerInterfa
             $normalized_2 = $this->normalizer->normalize($data->stickySessions, 'json', $context);
             $dataArray['sticky_sessions'] = \is_iterable($normalized_2) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if (array_key_exists('redirectHttpToHttps', get_object_vars($data)) && null !== ($data->redirectHttpToHttps ?? null)) {
+        if (array_key_exists('redirectHttpToHttps', get_object_vars($data)) && null !== ($data->redirectHttpToHttps ?? null) && $data->redirectHttpToHttps !== false) {
             $dataArray['redirect_http_to_https'] = $data->redirectHttpToHttps;
         }
-        if (array_key_exists('enableProxyProtocol', get_object_vars($data)) && null !== ($data->enableProxyProtocol ?? null)) {
+        if (array_key_exists('enableProxyProtocol', get_object_vars($data)) && null !== ($data->enableProxyProtocol ?? null) && $data->enableProxyProtocol !== false) {
             $dataArray['enable_proxy_protocol'] = $data->enableProxyProtocol;
         }
-        if (array_key_exists('enableBackendKeepalive', get_object_vars($data)) && null !== ($data->enableBackendKeepalive ?? null)) {
+        if (array_key_exists('enableBackendKeepalive', get_object_vars($data)) && null !== ($data->enableBackendKeepalive ?? null) && $data->enableBackendKeepalive !== false) {
             $dataArray['enable_backend_keepalive'] = $data->enableBackendKeepalive;
         }
-        if (array_key_exists('httpIdleTimeoutSeconds', get_object_vars($data)) && null !== ($data->httpIdleTimeoutSeconds ?? null)) {
+        if (array_key_exists('httpIdleTimeoutSeconds', get_object_vars($data)) && null !== ($data->httpIdleTimeoutSeconds ?? null) && $data->httpIdleTimeoutSeconds !== 60) {
             $dataArray['http_idle_timeout_seconds'] = $data->httpIdleTimeoutSeconds;
         }
         if (array_key_exists('vpcUuid', get_object_vars($data)) && null !== ($data->vpcUuid ?? null)) {
             $dataArray['vpc_uuid'] = $data->vpcUuid;
         }
-        if (array_key_exists('disableLetsEncryptDnsRecords', get_object_vars($data)) && null !== ($data->disableLetsEncryptDnsRecords ?? null)) {
+        if (array_key_exists('disableLetsEncryptDnsRecords', get_object_vars($data)) && null !== ($data->disableLetsEncryptDnsRecords ?? null) && $data->disableLetsEncryptDnsRecords !== false) {
             $dataArray['disable_lets_encrypt_dns_records'] = $data->disableLetsEncryptDnsRecords;
         }
         if (array_key_exists('firewall', get_object_vars($data)) && null !== ($data->firewall ?? null)) {
             $normalized_3 = $this->normalizer->normalize($data->firewall, 'json', $context);
             $dataArray['firewall'] = \is_iterable($normalized_3) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        if (array_key_exists('network', get_object_vars($data)) && null !== ($data->network ?? null)) {
+        if (array_key_exists('network', get_object_vars($data)) && null !== ($data->network ?? null) && $data->network !== 'EXTERNAL') {
             $dataArray['network'] = $data->network;
         }
-        if (array_key_exists('networkStack', get_object_vars($data)) && null !== ($data->networkStack ?? null)) {
+        if (array_key_exists('networkStack', get_object_vars($data)) && null !== ($data->networkStack ?? null) && $data->networkStack !== 'IPV4') {
             $dataArray['network_stack'] = $data->networkStack;
         }
-        if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null)) {
+        if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null) && $data->type !== 'REGIONAL') {
             $dataArray['type'] = $data->type;
         }
         if (array_key_exists('domains', get_object_vars($data)) && null !== ($data->domains ?? null)) {
@@ -296,7 +296,7 @@ class LoadBalancerNormalizer implements DenormalizerInterface, NormalizerInterfa
             }
             $dataArray['target_load_balancer_ids'] = $values_2;
         }
-        if (array_key_exists('tlsCipherPolicy', get_object_vars($data)) && null !== ($data->tlsCipherPolicy ?? null)) {
+        if (array_key_exists('tlsCipherPolicy', get_object_vars($data)) && null !== ($data->tlsCipherPolicy ?? null) && $data->tlsCipherPolicy !== 'DEFAULT') {
             $dataArray['tls_cipher_policy'] = $data->tlsCipherPolicy;
         }
         if (array_key_exists('region', get_object_vars($data)) && null !== ($data->region ?? null)) {

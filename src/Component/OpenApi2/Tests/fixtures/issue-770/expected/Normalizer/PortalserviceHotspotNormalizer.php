@@ -165,10 +165,10 @@ class PortalserviceHotspotNormalizer implements DenormalizerInterface, Normalize
         if (array_key_exists('internalNode', get_object_vars($data)) && null !== ($data->internalNode ?? null)) {
             $dataArray['internalNode'] = $data->internalNode;
         }
-        if (array_key_exists('macAddressFormat', get_object_vars($data)) && null !== ($data->macAddressFormat ?? null)) {
+        if (array_key_exists('macAddressFormat', get_object_vars($data)) && null !== ($data->macAddressFormat ?? null) && $data->macAddressFormat !== 2) {
             $dataArray['macAddressFormat'] = $data->macAddressFormat;
         }
-        if (array_key_exists('httpsRedirect', get_object_vars($data)) && null !== ($data->httpsRedirect ?? null)) {
+        if (array_key_exists('httpsRedirect', get_object_vars($data)) && null !== ($data->httpsRedirect ?? null) && $data->httpsRedirect !== true) {
             $dataArray['httpsRedirect'] = $data->httpsRedirect;
         }
         return $dataArray;

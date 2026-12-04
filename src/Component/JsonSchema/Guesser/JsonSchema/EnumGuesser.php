@@ -86,7 +86,8 @@ class EnumGuesser implements GuesserInterface, ClassGuesserInterface, TypeGuesse
                 $classGuess->getName(),
                 $schema->getNamespace(),
                 $classGuess->getSubNamespace(),
-                $this->unknownValue
+                $this->unknownValue,
+                $classGuess
             );
         }
 

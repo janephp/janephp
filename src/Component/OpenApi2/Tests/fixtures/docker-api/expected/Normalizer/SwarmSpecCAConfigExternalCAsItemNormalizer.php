@@ -61,7 +61,7 @@ class SwarmSpecCAConfigExternalCAsItemNormalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('protocol', get_object_vars($data)) && null !== ($data->protocol ?? null)) {
+        if (array_key_exists('protocol', get_object_vars($data)) && null !== ($data->protocol ?? null) && $data->protocol !== 'cfssl') {
             $dataArray['Protocol'] = $data->protocol;
         }
         if (array_key_exists('uRL', get_object_vars($data)) && null !== ($data->uRL ?? null)) {

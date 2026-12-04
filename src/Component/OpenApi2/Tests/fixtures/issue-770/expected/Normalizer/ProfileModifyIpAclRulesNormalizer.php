@@ -174,7 +174,7 @@ class ProfileModifyIpAclRulesNormalizer implements DenormalizerInterface, Normal
         if (array_key_exists('enableSourceIpSubnet', get_object_vars($data)) && null !== ($data->enableSourceIpSubnet ?? null)) {
             $dataArray['enableSourceIpSubnet'] = $data->enableSourceIpSubnet;
         }
-        if (array_key_exists('ipType', get_object_vars($data)) && null !== ($data->ipType ?? null)) {
+        if (array_key_exists('ipType', get_object_vars($data)) && null !== ($data->ipType ?? null) && $data->ipType !== 'IPv4') {
             $dataArray['ipType'] = $data->ipType;
         }
         if (array_key_exists('sourceIp', get_object_vars($data)) && null !== ($data->sourceIp ?? null)) {

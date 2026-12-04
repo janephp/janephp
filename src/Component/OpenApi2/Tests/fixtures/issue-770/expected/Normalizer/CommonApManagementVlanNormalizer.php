@@ -48,10 +48,10 @@ class CommonApManagementVlanNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('mode', get_object_vars($data)) && null !== ($data->mode ?? null)) {
+        if (array_key_exists('mode', get_object_vars($data)) && null !== ($data->mode ?? null) && $data->mode !== 'KEEP') {
             $dataArray['mode'] = $data->mode;
         }
-        if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
+        if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null) && $data->id !== 1) {
             $dataArray['id'] = $data->id;
         }
         return $dataArray;

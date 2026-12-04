@@ -63,13 +63,13 @@ class MduSegmentationProfileEthernetPortProfileConfigNormalizer implements Denor
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
         }
-        if (array_key_exists('userSidePortMaxClient', get_object_vars($data)) && null !== ($data->userSidePortMaxClient ?? null)) {
+        if (array_key_exists('userSidePortMaxClient', get_object_vars($data)) && null !== ($data->userSidePortMaxClient ?? null) && $data->userSidePortMaxClient !== 8) {
             $dataArray['userSidePortMaxClient'] = $data->userSidePortMaxClient;
         }
-        if (array_key_exists('userSidePortUplinkLimit', get_object_vars($data)) && null !== ($data->userSidePortUplinkLimit ?? null)) {
+        if (array_key_exists('userSidePortUplinkLimit', get_object_vars($data)) && null !== ($data->userSidePortUplinkLimit ?? null) && $data->userSidePortUplinkLimit !== 0) {
             $dataArray['userSidePortUplinkLimit'] = $data->userSidePortUplinkLimit;
         }
-        if (array_key_exists('userSidePortDownlinkLimit', get_object_vars($data)) && null !== ($data->userSidePortDownlinkLimit ?? null)) {
+        if (array_key_exists('userSidePortDownlinkLimit', get_object_vars($data)) && null !== ($data->userSidePortDownlinkLimit ?? null) && $data->userSidePortDownlinkLimit !== 0) {
             $dataArray['userSidePortDownlinkLimit'] = $data->userSidePortDownlinkLimit;
         }
         return $dataArray;

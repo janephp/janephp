@@ -64,7 +64,7 @@ class DomainCreateDomainNormalizer implements DenormalizerInterface, NormalizerI
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DomainCreateDomain::class, 'name');
         }
         $dataArray['name'] = $data->name;
-        if (array_key_exists('domainType', get_object_vars($data)) && null !== ($data->domainType ?? null)) {
+        if (array_key_exists('domainType', get_object_vars($data)) && null !== ($data->domainType ?? null) && $data->domainType !== 'REGULAR') {
             $dataArray['domainType'] = $data->domainType;
         }
         if (array_key_exists('parentDomainId', get_object_vars($data)) && null !== ($data->parentDomainId ?? null)) {
@@ -73,7 +73,7 @@ class DomainCreateDomainNormalizer implements DenormalizerInterface, NormalizerI
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
         }
-        if (array_key_exists('zeroTouchStatus', get_object_vars($data)) && null !== ($data->zeroTouchStatus ?? null)) {
+        if (array_key_exists('zeroTouchStatus', get_object_vars($data)) && null !== ($data->zeroTouchStatus ?? null) && $data->zeroTouchStatus !== true) {
             $dataArray['zeroTouchStatus'] = $data->zeroTouchStatus;
         }
         return $dataArray;

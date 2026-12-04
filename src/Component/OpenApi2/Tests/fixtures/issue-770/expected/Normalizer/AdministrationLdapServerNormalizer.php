@@ -79,7 +79,7 @@ class AdministrationLdapServerNormalizer implements DenormalizerInterface, Norma
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationLdapServer::class, 'realm');
         }
         $dataArray['realm'] = $data->realm;
-        if (array_key_exists('tlsEnabled', get_object_vars($data)) && null !== ($data->tlsEnabled ?? null)) {
+        if (array_key_exists('tlsEnabled', get_object_vars($data)) && null !== ($data->tlsEnabled ?? null) && $data->tlsEnabled !== false) {
             $dataArray['tlsEnabled'] = $data->tlsEnabled;
         }
         if (array_key_exists('cnIdentity', get_object_vars($data)) && null !== ($data->cnIdentity ?? null)) {

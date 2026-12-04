@@ -78,7 +78,7 @@ class ServiceSpecUpdateConfigNormalizer implements DenormalizerInterface, Normal
         if (array_key_exists('monitor', get_object_vars($data)) && null !== ($data->monitor ?? null)) {
             $dataArray['Monitor'] = $data->monitor;
         }
-        if (array_key_exists('maxFailureRatio', get_object_vars($data)) && null !== ($data->maxFailureRatio ?? null)) {
+        if (array_key_exists('maxFailureRatio', get_object_vars($data)) && null !== ($data->maxFailureRatio ?? null) && $data->maxFailureRatio !== 0.0) {
             $dataArray['MaxFailureRatio'] = $data->maxFailureRatio;
         }
         if (array_key_exists('order', get_object_vars($data)) && null !== ($data->order ?? null)) {

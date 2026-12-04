@@ -59,7 +59,7 @@ class StickySessionsNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null)) {
+        if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null) && $data->type !== 'none') {
             $dataArray['type'] = $data->type;
         }
         if (array_key_exists('cookieName', get_object_vars($data)) && null !== ($data->cookieName ?? null)) {

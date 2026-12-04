@@ -189,13 +189,13 @@ class ServiceCreateActiveDirectoryAuthenticationNormalizer implements Denormaliz
             }
             $dataArray['mappings'] = $values;
         }
-        if (array_key_exists('standbyServerEnabled', get_object_vars($data)) && null !== ($data->standbyServerEnabled ?? null)) {
+        if (array_key_exists('standbyServerEnabled', get_object_vars($data)) && null !== ($data->standbyServerEnabled ?? null) && $data->standbyServerEnabled !== false) {
             $dataArray['standbyServerEnabled'] = $data->standbyServerEnabled;
         }
         if (array_key_exists('standbyIp', get_object_vars($data)) && null !== ($data->standbyIp ?? null)) {
             $dataArray['standbyIp'] = $data->standbyIp;
         }
-        if (array_key_exists('standbyPort', get_object_vars($data)) && null !== ($data->standbyPort ?? null)) {
+        if (array_key_exists('standbyPort', get_object_vars($data)) && null !== ($data->standbyPort ?? null) && $data->standbyPort !== 389) {
             $dataArray['standbyPort'] = $data->standbyPort;
         }
         if (array_key_exists('standbyWindowsDomainName', get_object_vars($data)) && null !== ($data->standbyWindowsDomainName ?? null)) {

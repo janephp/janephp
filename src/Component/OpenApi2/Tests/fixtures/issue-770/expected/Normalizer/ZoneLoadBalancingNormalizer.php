@@ -51,14 +51,14 @@ class ZoneLoadBalancingNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('loadBalancingMethod', get_object_vars($data)) && null !== ($data->loadBalancingMethod ?? null)) {
+        if (array_key_exists('loadBalancingMethod', get_object_vars($data)) && null !== ($data->loadBalancingMethod ?? null) && $data->loadBalancingMethod !== 'BASED_ON_CLIENT_COUNT') {
             $dataArray['loadBalancingMethod'] = $data->loadBalancingMethod;
         }
         if (array_key_exists('bandBalancing', get_object_vars($data)) && null !== ($data->bandBalancing ?? null)) {
             $normalized = $this->normalizer->normalize($data->bandBalancing, 'json', $context);
             $dataArray['bandBalancing'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized) : $normalized;
         }
-        if (array_key_exists('steeringMode', get_object_vars($data)) && null !== ($data->steeringMode ?? null)) {
+        if (array_key_exists('steeringMode', get_object_vars($data)) && null !== ($data->steeringMode ?? null) && $data->steeringMode !== 'BASIC') {
             $dataArray['steeringMode'] = $data->steeringMode;
         }
         return $dataArray;

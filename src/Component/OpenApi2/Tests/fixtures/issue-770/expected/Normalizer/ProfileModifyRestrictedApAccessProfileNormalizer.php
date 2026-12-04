@@ -90,7 +90,7 @@ class ProfileModifyRestrictedApAccessProfileNormalizer implements DenormalizerIn
             }
             $dataArray['ipAddressWhitelist'] = $values_1;
         }
-        if (array_key_exists('blockWellKnownPort', get_object_vars($data)) && null !== ($data->blockWellKnownPort ?? null)) {
+        if (array_key_exists('blockWellKnownPort', get_object_vars($data)) && null !== ($data->blockWellKnownPort ?? null) && $data->blockWellKnownPort !== false) {
             $dataArray['blockWellKnownPort'] = $data->blockWellKnownPort;
         }
         return $dataArray;

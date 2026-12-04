@@ -119,7 +119,7 @@ class SyslogModifySyslogSettingsNormalizer implements DenormalizerInterface, Nor
         if (array_key_exists('eventFilter', get_object_vars($data)) && null !== ($data->eventFilter ?? null)) {
             $dataArray['eventFilter'] = $data->eventFilter;
         }
-        if (array_key_exists('eventFilterSeverity', get_object_vars($data)) && null !== ($data->eventFilterSeverity ?? null)) {
+        if (array_key_exists('eventFilterSeverity', get_object_vars($data)) && null !== ($data->eventFilterSeverity ?? null) && $data->eventFilterSeverity !== 'Debug') {
             $dataArray['eventFilterSeverity'] = $data->eventFilterSeverity;
         }
         if (array_key_exists('priority', get_object_vars($data)) && null !== ($data->priority ?? null)) {

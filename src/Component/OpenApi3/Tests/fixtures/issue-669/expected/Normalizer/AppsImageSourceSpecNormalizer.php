@@ -87,7 +87,7 @@ class AppsImageSourceSpecNormalizer implements DenormalizerInterface, Normalizer
         if (array_key_exists('repository', get_object_vars($data)) && null !== ($data->repository ?? null)) {
             $dataArray['repository'] = $data->repository;
         }
-        if (array_key_exists('tag', get_object_vars($data)) && null !== ($data->tag ?? null)) {
+        if (array_key_exists('tag', get_object_vars($data)) && null !== ($data->tag ?? null) && $data->tag !== 'latest') {
             $dataArray['tag'] = $data->tag;
         }
         if (array_key_exists('digest', get_object_vars($data)) && null !== ($data->digest ?? null)) {

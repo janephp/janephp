@@ -89,7 +89,7 @@ class ToolSpeedFlexNormalizer implements DenormalizerInterface, NormalizerInterf
         if (array_key_exists('serverMac', get_object_vars($data)) && null !== ($data->serverMac ?? null)) {
             $dataArray['serverMac'] = $data->serverMac;
         }
-        if (array_key_exists('syspmtu', get_object_vars($data)) && null !== ($data->syspmtu ?? null)) {
+        if (array_key_exists('syspmtu', get_object_vars($data)) && null !== ($data->syspmtu ?? null) && $data->syspmtu !== 1472) {
             $dataArray['syspmtu'] = $data->syspmtu;
         }
         return $dataArray;

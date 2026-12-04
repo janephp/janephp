@@ -47,7 +47,7 @@ class ListNotificationEventsInAPortfolioFiltered extends \CreditSafe\API\Runtime
         $optionsResolver = parent::getQueryOptionsResolver();
         $optionsResolver->setDefined(['searchQuery', 'sortDir', 'pageSize', 'page', 'sortBy']);
         $optionsResolver->setRequired([]);
-        $optionsResolver->setDefaults(['sortDir' => 'asc', 'pageSize' => 50, 'page' => 0]);
+        $optionsResolver->setDefaults(['sortDir' => 'asc', 'pageSize' => 50, 'page' => 0, 'sortBy' => 'companyName']);
         $optionsResolver->addAllowedTypes('searchQuery', ['string']);
         $optionsResolver->addAllowedTypes('sortDir', ['string']);
         $optionsResolver->addAllowedTypes('pageSize', ['int']);

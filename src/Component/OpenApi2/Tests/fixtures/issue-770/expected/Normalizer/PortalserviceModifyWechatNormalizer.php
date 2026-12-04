@@ -86,7 +86,7 @@ class PortalserviceModifyWechatNormalizer implements DenormalizerInterface, Norm
         if (array_key_exists('dnatDestination', get_object_vars($data)) && null !== ($data->dnatDestination ?? null)) {
             $dataArray['dnatDestination'] = $data->dnatDestination;
         }
-        if (array_key_exists('gracePeriod', get_object_vars($data)) && null !== ($data->gracePeriod ?? null)) {
+        if (array_key_exists('gracePeriod', get_object_vars($data)) && null !== ($data->gracePeriod ?? null) && $data->gracePeriod !== 60) {
             $dataArray['gracePeriod'] = $data->gracePeriod;
         }
         if (array_key_exists('blackList', get_object_vars($data)) && null !== ($data->blackList ?? null)) {

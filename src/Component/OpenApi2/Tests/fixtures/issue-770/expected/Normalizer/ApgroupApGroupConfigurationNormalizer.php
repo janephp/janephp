@@ -236,7 +236,7 @@ class ApgroupApGroupConfigurationNormalizer implements DenormalizerInterface, No
             }
             $dataArray['members'] = $values;
         }
-        if (array_key_exists('channelEvaluationInterval', get_object_vars($data)) && null !== ($data->channelEvaluationInterval ?? null)) {
+        if (array_key_exists('channelEvaluationInterval', get_object_vars($data)) && null !== ($data->channelEvaluationInterval ?? null) && $data->channelEvaluationInterval !== 600) {
             $dataArray['channelEvaluationInterval'] = $data->channelEvaluationInterval;
         }
         if (array_key_exists('apMgmtVlan', get_object_vars($data)) && null !== ($data->apMgmtVlan ?? null)) {

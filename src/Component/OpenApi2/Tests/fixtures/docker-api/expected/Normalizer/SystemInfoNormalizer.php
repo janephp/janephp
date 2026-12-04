@@ -404,10 +404,10 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
         if (array_key_exists('loggingDriver', get_object_vars($data)) && null !== ($data->loggingDriver ?? null)) {
             $dataArray['LoggingDriver'] = $data->loggingDriver;
         }
-        if (array_key_exists('cgroupDriver', get_object_vars($data)) && null !== ($data->cgroupDriver ?? null)) {
+        if (array_key_exists('cgroupDriver', get_object_vars($data)) && null !== ($data->cgroupDriver ?? null) && $data->cgroupDriver !== 'cgroupfs') {
             $dataArray['CgroupDriver'] = $data->cgroupDriver;
         }
-        if (array_key_exists('cgroupVersion', get_object_vars($data)) && null !== ($data->cgroupVersion ?? null)) {
+        if (array_key_exists('cgroupVersion', get_object_vars($data)) && null !== ($data->cgroupVersion ?? null) && $data->cgroupVersion !== '1') {
             $dataArray['CgroupVersion'] = $data->cgroupVersion;
         }
         if (array_key_exists('nEventsListener', get_object_vars($data)) && null !== ($data->nEventsListener ?? null)) {
@@ -434,7 +434,7 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
         if (array_key_exists('memTotal', get_object_vars($data)) && null !== ($data->memTotal ?? null)) {
             $dataArray['MemTotal'] = $data->memTotal;
         }
-        if (array_key_exists('indexServerAddress', get_object_vars($data)) && null !== ($data->indexServerAddress ?? null)) {
+        if (array_key_exists('indexServerAddress', get_object_vars($data)) && null !== ($data->indexServerAddress ?? null) && $data->indexServerAddress !== 'https://index.docker.io/v1/') {
             $dataArray['IndexServerAddress'] = $data->indexServerAddress;
         }
         if (array_key_exists('registryConfig', get_object_vars($data)) && null !== ($data->registryConfig ?? null)) {
@@ -488,17 +488,17 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
             }
             $dataArray['Runtimes'] = $values_4;
         }
-        if (array_key_exists('defaultRuntime', get_object_vars($data)) && null !== ($data->defaultRuntime ?? null)) {
+        if (array_key_exists('defaultRuntime', get_object_vars($data)) && null !== ($data->defaultRuntime ?? null) && $data->defaultRuntime !== 'runc') {
             $dataArray['DefaultRuntime'] = $data->defaultRuntime;
         }
         if (array_key_exists('swarm', get_object_vars($data)) && null !== ($data->swarm ?? null)) {
             $normalized_4 = $this->normalizer->normalize($data->swarm, 'json', $context);
             $dataArray['Swarm'] = \is_iterable($normalized_4) ? new \Docker\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
-        if (array_key_exists('liveRestoreEnabled', get_object_vars($data)) && null !== ($data->liveRestoreEnabled ?? null)) {
+        if (array_key_exists('liveRestoreEnabled', get_object_vars($data)) && null !== ($data->liveRestoreEnabled ?? null) && $data->liveRestoreEnabled !== false) {
             $dataArray['LiveRestoreEnabled'] = $data->liveRestoreEnabled;
         }
-        if (array_key_exists('isolation', get_object_vars($data)) && null !== ($data->isolation ?? null)) {
+        if (array_key_exists('isolation', get_object_vars($data)) && null !== ($data->isolation ?? null) && $data->isolation !== 'default') {
             $dataArray['Isolation'] = $data->isolation;
         }
         if (array_key_exists('initBinary', get_object_vars($data)) && null !== ($data->initBinary ?? null)) {

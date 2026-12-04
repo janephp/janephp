@@ -59,7 +59,7 @@ class UpdateEndpointNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('ttl', get_object_vars($data)) && null !== ($data->ttl ?? null)) {
+        if (array_key_exists('ttl', get_object_vars($data)) && null !== ($data->ttl ?? null) && $data->ttl !== 3600) {
             $dataArray['ttl'] = $data->ttl;
         }
         if (array_key_exists('certificateId', get_object_vars($data)) && null !== ($data->certificateId ?? null)) {

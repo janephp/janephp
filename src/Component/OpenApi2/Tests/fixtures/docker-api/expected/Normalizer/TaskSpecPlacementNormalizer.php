@@ -84,7 +84,7 @@ class TaskSpecPlacementNormalizer implements DenormalizerInterface, NormalizerIn
             }
             $dataArray['Preferences'] = $values_1;
         }
-        if (array_key_exists('maxReplicas', get_object_vars($data)) && null !== ($data->maxReplicas ?? null)) {
+        if (array_key_exists('maxReplicas', get_object_vars($data)) && null !== ($data->maxReplicas ?? null) && $data->maxReplicas !== 0) {
             $dataArray['MaxReplicas'] = $data->maxReplicas;
         }
         if (array_key_exists('platforms', get_object_vars($data)) && null !== ($data->platforms ?? null)) {

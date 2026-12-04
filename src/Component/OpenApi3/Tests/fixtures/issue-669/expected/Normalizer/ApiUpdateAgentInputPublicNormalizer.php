@@ -192,7 +192,7 @@ class ApiUpdateAgentInputPublicNormalizer implements DenormalizerInterface, Norm
         if (array_key_exists('provideCitations', get_object_vars($data)) && null !== ($data->provideCitations ?? null)) {
             $dataArray['provide_citations'] = $data->provideCitations;
         }
-        if (array_key_exists('retrievalMethod', get_object_vars($data)) && null !== ($data->retrievalMethod ?? null)) {
+        if (array_key_exists('retrievalMethod', get_object_vars($data)) && null !== ($data->retrievalMethod ?? null) && $data->retrievalMethod !== 'RETRIEVAL_METHOD_UNKNOWN') {
             $dataArray['retrieval_method'] = $data->retrievalMethod;
         }
         if (array_key_exists('tags', get_object_vars($data)) && null !== ($data->tags ?? null)) {

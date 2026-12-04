@@ -57,10 +57,10 @@ class CommonOverrideSmartMonitorNormalizer implements DenormalizerInterface, Nor
         if (array_key_exists('enabled', get_object_vars($data)) && null !== ($data->enabled ?? null)) {
             $dataArray['enabled'] = $data->enabled;
         }
-        if (array_key_exists('intervalInSec', get_object_vars($data)) && null !== ($data->intervalInSec ?? null)) {
+        if (array_key_exists('intervalInSec', get_object_vars($data)) && null !== ($data->intervalInSec ?? null) && $data->intervalInSec !== 10) {
             $dataArray['intervalInSec'] = $data->intervalInSec;
         }
-        if (array_key_exists('retryThreshold', get_object_vars($data)) && null !== ($data->retryThreshold ?? null)) {
+        if (array_key_exists('retryThreshold', get_object_vars($data)) && null !== ($data->retryThreshold ?? null) && $data->retryThreshold !== 3) {
             $dataArray['retryThreshold'] = $data->retryThreshold;
         }
         return $dataArray;

@@ -225,13 +225,13 @@ class UserSearchRequestNormalizer implements DenormalizerInterface, NormalizerIn
             }
             $dataArray['sort'] = $values_3;
         }
-        if (array_key_exists('limit', get_object_vars($data)) && null !== ($data->limit ?? null)) {
+        if (array_key_exists('limit', get_object_vars($data)) && null !== ($data->limit ?? null) && $data->limit !== 30) {
             $dataArray['limit'] = $data->limit;
         }
         if (array_key_exists('pageToken', get_object_vars($data)) && null !== ($data->pageToken ?? null)) {
             $dataArray['pageToken'] = $data->pageToken;
         }
-        if (array_key_exists('debugMode', get_object_vars($data)) && null !== ($data->debugMode ?? null)) {
+        if (array_key_exists('debugMode', get_object_vars($data)) && null !== ($data->debugMode ?? null) && $data->debugMode !== false) {
             $dataArray['debugMode'] = $data->debugMode;
         }
         if (array_key_exists('aggregators', get_object_vars($data)) && null !== ($data->aggregators ?? null)) {

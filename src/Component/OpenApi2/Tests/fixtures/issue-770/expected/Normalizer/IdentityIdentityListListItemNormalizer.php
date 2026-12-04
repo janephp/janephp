@@ -120,7 +120,7 @@ class IdentityIdentityListListItemNormalizer implements DenormalizerInterface, N
             $normalized_2 = $this->normalizer->normalize($data->vlanPooling, 'json', $context);
             $dataArray['vlanPooling'] = \is_iterable($normalized_2) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
-        if (array_key_exists('timeSchedulePolicy', get_object_vars($data)) && null !== ($data->timeSchedulePolicy ?? null)) {
+        if (array_key_exists('timeSchedulePolicy', get_object_vars($data)) && null !== ($data->timeSchedulePolicy ?? null) && $data->timeSchedulePolicy !== 'ALLOW_ALL') {
             $dataArray['timeSchedulePolicy'] = $data->timeSchedulePolicy;
         }
         if (array_key_exists('timeScheduleList', get_object_vars($data)) && null !== ($data->timeScheduleList ?? null)) {

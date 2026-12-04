@@ -235,10 +235,10 @@ class FieldDateTimeArrayNormalizer implements DenormalizerInterface, NormalizerI
         if (array_key_exists('format', get_object_vars($data)) && null !== ($data->format ?? null)) {
             $dataArray['format'] = $data->format;
         }
-        if (array_key_exists('boost', get_object_vars($data)) && null !== ($data->boost ?? null)) {
+        if (array_key_exists('boost', get_object_vars($data)) && null !== ($data->boost ?? null) && $data->boost !== 1.0) {
             $dataArray['boost'] = $data->boost;
         }
-        if (array_key_exists('initializeOnItemCreation', get_object_vars($data)) && null !== ($data->initializeOnItemCreation ?? null)) {
+        if (array_key_exists('initializeOnItemCreation', get_object_vars($data)) && null !== ($data->initializeOnItemCreation ?? null) && $data->initializeOnItemCreation !== false) {
             $dataArray['initializeOnItemCreation'] = $data->initializeOnItemCreation;
         }
         if (array_key_exists('maximumItems', get_object_vars($data)) && null !== ($data->maximumItems ?? null)) {

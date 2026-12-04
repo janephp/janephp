@@ -187,7 +187,7 @@ class AppJobSpecNormalizer implements DenormalizerInterface, NormalizerInterface
             }
             $dataArray['log_destinations'] = $values_1;
         }
-        if (array_key_exists('instanceCount', get_object_vars($data)) && null !== ($data->instanceCount ?? null)) {
+        if (array_key_exists('instanceCount', get_object_vars($data)) && null !== ($data->instanceCount ?? null) && $data->instanceCount !== 1) {
             $dataArray['instance_count'] = $data->instanceCount;
         }
         if (array_key_exists('instanceSizeSlug', get_object_vars($data)) && null !== ($data->instanceSizeSlug ?? null)) {
@@ -203,7 +203,7 @@ class AppJobSpecNormalizer implements DenormalizerInterface, NormalizerInterface
             $normalized_7 = $this->normalizer->normalize($data->autoscaling, 'json', $context);
             $dataArray['autoscaling'] = \is_iterable($normalized_7) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized_7) : $normalized_7;
         }
-        if (array_key_exists('kind', get_object_vars($data)) && null !== ($data->kind ?? null)) {
+        if (array_key_exists('kind', get_object_vars($data)) && null !== ($data->kind ?? null) && $data->kind !== 'UNSPECIFIED') {
             $dataArray['kind'] = $data->kind;
         }
         if (array_key_exists('termination', get_object_vars($data)) && null !== ($data->termination ?? null)) {

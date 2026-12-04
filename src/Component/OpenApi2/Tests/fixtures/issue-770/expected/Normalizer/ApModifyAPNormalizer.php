@@ -277,7 +277,7 @@ class ApModifyAPNormalizer implements DenormalizerInterface, NormalizerInterface
             $normalized_11 = $this->normalizer->normalize($data->venueProfile, 'json', $context);
             $dataArray['venueProfile'] = \is_iterable($normalized_11) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_11) : $normalized_11;
         }
-        if (array_key_exists('channelEvaluationInterval', get_object_vars($data)) && null !== ($data->channelEvaluationInterval ?? null)) {
+        if (array_key_exists('channelEvaluationInterval', get_object_vars($data)) && null !== ($data->channelEvaluationInterval ?? null) && $data->channelEvaluationInterval !== 600) {
             $dataArray['channelEvaluationInterval'] = $data->channelEvaluationInterval;
         }
         if (array_key_exists('apMgmtVlan', get_object_vars($data)) && null !== ($data->apMgmtVlan ?? null)) {

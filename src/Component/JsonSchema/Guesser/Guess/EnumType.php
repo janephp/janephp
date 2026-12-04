@@ -22,6 +22,7 @@ class EnumType extends Type
         private readonly string $namespace,
         private readonly array $subNamespace = [],
         private readonly string $unknownValue = Options::ENUMS_UNKNOWN_VALUE_THROW,
+        private readonly ?EnumGuess $enumGuess = null,
     ) {
         parent::__construct($object, $backingType);
     }
@@ -29,6 +30,22 @@ class EnumType extends Type
     public function getClassName(): string
     {
         return $this->className;
+    }
+
+    /**
+     * Build the constant expression of the enum case holding $value, such as `Status::Active`, or null when
+     * $value is not one of the enum values.
+     */
+    public function createCaseFetch(mixed $value): ?Expr\ClassConstFetch
+    {
+        $caseName = $this->enumGuess?->getCaseName($value);
+
+        if (null === $caseName) {
+            return null;
+        }
+
+        // Fully qualified, so the expression reads the same in the model and in its normalizer.
+        return new Expr\ClassConstFetch(new FullyQualified($this->getFqdn(false)), $caseName);
     }
 
     protected function createDenormalizationValueStatement(Context $context, Expr $input, bool $normalizerFromObject = true): Expr

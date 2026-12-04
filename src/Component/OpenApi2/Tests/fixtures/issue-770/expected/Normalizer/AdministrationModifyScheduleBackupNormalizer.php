@@ -63,7 +63,7 @@ class AdministrationModifyScheduleBackupNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('enableScheduleBackup', get_object_vars($data)) && null !== ($data->enableScheduleBackup ?? null)) {
+        if (array_key_exists('enableScheduleBackup', get_object_vars($data)) && null !== ($data->enableScheduleBackup ?? null) && $data->enableScheduleBackup !== false) {
             $dataArray['enableScheduleBackup'] = $data->enableScheduleBackup;
         }
         if (array_key_exists('interval', get_object_vars($data)) && null !== ($data->interval ?? null)) {
@@ -75,10 +75,10 @@ class AdministrationModifyScheduleBackupNormalizer implements DenormalizerInterf
         if (array_key_exists('dateOfMonth', get_object_vars($data)) && null !== ($data->dateOfMonth ?? null)) {
             $dataArray['dateOfMonth'] = $data->dateOfMonth;
         }
-        if (array_key_exists('hour', get_object_vars($data)) && null !== ($data->hour ?? null)) {
+        if (array_key_exists('hour', get_object_vars($data)) && null !== ($data->hour ?? null) && $data->hour !== 0) {
             $dataArray['hour'] = $data->hour;
         }
-        if (array_key_exists('minute', get_object_vars($data)) && null !== ($data->minute ?? null)) {
+        if (array_key_exists('minute', get_object_vars($data)) && null !== ($data->minute ?? null) && $data->minute !== 0) {
             $dataArray['minute'] = $data->minute;
         }
         return $dataArray;

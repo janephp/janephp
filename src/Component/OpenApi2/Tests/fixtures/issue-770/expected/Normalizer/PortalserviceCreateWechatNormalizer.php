@@ -89,7 +89,7 @@ class PortalserviceCreateWechatNormalizer implements DenormalizerInterface, Norm
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateWechat::class, 'dnatDestination');
         }
         $dataArray['dnatDestination'] = $data->dnatDestination;
-        if (array_key_exists('gracePeriod', get_object_vars($data)) && null !== ($data->gracePeriod ?? null)) {
+        if (array_key_exists('gracePeriod', get_object_vars($data)) && null !== ($data->gracePeriod ?? null) && $data->gracePeriod !== 60) {
             $dataArray['gracePeriod'] = $data->gracePeriod;
         }
         if (!array_key_exists('blackList', get_object_vars($data))) {

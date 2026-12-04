@@ -240,7 +240,7 @@ class FieldDecimalNormalizer implements DenormalizerInterface, NormalizerInterfa
         if (array_key_exists('maximum', get_object_vars($data)) && null !== ($data->maximum ?? null)) {
             $dataArray['maximum'] = $data->maximum;
         }
-        if (array_key_exists('boost', get_object_vars($data)) && null !== ($data->boost ?? null)) {
+        if (array_key_exists('boost', get_object_vars($data)) && null !== ($data->boost ?? null) && $data->boost !== 1.0) {
             $dataArray['boost'] = $data->boost;
         }
         foreach ($data->additionalPropertyEntries() as $key_2 => $value_4) {

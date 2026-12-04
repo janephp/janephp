@@ -102,7 +102,7 @@ class AaaModifyHttp2ServerNormalizer implements DenormalizerInterface, Normalize
         if (array_key_exists('coaApi', get_object_vars($data)) && null !== ($data->coaApi ?? null)) {
             $dataArray['coaApi'] = $data->coaApi;
         }
-        if (array_key_exists('sseTimeout', get_object_vars($data)) && null !== ($data->sseTimeout ?? null)) {
+        if (array_key_exists('sseTimeout', get_object_vars($data)) && null !== ($data->sseTimeout ?? null) && $data->sseTimeout !== 60) {
             $dataArray['sseTimeout'] = $data->sseTimeout;
         }
         if (array_key_exists('mappings', get_object_vars($data)) && null !== ($data->mappings ?? null)) {

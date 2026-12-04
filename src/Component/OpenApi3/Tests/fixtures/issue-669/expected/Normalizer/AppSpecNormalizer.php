@@ -155,13 +155,13 @@ class AppSpecNormalizer implements DenormalizerInterface, NormalizerInterface, D
         if (array_key_exists('region', get_object_vars($data)) && null !== ($data->region ?? null)) {
             $dataArray['region'] = $data->region;
         }
-        if (array_key_exists('disableEdgeCache', get_object_vars($data)) && null !== ($data->disableEdgeCache ?? null)) {
+        if (array_key_exists('disableEdgeCache', get_object_vars($data)) && null !== ($data->disableEdgeCache ?? null) && $data->disableEdgeCache !== false) {
             $dataArray['disable_edge_cache'] = $data->disableEdgeCache;
         }
-        if (array_key_exists('disableEmailObfuscation', get_object_vars($data)) && null !== ($data->disableEmailObfuscation ?? null)) {
+        if (array_key_exists('disableEmailObfuscation', get_object_vars($data)) && null !== ($data->disableEmailObfuscation ?? null) && $data->disableEmailObfuscation !== false) {
             $dataArray['disable_email_obfuscation'] = $data->disableEmailObfuscation;
         }
-        if (array_key_exists('enhancedThreatControlEnabled', get_object_vars($data)) && null !== ($data->enhancedThreatControlEnabled ?? null)) {
+        if (array_key_exists('enhancedThreatControlEnabled', get_object_vars($data)) && null !== ($data->enhancedThreatControlEnabled ?? null) && $data->enhancedThreatControlEnabled !== false) {
             $dataArray['enhanced_threat_control_enabled'] = $data->enhancedThreatControlEnabled;
         }
         if (array_key_exists('domains', get_object_vars($data)) && null !== ($data->domains ?? null)) {

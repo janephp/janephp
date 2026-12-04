@@ -63,14 +63,14 @@ class LbFirewallNormalizer implements DenormalizerInterface, NormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('deny', get_object_vars($data)) && null !== ($data->deny ?? null)) {
+        if (array_key_exists('deny', get_object_vars($data)) && null !== ($data->deny ?? null) && $data->deny !== array()) {
             $values = [];
             foreach ($data->deny as $value) {
                 $values[] = $value;
             }
             $dataArray['deny'] = $values;
         }
-        if (array_key_exists('allow', get_object_vars($data)) && null !== ($data->allow ?? null)) {
+        if (array_key_exists('allow', get_object_vars($data)) && null !== ($data->allow ?? null) && $data->allow !== array()) {
             $values_1 = [];
             foreach ($data->allow as $value_1) {
                 $values_1[] = $value_1;

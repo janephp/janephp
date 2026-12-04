@@ -106,19 +106,19 @@ class RedisAdvancedConfigNormalizer implements DenormalizerInterface, Normalizer
         if (array_key_exists('redisIoThreads', get_object_vars($data)) && null !== ($data->redisIoThreads ?? null)) {
             $dataArray['redis_io_threads'] = $data->redisIoThreads;
         }
-        if (array_key_exists('redisLfuLogFactor', get_object_vars($data)) && null !== ($data->redisLfuLogFactor ?? null)) {
+        if (array_key_exists('redisLfuLogFactor', get_object_vars($data)) && null !== ($data->redisLfuLogFactor ?? null) && $data->redisLfuLogFactor !== 10) {
             $dataArray['redis_lfu_log_factor'] = $data->redisLfuLogFactor;
         }
-        if (array_key_exists('redisLfuDecayTime', get_object_vars($data)) && null !== ($data->redisLfuDecayTime ?? null)) {
+        if (array_key_exists('redisLfuDecayTime', get_object_vars($data)) && null !== ($data->redisLfuDecayTime ?? null) && $data->redisLfuDecayTime !== 1) {
             $dataArray['redis_lfu_decay_time'] = $data->redisLfuDecayTime;
         }
-        if (array_key_exists('redisSsl', get_object_vars($data)) && null !== ($data->redisSsl ?? null)) {
+        if (array_key_exists('redisSsl', get_object_vars($data)) && null !== ($data->redisSsl ?? null) && $data->redisSsl !== true) {
             $dataArray['redis_ssl'] = $data->redisSsl;
         }
-        if (array_key_exists('redisTimeout', get_object_vars($data)) && null !== ($data->redisTimeout ?? null)) {
+        if (array_key_exists('redisTimeout', get_object_vars($data)) && null !== ($data->redisTimeout ?? null) && $data->redisTimeout !== 300) {
             $dataArray['redis_timeout'] = $data->redisTimeout;
         }
-        if (array_key_exists('redisNotifyKeyspaceEvents', get_object_vars($data)) && null !== ($data->redisNotifyKeyspaceEvents ?? null)) {
+        if (array_key_exists('redisNotifyKeyspaceEvents', get_object_vars($data)) && null !== ($data->redisNotifyKeyspaceEvents ?? null) && $data->redisNotifyKeyspaceEvents !== '') {
             $dataArray['redis_notify_keyspace_events'] = $data->redisNotifyKeyspaceEvents;
         }
         if (array_key_exists('redisPersistence', get_object_vars($data)) && null !== ($data->redisPersistence ?? null)) {

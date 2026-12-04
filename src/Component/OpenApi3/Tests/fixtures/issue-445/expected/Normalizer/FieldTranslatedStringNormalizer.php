@@ -314,7 +314,7 @@ class FieldTranslatedStringNormalizer implements DenormalizerInterface, Normaliz
         if (array_key_exists('template', get_object_vars($data)) && null !== ($data->template ?? null)) {
             $dataArray['template'] = $data->template;
         }
-        if (array_key_exists('boost', get_object_vars($data)) && null !== ($data->boost ?? null)) {
+        if (array_key_exists('boost', get_object_vars($data)) && null !== ($data->boost ?? null) && $data->boost !== 1.0) {
             $dataArray['boost'] = $data->boost;
         }
         foreach ($data->additionalPropertyEntries() as $key_2 => $value_7) {

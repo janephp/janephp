@@ -70,10 +70,17 @@ class CommonPortalCustomizationNormalizer implements DenormalizerInterface, Norm
         if (array_key_exists('logo', get_object_vars($data)) && null !== ($data->logo ?? null)) {
             $dataArray['logo'] = $data->logo;
         }
-        if (array_key_exists('termsAndConditionsRequired', get_object_vars($data)) && null !== ($data->termsAndConditionsRequired ?? null)) {
+        if (array_key_exists('termsAndConditionsRequired', get_object_vars($data)) && null !== ($data->termsAndConditionsRequired ?? null) && $data->termsAndConditionsRequired !== false) {
             $dataArray['termsAndConditionsRequired'] = $data->termsAndConditionsRequired;
         }
-        if (array_key_exists('termsAndConditionsText', get_object_vars($data)) && null !== ($data->termsAndConditionsText ?? null)) {
+        if (array_key_exists('termsAndConditionsText', get_object_vars($data)) && null !== ($data->termsAndConditionsText ?? null) && $data->termsAndConditionsText !== 'Terms of Use
+
+By accepting this agreement and accessing the wireless network, you acknowledge that you are of legal age, you have read and understood, and agree to be bound by this agreement.
+(*) The wireless network service is provided by the property owners and is completely at their discretion. Your access to the network may be blocked, suspended, or terminated at any time for any reason.
+(*) You agree not to use the wireless network for any purpose that is unlawful or otherwise prohibited and you are fully responsible for your use.
+(*) The wireless network is provided "as is" without warranties of any kind, either expressed or implied.
+
+This wireless network is powered by Ruckus Wireless.') {
             $dataArray['termsAndConditionsText'] = $data->termsAndConditionsText;
         }
         return $dataArray;

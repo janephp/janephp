@@ -365,7 +365,7 @@ class ZoneModifyZoneNormalizer implements DenormalizerInterface, NormalizerInter
             $normalized_6 = $this->normalizer->normalize($data->clientAdmissionControl50, 'json', $context);
             $dataArray['clientAdmissionControl50'] = \is_iterable($normalized_6) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_6) : $normalized_6;
         }
-        if (array_key_exists('tunnelType', get_object_vars($data)) && null !== ($data->tunnelType ?? null)) {
+        if (array_key_exists('tunnelType', get_object_vars($data)) && null !== ($data->tunnelType ?? null) && $data->tunnelType !== 'RuckusGRE') {
             $dataArray['tunnelType'] = $data->tunnelType;
         }
         if (array_key_exists('tunnelProfile', get_object_vars($data)) && null !== ($data->tunnelProfile ?? null)) {
@@ -427,7 +427,7 @@ class ZoneModifyZoneNormalizer implements DenormalizerInterface, NormalizerInter
             $normalized_14 = $this->normalizer->normalize($data->venueProfile, 'json', $context);
             $dataArray['venueProfile'] = \is_iterable($normalized_14) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_14) : $normalized_14;
         }
-        if (array_key_exists('channelEvaluationInterval', get_object_vars($data)) && null !== ($data->channelEvaluationInterval ?? null)) {
+        if (array_key_exists('channelEvaluationInterval', get_object_vars($data)) && null !== ($data->channelEvaluationInterval ?? null) && $data->channelEvaluationInterval !== 600) {
             $dataArray['channelEvaluationInterval'] = $data->channelEvaluationInterval;
         }
         if (array_key_exists('apMgmtVlan', get_object_vars($data)) && null !== ($data->apMgmtVlan ?? null)) {
@@ -494,7 +494,7 @@ class ZoneModifyZoneNormalizer implements DenormalizerInterface, NormalizerInter
         if (array_key_exists('directedMulticastFromNetworkEnabled', get_object_vars($data)) && null !== ($data->directedMulticastFromNetworkEnabled ?? null)) {
             $dataArray['directedMulticastFromNetworkEnabled'] = $data->directedMulticastFromNetworkEnabled;
         }
-        if (array_key_exists('healthCheckSitesEnabled', get_object_vars($data)) && null !== ($data->healthCheckSitesEnabled ?? null)) {
+        if (array_key_exists('healthCheckSitesEnabled', get_object_vars($data)) && null !== ($data->healthCheckSitesEnabled ?? null) && $data->healthCheckSitesEnabled !== false) {
             $dataArray['healthCheckSitesEnabled'] = $data->healthCheckSitesEnabled;
         }
         if (array_key_exists('healthCheckSites', get_object_vars($data)) && null !== ($data->healthCheckSites ?? null)) {
@@ -544,10 +544,10 @@ class ZoneModifyZoneNormalizer implements DenormalizerInterface, NormalizerInter
         if (array_key_exists('paloAltoFirewallProfileId', get_object_vars($data)) && null !== ($data->paloAltoFirewallProfileId ?? null)) {
             $dataArray['paloAltoFirewallProfileId'] = $data->paloAltoFirewallProfileId;
         }
-        if (array_key_exists('apHccdEnabled', get_object_vars($data)) && null !== ($data->apHccdEnabled ?? null)) {
+        if (array_key_exists('apHccdEnabled', get_object_vars($data)) && null !== ($data->apHccdEnabled ?? null) && $data->apHccdEnabled !== false) {
             $dataArray['apHccdEnabled'] = $data->apHccdEnabled;
         }
-        if (array_key_exists('apHccdPersist', get_object_vars($data)) && null !== ($data->apHccdPersist ?? null)) {
+        if (array_key_exists('apHccdPersist', get_object_vars($data)) && null !== ($data->apHccdPersist ?? null) && $data->apHccdPersist !== true) {
             $dataArray['apHccdPersist'] = $data->apHccdPersist;
         }
         if (array_key_exists('aaaAffinityEnabled', get_object_vars($data)) && null !== ($data->aaaAffinityEnabled ?? null)) {
@@ -563,7 +563,7 @@ class ZoneModifyZoneNormalizer implements DenormalizerInterface, NormalizerInter
         if (array_key_exists('apHttp2CertChkEnable', get_object_vars($data)) && null !== ($data->apHttp2CertChkEnable ?? null)) {
             $dataArray['apHttp2CertChkEnable'] = $data->apHttp2CertChkEnable;
         }
-        if (array_key_exists('bssColoringEnable', get_object_vars($data)) && null !== ($data->bssColoringEnable ?? null)) {
+        if (array_key_exists('bssColoringEnable', get_object_vars($data)) && null !== ($data->bssColoringEnable ?? null) && $data->bssColoringEnable !== true) {
             $dataArray['bssColoringEnable'] = $data->bssColoringEnable;
         }
         if (array_key_exists('radioConfig', get_object_vars($data)) && null !== ($data->radioConfig ?? null)) {

@@ -51,7 +51,7 @@ class ProfileDownlinkRateLimitingNormalizer implements DenormalizerInterface, No
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('downlinkRateLimitingEnabled', get_object_vars($data)) && null !== ($data->downlinkRateLimitingEnabled ?? null)) {
+        if (array_key_exists('downlinkRateLimitingEnabled', get_object_vars($data)) && null !== ($data->downlinkRateLimitingEnabled ?? null) && $data->downlinkRateLimitingEnabled !== false) {
             $dataArray['downlinkRateLimitingEnabled'] = $data->downlinkRateLimitingEnabled;
         }
         if (array_key_exists('downlinkRateLimitingBps', get_object_vars($data)) && null !== ($data->downlinkRateLimitingBps ?? null)) {

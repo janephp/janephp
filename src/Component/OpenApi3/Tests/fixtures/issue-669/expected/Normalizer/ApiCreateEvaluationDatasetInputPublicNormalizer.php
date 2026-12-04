@@ -59,7 +59,7 @@ class ApiCreateEvaluationDatasetInputPublicNormalizer implements DenormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('datasetType', get_object_vars($data)) && null !== ($data->datasetType ?? null)) {
+        if (array_key_exists('datasetType', get_object_vars($data)) && null !== ($data->datasetType ?? null) && $data->datasetType !== 'EVALUATION_DATASET_TYPE_UNKNOWN') {
             $dataArray['dataset_type'] = $data->datasetType;
         }
         if (array_key_exists('fileUploadDataset', get_object_vars($data)) && null !== ($data->fileUploadDataset ?? null)) {

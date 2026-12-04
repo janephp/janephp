@@ -96,13 +96,13 @@ class ProfileModifySoftGREProfileNormalizer implements DenormalizerInterface, No
         if (array_key_exists('tunnelMtuAutoEnabled', get_object_vars($data)) && null !== ($data->tunnelMtuAutoEnabled ?? null)) {
             $dataArray['tunnelMtuAutoEnabled'] = $data->tunnelMtuAutoEnabled;
         }
-        if (array_key_exists('tunnelMtuSize', get_object_vars($data)) && null !== ($data->tunnelMtuSize ?? null)) {
+        if (array_key_exists('tunnelMtuSize', get_object_vars($data)) && null !== ($data->tunnelMtuSize ?? null) && $data->tunnelMtuSize !== 1500) {
             $dataArray['tunnelMtuSize'] = $data->tunnelMtuSize;
         }
-        if (array_key_exists('keepAlivePeriod', get_object_vars($data)) && null !== ($data->keepAlivePeriod ?? null)) {
+        if (array_key_exists('keepAlivePeriod', get_object_vars($data)) && null !== ($data->keepAlivePeriod ?? null) && $data->keepAlivePeriod !== 10) {
             $dataArray['keepAlivePeriod'] = $data->keepAlivePeriod;
         }
-        if (array_key_exists('keepAliveRetry', get_object_vars($data)) && null !== ($data->keepAliveRetry ?? null)) {
+        if (array_key_exists('keepAliveRetry', get_object_vars($data)) && null !== ($data->keepAliveRetry ?? null) && $data->keepAliveRetry !== 5) {
             $dataArray['keepAliveRetry'] = $data->keepAliveRetry;
         }
         if (array_key_exists('forceDisassociateClient', get_object_vars($data)) && null !== ($data->forceDisassociateClient ?? null)) {

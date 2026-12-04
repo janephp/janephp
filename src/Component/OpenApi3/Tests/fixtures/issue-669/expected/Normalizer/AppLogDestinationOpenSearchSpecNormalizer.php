@@ -70,7 +70,7 @@ class AppLogDestinationOpenSearchSpecNormalizer implements DenormalizerInterface
             $normalized = $this->normalizer->normalize($data->basicAuth, 'json', $context);
             $dataArray['basic_auth'] = \is_iterable($normalized) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized) : $normalized;
         }
-        if (array_key_exists('indexName', get_object_vars($data)) && null !== ($data->indexName ?? null)) {
+        if (array_key_exists('indexName', get_object_vars($data)) && null !== ($data->indexName ?? null) && $data->indexName !== 'logs') {
             $dataArray['index_name'] = $data->indexName;
         }
         if (array_key_exists('clusterName', get_object_vars($data)) && null !== ($data->clusterName ?? null)) {

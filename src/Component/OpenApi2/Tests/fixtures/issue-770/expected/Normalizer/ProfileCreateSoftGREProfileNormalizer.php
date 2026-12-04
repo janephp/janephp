@@ -105,7 +105,7 @@ class ProfileCreateSoftGREProfileNormalizer implements DenormalizerInterface, No
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateSoftGREProfile::class, 'tunnelMtuAutoEnabled');
         }
         $dataArray['tunnelMtuAutoEnabled'] = $data->tunnelMtuAutoEnabled;
-        if (array_key_exists('tunnelMtuSize', get_object_vars($data)) && null !== ($data->tunnelMtuSize ?? null)) {
+        if (array_key_exists('tunnelMtuSize', get_object_vars($data)) && null !== ($data->tunnelMtuSize ?? null) && $data->tunnelMtuSize !== 1500) {
             $dataArray['tunnelMtuSize'] = $data->tunnelMtuSize;
         }
         if (!array_key_exists('keepAlivePeriod', get_object_vars($data))) {

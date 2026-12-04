@@ -138,7 +138,7 @@ class ApiKnowledgeBaseDataSourceNormalizer implements DenormalizerInterface, Nor
         if (array_key_exists('bucketName', get_object_vars($data)) && null !== ($data->bucketName ?? null)) {
             $dataArray['bucket_name'] = $data->bucketName;
         }
-        if (array_key_exists('chunkingAlgorithm', get_object_vars($data)) && null !== ($data->chunkingAlgorithm ?? null)) {
+        if (array_key_exists('chunkingAlgorithm', get_object_vars($data)) && null !== ($data->chunkingAlgorithm ?? null) && $data->chunkingAlgorithm !== 'CHUNKING_ALGORITHM_SECTION_BASED') {
             $dataArray['chunking_algorithm'] = $data->chunkingAlgorithm;
         }
         if (array_key_exists('chunkingOptions', get_object_vars($data)) && null !== ($data->chunkingOptions ?? null)) {

@@ -160,7 +160,7 @@ class ServiceModifyLDAPAuthenticationNormalizer implements DenormalizerInterface
         if (array_key_exists('ip', get_object_vars($data)) && null !== ($data->ip ?? null)) {
             $dataArray['ip'] = $data->ip;
         }
-        if (array_key_exists('port', get_object_vars($data)) && null !== ($data->port ?? null)) {
+        if (array_key_exists('port', get_object_vars($data)) && null !== ($data->port ?? null) && $data->port !== 389) {
             $dataArray['port'] = $data->port;
         }
         if (array_key_exists('baseDomainName', get_object_vars($data)) && null !== ($data->baseDomainName ?? null)) {
@@ -198,7 +198,7 @@ class ServiceModifyLDAPAuthenticationNormalizer implements DenormalizerInterface
         if (array_key_exists('standbyIp', get_object_vars($data)) && null !== ($data->standbyIp ?? null)) {
             $dataArray['standbyIp'] = $data->standbyIp;
         }
-        if (array_key_exists('standbyPort', get_object_vars($data)) && null !== ($data->standbyPort ?? null)) {
+        if (array_key_exists('standbyPort', get_object_vars($data)) && null !== ($data->standbyPort ?? null) && $data->standbyPort !== 389) {
             $dataArray['standbyPort'] = $data->standbyPort;
         }
         if (array_key_exists('standbyBaseDomainName', get_object_vars($data)) && null !== ($data->standbyBaseDomainName ?? null)) {

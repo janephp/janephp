@@ -75,31 +75,31 @@ class WlanWlanRadiusNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('nasIdType', get_object_vars($data)) && null !== ($data->nasIdType ?? null)) {
+        if (array_key_exists('nasIdType', get_object_vars($data)) && null !== ($data->nasIdType ?? null) && $data->nasIdType !== 'WLAN_BSSID') {
             $dataArray['nasIdType'] = $data->nasIdType;
         }
         if (array_key_exists('customizedNasId', get_object_vars($data)) && null !== ($data->customizedNasId ?? null)) {
             $dataArray['customizedNasId'] = $data->customizedNasId;
         }
-        if (array_key_exists('nasRequestTimeoutSec', get_object_vars($data)) && null !== ($data->nasRequestTimeoutSec ?? null)) {
+        if (array_key_exists('nasRequestTimeoutSec', get_object_vars($data)) && null !== ($data->nasRequestTimeoutSec ?? null) && $data->nasRequestTimeoutSec !== 3) {
             $dataArray['nasRequestTimeoutSec'] = $data->nasRequestTimeoutSec;
         }
-        if (array_key_exists('nasMaxRetry', get_object_vars($data)) && null !== ($data->nasMaxRetry ?? null)) {
+        if (array_key_exists('nasMaxRetry', get_object_vars($data)) && null !== ($data->nasMaxRetry ?? null) && $data->nasMaxRetry !== 2) {
             $dataArray['nasMaxRetry'] = $data->nasMaxRetry;
         }
-        if (array_key_exists('nasReconnectPrimaryMin', get_object_vars($data)) && null !== ($data->nasReconnectPrimaryMin ?? null)) {
+        if (array_key_exists('nasReconnectPrimaryMin', get_object_vars($data)) && null !== ($data->nasReconnectPrimaryMin ?? null) && $data->nasReconnectPrimaryMin !== 5) {
             $dataArray['nasReconnectPrimaryMin'] = $data->nasReconnectPrimaryMin;
         }
-        if (array_key_exists('calledStaIdType', get_object_vars($data)) && null !== ($data->calledStaIdType ?? null)) {
+        if (array_key_exists('calledStaIdType', get_object_vars($data)) && null !== ($data->calledStaIdType ?? null) && $data->calledStaIdType !== 'WLAN_BSSID') {
             $dataArray['calledStaIdType'] = $data->calledStaIdType;
         }
-        if (array_key_exists('nasIpType', get_object_vars($data)) && null !== ($data->nasIpType ?? null)) {
+        if (array_key_exists('nasIpType', get_object_vars($data)) && null !== ($data->nasIpType ?? null) && $data->nasIpType !== 'disabled') {
             $dataArray['nasIpType'] = $data->nasIpType;
         }
         if (array_key_exists('nasIpUserDefined', get_object_vars($data)) && null !== ($data->nasIpUserDefined ?? null)) {
             $dataArray['nasIpUserDefined'] = $data->nasIpUserDefined;
         }
-        if (array_key_exists('singleSessionIdAcctEnabled', get_object_vars($data)) && null !== ($data->singleSessionIdAcctEnabled ?? null)) {
+        if (array_key_exists('singleSessionIdAcctEnabled', get_object_vars($data)) && null !== ($data->singleSessionIdAcctEnabled ?? null) && $data->singleSessionIdAcctEnabled !== false) {
             $dataArray['singleSessionIdAcctEnabled'] = $data->singleSessionIdAcctEnabled;
         }
         if (array_key_exists('vendorSpecificAttributeProfileId', get_object_vars($data)) && null !== ($data->vendorSpecificAttributeProfileId ?? null)) {
