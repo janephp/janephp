@@ -103,7 +103,7 @@ class PeopleDirectorSearchCriteria extends \CreditSafe\API\Runtime\Client\BaseEn
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
     }
     public function getFetchMode(): string
     {

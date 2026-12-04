@@ -90,7 +90,7 @@ class CompanyReportJSONSchema extends \CreditSafe\API\Runtime\Client\BaseEndpoin
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
     }
     public function getFetchMode(): string
     {

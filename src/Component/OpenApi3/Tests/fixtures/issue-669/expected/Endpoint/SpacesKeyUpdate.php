@@ -77,7 +77,7 @@ class SpacesKeyUpdate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEn
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearer_auth'];
+        return [['bearer_auth']];
     }
     public function getFetchMode(): string
     {

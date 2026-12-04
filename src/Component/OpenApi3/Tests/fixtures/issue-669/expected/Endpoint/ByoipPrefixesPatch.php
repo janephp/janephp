@@ -78,7 +78,7 @@ class ByoipPrefixesPatch extends \Jane\Generated\DigitalOcean\Runtime\Client\Bas
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearer_auth'];
+        return [['bearer_auth']];
     }
     public function getFetchMode(): string
     {

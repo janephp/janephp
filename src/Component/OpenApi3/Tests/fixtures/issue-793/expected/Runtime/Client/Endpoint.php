@@ -11,6 +11,9 @@ interface Endpoint
      *
      * Return value consist of an array where the first item will be a list of headers to add on the request (like the Content Type)
      * And the second value consist of the body object.
+     *
+     * A string body is sent as is: file or binary content must be given as a resource (fopen(...))
+     * or as the content string, never as a file path. A null or empty body sends no body.
      */
     public function getBody(SerializerInterface $serializer): array;
     /**
@@ -42,7 +45,11 @@ interface Endpoint
      */
     public function getHeaders(array $baseHeaders = []): array;
     /**
-     * Get security scopes of an endpoint.
+     * Get the security requirements of an endpoint: one list of scheme names per
+     * alternative (`[['a'], ['b']]` is "a or b", `[['a', 'b']]` is "a and b",
+     * `[[]]` allows anonymous access, `[]` means no security).
+     *
+     * @return list<list<string>>
      */
     public function getAuthenticationScopes(): array;
     /**

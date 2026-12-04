@@ -78,7 +78,7 @@ class ContentPermissionSetSearch extends \PicturePark\API\Runtime\Client\BaseEnd
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

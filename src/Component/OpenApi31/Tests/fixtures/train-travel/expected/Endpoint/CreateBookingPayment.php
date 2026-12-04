@@ -79,7 +79,7 @@ class CreateBookingPayment extends \Jane\Component\OpenApi31\Tests\Expected\Trai
     }
     public function getAuthenticationScopes(): array
     {
-        return ['OAuth2'];
+        return [['OAuth2']];
     }
     public function getFetchMode(): string
     {

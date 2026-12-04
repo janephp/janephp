@@ -80,7 +80,7 @@ class ContentDeleteManyByFilter extends \PicturePark\API\Runtime\Client\BaseEndp
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

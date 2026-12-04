@@ -116,7 +116,7 @@ class ListAllPortfolios extends \CreditSafe\API\Runtime\Client\BaseEndpoint impl
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
     }
     public function getFetchMode(): string
     {

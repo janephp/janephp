@@ -96,7 +96,7 @@ class BusinessProcessWaitForCompletion extends \PicturePark\API\Runtime\Client\B
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

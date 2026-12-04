@@ -105,7 +105,7 @@ class GetAMonitoredCompanyFromAPortfolio extends \CreditSafe\API\Runtime\Client\
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
     }
     public function getFetchMode(): string
     {

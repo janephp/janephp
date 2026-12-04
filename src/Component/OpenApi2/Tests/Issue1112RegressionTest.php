@@ -13,7 +13,8 @@ use Symfony\Component\Console\Output\BufferedOutput;
 
 /**
  * An operation-level `security` replaces the top-level one, and an empty list
- * (`[]`) removes it.
+ * (`[]`) removes it. Requirements are alternatives (OR), the schemes of one
+ * requirement are applied together (AND).
  *
  * @see https://github.com/janephp/janephp/issues/1112
  */
@@ -36,10 +37,12 @@ class Issue1112RegressionTest extends TestCase
             'paths' => [
                 '/public' => ['get' => ['operationId' => 'getPublic', 'security' => [], 'responses' => $ok]],
                 // Swagger 2.0 does not describe an empty requirement `{}`. This asserts Jane's behaviour
-                // (no scopes), consistent with OpenAPI 3.x where `{}` makes security optional.
+                // (anonymous access allowed), consistent with OpenAPI 3.x where `{}` makes security optional.
                 '/anonymous' => ['get' => ['operationId' => 'getAnonymous', 'security' => [new \stdClass()], 'responses' => $ok]],
                 '/key-only' => ['get' => ['operationId' => 'getKeyOnly', 'security' => [['apiKey' => []]], 'responses' => $ok]],
                 '/default' => ['get' => ['operationId' => 'getDefault', 'responses' => $ok]],
+                '/either' => ['get' => ['operationId' => 'getEither', 'security' => [['bearer' => []], ['apiKey' => []]], 'responses' => $ok]],
+                '/both' => ['get' => ['operationId' => 'getBoth', 'security' => [['bearer' => [], 'apiKey' => []]], 'responses' => $ok]],
             ],
         ], \JSON_PRETTY_PRINT | \JSON_UNESCAPED_SLASHES));
 
@@ -57,9 +60,11 @@ class Issue1112RegressionTest extends TestCase
 
             $this->assertSame(Command::SUCCESS, $command->execute($input, $output), $output->fetch());
             $this->assertSame('[]', $this->authenticationScopes($fixtureDirectory, 'GetPublic'));
-            $this->assertSame('[]', $this->authenticationScopes($fixtureDirectory, 'GetAnonymous'));
-            $this->assertSame("['apiKey']", $this->authenticationScopes($fixtureDirectory, 'GetKeyOnly'));
-            $this->assertSame("['bearer']", $this->authenticationScopes($fixtureDirectory, 'GetDefault'));
+            $this->assertSame('[[]]', $this->authenticationScopes($fixtureDirectory, 'GetAnonymous'));
+            $this->assertSame("[['apiKey']]", $this->authenticationScopes($fixtureDirectory, 'GetKeyOnly'));
+            $this->assertSame("[['bearer']]", $this->authenticationScopes($fixtureDirectory, 'GetDefault'));
+            $this->assertSame("[['bearer'], ['apiKey']]", $this->authenticationScopes($fixtureDirectory, 'GetEither'));
+            $this->assertSame("[['bearer', 'apiKey']]", $this->authenticationScopes($fixtureDirectory, 'GetBoth'));
         } finally {
             $this->removeDirectory($fixtureDirectory);
         }
@@ -69,9 +74,9 @@ class Issue1112RegressionTest extends TestCase
     {
         $content = file_get_contents($fixtureDirectory . '/generated/Endpoint/' . $endpoint . '.php');
         $this->assertIsString($content);
-        $this->assertSame(1, preg_match('/function getAuthenticationScopes\(\): array\s*\{\s*return (\[[^\]]*\]);/', $content, $matches));
+        $this->assertSame(1, preg_match('/function getAuthenticationScopes\(\): array\s*\{\s*return (\[.*?\]);/s', $content, $matches));
 
-        return $matches[1];
+        return preg_replace('/\s*\n\s*/', '', $matches[1]);
     }
 
     private function removeDirectory(string $path): void

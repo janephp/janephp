@@ -74,7 +74,7 @@ class DatabasesGet extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpo
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearer_auth'];
+        return [['bearer_auth']];
     }
     public function getFetchMode(): string
     {

@@ -77,7 +77,7 @@ class KubernetesRecycleNodePool extends \Jane\Generated\DigitalOcean\Runtime\Cli
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearer_auth'];
+        return [['bearer_auth']];
     }
     public function getFetchMode(): string
     {

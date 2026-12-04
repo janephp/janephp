@@ -78,7 +78,7 @@ class LiveStreamSearch extends \PicturePark\API\Runtime\Client\BaseEndpoint impl
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

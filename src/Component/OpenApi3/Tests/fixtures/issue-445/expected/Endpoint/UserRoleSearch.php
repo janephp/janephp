@@ -77,7 +77,7 @@ class UserRoleSearch extends \PicturePark\API\Runtime\Client\BaseEndpoint implem
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

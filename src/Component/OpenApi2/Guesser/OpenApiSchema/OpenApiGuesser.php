@@ -13,6 +13,7 @@ use Jane\Component\OpenApi2\JsonSchema\Model\Operation;
 use Jane\Component\OpenApi2\JsonSchema\Model\PathItem;
 use Jane\Component\OpenApi2\JsonSchema\Model\Response;
 use Jane\Component\OpenApiCommon\Guesser\Guess\OperationGuess;
+use Jane\Component\OpenApiCommon\Guesser\SecurityRequirementsTrait;
 use Jane\Component\OpenApiCommon\Naming\FetchModeResolver;
 use Jane\Component\OpenApiCommon\Naming\OperationNamingFactory;
 use Jane\Component\OpenApiCommon\Naming\OperationNamingInterface;
@@ -23,6 +24,7 @@ use Jane\Component\OpenApiCommon\Registry\Schema;
 class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGuesserAwareInterface
 {
     use ChainGuesserAwareTrait;
+    use SecurityRequirementsTrait;
 
     private OperationNamingInterface $naming;
     private XNamespaceResolver $xNamespaceResolver;
@@ -69,12 +71,7 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
             $whitelistedPaths = $registry->getWhitelistedPaths() ?? [];
             $checkWhitelistedPaths = \count($whitelistedPaths) > 0;
 
-            $globalSecurityScopes = [];
-            foreach (($object->security ?? null) ?? [] as $securityItem) {
-                foreach ($securityItem as $scope => $_) {
-                    $globalSecurityScopes[] = $scope;
-                }
-            }
+            $globalSecurityRequirements = $this->resolveSecurityRequirements($object->security ?? null) ?? [];
 
             foreach (($object->paths ?? null ?? []) as $pathName => $path) {
                 if ($checkWhitelistedPaths && null === ($allowedMethods = $this->isWhitelisted($pathName, $whitelistedPaths))) {
@@ -84,34 +81,34 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
                 if ($path instanceof PathItem) {
                     if ($checkWhitelistedPaths) {
                         if (\in_array(OperationGuess::DELETE, $allowedMethods)) {
-                            $this->guessClassFromOperation($path, $path->delete ?? null, $pathName, OperationGuess::DELETE, $reference, $globalSecurityScopes, $registry);
+                            $this->guessClassFromOperation($path, $path->delete ?? null, $pathName, OperationGuess::DELETE, $reference, $globalSecurityRequirements, $registry);
                         }
                         if (\in_array(OperationGuess::GET, $allowedMethods)) {
-                            $this->guessClassFromOperation($path, $path->get ?? null, $pathName, OperationGuess::GET, $reference, $globalSecurityScopes, $registry);
+                            $this->guessClassFromOperation($path, $path->get ?? null, $pathName, OperationGuess::GET, $reference, $globalSecurityRequirements, $registry);
                         }
                         if (\in_array(OperationGuess::HEAD, $allowedMethods)) {
-                            $this->guessClassFromOperation($path, $path->head ?? null, $pathName, OperationGuess::HEAD, $reference, $globalSecurityScopes, $registry);
+                            $this->guessClassFromOperation($path, $path->head ?? null, $pathName, OperationGuess::HEAD, $reference, $globalSecurityRequirements, $registry);
                         }
                         if (\in_array(OperationGuess::OPTIONS, $allowedMethods)) {
-                            $this->guessClassFromOperation($path, $path->options ?? null, $pathName, OperationGuess::OPTIONS, $reference, $globalSecurityScopes, $registry);
+                            $this->guessClassFromOperation($path, $path->options ?? null, $pathName, OperationGuess::OPTIONS, $reference, $globalSecurityRequirements, $registry);
                         }
                         if (\in_array(OperationGuess::PATCH, $allowedMethods)) {
-                            $this->guessClassFromOperation($path, $path->patch ?? null, $pathName, OperationGuess::PATCH, $reference, $globalSecurityScopes, $registry);
+                            $this->guessClassFromOperation($path, $path->patch ?? null, $pathName, OperationGuess::PATCH, $reference, $globalSecurityRequirements, $registry);
                         }
                         if (\in_array(OperationGuess::POST, $allowedMethods)) {
-                            $this->guessClassFromOperation($path, $path->post ?? null, $pathName, OperationGuess::POST, $reference, $globalSecurityScopes, $registry);
+                            $this->guessClassFromOperation($path, $path->post ?? null, $pathName, OperationGuess::POST, $reference, $globalSecurityRequirements, $registry);
                         }
                         if (\in_array(OperationGuess::PUT, $allowedMethods)) {
-                            $this->guessClassFromOperation($path, $path->put ?? null, $pathName, OperationGuess::PUT, $reference, $globalSecurityScopes, $registry);
+                            $this->guessClassFromOperation($path, $path->put ?? null, $pathName, OperationGuess::PUT, $reference, $globalSecurityRequirements, $registry);
                         }
                     } else {
-                        $this->guessClassFromOperation($path, $path->delete ?? null, $pathName, OperationGuess::DELETE, $reference, $globalSecurityScopes, $registry);
-                        $this->guessClassFromOperation($path, $path->get ?? null, $pathName, OperationGuess::GET, $reference, $globalSecurityScopes, $registry);
-                        $this->guessClassFromOperation($path, $path->head ?? null, $pathName, OperationGuess::HEAD, $reference, $globalSecurityScopes, $registry);
-                        $this->guessClassFromOperation($path, $path->options ?? null, $pathName, OperationGuess::OPTIONS, $reference, $globalSecurityScopes, $registry);
-                        $this->guessClassFromOperation($path, $path->patch ?? null, $pathName, OperationGuess::PATCH, $reference, $globalSecurityScopes, $registry);
-                        $this->guessClassFromOperation($path, $path->post ?? null, $pathName, OperationGuess::POST, $reference, $globalSecurityScopes, $registry);
-                        $this->guessClassFromOperation($path, $path->put ?? null, $pathName, OperationGuess::PUT, $reference, $globalSecurityScopes, $registry);
+                        $this->guessClassFromOperation($path, $path->delete ?? null, $pathName, OperationGuess::DELETE, $reference, $globalSecurityRequirements, $registry);
+                        $this->guessClassFromOperation($path, $path->get ?? null, $pathName, OperationGuess::GET, $reference, $globalSecurityRequirements, $registry);
+                        $this->guessClassFromOperation($path, $path->head ?? null, $pathName, OperationGuess::HEAD, $reference, $globalSecurityRequirements, $registry);
+                        $this->guessClassFromOperation($path, $path->options ?? null, $pathName, OperationGuess::OPTIONS, $reference, $globalSecurityRequirements, $registry);
+                        $this->guessClassFromOperation($path, $path->patch ?? null, $pathName, OperationGuess::PATCH, $reference, $globalSecurityRequirements, $registry);
+                        $this->guessClassFromOperation($path, $path->post ?? null, $pathName, OperationGuess::POST, $reference, $globalSecurityRequirements, $registry);
+                        $this->guessClassFromOperation($path, $path->put ?? null, $pathName, OperationGuess::PUT, $reference, $globalSecurityRequirements, $registry);
                     }
 
                     if ($path->parameters ?? null) {
@@ -167,28 +164,19 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
         return null;
     }
 
-    protected function guessClassFromOperation(PathItem $pathItem, ?Operation $operation, string $path, string $operationType, string $reference, array $globalSecurityScopes, OpenApiRegistry $registry): void
+    protected function guessClassFromOperation(PathItem $pathItem, ?Operation $operation, string $path, string $operationType, string $reference, array $globalSecurityRequirements, OpenApiRegistry $registry): void
     {
         if (null === $operation) {
             return;
         }
 
         // An operation-level `security` replaces the global one, and an empty list removes it.
-        $operationSecurity = $operation->security ?? null;
-        $securityScopes = $globalSecurityScopes;
-        if (null !== $operationSecurity) {
-            $securityScopes = [];
-            foreach ($operationSecurity as $securityItem) {
-                foreach ($securityItem as $scope => $_) {
-                    $securityScopes[] = $scope;
-                }
-            }
-        }
-        $securityScopes = array_unique($securityScopes);
+        // Each entry is an alternative (OR) listing the schemes to apply together (AND).
+        $securityRequirements = $this->resolveSecurityRequirements($operation->security ?? null) ?? $globalSecurityRequirements;
 
         $name = $path . ucfirst(strtolower($operationType));
         $reference = $reference . '/' . $path . '/' . strtolower($operationType);
-        $operationGuess = new OperationGuess($pathItem, $operation, $path, $operationType, $reference, $securityScopes);
+        $operationGuess = new OperationGuess($pathItem, $operation, $path, $operationType, $reference, $securityRequirements);
         $operationName = $this->naming->getEndpointName($operationGuess);
 
         /** @var Schema $schema */

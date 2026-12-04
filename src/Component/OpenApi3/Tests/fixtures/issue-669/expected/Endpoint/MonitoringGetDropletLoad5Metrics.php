@@ -77,7 +77,7 @@ class MonitoringGetDropletLoad5Metrics extends \Jane\Generated\DigitalOcean\Runt
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearer_auth'];
+        return [['bearer_auth']];
     }
     public function getFetchMode(): string
     {

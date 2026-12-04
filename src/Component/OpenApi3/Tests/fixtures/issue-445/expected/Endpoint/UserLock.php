@@ -82,7 +82,7 @@ class UserLock extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

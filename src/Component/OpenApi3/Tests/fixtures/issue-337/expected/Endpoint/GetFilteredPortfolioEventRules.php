@@ -105,7 +105,7 @@ class GetFilteredPortfolioEventRules extends \CreditSafe\API\Runtime\Client\Base
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
     }
     public function getFetchMode(): string
     {

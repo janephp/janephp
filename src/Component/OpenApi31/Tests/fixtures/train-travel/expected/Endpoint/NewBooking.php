@@ -47,7 +47,7 @@ class NewBooking extends \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Ru
     }
     public function getAuthenticationScopes(): array
     {
-        return ['OAuth2'];
+        return [['OAuth2']];
     }
     public function getFetchMode(): string
     {

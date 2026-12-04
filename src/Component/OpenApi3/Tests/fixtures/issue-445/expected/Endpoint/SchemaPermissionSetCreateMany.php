@@ -78,7 +78,7 @@ class SchemaPermissionSetCreateMany extends \PicturePark\API\Runtime\Client\Base
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

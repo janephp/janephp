@@ -67,7 +67,7 @@ class ProfileRequestDeletion extends \PicturePark\API\Runtime\Client\BaseEndpoin
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

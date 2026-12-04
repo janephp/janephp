@@ -34,7 +34,7 @@ class RetrieveCompany extends \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Run
     }
     public function getAuthenticationScopes(): array
     {
-        return ['BearerAuth', 'AccountAuth'];
+        return [['BearerAuth', 'AccountAuth']];
     }
     public function getFetchMode(): string
     {

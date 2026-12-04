@@ -112,7 +112,7 @@ class BankMatch extends \CreditSafe\API\Runtime\Client\BaseEndpoint implements \
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
     }
     public function getFetchMode(): string
     {

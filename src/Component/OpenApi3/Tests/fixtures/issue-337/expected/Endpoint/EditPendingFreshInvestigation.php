@@ -102,7 +102,7 @@ class EditPendingFreshInvestigation extends \CreditSafe\API\Runtime\Client\BaseE
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
     }
     public function getFetchMode(): string
     {

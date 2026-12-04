@@ -109,7 +109,7 @@ class ContentUpdateMetadata extends \PicturePark\API\Runtime\Client\BaseEndpoint
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

@@ -75,7 +75,7 @@ class TransferGetFile extends \PicturePark\API\Runtime\Client\BaseEndpoint imple
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

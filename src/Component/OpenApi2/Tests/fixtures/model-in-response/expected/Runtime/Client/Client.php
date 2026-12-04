@@ -89,15 +89,10 @@ abstract class Client
             $headers[$name] = !is_bool($value) ? $value : ($value ? 'true' : 'false');
         }
         $options = ['headers' => $headers];
-        if ($body) {
-            if (is_resource($body)) {
-                $options['body'] = $body;
-            } elseif (is_string($body) && strlen($body) <= 4000 && @file_exists($body)) {
-                // more than 4096 chars will trigger an error
-                $options['body'] = fopen($body, 'rb');
-            } else {
-                $options['body'] = $body;
-            }
+        // A string body is always sent as is, never read as a file path: pass a
+        // file as a resource (fopen()) to stream its contents.
+        if (null !== $body && '' !== $body && [] !== $body) {
+            $options['body'] = is_int($body) || is_float($body) ? (string) $body : $body;
         }
         $authenticationScopes = $endpoint->getAuthenticationScopes();
         if ([] !== $authenticationScopes) {
