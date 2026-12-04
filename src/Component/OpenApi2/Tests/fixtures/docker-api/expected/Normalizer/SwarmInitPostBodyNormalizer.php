@@ -29,6 +29,9 @@ class SwarmInitPostBodyNormalizer implements DenormalizerInterface, NormalizerIn
     {
         $object = new \Docker\Api\Model\SwarmInitPostBody();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmInitPostBodyConstraint::class, static fn() => new \Docker\Api\Validator\SwarmInitPostBodyConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,12 +40,13 @@ class SwarmInitPostBodyNormalizer implements DenormalizerInterface, NormalizerIn
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (\array_key_exists('ForceNewCluster', $data) && \is_int($data['ForceNewCluster'])) {
-            $data['ForceNewCluster'] = (bool) $data['ForceNewCluster'];
-        }
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmInitPostBodyConstraint::class, static fn() => new \Docker\Api\Validator\SwarmInitPostBodyConstraint()));
         }
+        if (\array_key_exists('ForceNewCluster', $data) && \is_int($data['ForceNewCluster'])) {
+            $data['ForceNewCluster'] = (bool) $data['ForceNewCluster'];
+        }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('ListenAddr', $data)) {
             $object->listenAddr = $data['ListenAddr'];
         }
@@ -69,13 +73,14 @@ class SwarmInitPostBodyNormalizer implements DenormalizerInterface, NormalizerIn
             $object->subnetSize = $data['SubnetSize'];
         }
         if (\array_key_exists('Spec', $data)) {
-            $object->spec = $this->denormalizer->denormalize($data['Spec'], \Docker\Api\Model\SwarmSpec::class, 'json', $context);
+            $object->spec = $this->denormalizer->denormalize($data['Spec'], \Docker\Api\Model\SwarmSpec::class, 'json', $nestedContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('listenAddr', get_object_vars($data)) && null !== ($data->listenAddr ?? null)) {
             $dataArray['ListenAddr'] = $data->listenAddr;
         }
@@ -102,7 +107,7 @@ class SwarmInitPostBodyNormalizer implements DenormalizerInterface, NormalizerIn
             $dataArray['SubnetSize'] = $data->subnetSize;
         }
         if (array_key_exists('spec', get_object_vars($data)) && null !== ($data->spec ?? null)) {
-            $normalized = $this->normalizer->normalize($data->spec, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->spec, 'json', $nestedContext);
             $dataArray['Spec'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {

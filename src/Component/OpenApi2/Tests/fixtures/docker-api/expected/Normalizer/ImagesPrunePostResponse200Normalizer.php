@@ -29,6 +29,9 @@ class ImagesPrunePostResponse200Normalizer implements DenormalizerInterface, Nor
     {
         $object = new \Docker\Api\Model\ImagesPrunePostResponse200();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ImagesPrunePostResponse200Constraint::class, static fn() => new \Docker\Api\Validator\ImagesPrunePostResponse200Constraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,10 +43,11 @@ class ImagesPrunePostResponse200Normalizer implements DenormalizerInterface, Nor
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ImagesPrunePostResponse200Constraint::class, static fn() => new \Docker\Api\Validator\ImagesPrunePostResponse200Constraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('ImagesDeleted', $data)) {
             $values = [];
             foreach ($data['ImagesDeleted'] as $value) {
-                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\ImageDeleteResponseItem::class, 'json', $context);
+                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\ImageDeleteResponseItem::class, 'json', $nestedContext);
             }
             $object->imagesDeleted = $values;
         }
@@ -55,10 +59,11 @@ class ImagesPrunePostResponse200Normalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('imagesDeleted', get_object_vars($data)) && null !== ($data->imagesDeleted ?? null)) {
             $values = [];
             foreach ($data->imagesDeleted as $value) {
-                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $nestedContext);
                 $values[] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['ImagesDeleted'] = $values;

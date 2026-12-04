@@ -29,6 +29,9 @@ class PriceNormalizer implements DenormalizerInterface, NormalizerInterface, Den
     {
         $object = new \Jane\JsonSchema\Tests\Expected\CustomValidators\Model\Price();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Jane\JsonSchema\Tests\Expected\CustomValidators\Validator\PriceConstraint::class, static fn() => new \Jane\JsonSchema\Tests\Expected\CustomValidators\Validator\PriceConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {

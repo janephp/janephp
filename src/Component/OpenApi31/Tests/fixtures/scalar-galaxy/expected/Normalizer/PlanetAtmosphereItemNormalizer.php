@@ -29,6 +29,9 @@ class PlanetAtmosphereItemNormalizer implements DenormalizerInterface, Normalize
     {
         $object = new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\PlanetAtmosphereItem();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetAtmosphereItemConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetAtmosphereItemConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,11 +40,11 @@ class PlanetAtmosphereItemNormalizer implements DenormalizerInterface, Normalize
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (\array_key_exists('percentage', $data) && \is_int($data['percentage'])) {
-            $data['percentage'] = (float) $data['percentage'];
-        }
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetAtmosphereItemConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetAtmosphereItemConstraint()));
+        }
+        if (\array_key_exists('percentage', $data) && \is_int($data['percentage'])) {
+            $data['percentage'] = (float) $data['percentage'];
         }
         if (\array_key_exists('compound', $data)) {
             $object->compound = $data['compound'];

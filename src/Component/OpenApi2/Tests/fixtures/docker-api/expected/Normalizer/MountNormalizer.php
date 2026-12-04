@@ -29,6 +29,9 @@ class MountNormalizer implements DenormalizerInterface, NormalizerInterface, Den
     {
         $object = new \Docker\Api\Model\Mount();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\MountConstraint::class, static fn() => new \Docker\Api\Validator\MountConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,12 +40,13 @@ class MountNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (\array_key_exists('ReadOnly', $data) && \is_int($data['ReadOnly'])) {
-            $data['ReadOnly'] = (bool) $data['ReadOnly'];
-        }
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\MountConstraint::class, static fn() => new \Docker\Api\Validator\MountConstraint()));
         }
+        if (\array_key_exists('ReadOnly', $data) && \is_int($data['ReadOnly'])) {
+            $data['ReadOnly'] = (bool) $data['ReadOnly'];
+        }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Target', $data)) {
             $object->target = $data['Target'];
         }
@@ -59,19 +63,20 @@ class MountNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             $object->consistency = $data['Consistency'];
         }
         if (\array_key_exists('BindOptions', $data)) {
-            $object->bindOptions = $this->denormalizer->denormalize($data['BindOptions'], \Docker\Api\Model\MountBindOptions::class, 'json', $context);
+            $object->bindOptions = $this->denormalizer->denormalize($data['BindOptions'], \Docker\Api\Model\MountBindOptions::class, 'json', $nestedContext);
         }
         if (\array_key_exists('VolumeOptions', $data)) {
-            $object->volumeOptions = $this->denormalizer->denormalize($data['VolumeOptions'], \Docker\Api\Model\MountVolumeOptions::class, 'json', $context);
+            $object->volumeOptions = $this->denormalizer->denormalize($data['VolumeOptions'], \Docker\Api\Model\MountVolumeOptions::class, 'json', $nestedContext);
         }
         if (\array_key_exists('TmpfsOptions', $data)) {
-            $object->tmpfsOptions = $this->denormalizer->denormalize($data['TmpfsOptions'], \Docker\Api\Model\MountTmpfsOptions::class, 'json', $context);
+            $object->tmpfsOptions = $this->denormalizer->denormalize($data['TmpfsOptions'], \Docker\Api\Model\MountTmpfsOptions::class, 'json', $nestedContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('target', get_object_vars($data)) && null !== ($data->target ?? null)) {
             $dataArray['Target'] = $data->target;
         }
@@ -88,15 +93,15 @@ class MountNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             $dataArray['Consistency'] = $data->consistency;
         }
         if (array_key_exists('bindOptions', get_object_vars($data)) && null !== ($data->bindOptions ?? null)) {
-            $normalized = $this->normalizer->normalize($data->bindOptions, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->bindOptions, 'json', $nestedContext);
             $dataArray['BindOptions'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('volumeOptions', get_object_vars($data)) && null !== ($data->volumeOptions ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->volumeOptions, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->volumeOptions, 'json', $nestedContext);
             $dataArray['VolumeOptions'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('tmpfsOptions', get_object_vars($data)) && null !== ($data->tmpfsOptions ?? null)) {
-            $normalized_2 = $this->normalizer->normalize($data->tmpfsOptions, 'json', $context);
+            $normalized_2 = $this->normalizer->normalize($data->tmpfsOptions, 'json', $nestedContext);
             $dataArray['TmpfsOptions'] = \is_iterable($normalized_2) ? new \Docker\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         if (!($context['skip_validation'] ?? false)) {

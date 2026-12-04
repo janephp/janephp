@@ -29,6 +29,9 @@ class SwarmSpecNormalizer implements DenormalizerInterface, NormalizerInterface,
     {
         $object = new \Docker\Api\Model\SwarmSpec();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmSpecConstraint::class, static fn() => new \Docker\Api\Validator\SwarmSpecConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,6 +43,7 @@ class SwarmSpecNormalizer implements DenormalizerInterface, NormalizerInterface,
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmSpecConstraint::class, static fn() => new \Docker\Api\Validator\SwarmSpecConstraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
         }
@@ -51,37 +55,38 @@ class SwarmSpecNormalizer implements DenormalizerInterface, NormalizerInterface,
             $object->labels = $values;
         }
         if (\array_key_exists('Orchestration', $data) && $data['Orchestration'] !== null) {
-            $object->orchestration = $this->denormalizer->denormalize($data['Orchestration'], \Docker\Api\Model\SwarmSpecOrchestration::class, 'json', $context);
+            $object->orchestration = $this->denormalizer->denormalize($data['Orchestration'], \Docker\Api\Model\SwarmSpecOrchestration::class, 'json', $nestedContext);
         }
         elseif (\array_key_exists('Orchestration', $data)) {
             $object->orchestration = null;
         }
         if (\array_key_exists('Raft', $data)) {
-            $object->raft = $this->denormalizer->denormalize($data['Raft'], \Docker\Api\Model\SwarmSpecRaft::class, 'json', $context);
+            $object->raft = $this->denormalizer->denormalize($data['Raft'], \Docker\Api\Model\SwarmSpecRaft::class, 'json', $nestedContext);
         }
         if (\array_key_exists('Dispatcher', $data) && $data['Dispatcher'] !== null) {
-            $object->dispatcher = $this->denormalizer->denormalize($data['Dispatcher'], \Docker\Api\Model\SwarmSpecDispatcher::class, 'json', $context);
+            $object->dispatcher = $this->denormalizer->denormalize($data['Dispatcher'], \Docker\Api\Model\SwarmSpecDispatcher::class, 'json', $nestedContext);
         }
         elseif (\array_key_exists('Dispatcher', $data)) {
             $object->dispatcher = null;
         }
         if (\array_key_exists('CAConfig', $data) && $data['CAConfig'] !== null) {
-            $object->cAConfig = $this->denormalizer->denormalize($data['CAConfig'], \Docker\Api\Model\SwarmSpecCAConfig::class, 'json', $context);
+            $object->cAConfig = $this->denormalizer->denormalize($data['CAConfig'], \Docker\Api\Model\SwarmSpecCAConfig::class, 'json', $nestedContext);
         }
         elseif (\array_key_exists('CAConfig', $data)) {
             $object->cAConfig = null;
         }
         if (\array_key_exists('EncryptionConfig', $data)) {
-            $object->encryptionConfig = $this->denormalizer->denormalize($data['EncryptionConfig'], \Docker\Api\Model\SwarmSpecEncryptionConfig::class, 'json', $context);
+            $object->encryptionConfig = $this->denormalizer->denormalize($data['EncryptionConfig'], \Docker\Api\Model\SwarmSpecEncryptionConfig::class, 'json', $nestedContext);
         }
         if (\array_key_exists('TaskDefaults', $data)) {
-            $object->taskDefaults = $this->denormalizer->denormalize($data['TaskDefaults'], \Docker\Api\Model\SwarmSpecTaskDefaults::class, 'json', $context);
+            $object->taskDefaults = $this->denormalizer->denormalize($data['TaskDefaults'], \Docker\Api\Model\SwarmSpecTaskDefaults::class, 'json', $nestedContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
             $dataArray['Name'] = $data->name;
         }
@@ -93,27 +98,27 @@ class SwarmSpecNormalizer implements DenormalizerInterface, NormalizerInterface,
             $dataArray['Labels'] = $values;
         }
         if (array_key_exists('orchestration', get_object_vars($data)) && null !== ($data->orchestration ?? null)) {
-            $normalized = $this->normalizer->normalize($data->orchestration, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->orchestration, 'json', $nestedContext);
             $dataArray['Orchestration'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('raft', get_object_vars($data)) && null !== ($data->raft ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->raft, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->raft, 'json', $nestedContext);
             $dataArray['Raft'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('dispatcher', get_object_vars($data)) && null !== ($data->dispatcher ?? null)) {
-            $normalized_2 = $this->normalizer->normalize($data->dispatcher, 'json', $context);
+            $normalized_2 = $this->normalizer->normalize($data->dispatcher, 'json', $nestedContext);
             $dataArray['Dispatcher'] = \is_iterable($normalized_2) ? new \Docker\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         if (array_key_exists('cAConfig', get_object_vars($data)) && null !== ($data->cAConfig ?? null)) {
-            $normalized_3 = $this->normalizer->normalize($data->cAConfig, 'json', $context);
+            $normalized_3 = $this->normalizer->normalize($data->cAConfig, 'json', $nestedContext);
             $dataArray['CAConfig'] = \is_iterable($normalized_3) ? new \Docker\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
         if (array_key_exists('encryptionConfig', get_object_vars($data)) && null !== ($data->encryptionConfig ?? null)) {
-            $normalized_4 = $this->normalizer->normalize($data->encryptionConfig, 'json', $context);
+            $normalized_4 = $this->normalizer->normalize($data->encryptionConfig, 'json', $nestedContext);
             $dataArray['EncryptionConfig'] = \is_iterable($normalized_4) ? new \Docker\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
         if (array_key_exists('taskDefaults', get_object_vars($data)) && null !== ($data->taskDefaults ?? null)) {
-            $normalized_5 = $this->normalizer->normalize($data->taskDefaults, 'json', $context);
+            $normalized_5 = $this->normalizer->normalize($data->taskDefaults, 'json', $nestedContext);
             $dataArray['TaskDefaults'] = \is_iterable($normalized_5) ? new \Docker\Api\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
         if (!($context['skip_validation'] ?? false)) {

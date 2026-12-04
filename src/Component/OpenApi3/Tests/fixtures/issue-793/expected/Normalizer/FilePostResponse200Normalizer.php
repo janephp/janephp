@@ -29,6 +29,9 @@ class FilePostResponse200Normalizer implements DenormalizerInterface, Normalizer
     {
         $object = new \Jane\Component\OpenApi3\Tests\ExpectedIssue793\Model\FilePostResponse200();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi3\Tests\ExpectedIssue793\Validator\FilePostResponse200Constraint::class, static fn() => new \Jane\Component\OpenApi3\Tests\ExpectedIssue793\Validator\FilePostResponse200Constraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {

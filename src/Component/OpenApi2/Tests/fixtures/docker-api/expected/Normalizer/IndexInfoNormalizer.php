@@ -29,6 +29,9 @@ class IndexInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
     {
         $object = new \Docker\Api\Model\IndexInfo();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\IndexInfoConstraint::class, static fn() => new \Docker\Api\Validator\IndexInfoConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,14 +40,14 @@ class IndexInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
+        if (!($context['skip_validation'] ?? false)) {
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\IndexInfoConstraint::class, static fn() => new \Docker\Api\Validator\IndexInfoConstraint()));
+        }
         if (\array_key_exists('Secure', $data) && \is_int($data['Secure'])) {
             $data['Secure'] = (bool) $data['Secure'];
         }
         if (\array_key_exists('Official', $data) && \is_int($data['Official'])) {
             $data['Official'] = (bool) $data['Official'];
-        }
-        if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\IndexInfoConstraint::class, static fn() => new \Docker\Api\Validator\IndexInfoConstraint()));
         }
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];

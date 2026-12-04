@@ -29,6 +29,9 @@ class MemberDetailsNormalizer implements DenormalizerInterface, NormalizerInterf
     {
         $object = new \Jane\Component\OpenApi31\Tests\Expected\Issue963\Model\MemberDetails();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue963\Validator\MemberDetailsConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue963\Validator\MemberDetailsConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {

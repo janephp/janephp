@@ -29,6 +29,9 @@ class ErrorNormalizer implements DenormalizerInterface, NormalizerInterface, Den
     {
         $object = new \Jane\Component\OpenApi31\Tests\Expected\Museum\Model\Error();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\ErrorConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Museum\Validator\ErrorConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {

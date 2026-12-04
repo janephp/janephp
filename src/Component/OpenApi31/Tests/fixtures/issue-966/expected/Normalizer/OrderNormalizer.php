@@ -29,6 +29,9 @@ class OrderNormalizer implements DenormalizerInterface, NormalizerInterface, Den
     {
         $object = new \Jane\Component\OpenApi31\Tests\Expected\Issue966\Model\Order();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue966\Validator\OrderConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue966\Validator\OrderConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,12 +43,13 @@ class OrderNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue966\Validator\OrderConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue966\Validator\OrderConstraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('product_data', $data)) {
-            $object->productData = $this->denormalizer->denormalize($data['product_data'], \Jane\Component\OpenApi31\Tests\Expected\Issue966\Model\OrderProductData::class, 'json', $context);
+            $object->productData = $this->denormalizer->denormalize($data['product_data'], \Jane\Component\OpenApi31\Tests\Expected\Issue966\Model\OrderProductData::class, 'json', $nestedContext);
             unset($data['product_data']);
         }
         if (\array_key_exists('product', $data)) {
-            $object->product = $this->denormalizer->denormalize($data['product'], \Jane\Component\OpenApi31\Tests\Expected\Issue966\Model\OrderProduct::class, 'json', $context);
+            $object->product = $this->denormalizer->denormalize($data['product'], \Jane\Component\OpenApi31\Tests\Expected\Issue966\Model\OrderProduct::class, 'json', $nestedContext);
             unset($data['product']);
         }
         foreach ($data as $key => $value) {
@@ -58,12 +62,13 @@ class OrderNormalizer implements DenormalizerInterface, NormalizerInterface, Den
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('productData', get_object_vars($data)) && null !== ($data->productData ?? null)) {
-            $normalized = $this->normalizer->normalize($data->productData, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->productData, 'json', $nestedContext);
             $dataArray['product_data'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi31\Tests\Expected\Issue966\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('product', get_object_vars($data)) && null !== ($data->product ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->product, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->product, 'json', $nestedContext);
             $dataArray['product'] = \is_iterable($normalized_1) ? new \Jane\Component\OpenApi31\Tests\Expected\Issue966\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {

@@ -29,6 +29,9 @@ class TaskSpecPluginSpecNormalizer implements DenormalizerInterface, NormalizerI
     {
         $object = new \Docker\Api\Model\TaskSpecPluginSpec();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecPluginSpecConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecPluginSpecConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,12 +40,13 @@ class TaskSpecPluginSpecNormalizer implements DenormalizerInterface, NormalizerI
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (\array_key_exists('Disabled', $data) && \is_int($data['Disabled'])) {
-            $data['Disabled'] = (bool) $data['Disabled'];
-        }
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecPluginSpecConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecPluginSpecConstraint()));
         }
+        if (\array_key_exists('Disabled', $data) && \is_int($data['Disabled'])) {
+            $data['Disabled'] = (bool) $data['Disabled'];
+        }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
         }
@@ -55,7 +59,7 @@ class TaskSpecPluginSpecNormalizer implements DenormalizerInterface, NormalizerI
         if (\array_key_exists('PluginPrivilege', $data)) {
             $values = [];
             foreach ($data['PluginPrivilege'] as $value) {
-                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\PluginPrivilege::class, 'json', $context);
+                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\PluginPrivilege::class, 'json', $nestedContext);
             }
             $object->pluginPrivilege = $values;
         }
@@ -64,6 +68,7 @@ class TaskSpecPluginSpecNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
             $dataArray['Name'] = $data->name;
         }
@@ -76,7 +81,7 @@ class TaskSpecPluginSpecNormalizer implements DenormalizerInterface, NormalizerI
         if (array_key_exists('pluginPrivilege', get_object_vars($data)) && null !== ($data->pluginPrivilege ?? null)) {
             $values = [];
             foreach ($data->pluginPrivilege as $value) {
-                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $nestedContext);
                 $values[] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['PluginPrivilege'] = $values;

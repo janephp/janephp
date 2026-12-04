@@ -29,6 +29,9 @@ class VolumeNormalizer implements DenormalizerInterface, NormalizerInterface, De
     {
         $object = new \Docker\Api\Model\Volume();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\VolumeConstraint::class, static fn() => new \Docker\Api\Validator\VolumeConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,6 +43,7 @@ class VolumeNormalizer implements DenormalizerInterface, NormalizerInterface, De
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\VolumeConstraint::class, static fn() => new \Docker\Api\Validator\VolumeConstraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
         }
@@ -77,7 +81,7 @@ class VolumeNormalizer implements DenormalizerInterface, NormalizerInterface, De
             $object->options = $values_2;
         }
         if (\array_key_exists('UsageData', $data) && $data['UsageData'] !== null) {
-            $object->usageData = $this->denormalizer->denormalize($data['UsageData'], \Docker\Api\Model\VolumeUsageData::class, 'json', $context);
+            $object->usageData = $this->denormalizer->denormalize($data['UsageData'], \Docker\Api\Model\VolumeUsageData::class, 'json', $nestedContext);
         }
         elseif (\array_key_exists('UsageData', $data)) {
             $object->usageData = null;
@@ -87,6 +91,7 @@ class VolumeNormalizer implements DenormalizerInterface, NormalizerInterface, De
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (!array_key_exists('name', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\Volume::class, 'name');
         }
@@ -136,7 +141,7 @@ class VolumeNormalizer implements DenormalizerInterface, NormalizerInterface, De
         }
         $dataArray['Options'] = $values_2;
         if (array_key_exists('usageData', get_object_vars($data)) && null !== ($data->usageData ?? null)) {
-            $normalized = $this->normalizer->normalize($data->usageData, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->usageData, 'json', $nestedContext);
             $dataArray['UsageData'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {

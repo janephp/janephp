@@ -29,6 +29,9 @@ class ServicesIdUpdatePostBodyNormalizer implements DenormalizerInterface, Norma
     {
         $object = new \Docker\Api\Model\ServicesIdUpdatePostBody();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServicesIdUpdatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\ServicesIdUpdatePostBodyConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,6 +43,7 @@ class ServicesIdUpdatePostBodyNormalizer implements DenormalizerInterface, Norma
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServicesIdUpdatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\ServicesIdUpdatePostBodyConstraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
         }
@@ -65,7 +69,7 @@ class ServicesIdUpdatePostBodyNormalizer implements DenormalizerInterface, Norma
         if (\array_key_exists('Networks', $data)) {
             $values_1 = [];
             foreach ($data['Networks'] as $value_1) {
-                $values_1[] = $this->denormalizer->denormalize($value_1, \Docker\Api\Model\NetworkAttachmentConfig::class, 'json', $context);
+                $values_1[] = $this->denormalizer->denormalize($value_1, \Docker\Api\Model\NetworkAttachmentConfig::class, 'json', $nestedContext);
             }
             $object->networks = $values_1;
         }
@@ -77,6 +81,7 @@ class ServicesIdUpdatePostBodyNormalizer implements DenormalizerInterface, Norma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
             $dataArray['Name'] = $data->name;
         }
@@ -106,7 +111,7 @@ class ServicesIdUpdatePostBodyNormalizer implements DenormalizerInterface, Norma
         if (array_key_exists('networks', get_object_vars($data)) && null !== ($data->networks ?? null)) {
             $values_1 = [];
             foreach ($data->networks as $value_1) {
-                $normalized_4 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $normalized_4 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $nestedContext);
                 $values_1[] = \is_iterable($normalized_4) ? new \Docker\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
             }
             $dataArray['Networks'] = $values_1;

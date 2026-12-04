@@ -29,6 +29,9 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
     {
         $object = new \Docker\Api\Model\SystemInfo();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SystemInfoConstraint::class, static fn() => new \Docker\Api\Validator\SystemInfoConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -36,6 +39,9 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
         }
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (!($context['skip_validation'] ?? false)) {
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SystemInfoConstraint::class, static fn() => new \Docker\Api\Validator\SystemInfoConstraint()));
         }
         if (\array_key_exists('MemoryLimit', $data) && \is_int($data['MemoryLimit'])) {
             $data['MemoryLimit'] = (bool) $data['MemoryLimit'];
@@ -82,9 +88,7 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
         if (\array_key_exists('LiveRestoreEnabled', $data) && \is_int($data['LiveRestoreEnabled'])) {
             $data['LiveRestoreEnabled'] = (bool) $data['LiveRestoreEnabled'];
         }
-        if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SystemInfoConstraint::class, static fn() => new \Docker\Api\Validator\SystemInfoConstraint()));
-        }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('ID', $data)) {
             $object->iD = $data['ID'];
         }
@@ -121,7 +125,7 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
             $object->dockerRootDir = $data['DockerRootDir'];
         }
         if (\array_key_exists('Plugins', $data)) {
-            $object->plugins = $this->denormalizer->denormalize($data['Plugins'], \Docker\Api\Model\PluginsInfo::class, 'json', $context);
+            $object->plugins = $this->denormalizer->denormalize($data['Plugins'], \Docker\Api\Model\PluginsInfo::class, 'json', $nestedContext);
         }
         if (\array_key_exists('MemoryLimit', $data)) {
             $object->memoryLimit = $data['MemoryLimit'];
@@ -208,7 +212,7 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
             $object->indexServerAddress = $data['IndexServerAddress'];
         }
         if (\array_key_exists('RegistryConfig', $data) && $data['RegistryConfig'] !== null) {
-            $object->registryConfig = $this->denormalizer->denormalize($data['RegistryConfig'], \Docker\Api\Model\RegistryServiceConfig::class, 'json', $context);
+            $object->registryConfig = $this->denormalizer->denormalize($data['RegistryConfig'], \Docker\Api\Model\RegistryServiceConfig::class, 'json', $nestedContext);
         }
         elseif (\array_key_exists('RegistryConfig', $data)) {
             $object->registryConfig = null;
@@ -262,7 +266,7 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
             $object->defaultRuntime = $data['DefaultRuntime'];
         }
         if (\array_key_exists('Swarm', $data)) {
-            $object->swarm = $this->denormalizer->denormalize($data['Swarm'], \Docker\Api\Model\SwarmInfo::class, 'json', $context);
+            $object->swarm = $this->denormalizer->denormalize($data['Swarm'], \Docker\Api\Model\SwarmInfo::class, 'json', $nestedContext);
         }
         if (\array_key_exists('LiveRestoreEnabled', $data)) {
             $object->liveRestoreEnabled = $data['LiveRestoreEnabled'];
@@ -274,13 +278,13 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
             $object->initBinary = $data['InitBinary'];
         }
         if (\array_key_exists('ContainerdCommit', $data)) {
-            $object->containerdCommit = $this->denormalizer->denormalize($data['ContainerdCommit'], \Docker\Api\Model\Commit::class, 'json', $context);
+            $object->containerdCommit = $this->denormalizer->denormalize($data['ContainerdCommit'], \Docker\Api\Model\Commit::class, 'json', $nestedContext);
         }
         if (\array_key_exists('RuncCommit', $data)) {
-            $object->runcCommit = $this->denormalizer->denormalize($data['RuncCommit'], \Docker\Api\Model\Commit::class, 'json', $context);
+            $object->runcCommit = $this->denormalizer->denormalize($data['RuncCommit'], \Docker\Api\Model\Commit::class, 'json', $nestedContext);
         }
         if (\array_key_exists('InitCommit', $data)) {
-            $object->initCommit = $this->denormalizer->denormalize($data['InitCommit'], \Docker\Api\Model\Commit::class, 'json', $context);
+            $object->initCommit = $this->denormalizer->denormalize($data['InitCommit'], \Docker\Api\Model\Commit::class, 'json', $nestedContext);
         }
         if (\array_key_exists('SecurityOptions', $data)) {
             $values_5 = [];
@@ -311,6 +315,7 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('iD', get_object_vars($data)) && null !== ($data->iD ?? null)) {
             $dataArray['ID'] = $data->iD;
         }
@@ -350,7 +355,7 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
             $dataArray['DockerRootDir'] = $data->dockerRootDir;
         }
         if (array_key_exists('plugins', get_object_vars($data)) && null !== ($data->plugins ?? null)) {
-            $normalized = $this->normalizer->normalize($data->plugins, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->plugins, 'json', $nestedContext);
             $dataArray['Plugins'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('memoryLimit', get_object_vars($data)) && null !== ($data->memoryLimit ?? null)) {
@@ -438,7 +443,7 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
             $dataArray['IndexServerAddress'] = $data->indexServerAddress;
         }
         if (array_key_exists('registryConfig', get_object_vars($data)) && null !== ($data->registryConfig ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->registryConfig, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->registryConfig, 'json', $nestedContext);
             $dataArray['RegistryConfig'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('genericResources', get_object_vars($data)) && null !== ($data->genericResources ?? null)) {
@@ -492,7 +497,7 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
             $dataArray['DefaultRuntime'] = $data->defaultRuntime;
         }
         if (array_key_exists('swarm', get_object_vars($data)) && null !== ($data->swarm ?? null)) {
-            $normalized_4 = $this->normalizer->normalize($data->swarm, 'json', $context);
+            $normalized_4 = $this->normalizer->normalize($data->swarm, 'json', $nestedContext);
             $dataArray['Swarm'] = \is_iterable($normalized_4) ? new \Docker\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
         if (array_key_exists('liveRestoreEnabled', get_object_vars($data)) && null !== ($data->liveRestoreEnabled ?? null) && $data->liveRestoreEnabled !== false) {
@@ -505,15 +510,15 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
             $dataArray['InitBinary'] = $data->initBinary;
         }
         if (array_key_exists('containerdCommit', get_object_vars($data)) && null !== ($data->containerdCommit ?? null)) {
-            $normalized_5 = $this->normalizer->normalize($data->containerdCommit, 'json', $context);
+            $normalized_5 = $this->normalizer->normalize($data->containerdCommit, 'json', $nestedContext);
             $dataArray['ContainerdCommit'] = \is_iterable($normalized_5) ? new \Docker\Api\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
         if (array_key_exists('runcCommit', get_object_vars($data)) && null !== ($data->runcCommit ?? null)) {
-            $normalized_6 = $this->normalizer->normalize($data->runcCommit, 'json', $context);
+            $normalized_6 = $this->normalizer->normalize($data->runcCommit, 'json', $nestedContext);
             $dataArray['RuncCommit'] = \is_iterable($normalized_6) ? new \Docker\Api\Runtime\JsonObject($normalized_6) : $normalized_6;
         }
         if (array_key_exists('initCommit', get_object_vars($data)) && null !== ($data->initCommit ?? null)) {
-            $normalized_7 = $this->normalizer->normalize($data->initCommit, 'json', $context);
+            $normalized_7 = $this->normalizer->normalize($data->initCommit, 'json', $nestedContext);
             $dataArray['InitCommit'] = \is_iterable($normalized_7) ? new \Docker\Api\Runtime\JsonObject($normalized_7) : $normalized_7;
         }
         if (array_key_exists('securityOptions', get_object_vars($data)) && null !== ($data->securityOptions ?? null)) {

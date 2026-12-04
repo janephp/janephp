@@ -29,6 +29,9 @@ class SwarmSpecCAConfigExternalCAsItemNormalizer implements DenormalizerInterfac
     {
         $object = new \Docker\Api\Model\SwarmSpecCAConfigExternalCAsItem();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmSpecCAConfigExternalCAsItemConstraint::class, static fn() => new \Docker\Api\Validator\SwarmSpecCAConfigExternalCAsItemConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {

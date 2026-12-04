@@ -125,7 +125,7 @@ class ObjectGuesser implements GuesserInterface, PropertiesGuesserInterface, Typ
                 $required = \in_array($key, $object->required ?? null);
             }
 
-            $newProperty = new Property($property, $key, $reference . '/properties/' . $key, $nullable, $required, null, $propertyObj->description ?? null, $propertyObj->default ?? null, $propertyObj->readOnly ?? null);
+            $newProperty = new Property($property, $key, $reference . '/properties/' . $key, $nullable, $required, null, $propertyObj->description ?? null, $propertyObj->default ?? null, $propertyObj->readOnly ?? null, $propertyObj->writeOnly ?? null);
             if (property_exists($propertyObj, 'deprecated')) {
                 $newProperty->setDeprecated($propertyObj->deprecated ?? null);
             }

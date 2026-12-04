@@ -29,6 +29,9 @@ class EventNormalizer implements DenormalizerInterface, NormalizerInterface, Den
     {
         $object = new \Jane\Component\OpenApi31\Tests\Expected\NullableDate\Model\Event();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\NullableDate\Validator\EventConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\NullableDate\Validator\EventConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {

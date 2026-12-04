@@ -5,6 +5,7 @@ namespace Jane\Component\JsonSchema\Guesser\Validator\Format;
 use Jane\Component\JsonSchema\Guesser\Guess\ClassGuess;
 use Jane\Component\JsonSchema\Guesser\Guess\Property;
 use Jane\Component\JsonSchema\Guesser\Validator\ObjectCheckTrait;
+use Jane\Component\JsonSchema\Guesser\Validator\RuntimeConstraintGuess;
 use Jane\Component\JsonSchema\Guesser\Validator\ValidatorGuess;
 use Jane\Component\JsonSchema\Guesser\Validator\ValidatorInterface;
 use Jane\Component\JsonSchema\JsonSchema\Model\JsonSchema;
@@ -36,23 +37,21 @@ class DateValidator implements ValidatorInterface
     public function guess($object, string $name, $guess): void
     {
         if ('Y-m-d' === $this->dateFormat) {
-            $guess->addValidatorGuess(new ValidatorGuess(Date::class));
+            $guesses = [new ValidatorGuess(Date::class)];
         } else {
             // Symfony Date constraint only supports Y-m-d, use the DateTime
             // constraint for custom full-date formats
-            $guess->addValidatorGuess(new ValidatorGuess(DateTime::class, [
+            $guesses = [new ValidatorGuess(DateTime::class, [
                 'format' => $this->dateFormat,
-            ]));
+            ])];
         }
 
         // Symfony date constraints consider empty strings valid, but JSON Schema requires
         // every string (including "") to match the format, so empty strings must be rejected.
-        $options = [];
-        if ($this->isNullable($object)) {
-            // Mago invalid-argument: NotBlank::$allowNull expects bool|null, emit
-            // a real boolean. generateConstraintArgument() supports it.
-            $options = ['allowNull' => true];
+        $guesses[] = new ValidatorGuess(NotBlank::class);
+
+        foreach (RuntimeConstraintGuess::forStrings($object, $guesses, true) as $validatorGuess) {
+            $guess->addValidatorGuess($validatorGuess);
         }
-        $guess->addValidatorGuess(new ValidatorGuess(NotBlank::class, $options));
     }
 }

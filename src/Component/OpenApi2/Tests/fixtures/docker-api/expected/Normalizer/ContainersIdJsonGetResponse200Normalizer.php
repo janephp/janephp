@@ -29,6 +29,9 @@ class ContainersIdJsonGetResponse200Normalizer implements DenormalizerInterface,
     {
         $object = new \Docker\Api\Model\ContainersIdJsonGetResponse200();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainersIdJsonGetResponse200Constraint::class, static fn() => new \Docker\Api\Validator\ContainersIdJsonGetResponse200Constraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,6 +43,7 @@ class ContainersIdJsonGetResponse200Normalizer implements DenormalizerInterface,
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainersIdJsonGetResponse200Constraint::class, static fn() => new \Docker\Api\Validator\ContainersIdJsonGetResponse200Constraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Id', $data)) {
             $object->id = $data['Id'];
         }
@@ -57,7 +61,7 @@ class ContainersIdJsonGetResponse200Normalizer implements DenormalizerInterface,
             $object->args = $values;
         }
         if (\array_key_exists('State', $data)) {
-            $object->state = $this->denormalizer->denormalize($data['State'], \Docker\Api\Model\ContainerState::class, 'json', $context);
+            $object->state = $this->denormalizer->denormalize($data['State'], \Docker\Api\Model\ContainerState::class, 'json', $nestedContext);
         }
         if (\array_key_exists('Image', $data)) {
             $object->image = $data['Image'];
@@ -109,7 +113,7 @@ class ContainersIdJsonGetResponse200Normalizer implements DenormalizerInterface,
             $object->hostConfig = $this->denormalizer->denormalize($data['HostConfig'], \Docker\Api\Model\HostConfig::class, 'json', $context);
         }
         if (\array_key_exists('GraphDriver', $data)) {
-            $object->graphDriver = $this->denormalizer->denormalize($data['GraphDriver'], \Docker\Api\Model\GraphDriverData::class, 'json', $context);
+            $object->graphDriver = $this->denormalizer->denormalize($data['GraphDriver'], \Docker\Api\Model\GraphDriverData::class, 'json', $nestedContext);
         }
         if (\array_key_exists('SizeRw', $data)) {
             $object->sizeRw = $data['SizeRw'];
@@ -120,21 +124,22 @@ class ContainersIdJsonGetResponse200Normalizer implements DenormalizerInterface,
         if (\array_key_exists('Mounts', $data)) {
             $values_2 = [];
             foreach ($data['Mounts'] as $value_2) {
-                $values_2[] = $this->denormalizer->denormalize($value_2, \Docker\Api\Model\MountPoint::class, 'json', $context);
+                $values_2[] = $this->denormalizer->denormalize($value_2, \Docker\Api\Model\MountPoint::class, 'json', $nestedContext);
             }
             $object->mounts = $values_2;
         }
         if (\array_key_exists('Config', $data)) {
-            $object->config = $this->denormalizer->denormalize($data['Config'], \Docker\Api\Model\ContainerConfig::class, 'json', $context);
+            $object->config = $this->denormalizer->denormalize($data['Config'], \Docker\Api\Model\ContainerConfig::class, 'json', $nestedContext);
         }
         if (\array_key_exists('NetworkSettings', $data)) {
-            $object->networkSettings = $this->denormalizer->denormalize($data['NetworkSettings'], \Docker\Api\Model\NetworkSettings::class, 'json', $context);
+            $object->networkSettings = $this->denormalizer->denormalize($data['NetworkSettings'], \Docker\Api\Model\NetworkSettings::class, 'json', $nestedContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['Id'] = $data->id;
         }
@@ -152,7 +157,7 @@ class ContainersIdJsonGetResponse200Normalizer implements DenormalizerInterface,
             $dataArray['Args'] = $values;
         }
         if (array_key_exists('state', get_object_vars($data)) && null !== ($data->state ?? null)) {
-            $normalized = $this->normalizer->normalize($data->state, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->state, 'json', $nestedContext);
             $dataArray['State'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('image', get_object_vars($data)) && null !== ($data->image ?? null)) {
@@ -203,7 +208,7 @@ class ContainersIdJsonGetResponse200Normalizer implements DenormalizerInterface,
             $dataArray['HostConfig'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('graphDriver', get_object_vars($data)) && null !== ($data->graphDriver ?? null)) {
-            $normalized_2 = $this->normalizer->normalize($data->graphDriver, 'json', $context);
+            $normalized_2 = $this->normalizer->normalize($data->graphDriver, 'json', $nestedContext);
             $dataArray['GraphDriver'] = \is_iterable($normalized_2) ? new \Docker\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         if (array_key_exists('sizeRw', get_object_vars($data)) && null !== ($data->sizeRw ?? null)) {
@@ -215,17 +220,17 @@ class ContainersIdJsonGetResponse200Normalizer implements DenormalizerInterface,
         if (array_key_exists('mounts', get_object_vars($data)) && null !== ($data->mounts ?? null)) {
             $values_2 = [];
             foreach ($data->mounts as $value_2) {
-                $normalized_3 = $value_2 === null ? null : $this->normalizer->normalize($value_2, 'json', $context);
+                $normalized_3 = $value_2 === null ? null : $this->normalizer->normalize($value_2, 'json', $nestedContext);
                 $values_2[] = \is_iterable($normalized_3) ? new \Docker\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
             }
             $dataArray['Mounts'] = $values_2;
         }
         if (array_key_exists('config', get_object_vars($data)) && null !== ($data->config ?? null)) {
-            $normalized_4 = $this->normalizer->normalize($data->config, 'json', $context);
+            $normalized_4 = $this->normalizer->normalize($data->config, 'json', $nestedContext);
             $dataArray['Config'] = \is_iterable($normalized_4) ? new \Docker\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
         if (array_key_exists('networkSettings', get_object_vars($data)) && null !== ($data->networkSettings ?? null)) {
-            $normalized_5 = $this->normalizer->normalize($data->networkSettings, 'json', $context);
+            $normalized_5 = $this->normalizer->normalize($data->networkSettings, 'json', $nestedContext);
             $dataArray['NetworkSettings'] = \is_iterable($normalized_5) ? new \Docker\Api\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
         if (!($context['skip_validation'] ?? false)) {

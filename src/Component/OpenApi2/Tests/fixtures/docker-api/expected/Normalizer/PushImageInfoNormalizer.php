@@ -29,6 +29,9 @@ class PushImageInfoNormalizer implements DenormalizerInterface, NormalizerInterf
     {
         $object = new \Docker\Api\Model\PushImageInfo();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PushImageInfoConstraint::class, static fn() => new \Docker\Api\Validator\PushImageInfoConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,6 +43,7 @@ class PushImageInfoNormalizer implements DenormalizerInterface, NormalizerInterf
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PushImageInfoConstraint::class, static fn() => new \Docker\Api\Validator\PushImageInfoConstraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('error', $data)) {
             $object->error = $data['error'];
         }
@@ -50,13 +54,14 @@ class PushImageInfoNormalizer implements DenormalizerInterface, NormalizerInterf
             $object->progress = $data['progress'];
         }
         if (\array_key_exists('progressDetail', $data)) {
-            $object->progressDetail = $this->denormalizer->denormalize($data['progressDetail'], \Docker\Api\Model\ProgressDetail::class, 'json', $context);
+            $object->progressDetail = $this->denormalizer->denormalize($data['progressDetail'], \Docker\Api\Model\ProgressDetail::class, 'json', $nestedContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('error', get_object_vars($data)) && null !== ($data->error ?? null)) {
             $dataArray['error'] = $data->error;
         }
@@ -67,7 +72,7 @@ class PushImageInfoNormalizer implements DenormalizerInterface, NormalizerInterf
             $dataArray['progress'] = $data->progress;
         }
         if (array_key_exists('progressDetail', get_object_vars($data)) && null !== ($data->progressDetail ?? null)) {
-            $normalized = $this->normalizer->normalize($data->progressDetail, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->progressDetail, 'json', $nestedContext);
             $dataArray['progressDetail'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {

@@ -29,6 +29,9 @@ class EndpointSpecNormalizer implements DenormalizerInterface, NormalizerInterfa
     {
         $object = new \Docker\Api\Model\EndpointSpec();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\EndpointSpecConstraint::class, static fn() => new \Docker\Api\Validator\EndpointSpecConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,13 +43,14 @@ class EndpointSpecNormalizer implements DenormalizerInterface, NormalizerInterfa
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\EndpointSpecConstraint::class, static fn() => new \Docker\Api\Validator\EndpointSpecConstraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Mode', $data)) {
             $object->mode = $data['Mode'];
         }
         if (\array_key_exists('Ports', $data)) {
             $values = [];
             foreach ($data['Ports'] as $value) {
-                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\EndpointPortConfig::class, 'json', $context);
+                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\EndpointPortConfig::class, 'json', $nestedContext);
             }
             $object->ports = $values;
         }
@@ -55,13 +59,14 @@ class EndpointSpecNormalizer implements DenormalizerInterface, NormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('mode', get_object_vars($data)) && null !== ($data->mode ?? null) && $data->mode !== 'vip') {
             $dataArray['Mode'] = $data->mode;
         }
         if (array_key_exists('ports', get_object_vars($data)) && null !== ($data->ports ?? null)) {
             $values = [];
             foreach ($data->ports as $value) {
-                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $nestedContext);
                 $values[] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['Ports'] = $values;

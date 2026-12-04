@@ -29,6 +29,9 @@ class ContainersPrunePostResponse200Normalizer implements DenormalizerInterface,
     {
         $object = new \Docker\Api\Model\ContainersPrunePostResponse200();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainersPrunePostResponse200Constraint::class, static fn() => new \Docker\Api\Validator\ContainersPrunePostResponse200Constraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {

@@ -29,6 +29,9 @@ class PluginsInfoNormalizer implements DenormalizerInterface, NormalizerInterfac
     {
         $object = new \Docker\Api\Model\PluginsInfo();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginsInfoConstraint::class, static fn() => new \Docker\Api\Validator\PluginsInfoConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
