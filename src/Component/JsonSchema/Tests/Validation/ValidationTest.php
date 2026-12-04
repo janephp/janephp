@@ -7,9 +7,18 @@ use Jane\Component\JsonSchema\Console\Loader\ConfigLoader;
 use Jane\Component\JsonSchema\Console\Loader\SchemaLoader;
 use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\ArrayItemsObject;
 use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\ArrayObject;
+use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\Catalog;
+use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\ConstEnumObject;
 use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\FormatObject;
+use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\MapObject;
+use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\MixedFormatObject;
+use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\Node;
+use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\NumberObject;
 use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\NumericObject;
 use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\ObjectObject;
+use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\PatternObject;
+use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\PatternPropertiesObject;
+use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\ReadWriteObject;
 use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\RootLevel;
 use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\Shop;
 use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\SimpleObject;
@@ -20,6 +29,7 @@ use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\VerifyNullableStr
 use Jane\Component\JsonSchema\Tests\Validation\Generated\Normalizer\ArrayItemsObjectNormalizer;
 use Jane\Component\JsonSchema\Tests\Validation\Generated\Normalizer\ArrayObjectNormalizer;
 use Jane\Component\JsonSchema\Tests\Validation\Generated\Normalizer\FormatObjectNormalizer;
+use Jane\Component\JsonSchema\Tests\Validation\Generated\Normalizer\JaneObjectNormalizer;
 use Jane\Component\JsonSchema\Tests\Validation\Generated\Normalizer\NumericObjectNormalizer;
 use Jane\Component\JsonSchema\Tests\Validation\Generated\Normalizer\ObjectObjectNormalizer;
 use Jane\Component\JsonSchema\Tests\Validation\Generated\Normalizer\RootLevelNormalizer;
@@ -35,6 +45,7 @@ use Jane\Component\JsonSchema\Tests\Validation\Generated\Runtime\Normalizer\Vali
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\NullOutput;
+use Symfony\Component\Serializer\Normalizer\ArrayDenormalizer;
 use Symfony\Component\Serializer\Serializer;
 use Symfony\Component\Validator\Constraints\Count;
 use Symfony\Component\Validator\Constraints\Hostname;
@@ -86,6 +97,29 @@ class ValidationTest extends TestCase
 
         // 13. Array items validation
         $this->arrayItemsValidation();
+
+        // 14. A model that references itself, violation paths
+        $this->selfReferenceValidation();
+        $this->referencedItemsValidation();
+
+        // 15. Numbers, booleans and the root payload
+        $this->numberValidation();
+        $this->booleanIsNotCastBeforeValidation();
+        $this->rootPayloadValidation();
+
+        // 16. readOnly / writeOnly
+        $this->readOnlyWriteOnlyValidation();
+
+        // 17. Patterns and formats
+        $this->patternValidation();
+        $this->formatEdgeCasesValidation();
+
+        // 18. Enums and consts
+        $this->constEnumValidation();
+
+        // 19. Pattern and additional properties
+        $this->patternPropertiesValidation();
+        $this->additionalPropertiesValidation();
     }
 
     private function numericValidation(): void
@@ -896,12 +930,10 @@ class ValidationTest extends TestCase
 
         $this->assertInstanceOf(ValidationException::class, $caughtException);
         $this->assertEquals(400, $caughtException->getCode());
-        $this->assertEquals(2, $caughtException->getViolationList()->count());
+        // Reported once: the constraint of the referenced model no longer repeats the null check of the property.
+        $this->assertEquals(1, $caughtException->getViolationList()->count());
 
-        $violationList = $caughtException->getViolationList();
-        $this->assertEquals($violationList[0], $violationList[1]);
-
-        $violation = $violationList[0];
+        $violation = $caughtException->getViolationList()[0];
         $this->assertEquals('[subLevel-1][subLevel-2]', $violation->getPropertyPath());
         $this->assertEquals('This value should not be null.', $violation->getMessage());
 
@@ -1116,5 +1148,199 @@ class ValidationTest extends TestCase
             'patternArray' => [],
         ], ArrayItemsObject::class);
         $this->assertInstanceOf(ArrayItemsObject::class, $data);
+    }
+
+    /**
+     * A model that references itself used to build its constraint forever
+     * (out of memory on the first denormalize).
+     */
+    private function selfReferenceValidation(): void
+    {
+        $serializer = $this->createSerializer();
+        $memoryLimit = \ini_get('memory_limit');
+        ini_set('memory_limit', (string) (memory_get_usage() + 64 * 1024 * 1024));
+
+        try {
+            $node = $serializer->denormalize(['name' => 'a', 'next' => ['name' => 'b', 'next' => ['name' => 'c']]], Node::class);
+        } finally {
+            ini_set('memory_limit', (string) $memoryLimit);
+        }
+
+        $this->assertInstanceOf(Node::class, $node);
+        $this->assertSame('c', $node->next->next->name);
+
+        // The violation keeps the path of every parent.
+        $this->assertViolationPaths(['[next][next][name]'], static fn () => $serializer->denormalize(['name' => 'a', 'next' => ['name' => 'b', 'next' => ['name' => '']]], Node::class));
+
+        // On output too: the nested normalizer no longer validates the child first, under its own root.
+        $invalid = new Node();
+        $invalid->name = 'a';
+        $invalid->next = new Node();
+        $invalid->next->name = '';
+        $this->assertViolationPaths(['[next][name]'], static fn () => $serializer->normalize($invalid, 'json'));
+    }
+
+    private function referencedItemsValidation(): void
+    {
+        $serializer = $this->createSerializer();
+
+        $catalog = $serializer->denormalize(['shops' => [['name' => 'Books']]], Catalog::class);
+        $this->assertInstanceOf(Catalog::class, $catalog);
+
+        $this->assertViolationPaths(['[shops][1][name]'], static fn () => $serializer->denormalize(['shops' => [['name' => 'Books'], ['name' => '']]], Catalog::class));
+        $this->assertViolationPaths(['[shops][0]'], static fn () => $serializer->denormalize(['shops' => ['not an object']], Catalog::class));
+    }
+
+    private function numberValidation(): void
+    {
+        $serializer = $this->createSerializer();
+
+        // An integer is a number, in arrays and multi-types too.
+        $object = $serializer->denormalize(['numberArray' => [1, 2.5], 'numberOrString' => 3, 'halfStep' => 1.5], NumberObject::class);
+        $this->assertInstanceOf(NumberObject::class, $object);
+
+        $this->assertViolationPaths(['[numberArray][1]'], static fn () => $serializer->denormalize(['numberArray' => [1, 'two']], NumberObject::class));
+
+        // multipleOf below 1.
+        $this->assertViolationPaths(['[halfStep]'], static fn () => $serializer->denormalize(['halfStep' => 1.25], NumberObject::class));
+    }
+
+    private function booleanIsNotCastBeforeValidation(): void
+    {
+        $normalizer = new TypeObjectNormalizer();
+
+        $this->assertViolationPaths(['[booleanProperty]'], static fn () => $normalizer->denormalize(['booleanProperty' => 5], TypeObject::class));
+    }
+
+    private function rootPayloadValidation(): void
+    {
+        $normalizer = new ShopNormalizer();
+
+        $this->assertViolationPaths([''], static fn () => $normalizer->denormalize(null, Shop::class));
+        $this->assertViolationPaths([''], static fn () => $normalizer->denormalize('shop', Shop::class));
+        $this->assertViolationPaths([''], static fn () => $normalizer->denormalize(42, Shop::class));
+
+        // validation can still be skipped
+        $this->assertInstanceOf(Shop::class, $normalizer->denormalize(null, Shop::class, null, ['skip_validation' => true]));
+    }
+
+    private function readOnlyWriteOnlyValidation(): void
+    {
+        $serializer = $this->createSerializer();
+
+        // A required writeOnly property is never received.
+        $object = $serializer->denormalize(['id' => '1', 'name' => 'Jane'], ReadWriteObject::class);
+        $this->assertInstanceOf(ReadWriteObject::class, $object);
+
+        // A required readOnly property is never sent.
+        $object = new ReadWriteObject();
+        $object->name = 'Jane';
+        $object->password = 'secret';
+        $this->assertSame(['password' => 'secret', 'name' => 'Jane'], $serializer->normalize($object, 'json'));
+
+        // The other required properties stay required.
+        $this->assertViolationPaths(['[name]'], static fn () => $serializer->denormalize(['id' => '1'], ReadWriteObject::class));
+    }
+
+    private function patternValidation(): void
+    {
+        $serializer = $this->createSerializer();
+
+        // "#" in the pattern, multibyte characters, and "" when the pattern accepts it.
+        $object = $serializer->denormalize(['hashPattern' => '#a0b1c2', 'unicodePattern' => 'éé', 'emptyAllowedPattern' => ''], PatternObject::class);
+        $this->assertInstanceOf(PatternObject::class, $object);
+
+        $this->assertViolationPaths(['[hashPattern]'], static fn () => $serializer->denormalize(['hashPattern' => 'a0b1c2'], PatternObject::class));
+        $this->assertViolationPaths(['[unicodePattern]'], static fn () => $serializer->denormalize(['unicodePattern' => 'ééé'], PatternObject::class));
+        $this->assertViolationPaths(['[emptyAllowedPattern]'], static fn () => $serializer->denormalize(['emptyAllowedPattern' => 'b'], PatternObject::class));
+    }
+
+    private function formatEdgeCasesValidation(): void
+    {
+        $serializer = $this->createSerializer();
+
+        $object = $serializer->denormalize([
+            'hostnameFormat' => 'localhost',
+            'uuidFormat' => '00000000-0000-0000-0000-000000000000',
+        ], FormatObject::class);
+        $this->assertInstanceOf(FormatObject::class, $object);
+
+        $this->assertViolationPaths(['[uuidFormat]'], static fn () => $serializer->denormalize(['uuidFormat' => ''], FormatObject::class));
+
+        // A string format or pattern says nothing about a value of another type.
+        $object = $serializer->denormalize(['emailOrInteger' => 5, 'patternOrInteger' => 7], MixedFormatObject::class);
+        $this->assertInstanceOf(MixedFormatObject::class, $object);
+
+        $this->assertViolationPaths(['[emailOrInteger]', '[patternOrInteger]'], static fn () => $serializer->denormalize(['emailOrInteger' => 'nope', 'patternOrInteger' => '123'], MixedFormatObject::class));
+    }
+
+    private function constEnumValidation(): void
+    {
+        $serializer = $this->createSerializer();
+
+        $object = $serializer->denormalize([
+            'enumInteger' => 2,
+            'constInteger' => 5,
+            'constNumber' => 1.0,
+            'constBoolean' => true,
+            'constObject' => ['b' => 'c', 'a' => 1],
+        ], ConstEnumObject::class);
+        $this->assertInstanceOf(ConstEnumObject::class, $object);
+
+        $this->assertViolationPaths(['[enumInteger]'], static fn () => $serializer->denormalize(['enumInteger' => 3], ConstEnumObject::class));
+        $this->assertViolationPaths(['[constInteger]'], static fn () => $serializer->denormalize(['constInteger' => 6], ConstEnumObject::class));
+        $this->assertViolationPaths(['[constNumber]'], static fn () => $serializer->denormalize(['constNumber' => 2], ConstEnumObject::class));
+        $this->assertViolationPaths(['[constBoolean]'], static fn () => $serializer->denormalize(['constBoolean' => false], ConstEnumObject::class));
+        $this->assertViolationPaths(['[constObject]'], static fn () => $serializer->denormalize(['constObject' => ['a' => 1]], ConstEnumObject::class));
+    }
+
+    private function patternPropertiesValidation(): void
+    {
+        $serializer = $this->createSerializer();
+
+        // additionalProperties: false does not refuse the keys matching a pattern.
+        $object = $serializer->denormalize(['name' => 'Jane', 'x-tag' => 'blue'], PatternPropertiesObject::class);
+        $this->assertInstanceOf(PatternPropertiesObject::class, $object);
+
+        $this->assertViolationPaths(['[x-tag]'], static fn () => $serializer->denormalize(['x-tag' => 5], PatternPropertiesObject::class));
+        $this->assertViolationPaths(['[other]'], static fn () => $serializer->denormalize(['other' => 'value'], PatternPropertiesObject::class));
+    }
+
+    private function additionalPropertiesValidation(): void
+    {
+        $serializer = $this->createSerializer();
+
+        $object = $serializer->denormalize(['a' => 1, 'b' => 2], MapObject::class);
+        $this->assertInstanceOf(MapObject::class, $object);
+
+        $this->assertViolationPaths(['[b]'], static fn () => $serializer->denormalize(['a' => 1, 'b' => 'two'], MapObject::class));
+        $this->assertViolationPaths(['[c]'], static fn () => $serializer->denormalize(['c' => -1], MapObject::class));
+    }
+
+    private function createSerializer(): Serializer
+    {
+        return new Serializer([new ArrayDenormalizer(), new JaneObjectNormalizer()]);
+    }
+
+    /**
+     * @param list<string> $expectedPaths the distinct paths of the violations, in order
+     */
+    private function assertViolationPaths(array $expectedPaths, callable $callable): void
+    {
+        $caughtException = null;
+        try {
+            $callable();
+        } catch (ValidationException $exception) {
+            $caughtException = $exception;
+        }
+
+        $this->assertInstanceOf(ValidationException::class, $caughtException);
+
+        $paths = [];
+        foreach ($caughtException->getViolationList() as $violation) {
+            $paths[] = $violation->getPropertyPath();
+        }
+
+        $this->assertSame($expectedPaths, array_values(array_unique($paths)), (string) $caughtException->getViolationList());
     }
 }

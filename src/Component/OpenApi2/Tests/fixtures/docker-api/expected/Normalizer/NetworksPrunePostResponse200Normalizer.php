@@ -29,6 +29,9 @@ class NetworksPrunePostResponse200Normalizer implements DenormalizerInterface, N
     {
         $object = new \Docker\Api\Model\NetworksPrunePostResponse200();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NetworksPrunePostResponse200Constraint::class, static fn() => new \Docker\Api\Validator\NetworksPrunePostResponse200Constraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {

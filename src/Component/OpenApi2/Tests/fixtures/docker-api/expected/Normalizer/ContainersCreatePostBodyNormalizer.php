@@ -29,6 +29,9 @@ class ContainersCreatePostBodyNormalizer implements DenormalizerInterface, Norma
     {
         $object = new \Docker\Api\Model\ContainersCreatePostBody();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainersCreatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\ContainersCreatePostBodyConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -36,6 +39,9 @@ class ContainersCreatePostBodyNormalizer implements DenormalizerInterface, Norma
         }
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (!($context['skip_validation'] ?? false)) {
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainersCreatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\ContainersCreatePostBodyConstraint()));
         }
         if (\array_key_exists('AttachStdin', $data) && \is_int($data['AttachStdin'])) {
             $data['AttachStdin'] = (bool) $data['AttachStdin'];
@@ -60,9 +66,6 @@ class ContainersCreatePostBodyNormalizer implements DenormalizerInterface, Norma
         }
         if (\array_key_exists('NetworkDisabled', $data) && \is_int($data['NetworkDisabled'])) {
             $data['NetworkDisabled'] = (bool) $data['NetworkDisabled'];
-        }
-        if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainersCreatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\ContainersCreatePostBodyConstraint()));
         }
         if (\array_key_exists('Hostname', $data)) {
             $object->hostname = $data['Hostname'];

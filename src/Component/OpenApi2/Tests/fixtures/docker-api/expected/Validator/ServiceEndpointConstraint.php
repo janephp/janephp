@@ -6,6 +6,6 @@ class ServiceEndpointConstraint extends \Symfony\Component\Validator\Constraints
 {
     protected function getConstraints($options): array
     {
-        return [new \Symfony\Component\Validator\Constraints\Collection(fields: ['Spec' => new \Symfony\Component\Validator\Constraints\Optional([]), 'Ports' => new \Symfony\Component\Validator\Constraints\Optional([new \Symfony\Component\Validator\Constraints\Type(type: ['array'])]), 'VirtualIPs' => new \Symfony\Component\Validator\Constraints\Optional([new \Symfony\Component\Validator\Constraints\Type(type: ['array'])])], allowExtraFields: true)];
+        return [new \Symfony\Component\Validator\Constraints\Type(type: ['array', 'ArrayAccess'], message: 'This value should be of type object.'), new \Docker\Api\Runtime\Normalizer\OnlyForType(types: ['array', 'ArrayAccess'], constraints: [new \Symfony\Component\Validator\Constraints\Collection(fields: ['Spec' => new \Symfony\Component\Validator\Constraints\Optional([]), 'Ports' => new \Symfony\Component\Validator\Constraints\Optional([new \Symfony\Component\Validator\Constraints\All(constraints: [new \Docker\Api\Runtime\Normalizer\ReferenceConstraint(class: \Docker\Api\Validator\EndpointPortConfigConstraint::class)]), new \Symfony\Component\Validator\Constraints\Type(type: ['array'])]), 'VirtualIPs' => new \Symfony\Component\Validator\Constraints\Optional([new \Symfony\Component\Validator\Constraints\Type(type: ['array'])])], allowExtraFields: true)])];
     }
 }

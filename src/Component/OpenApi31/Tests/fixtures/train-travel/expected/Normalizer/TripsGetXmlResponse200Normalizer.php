@@ -29,6 +29,9 @@ class TripsGetXmlResponse200Normalizer implements DenormalizerInterface, Normali
     {
         $object = new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\TripsGetXmlResponse200();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripsGetXmlResponse200Constraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripsGetXmlResponse200Constraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,10 +43,11 @@ class TripsGetXmlResponse200Normalizer implements DenormalizerInterface, Normali
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripsGetXmlResponse200Constraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripsGetXmlResponse200Constraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('data', $data)) {
             $values = [];
             foreach ($data['data'] as $value) {
-                $values[] = $this->denormalizer->denormalize($value, \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Trip::class, 'json', $context);
+                $values[] = $this->denormalizer->denormalize($value, \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Trip::class, 'json', $nestedContext);
             }
             $object->data = $values;
             unset($data['data']);
@@ -62,10 +66,11 @@ class TripsGetXmlResponse200Normalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('data', get_object_vars($data)) && null !== ($data->data ?? null)) {
             $values = [];
             foreach ($data->data as $value) {
-                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $nestedContext);
                 $values[] = \is_iterable($normalized) ? new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['data'] = $values;

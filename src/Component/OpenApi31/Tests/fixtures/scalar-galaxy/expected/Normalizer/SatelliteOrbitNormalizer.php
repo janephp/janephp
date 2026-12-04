@@ -29,6 +29,9 @@ class SatelliteOrbitNormalizer implements DenormalizerInterface, NormalizerInter
     {
         $object = new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\SatelliteOrbit();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\SatelliteOrbitConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\SatelliteOrbitConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,14 +40,14 @@ class SatelliteOrbitNormalizer implements DenormalizerInterface, NormalizerInter
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
+        if (!($context['skip_validation'] ?? false)) {
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\SatelliteOrbitConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\SatelliteOrbitConstraint()));
+        }
         if (\array_key_exists('orbitalPeriod', $data) && \is_int($data['orbitalPeriod'])) {
             $data['orbitalPeriod'] = (float) $data['orbitalPeriod'];
         }
         if (\array_key_exists('distance', $data) && \is_int($data['distance'])) {
             $data['distance'] = (float) $data['distance'];
-        }
-        if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\SatelliteOrbitConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\SatelliteOrbitConstraint()));
         }
         if (\array_key_exists('planet', $data)) {
             $object->planet = $this->denormalizer->denormalize($data['planet'], \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Planet::class, 'json', $context);

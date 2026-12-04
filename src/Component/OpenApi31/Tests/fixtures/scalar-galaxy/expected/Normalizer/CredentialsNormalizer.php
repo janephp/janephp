@@ -29,6 +29,9 @@ class CredentialsNormalizer implements DenormalizerInterface, NormalizerInterfac
     {
         $object = new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Credentials();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\CredentialsConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\CredentialsConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {

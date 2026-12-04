@@ -29,6 +29,9 @@ class WebhooksNewBookingPostBodyLinksNormalizer implements DenormalizerInterface
     {
         $object = new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\WebhooksNewBookingPostBodyLinks();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\WebhooksNewBookingPostBodyLinksConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\WebhooksNewBookingPostBodyLinksConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {

@@ -5,6 +5,7 @@ namespace Jane\Component\JsonSchema\Guesser\Validator\String_;
 use Jane\Component\JsonSchema\Guesser\Guess\ClassGuess;
 use Jane\Component\JsonSchema\Guesser\Guess\Property;
 use Jane\Component\JsonSchema\Guesser\Validator\ObjectCheckTrait;
+use Jane\Component\JsonSchema\Guesser\Validator\RuntimeConstraintGuess;
 use Jane\Component\JsonSchema\Guesser\Validator\ValidatorGuess;
 use Jane\Component\JsonSchema\Guesser\Validator\ValidatorInterface;
 use Jane\Component\JsonSchema\JsonSchema\Model\JsonSchema;
@@ -25,9 +26,13 @@ class MaxLengthValidator implements ValidatorInterface
      */
     public function guess($object, string $name, $guess): void
     {
-        $guess->addValidatorGuess(new ValidatorGuess(Length::class, [
+        $guesses = [new ValidatorGuess(Length::class, [
             'max' => ($object->maxLength ?? null),
             'maxMessage' => 'This value is too long. It should have {{ limit }} characters or less.',
-        ]));
+        ])];
+
+        foreach (RuntimeConstraintGuess::forStrings($object, $guesses) as $validatorGuess) {
+            $guess->addValidatorGuess($validatorGuess);
+        }
     }
 }

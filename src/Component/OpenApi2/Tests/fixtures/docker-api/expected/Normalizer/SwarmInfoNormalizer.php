@@ -29,6 +29,9 @@ class SwarmInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
     {
         $object = new \Docker\Api\Model\SwarmInfo();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmInfoConstraint::class, static fn() => new \Docker\Api\Validator\SwarmInfoConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,12 +40,13 @@ class SwarmInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (\array_key_exists('ControlAvailable', $data) && \is_int($data['ControlAvailable'])) {
-            $data['ControlAvailable'] = (bool) $data['ControlAvailable'];
-        }
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmInfoConstraint::class, static fn() => new \Docker\Api\Validator\SwarmInfoConstraint()));
         }
+        if (\array_key_exists('ControlAvailable', $data) && \is_int($data['ControlAvailable'])) {
+            $data['ControlAvailable'] = (bool) $data['ControlAvailable'];
+        }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('NodeID', $data)) {
             $object->nodeID = $data['NodeID'];
         }
@@ -61,7 +65,7 @@ class SwarmInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
         if (\array_key_exists('RemoteManagers', $data) && $data['RemoteManagers'] !== null) {
             $values = [];
             foreach ($data['RemoteManagers'] as $value) {
-                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\PeerNode::class, 'json', $context);
+                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\PeerNode::class, 'json', $nestedContext);
             }
             $object->remoteManagers = $values;
         }
@@ -81,7 +85,7 @@ class SwarmInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
             $object->managers = null;
         }
         if (\array_key_exists('Cluster', $data) && $data['Cluster'] !== null) {
-            $object->cluster = $this->denormalizer->denormalize($data['Cluster'], \Docker\Api\Model\ClusterInfo::class, 'json', $context);
+            $object->cluster = $this->denormalizer->denormalize($data['Cluster'], \Docker\Api\Model\ClusterInfo::class, 'json', $nestedContext);
         }
         elseif (\array_key_exists('Cluster', $data)) {
             $object->cluster = null;
@@ -91,6 +95,7 @@ class SwarmInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('nodeID', get_object_vars($data)) && null !== ($data->nodeID ?? null) && $data->nodeID !== '') {
             $dataArray['NodeID'] = $data->nodeID;
         }
@@ -109,7 +114,7 @@ class SwarmInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
         if (array_key_exists('remoteManagers', get_object_vars($data)) && null !== ($data->remoteManagers ?? null)) {
             $values = [];
             foreach ($data->remoteManagers as $value) {
-                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $nestedContext);
                 $values[] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['RemoteManagers'] = $values;
@@ -121,7 +126,7 @@ class SwarmInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
             $dataArray['Managers'] = $data->managers;
         }
         if (array_key_exists('cluster', get_object_vars($data)) && null !== ($data->cluster ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->cluster, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->cluster, 'json', $nestedContext);
             $dataArray['Cluster'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (!($context['skip_validation'] ?? false)) {

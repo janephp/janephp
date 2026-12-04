@@ -29,6 +29,9 @@ class ContainerStateNormalizer implements DenormalizerInterface, NormalizerInter
     {
         $object = new \Docker\Api\Model\ContainerState();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainerStateConstraint::class, static fn() => new \Docker\Api\Validator\ContainerStateConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -36,6 +39,9 @@ class ContainerStateNormalizer implements DenormalizerInterface, NormalizerInter
         }
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (!($context['skip_validation'] ?? false)) {
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainerStateConstraint::class, static fn() => new \Docker\Api\Validator\ContainerStateConstraint()));
         }
         if (\array_key_exists('Running', $data) && \is_int($data['Running'])) {
             $data['Running'] = (bool) $data['Running'];
@@ -52,9 +58,7 @@ class ContainerStateNormalizer implements DenormalizerInterface, NormalizerInter
         if (\array_key_exists('Dead', $data) && \is_int($data['Dead'])) {
             $data['Dead'] = (bool) $data['Dead'];
         }
-        if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainerStateConstraint::class, static fn() => new \Docker\Api\Validator\ContainerStateConstraint()));
-        }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Status', $data)) {
             $object->status = $data['Status'];
         }
@@ -89,13 +93,14 @@ class ContainerStateNormalizer implements DenormalizerInterface, NormalizerInter
             $object->finishedAt = $data['FinishedAt'];
         }
         if (\array_key_exists('Health', $data)) {
-            $object->health = $this->denormalizer->denormalize($data['Health'], \Docker\Api\Model\Health::class, 'json', $context);
+            $object->health = $this->denormalizer->denormalize($data['Health'], \Docker\Api\Model\Health::class, 'json', $nestedContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('status', get_object_vars($data)) && null !== ($data->status ?? null)) {
             $dataArray['Status'] = $data->status;
         }
@@ -130,7 +135,7 @@ class ContainerStateNormalizer implements DenormalizerInterface, NormalizerInter
             $dataArray['FinishedAt'] = $data->finishedAt;
         }
         if (array_key_exists('health', get_object_vars($data)) && null !== ($data->health ?? null)) {
-            $normalized = $this->normalizer->normalize($data->health, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->health, 'json', $nestedContext);
             $dataArray['Health'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {

@@ -29,6 +29,9 @@ class SatelliteNormalizer implements DenormalizerInterface, NormalizerInterface,
     {
         $object = new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Satellite();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\SatelliteConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\SatelliteConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,12 +40,13 @@ class SatelliteNormalizer implements DenormalizerInterface, NormalizerInterface,
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (\array_key_exists('diameter', $data) && \is_int($data['diameter'])) {
-            $data['diameter'] = (float) $data['diameter'];
-        }
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\SatelliteConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\SatelliteConstraint()));
         }
+        if (\array_key_exists('diameter', $data) && \is_int($data['diameter'])) {
+            $data['diameter'] = (float) $data['diameter'];
+        }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('id', $data)) {
             $object->id = $data['id'];
             unset($data['id']);
@@ -74,7 +78,7 @@ class SatelliteNormalizer implements DenormalizerInterface, NormalizerInterface,
             unset($data['type']);
         }
         if (\array_key_exists('orbit', $data)) {
-            $object->orbit = $this->denormalizer->denormalize($data['orbit'], \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\SatelliteOrbit::class, 'json', $context);
+            $object->orbit = $this->denormalizer->denormalize($data['orbit'], \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\SatelliteOrbit::class, 'json', $nestedContext);
             unset($data['orbit']);
         }
         foreach ($data as $key => $value_1) {
@@ -87,6 +91,7 @@ class SatelliteNormalizer implements DenormalizerInterface, NormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (!array_key_exists('name', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Satellite::class, 'name');
         }
@@ -107,7 +112,7 @@ class SatelliteNormalizer implements DenormalizerInterface, NormalizerInterface,
             $dataArray['type'] = $data->type;
         }
         if (array_key_exists('orbit', get_object_vars($data)) && null !== ($data->orbit ?? null)) {
-            $normalized = $this->normalizer->normalize($data->orbit, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->orbit, 'json', $nestedContext);
             $dataArray['orbit'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Runtime\JsonObject($normalized) : $normalized;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value_1) {

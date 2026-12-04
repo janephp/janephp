@@ -29,6 +29,9 @@ class SystemVersionNormalizer implements DenormalizerInterface, NormalizerInterf
     {
         $object = new \Docker\Api\Model\SystemVersion();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SystemVersionConstraint::class, static fn() => new \Docker\Api\Validator\SystemVersionConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,14 +40,15 @@ class SystemVersionNormalizer implements DenormalizerInterface, NormalizerInterf
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (\array_key_exists('Experimental', $data) && \is_int($data['Experimental'])) {
-            $data['Experimental'] = (bool) $data['Experimental'];
-        }
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SystemVersionConstraint::class, static fn() => new \Docker\Api\Validator\SystemVersionConstraint()));
         }
+        if (\array_key_exists('Experimental', $data) && \is_int($data['Experimental'])) {
+            $data['Experimental'] = (bool) $data['Experimental'];
+        }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Platform', $data)) {
-            $object->platform = $this->denormalizer->denormalize($data['Platform'], \Docker\Api\Model\SystemVersionPlatform::class, 'json', $context);
+            $object->platform = $this->denormalizer->denormalize($data['Platform'], \Docker\Api\Model\SystemVersionPlatform::class, 'json', $nestedContext);
         }
         if (\array_key_exists('Components', $data)) {
             $values = [];
@@ -88,8 +92,9 @@ class SystemVersionNormalizer implements DenormalizerInterface, NormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('platform', get_object_vars($data)) && null !== ($data->platform ?? null)) {
-            $normalized = $this->normalizer->normalize($data->platform, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->platform, 'json', $nestedContext);
             $dataArray['Platform'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('components', get_object_vars($data)) && null !== ($data->components ?? null)) {

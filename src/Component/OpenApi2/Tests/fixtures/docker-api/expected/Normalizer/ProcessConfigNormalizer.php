@@ -29,6 +29,9 @@ class ProcessConfigNormalizer implements DenormalizerInterface, NormalizerInterf
     {
         $object = new \Docker\Api\Model\ProcessConfig();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ProcessConfigConstraint::class, static fn() => new \Docker\Api\Validator\ProcessConfigConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,14 +40,14 @@ class ProcessConfigNormalizer implements DenormalizerInterface, NormalizerInterf
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
+        if (!($context['skip_validation'] ?? false)) {
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ProcessConfigConstraint::class, static fn() => new \Docker\Api\Validator\ProcessConfigConstraint()));
+        }
         if (\array_key_exists('privileged', $data) && \is_int($data['privileged'])) {
             $data['privileged'] = (bool) $data['privileged'];
         }
         if (\array_key_exists('tty', $data) && \is_int($data['tty'])) {
             $data['tty'] = (bool) $data['tty'];
-        }
-        if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ProcessConfigConstraint::class, static fn() => new \Docker\Api\Validator\ProcessConfigConstraint()));
         }
         if (\array_key_exists('privileged', $data)) {
             $object->privileged = $data['privileged'];

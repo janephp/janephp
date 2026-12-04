@@ -29,6 +29,9 @@ class NetworksCreatePostBodyNormalizer implements DenormalizerInterface, Normali
     {
         $object = new \Docker\Api\Model\NetworksCreatePostBody();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NetworksCreatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\NetworksCreatePostBodyConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -36,6 +39,9 @@ class NetworksCreatePostBodyNormalizer implements DenormalizerInterface, Normali
         }
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (!($context['skip_validation'] ?? false)) {
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NetworksCreatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\NetworksCreatePostBodyConstraint()));
         }
         if (\array_key_exists('CheckDuplicate', $data) && \is_int($data['CheckDuplicate'])) {
             $data['CheckDuplicate'] = (bool) $data['CheckDuplicate'];
@@ -52,9 +58,7 @@ class NetworksCreatePostBodyNormalizer implements DenormalizerInterface, Normali
         if (\array_key_exists('EnableIPv6', $data) && \is_int($data['EnableIPv6'])) {
             $data['EnableIPv6'] = (bool) $data['EnableIPv6'];
         }
-        if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NetworksCreatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\NetworksCreatePostBodyConstraint()));
-        }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
         }
@@ -74,7 +78,7 @@ class NetworksCreatePostBodyNormalizer implements DenormalizerInterface, Normali
             $object->ingress = $data['Ingress'];
         }
         if (\array_key_exists('IPAM', $data)) {
-            $object->iPAM = $this->denormalizer->denormalize($data['IPAM'], \Docker\Api\Model\IPAM::class, 'json', $context);
+            $object->iPAM = $this->denormalizer->denormalize($data['IPAM'], \Docker\Api\Model\IPAM::class, 'json', $nestedContext);
         }
         if (\array_key_exists('EnableIPv6', $data)) {
             $object->enableIPv6 = $data['EnableIPv6'];
@@ -98,6 +102,7 @@ class NetworksCreatePostBodyNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (!array_key_exists('name', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\NetworksCreatePostBody::class, 'name');
         }
@@ -118,7 +123,7 @@ class NetworksCreatePostBodyNormalizer implements DenormalizerInterface, Normali
             $dataArray['Ingress'] = $data->ingress;
         }
         if (array_key_exists('iPAM', get_object_vars($data)) && null !== ($data->iPAM ?? null)) {
-            $normalized = $this->normalizer->normalize($data->iPAM, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->iPAM, 'json', $nestedContext);
             $dataArray['IPAM'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('enableIPv6', get_object_vars($data)) && null !== ($data->enableIPv6 ?? null)) {

@@ -29,6 +29,9 @@ class BuildCacheNormalizer implements DenormalizerInterface, NormalizerInterface
     {
         $object = new \Docker\Api\Model\BuildCache();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\BuildCacheConstraint::class, static fn() => new \Docker\Api\Validator\BuildCacheConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,14 +40,14 @@ class BuildCacheNormalizer implements DenormalizerInterface, NormalizerInterface
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
+        if (!($context['skip_validation'] ?? false)) {
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\BuildCacheConstraint::class, static fn() => new \Docker\Api\Validator\BuildCacheConstraint()));
+        }
         if (\array_key_exists('InUse', $data) && \is_int($data['InUse'])) {
             $data['InUse'] = (bool) $data['InUse'];
         }
         if (\array_key_exists('Shared', $data) && \is_int($data['Shared'])) {
             $data['Shared'] = (bool) $data['Shared'];
-        }
-        if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\BuildCacheConstraint::class, static fn() => new \Docker\Api\Validator\BuildCacheConstraint()));
         }
         if (\array_key_exists('ID', $data)) {
             $object->iD = $data['ID'];

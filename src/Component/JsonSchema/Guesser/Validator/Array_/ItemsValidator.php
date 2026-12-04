@@ -2,22 +2,36 @@
 
 namespace Jane\Component\JsonSchema\Guesser\Validator\Array_;
 
+use Jane\Component\JsonSchema\Generator\Naming;
 use Jane\Component\JsonSchema\Guesser\Guess\ClassGuess;
 use Jane\Component\JsonSchema\Guesser\Guess\Property;
-use Jane\Component\JsonSchema\Guesser\Validator\ObjectCheckTrait;
+use Jane\Component\JsonSchema\Guesser\Validator\NestedSchemaGuessTrait;
 use Jane\Component\JsonSchema\Guesser\Validator\ValidatorGuess;
-use Jane\Component\JsonSchema\Guesser\Validator\ValidatorGuessCollector;
 use Jane\Component\JsonSchema\Guesser\Validator\ValidatorInterface;
+use Jane\Component\JsonSchema\Registry\Registry;
+use Jane\Component\JsonSchemaRuntime\Reference;
+use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 use Symfony\Component\Validator\Constraints\All;
-use Symfony\Component\Validator\Constraints\NotNull;
 
 class ItemsValidator implements ValidatorInterface
 {
-    use ObjectCheckTrait;
+    use NestedSchemaGuessTrait;
 
+    /**
+     * Without the denormalizer, naming and registry, items that are a reference are not validated.
+     */
     public function __construct(
-        private readonly ValidatorInterface $chainValidator,
+        ValidatorInterface $chainValidator,
+        ?DenormalizerInterface $denormalizer = null,
+        ?Naming $naming = null,
+        ?Registry $registry = null,
     ) {
+        $this->chainValidator = $chainValidator;
+        if (null !== $denormalizer) {
+            $this->denormalizer = $denormalizer;
+        }
+        $this->naming = $naming;
+        $this->registry = $registry;
     }
 
     public function supports($object): bool
@@ -28,8 +42,9 @@ class ItemsValidator implements ValidatorInterface
 
         $type = ($object->type ?? null);
         $isArray = \is_array($type) ? \in_array('array', $type) : 'array' === $type;
+        $items = $object->items ?? null;
 
-        return $isArray && \is_object($object->items ?? null) && $this->checkObject($object->items ?? null);
+        return $isArray && ($items instanceof Reference || (\is_object($items) && $this->checkObject($items)));
     }
 
     /**
@@ -37,18 +52,11 @@ class ItemsValidator implements ValidatorInterface
      */
     public function guess($object, string $name, $guess): void
     {
-        $collector = new ValidatorGuessCollector();
-
-        $this->chainValidator->guess($object->items ?? null, $name, $collector);
-
-        $constraints = array_filter(
-            $collector->getValidatorGuesses(),
-            static fn (ValidatorGuess $g) => NotNull::class !== $g->getConstraintClass(),
-        );
+        $constraints = $this->guessNestedSchema($object->items ?? null, $object, $name);
 
         if (\count($constraints) > 0) {
             $guess->addValidatorGuess(new ValidatorGuess(All::class, [
-                'constraints' => array_values($constraints),
+                'constraints' => $constraints,
             ]));
         }
     }

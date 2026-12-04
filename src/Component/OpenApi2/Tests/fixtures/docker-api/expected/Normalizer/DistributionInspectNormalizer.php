@@ -29,6 +29,9 @@ class DistributionInspectNormalizer implements DenormalizerInterface, Normalizer
     {
         $object = new \Docker\Api\Model\DistributionInspect();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\DistributionInspectConstraint::class, static fn() => new \Docker\Api\Validator\DistributionInspectConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,13 +43,14 @@ class DistributionInspectNormalizer implements DenormalizerInterface, Normalizer
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\DistributionInspectConstraint::class, static fn() => new \Docker\Api\Validator\DistributionInspectConstraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Descriptor', $data)) {
-            $object->descriptor = $this->denormalizer->denormalize($data['Descriptor'], \Docker\Api\Model\OCIDescriptor::class, 'json', $context);
+            $object->descriptor = $this->denormalizer->denormalize($data['Descriptor'], \Docker\Api\Model\OCIDescriptor::class, 'json', $nestedContext);
         }
         if (\array_key_exists('Platforms', $data)) {
             $values = [];
             foreach ($data['Platforms'] as $value) {
-                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\OCIPlatform::class, 'json', $context);
+                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\OCIPlatform::class, 'json', $nestedContext);
             }
             $object->platforms = $values;
         }
@@ -55,10 +59,11 @@ class DistributionInspectNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (!array_key_exists('descriptor', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\DistributionInspect::class, 'descriptor');
         }
-        $normalized = $data->descriptor === null ? null : $this->normalizer->normalize($data->descriptor, 'json', $context);
+        $normalized = $data->descriptor === null ? null : $this->normalizer->normalize($data->descriptor, 'json', $nestedContext);
         $dataArray['Descriptor'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         if (!array_key_exists('platforms', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\DistributionInspect::class, 'platforms');
@@ -67,7 +72,7 @@ class DistributionInspectNormalizer implements DenormalizerInterface, Normalizer
         if (null !== $data->platforms) {
             $values = [];
             foreach ($data->platforms as $value) {
-                $normalized_1 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $normalized_1 = $value === null ? null : $this->normalizer->normalize($value, 'json', $nestedContext);
                 $values[] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
         }

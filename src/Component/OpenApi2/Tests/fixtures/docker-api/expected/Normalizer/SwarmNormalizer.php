@@ -29,6 +29,9 @@ class SwarmNormalizer implements DenormalizerInterface, NormalizerInterface, Den
     {
         $object = new \Docker\Api\Model\Swarm();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmConstraint::class, static fn() => new \Docker\Api\Validator\SwarmConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,11 +40,11 @@ class SwarmNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (\array_key_exists('RootRotationInProgress', $data) && \is_int($data['RootRotationInProgress'])) {
-            $data['RootRotationInProgress'] = (bool) $data['RootRotationInProgress'];
-        }
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmConstraint::class, static fn() => new \Docker\Api\Validator\SwarmConstraint()));
+        }
+        if (\array_key_exists('RootRotationInProgress', $data) && \is_int($data['RootRotationInProgress'])) {
+            $data['RootRotationInProgress'] = (bool) $data['RootRotationInProgress'];
         }
         if (\array_key_exists('ID', $data)) {
             $object->iD = $data['ID'];

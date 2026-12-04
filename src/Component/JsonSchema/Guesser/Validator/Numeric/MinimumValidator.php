@@ -8,6 +8,7 @@ use Jane\Component\JsonSchema\Guesser\Validator\ObjectCheckTrait;
 use Jane\Component\JsonSchema\Guesser\Validator\ValidatorGuess;
 use Jane\Component\JsonSchema\Guesser\Validator\ValidatorInterface;
 use Jane\Component\JsonSchema\JsonSchema\Model\JsonSchema;
+use Symfony\Component\Validator\Constraints\GreaterThan;
 use Symfony\Component\Validator\Constraints\GreaterThanOrEqual;
 
 class MinimumValidator implements ValidatorInterface
@@ -25,7 +26,10 @@ class MinimumValidator implements ValidatorInterface
      */
     public function guess($object, string $name, $guess): void
     {
-        $guess->addValidatorGuess(new ValidatorGuess(GreaterThanOrEqual::class, [
+        // OpenAPI 2.0 / 3.0 (JSON Schema draft 4): a boolean exclusiveMinimum makes the bound exclusive.
+        $constraint = true === ($object->exclusiveMinimum ?? null) ? GreaterThan::class : GreaterThanOrEqual::class;
+
+        $guess->addValidatorGuess(new ValidatorGuess($constraint, [
             'value' => ($object->minimum ?? null),
         ]));
     }

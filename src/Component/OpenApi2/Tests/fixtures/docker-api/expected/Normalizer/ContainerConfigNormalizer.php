@@ -29,6 +29,9 @@ class ContainerConfigNormalizer implements DenormalizerInterface, NormalizerInte
     {
         $object = new \Docker\Api\Model\ContainerConfig();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainerConfigConstraint::class, static fn() => new \Docker\Api\Validator\ContainerConfigConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -36,6 +39,9 @@ class ContainerConfigNormalizer implements DenormalizerInterface, NormalizerInte
         }
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (!($context['skip_validation'] ?? false)) {
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainerConfigConstraint::class, static fn() => new \Docker\Api\Validator\ContainerConfigConstraint()));
         }
         if (\array_key_exists('AttachStdin', $data) && \is_int($data['AttachStdin'])) {
             $data['AttachStdin'] = (bool) $data['AttachStdin'];
@@ -61,9 +67,7 @@ class ContainerConfigNormalizer implements DenormalizerInterface, NormalizerInte
         if (\array_key_exists('NetworkDisabled', $data) && \is_int($data['NetworkDisabled'])) {
             $data['NetworkDisabled'] = (bool) $data['NetworkDisabled'];
         }
-        if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainerConfigConstraint::class, static fn() => new \Docker\Api\Validator\ContainerConfigConstraint()));
-        }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Hostname', $data)) {
             $object->hostname = $data['Hostname'];
         }
@@ -113,7 +117,7 @@ class ContainerConfigNormalizer implements DenormalizerInterface, NormalizerInte
             $object->cmd = $values_2;
         }
         if (\array_key_exists('Healthcheck', $data)) {
-            $object->healthcheck = $this->denormalizer->denormalize($data['Healthcheck'], \Docker\Api\Model\HealthConfig::class, 'json', $context);
+            $object->healthcheck = $this->denormalizer->denormalize($data['Healthcheck'], \Docker\Api\Model\HealthConfig::class, 'json', $nestedContext);
         }
         if (\array_key_exists('ArgsEscaped', $data)) {
             $object->argsEscaped = $data['ArgsEscaped'];
@@ -176,6 +180,7 @@ class ContainerConfigNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('hostname', get_object_vars($data)) && null !== ($data->hostname ?? null)) {
             $dataArray['Hostname'] = $data->hostname;
         }
@@ -225,7 +230,7 @@ class ContainerConfigNormalizer implements DenormalizerInterface, NormalizerInte
             $dataArray['Cmd'] = $values_2;
         }
         if (array_key_exists('healthcheck', get_object_vars($data)) && null !== ($data->healthcheck ?? null)) {
-            $normalized = $this->normalizer->normalize($data->healthcheck, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->healthcheck, 'json', $nestedContext);
             $dataArray['Healthcheck'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('argsEscaped', get_object_vars($data)) && null !== ($data->argsEscaped ?? null)) {

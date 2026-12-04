@@ -29,6 +29,9 @@ class ServiceNormalizer implements DenormalizerInterface, NormalizerInterface, D
     {
         $object = new \Docker\Api\Model\Service();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServiceConstraint::class, static fn() => new \Docker\Api\Validator\ServiceConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,11 +43,12 @@ class ServiceNormalizer implements DenormalizerInterface, NormalizerInterface, D
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServiceConstraint::class, static fn() => new \Docker\Api\Validator\ServiceConstraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('ID', $data)) {
             $object->iD = $data['ID'];
         }
         if (\array_key_exists('Version', $data)) {
-            $object->version = $this->denormalizer->denormalize($data['Version'], \Docker\Api\Model\ObjectVersion::class, 'json', $context);
+            $object->version = $this->denormalizer->denormalize($data['Version'], \Docker\Api\Model\ObjectVersion::class, 'json', $nestedContext);
         }
         if (\array_key_exists('CreatedAt', $data)) {
             $object->createdAt = $data['CreatedAt'];
@@ -56,27 +60,28 @@ class ServiceNormalizer implements DenormalizerInterface, NormalizerInterface, D
             $object->spec = $this->denormalizer->denormalize($data['Spec'], \Docker\Api\Model\ServiceSpec::class, 'json', $context);
         }
         if (\array_key_exists('Endpoint', $data)) {
-            $object->endpoint = $this->denormalizer->denormalize($data['Endpoint'], \Docker\Api\Model\ServiceEndpoint::class, 'json', $context);
+            $object->endpoint = $this->denormalizer->denormalize($data['Endpoint'], \Docker\Api\Model\ServiceEndpoint::class, 'json', $nestedContext);
         }
         if (\array_key_exists('UpdateStatus', $data)) {
-            $object->updateStatus = $this->denormalizer->denormalize($data['UpdateStatus'], \Docker\Api\Model\ServiceUpdateStatus::class, 'json', $context);
+            $object->updateStatus = $this->denormalizer->denormalize($data['UpdateStatus'], \Docker\Api\Model\ServiceUpdateStatus::class, 'json', $nestedContext);
         }
         if (\array_key_exists('ServiceStatus', $data)) {
-            $object->serviceStatus = $this->denormalizer->denormalize($data['ServiceStatus'], \Docker\Api\Model\ServiceServiceStatus::class, 'json', $context);
+            $object->serviceStatus = $this->denormalizer->denormalize($data['ServiceStatus'], \Docker\Api\Model\ServiceServiceStatus::class, 'json', $nestedContext);
         }
         if (\array_key_exists('JobStatus', $data)) {
-            $object->jobStatus = $this->denormalizer->denormalize($data['JobStatus'], \Docker\Api\Model\ServiceJobStatus::class, 'json', $context);
+            $object->jobStatus = $this->denormalizer->denormalize($data['JobStatus'], \Docker\Api\Model\ServiceJobStatus::class, 'json', $nestedContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('iD', get_object_vars($data)) && null !== ($data->iD ?? null)) {
             $dataArray['ID'] = $data->iD;
         }
         if (array_key_exists('version', get_object_vars($data)) && null !== ($data->version ?? null)) {
-            $normalized = $this->normalizer->normalize($data->version, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->version, 'json', $nestedContext);
             $dataArray['Version'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('createdAt', get_object_vars($data)) && null !== ($data->createdAt ?? null)) {
@@ -90,19 +95,19 @@ class ServiceNormalizer implements DenormalizerInterface, NormalizerInterface, D
             $dataArray['Spec'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('endpoint', get_object_vars($data)) && null !== ($data->endpoint ?? null)) {
-            $normalized_2 = $this->normalizer->normalize($data->endpoint, 'json', $context);
+            $normalized_2 = $this->normalizer->normalize($data->endpoint, 'json', $nestedContext);
             $dataArray['Endpoint'] = \is_iterable($normalized_2) ? new \Docker\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         if (array_key_exists('updateStatus', get_object_vars($data)) && null !== ($data->updateStatus ?? null)) {
-            $normalized_3 = $this->normalizer->normalize($data->updateStatus, 'json', $context);
+            $normalized_3 = $this->normalizer->normalize($data->updateStatus, 'json', $nestedContext);
             $dataArray['UpdateStatus'] = \is_iterable($normalized_3) ? new \Docker\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
         if (array_key_exists('serviceStatus', get_object_vars($data)) && null !== ($data->serviceStatus ?? null)) {
-            $normalized_4 = $this->normalizer->normalize($data->serviceStatus, 'json', $context);
+            $normalized_4 = $this->normalizer->normalize($data->serviceStatus, 'json', $nestedContext);
             $dataArray['ServiceStatus'] = \is_iterable($normalized_4) ? new \Docker\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
         if (array_key_exists('jobStatus', get_object_vars($data)) && null !== ($data->jobStatus ?? null)) {
-            $normalized_5 = $this->normalizer->normalize($data->jobStatus, 'json', $context);
+            $normalized_5 = $this->normalizer->normalize($data->jobStatus, 'json', $nestedContext);
             $dataArray['JobStatus'] = \is_iterable($normalized_5) ? new \Docker\Api\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
         if (!($context['skip_validation'] ?? false)) {

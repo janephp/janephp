@@ -29,6 +29,9 @@ class ServiceSpecRollbackConfigNormalizer implements DenormalizerInterface, Norm
     {
         $object = new \Docker\Api\Model\ServiceSpecRollbackConfig();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServiceSpecRollbackConfigConstraint::class, static fn() => new \Docker\Api\Validator\ServiceSpecRollbackConfigConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,11 +40,11 @@ class ServiceSpecRollbackConfigNormalizer implements DenormalizerInterface, Norm
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (\array_key_exists('MaxFailureRatio', $data) && \is_int($data['MaxFailureRatio'])) {
-            $data['MaxFailureRatio'] = (float) $data['MaxFailureRatio'];
-        }
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServiceSpecRollbackConfigConstraint::class, static fn() => new \Docker\Api\Validator\ServiceSpecRollbackConfigConstraint()));
+        }
+        if (\array_key_exists('MaxFailureRatio', $data) && \is_int($data['MaxFailureRatio'])) {
+            $data['MaxFailureRatio'] = (float) $data['MaxFailureRatio'];
         }
         if (\array_key_exists('Parallelism', $data)) {
             $object->parallelism = $data['Parallelism'];

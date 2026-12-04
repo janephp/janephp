@@ -29,6 +29,9 @@ class TaskSpecContainerSpecNormalizer implements DenormalizerInterface, Normaliz
     {
         $object = new \Docker\Api\Model\TaskSpecContainerSpec();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -36,6 +39,9 @@ class TaskSpecContainerSpecNormalizer implements DenormalizerInterface, Normaliz
         }
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (!($context['skip_validation'] ?? false)) {
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecConstraint()));
         }
         if (\array_key_exists('TTY', $data) && \is_int($data['TTY'])) {
             $data['TTY'] = (bool) $data['TTY'];
@@ -49,9 +55,7 @@ class TaskSpecContainerSpecNormalizer implements DenormalizerInterface, Normaliz
         if (\array_key_exists('Init', $data) && \is_int($data['Init'])) {
             $data['Init'] = (bool) $data['Init'];
         }
-        if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecConstraint()));
-        }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Image', $data)) {
             $object->image = $data['Image'];
         }
@@ -114,7 +118,7 @@ class TaskSpecContainerSpecNormalizer implements DenormalizerInterface, Normaliz
         if (\array_key_exists('Mounts', $data)) {
             $values_5 = [];
             foreach ($data['Mounts'] as $value_5) {
-                $values_5[] = $this->denormalizer->denormalize($value_5, \Docker\Api\Model\Mount::class, 'json', $context);
+                $values_5[] = $this->denormalizer->denormalize($value_5, \Docker\Api\Model\Mount::class, 'json', $nestedContext);
             }
             $object->mounts = $values_5;
         }
@@ -193,6 +197,7 @@ class TaskSpecContainerSpecNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('image', get_object_vars($data)) && null !== ($data->image ?? null)) {
             $dataArray['Image'] = $data->image;
         }
@@ -256,7 +261,7 @@ class TaskSpecContainerSpecNormalizer implements DenormalizerInterface, Normaliz
         if (array_key_exists('mounts', get_object_vars($data)) && null !== ($data->mounts ?? null)) {
             $values_5 = [];
             foreach ($data->mounts as $value_5) {
-                $normalized_1 = $value_5 === null ? null : $this->normalizer->normalize($value_5, 'json', $context);
+                $normalized_1 = $value_5 === null ? null : $this->normalizer->normalize($value_5, 'json', $nestedContext);
                 $values_5[] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['Mounts'] = $values_5;

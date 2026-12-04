@@ -29,6 +29,9 @@ class ContainersIdChangesGetResponse200ItemNormalizer implements DenormalizerInt
     {
         $object = new \Docker\Api\Model\ContainersIdChangesGetResponse200Item();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainersIdChangesGetResponse200ItemConstraint::class, static fn() => new \Docker\Api\Validator\ContainersIdChangesGetResponse200ItemConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {

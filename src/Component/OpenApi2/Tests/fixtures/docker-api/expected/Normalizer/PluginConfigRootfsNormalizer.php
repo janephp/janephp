@@ -29,6 +29,9 @@ class PluginConfigRootfsNormalizer implements DenormalizerInterface, NormalizerI
     {
         $object = new \Docker\Api\Model\PluginConfigRootfs();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginConfigRootfsConstraint::class, static fn() => new \Docker\Api\Validator\PluginConfigRootfsConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {

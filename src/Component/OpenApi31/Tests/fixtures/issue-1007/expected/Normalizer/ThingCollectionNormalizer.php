@@ -29,6 +29,9 @@ class ThingCollectionNormalizer implements DenormalizerInterface, NormalizerInte
     {
         $object = new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Model\ThingCollection();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\ThingCollectionConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\ThingCollectionConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,24 +43,25 @@ class ThingCollectionNormalizer implements DenormalizerInterface, NormalizerInte
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\ThingCollectionConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\ThingCollectionConstraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('absent', $data)) {
-            $object->absent = $this->denormalizer->denormalize($data['absent'], \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Model\AbsentAdditionalPropertiesSchema::class, 'json', $context);
+            $object->absent = $this->denormalizer->denormalize($data['absent'], \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Model\AbsentAdditionalPropertiesSchema::class, 'json', $nestedContext);
             unset($data['absent']);
         }
         if (\array_key_exists('explicitOpen', $data)) {
-            $object->explicitOpen = $this->denormalizer->denormalize($data['explicitOpen'], \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Model\ExplicitOpenSchema::class, 'json', $context);
+            $object->explicitOpen = $this->denormalizer->denormalize($data['explicitOpen'], \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Model\ExplicitOpenSchema::class, 'json', $nestedContext);
             unset($data['explicitOpen']);
         }
         if (\array_key_exists('closed', $data)) {
-            $object->closed = $this->denormalizer->denormalize($data['closed'], \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Model\ClosedSchema::class, 'json', $context);
+            $object->closed = $this->denormalizer->denormalize($data['closed'], \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Model\ClosedSchema::class, 'json', $nestedContext);
             unset($data['closed']);
         }
         if (\array_key_exists('typedMap', $data)) {
-            $object->typedMap = $this->denormalizer->denormalize($data['typedMap'], \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Model\TypedMapSchema::class, 'json', $context);
+            $object->typedMap = $this->denormalizer->denormalize($data['typedMap'], \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Model\TypedMapSchema::class, 'json', $nestedContext);
             unset($data['typedMap']);
         }
         if (\array_key_exists('patternOnly', $data)) {
-            $object->patternOnly = $this->denormalizer->denormalize($data['patternOnly'], \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Model\PatternOnlySchema::class, 'json', $context);
+            $object->patternOnly = $this->denormalizer->denormalize($data['patternOnly'], \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Model\PatternOnlySchema::class, 'json', $nestedContext);
             unset($data['patternOnly']);
         }
         foreach ($data as $key => $value) {
@@ -70,24 +74,25 @@ class ThingCollectionNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('absent', get_object_vars($data)) && null !== ($data->absent ?? null)) {
-            $normalized = $this->normalizer->normalize($data->absent, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->absent, 'json', $nestedContext);
             $dataArray['absent'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('explicitOpen', get_object_vars($data)) && null !== ($data->explicitOpen ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->explicitOpen, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->explicitOpen, 'json', $nestedContext);
             $dataArray['explicitOpen'] = \is_iterable($normalized_1) ? new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('closed', get_object_vars($data)) && null !== ($data->closed ?? null)) {
-            $normalized_2 = $this->normalizer->normalize($data->closed, 'json', $context);
+            $normalized_2 = $this->normalizer->normalize($data->closed, 'json', $nestedContext);
             $dataArray['closed'] = \is_iterable($normalized_2) ? new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         if (array_key_exists('typedMap', get_object_vars($data)) && null !== ($data->typedMap ?? null)) {
-            $normalized_3 = $this->normalizer->normalize($data->typedMap, 'json', $context);
+            $normalized_3 = $this->normalizer->normalize($data->typedMap, 'json', $nestedContext);
             $dataArray['typedMap'] = \is_iterable($normalized_3) ? new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
         if (array_key_exists('patternOnly', get_object_vars($data)) && null !== ($data->patternOnly ?? null)) {
-            $normalized_4 = $this->normalizer->normalize($data->patternOnly, 'json', $context);
+            $normalized_4 = $this->normalizer->normalize($data->patternOnly, 'json', $nestedContext);
             $dataArray['patternOnly'] = \is_iterable($normalized_4) ? new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {

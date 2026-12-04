@@ -29,6 +29,9 @@ class TaskSpecPlacementNormalizer implements DenormalizerInterface, NormalizerIn
     {
         $object = new \Docker\Api\Model\TaskSpecPlacement();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecPlacementConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecPlacementConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,6 +43,7 @@ class TaskSpecPlacementNormalizer implements DenormalizerInterface, NormalizerIn
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecPlacementConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecPlacementConstraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Constraints', $data)) {
             $values = [];
             foreach ($data['Constraints'] as $value) {
@@ -60,7 +64,7 @@ class TaskSpecPlacementNormalizer implements DenormalizerInterface, NormalizerIn
         if (\array_key_exists('Platforms', $data)) {
             $values_2 = [];
             foreach ($data['Platforms'] as $value_2) {
-                $values_2[] = $this->denormalizer->denormalize($value_2, \Docker\Api\Model\Platform::class, 'json', $context);
+                $values_2[] = $this->denormalizer->denormalize($value_2, \Docker\Api\Model\Platform::class, 'json', $nestedContext);
             }
             $object->platforms = $values_2;
         }
@@ -69,6 +73,7 @@ class TaskSpecPlacementNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('constraints', get_object_vars($data)) && null !== ($data->constraints ?? null)) {
             $values = [];
             foreach ($data->constraints as $value) {
@@ -90,7 +95,7 @@ class TaskSpecPlacementNormalizer implements DenormalizerInterface, NormalizerIn
         if (array_key_exists('platforms', get_object_vars($data)) && null !== ($data->platforms ?? null)) {
             $values_2 = [];
             foreach ($data->platforms as $value_2) {
-                $normalized_1 = $value_2 === null ? null : $this->normalizer->normalize($value_2, 'json', $context);
+                $normalized_1 = $value_2 === null ? null : $this->normalizer->normalize($value_2, 'json', $nestedContext);
                 $values_2[] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['Platforms'] = $values_2;
