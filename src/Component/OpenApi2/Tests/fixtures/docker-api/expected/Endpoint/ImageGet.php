@@ -43,7 +43,7 @@ class ImageGet extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docke
     }
     public function getUri(): string
     {
-        return str_replace(['{name}'], [rawurlencode($this->name)], '/images/{name}/get');
+        return str_replace(['{name}'], [rawurlencode($this->name)], '/v1.41/images/{name}/get');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -51,7 +51,7 @@ class ImageGet extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docke
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/x-tar']];
     }
     /**
      * {@inheritdoc}
@@ -66,15 +66,13 @@ class ImageGet extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docke
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (200 === $status) {
-            try {
-                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                return $decodedBody;
-            } catch (\JsonException $jsonException) {
-                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
-            }
+            return $body;
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\ImageGetInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'json') !== false) {
+                throw new \Docker\Api\Exception\ImageGetInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ImageGetInternalServerErrorException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

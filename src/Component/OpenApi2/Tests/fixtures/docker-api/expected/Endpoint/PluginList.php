@@ -27,7 +27,7 @@ class PluginList extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
     }
     public function getUri(): string
     {
-        return '/plugins';
+        return '/v1.41/plugins';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

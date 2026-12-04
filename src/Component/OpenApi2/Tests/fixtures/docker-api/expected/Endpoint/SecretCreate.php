@@ -5,9 +5,9 @@ namespace Docker\Api\Endpoint;
 class SecretCreate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
-     * @param \Docker\Api\Model\SecretsCreatePostBody $body
+     * @param \Docker\Api\Model\SecretsCreatePostBody|null $body
      */
-    public function __construct(\Docker\Api\Model\SecretsCreatePostBody $body)
+    public function __construct(?\Docker\Api\Model\SecretsCreatePostBody $body = null)
     {
         $this->body = $body;
     }
@@ -18,7 +18,7 @@ class SecretCreate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
     }
     public function getUri(): string
     {
-        return '/secrets/create';
+        return '/v1.41/secrets/create';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

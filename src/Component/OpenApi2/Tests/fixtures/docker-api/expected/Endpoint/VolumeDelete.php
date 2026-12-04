@@ -24,7 +24,7 @@ class VolumeDelete extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
     }
     public function getUri(): string
     {
-        return str_replace(['{name}'], [rawurlencode($this->name)], '/volumes/{name}');
+        return str_replace(['{name}'], [rawurlencode($this->name)], '/v1.41/volumes/{name}');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -32,7 +32,7 @@ class VolumeDelete extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
@@ -61,13 +61,22 @@ class VolumeDelete extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
             return null;
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\VolumeDeleteNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\VolumeDeleteNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\VolumeDeleteNotFoundException(null, $response);
         }
         if (409 === $status) {
-            throw new \Docker\Api\Exception\VolumeDeleteConflictException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\VolumeDeleteConflictException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\VolumeDeleteConflictException(null, $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\VolumeDeleteInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\VolumeDeleteInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\VolumeDeleteInternalServerErrorException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

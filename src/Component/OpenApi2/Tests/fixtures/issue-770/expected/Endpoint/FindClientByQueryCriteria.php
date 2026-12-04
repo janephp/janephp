@@ -26,11 +26,7 @@ class FindClientByQueryCriteria extends \Jane\Component\OpenApi3\Tests\Expected\
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        return [[], $this->body];
-    }
-    public function getExtraHeaders(): array
-    {
-        return ['Accept' => ['application/json']];
+        return $this->getSerializedBody($serializer);
     }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {

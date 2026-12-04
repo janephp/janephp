@@ -61,7 +61,7 @@ class SystemEvents extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
     }
     public function getUri(): string
     {
-        return '/events';
+        return '/v1.41/events';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

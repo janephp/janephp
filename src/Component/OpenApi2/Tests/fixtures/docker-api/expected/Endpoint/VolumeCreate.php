@@ -18,7 +18,7 @@ class VolumeCreate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
     }
     public function getUri(): string
     {
-        return '/volumes/create';
+        return '/v1.41/volumes/create';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

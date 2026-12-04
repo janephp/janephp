@@ -28,7 +28,7 @@ class SecretList extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
     }
     public function getUri(): string
     {
-        return '/secrets';
+        return '/v1.41/secrets';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

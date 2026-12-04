@@ -21,7 +21,7 @@ class SwarmLeave extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
     }
     public function getUri(): string
     {
-        return '/swarm/leave';
+        return '/v1.41/swarm/leave';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -29,7 +29,7 @@ class SwarmLeave extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
@@ -57,10 +57,16 @@ class SwarmLeave extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
             return null;
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\SwarmLeaveInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\SwarmLeaveInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\SwarmLeaveInternalServerErrorException(null, $response);
         }
         if (503 === $status) {
-            throw new \Docker\Api\Exception\SwarmLeaveServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\SwarmLeaveServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\SwarmLeaveServiceUnavailableException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

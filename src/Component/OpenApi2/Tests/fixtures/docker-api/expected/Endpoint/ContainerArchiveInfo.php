@@ -27,7 +27,7 @@ class ContainerArchiveInfo extends \Docker\Api\Runtime\Client\BaseEndpoint imple
     }
     public function getUri(): string
     {
-        return str_replace(['{id}'], [rawurlencode($this->id)], '/containers/{id}/archive');
+        return str_replace(['{id}'], [rawurlencode($this->id)], '/v1.41/containers/{id}/archive');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -35,7 +35,7 @@ class ContainerArchiveInfo extends \Docker\Api\Runtime\Client\BaseEndpoint imple
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
@@ -64,13 +64,22 @@ class ContainerArchiveInfo extends \Docker\Api\Runtime\Client\BaseEndpoint imple
             return null;
         }
         if (400 === $status) {
-            throw new \Docker\Api\Exception\ContainerArchiveInfoBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ContainersIdArchiveHeadResponse400', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\ContainerArchiveInfoBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ContainersIdArchiveHeadResponse400', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ContainerArchiveInfoBadRequestException(null, $response);
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\ContainerArchiveInfoNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\ContainerArchiveInfoNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ContainerArchiveInfoNotFoundException(null, $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\ContainerArchiveInfoInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\ContainerArchiveInfoInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ContainerArchiveInfoInternalServerErrorException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

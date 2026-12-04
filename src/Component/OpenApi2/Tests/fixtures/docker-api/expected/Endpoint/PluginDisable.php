@@ -21,7 +21,7 @@ class PluginDisable extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
     }
     public function getUri(): string
     {
-        return str_replace(['{name}'], [rawurlencode($this->name)], '/plugins/{name}/disable');
+        return str_replace(['{name}'], [rawurlencode($this->name)], '/v1.41/plugins/{name}/disable');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -29,7 +29,7 @@ class PluginDisable extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     /**
      * {@inheritdoc}
@@ -48,10 +48,16 @@ class PluginDisable extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
             return null;
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\PluginDisableNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\PluginDisableNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\PluginDisableNotFoundException(null, $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\PluginDisableInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\PluginDisableInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\PluginDisableInternalServerErrorException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

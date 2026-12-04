@@ -1,0 +1,128 @@
+swagger: '2.0'
+info:
+  title: Swagger parity, requests
+  version: 1.0.0
+host: api.example.com
+schemes: [https]
+consumes: [application/json]
+produces: [application/json, application/xml, text/html]
+paths:
+  /vendor:
+    post:
+      operationId: postVendor
+      consumes: [application/vnd.api+json]
+      parameters:
+        - { in: body, name: pet, required: true, schema: { $ref: '#/definitions/Pet' } }
+      responses:
+        '204': { description: No content }
+  /text:
+    post:
+      operationId: postText
+      consumes: [text/plain]
+      parameters:
+        - { in: body, name: text, required: true, schema: { type: string } }
+      responses:
+        '204': { description: No content }
+  /octet:
+    post:
+      operationId: postOctet
+      consumes: [application/octet-stream]
+      parameters:
+        - { in: body, name: data, required: true, schema: { type: string, format: binary } }
+      responses:
+        '204': { description: No content }
+  /form-body:
+    post:
+      operationId: postFormBody
+      consumes: [application/x-www-form-urlencoded]
+      parameters:
+        - { in: body, name: pet, required: true, schema: { $ref: '#/definitions/Pet' } }
+      responses:
+        '204': { description: No content }
+  /global-consumes:
+    post:
+      operationId: postInteger
+      parameters:
+        - { in: body, name: count, required: true, schema: { type: integer } }
+      responses:
+        '204': { description: No content }
+  /map:
+    post:
+      operationId: postMap
+      parameters:
+        - in: body
+          name: counts
+          required: true
+          schema: { type: object, additionalProperties: { type: integer } }
+      responses:
+        '204': { description: No content }
+  /any:
+    post:
+      operationId: postAny
+      parameters:
+        - { in: body, name: anything, required: true, schema: {} }
+      responses:
+        '204': { description: No content }
+  /optional:
+    post:
+      operationId: postOptional
+      parameters:
+        - { in: body, name: pet, schema: { $ref: '#/definitions/Pet' } }
+      responses:
+        '204': { description: No content }
+  /multipart:
+    post:
+      operationId: postMultipart
+      consumes: [multipart/form-data]
+      parameters:
+        - { in: formData, name: name, type: string, required: true }
+        - { in: formData, name: age, type: integer }
+        - { in: formData, name: active, type: boolean }
+        - { in: formData, name: tags, type: array, items: { type: string } }
+        - { in: formData, name: colors, type: array, items: { type: string }, collectionFormat: multi }
+        - { in: formData, name: sizes, type: array, items: { type: string }, collectionFormat: pipes }
+      responses:
+        '204': { description: No content }
+  /form:
+    post:
+      operationId: postForm
+      consumes: [application/x-www-form-urlencoded]
+      parameters:
+        - { in: formData, name: csv, type: array, items: { type: string }, collectionFormat: csv }
+        - { in: formData, name: multi, type: array, items: { type: string }, collectionFormat: multi }
+        - { in: formData, name: legacy, type: array, items: { type: string } }
+      responses:
+        '204': { description: No content }
+  /accept-merged:
+    get:
+      operationId: getAcceptGlobal
+      responses:
+        '204': { description: No content }
+  /accept-override:
+    get:
+      operationId: getAcceptOverride
+      produces: [text/csv]
+      responses:
+        '204': { description: No content }
+  /collections/{ids}:
+    get:
+      operationId: getCollections
+      parameters:
+        - { in: path, name: ids, required: true, type: array, items: { type: integer }, collectionFormat: pipes }
+        - { in: query, name: csv, type: array, items: { type: string }, collectionFormat: csv }
+        - { in: query, name: ssv, type: array, items: { type: string }, collectionFormat: ssv }
+        - { in: query, name: tsv, type: array, items: { type: string }, collectionFormat: tsv }
+        - { in: query, name: pipes, type: array, items: { type: string }, collectionFormat: pipes }
+        - { in: query, name: multi, type: array, items: { type: string }, collectionFormat: multi }
+        - { in: query, name: 'tags[]', type: array, items: { type: string } }
+        - { in: query, name: legacy, type: array, items: { type: string } }
+        - { in: header, name: X-Ids, type: array, items: { type: string }, collectionFormat: pipes }
+        - { in: header, name: X-Names, type: array, items: { type: string }, collectionFormat: csv }
+      responses:
+        '204': { description: No content }
+        x-extension: { description: not a response }
+definitions:
+  Pet:
+    type: object
+    properties:
+      name: { type: string }

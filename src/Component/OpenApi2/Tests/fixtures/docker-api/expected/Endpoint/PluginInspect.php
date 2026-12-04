@@ -21,7 +21,7 @@ class PluginInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
     }
     public function getUri(): string
     {
-        return str_replace(['{name}'], [rawurlencode($this->name)], '/plugins/{name}/json');
+        return str_replace(['{name}'], [rawurlencode($this->name)], '/v1.41/plugins/{name}/json');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -29,7 +29,7 @@ class PluginInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     /**
      * {@inheritdoc}
@@ -48,10 +48,16 @@ class PluginInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
             return $serializer->deserialize($body, 'Docker\Api\Model\Plugin', 'json');
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\PluginInspectNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\PluginInspectNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\PluginInspectNotFoundException(null, $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\PluginInspectInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\PluginInspectInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\PluginInspectInternalServerErrorException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

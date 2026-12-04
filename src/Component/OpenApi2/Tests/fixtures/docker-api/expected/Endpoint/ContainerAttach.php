@@ -131,7 +131,7 @@ class ContainerAttach extends \Docker\Api\Runtime\Client\BaseEndpoint implements
     }
     public function getUri(): string
     {
-        return str_replace(['{id}'], [rawurlencode($this->id)], '/containers/{id}/attach');
+        return str_replace(['{id}'], [rawurlencode($this->id)], '/v1.41/containers/{id}/attach');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -139,7 +139,7 @@ class ContainerAttach extends \Docker\Api\Runtime\Client\BaseEndpoint implements
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/vnd.docker.raw-stream']];
     }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
@@ -176,13 +176,22 @@ class ContainerAttach extends \Docker\Api\Runtime\Client\BaseEndpoint implements
             return null;
         }
         if (400 === $status) {
-            throw new \Docker\Api\Exception\ContainerAttachBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'json') !== false) {
+                throw new \Docker\Api\Exception\ContainerAttachBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ContainerAttachBadRequestException(null, $response);
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\ContainerAttachNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'json') !== false) {
+                throw new \Docker\Api\Exception\ContainerAttachNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ContainerAttachNotFoundException(null, $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\ContainerAttachInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'json') !== false) {
+                throw new \Docker\Api\Exception\ContainerAttachInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ContainerAttachInternalServerErrorException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

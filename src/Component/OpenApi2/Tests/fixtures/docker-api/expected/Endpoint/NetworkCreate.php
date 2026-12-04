@@ -18,7 +18,7 @@ class NetworkCreate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
     }
     public function getUri(): string
     {
-        return '/networks/create';
+        return '/v1.41/networks/create';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

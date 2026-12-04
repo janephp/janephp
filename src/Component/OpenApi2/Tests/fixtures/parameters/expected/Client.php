@@ -5,7 +5,7 @@ namespace Jane\Component\OpenApi2\Tests\Expected\Parameters;
 class Client extends \Jane\Component\OpenApi2\Tests\Expected\Parameters\Runtime\Client\Client
 {
     /**
-     * @param array $testBody
+     * @param array|null $testBody
      * @param array{
      *    "testQuery"?: string,
      * } $queryParameters
@@ -16,12 +16,12 @@ class Client extends \Jane\Component\OpenApi2\Tests\Expected\Parameters\Runtime\
      *
      * @return mixed
      */
-    public function testGetWithPathParameters(array $testBody, array $queryParameters = [], array $headerParameters = [])
+    public function testGetWithPathParameters(?array $testBody = null, array $queryParameters = [], array $headerParameters = [])
     {
         return $this->executeEndpoint(new \Jane\Component\OpenApi2\Tests\Expected\Parameters\Endpoint\TestGetWithPathParameters($testBody, $queryParameters, $headerParameters));
     }
     /**
-     * @param array $testBody
+     * @param array|null $testBody
      * @param array{
      *    "testQuery"?: string,
      * } $queryParameters
@@ -32,7 +32,7 @@ class Client extends \Jane\Component\OpenApi2\Tests\Expected\Parameters\Runtime\
      *
      * @return mixed
      */
-    public function testPostWithPathParameters(array $testBody, array $queryParameters = [], array $headerParameters = [])
+    public function testPostWithPathParameters(?array $testBody = null, array $queryParameters = [], array $headerParameters = [])
     {
         return $this->executeEndpoint(new \Jane\Component\OpenApi2\Tests\Expected\Parameters\Endpoint\TestPostWithPathParameters($testBody, $queryParameters, $headerParameters));
     }

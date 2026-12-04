@@ -7,13 +7,13 @@ class NodeUpdate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
     protected $id;
     /**
      * @param string $id The ID of the node
-     * @param \Docker\Api\Model\NodeSpec $body
+     * @param \Docker\Api\Model\NodeSpec|null $body
      * @param array{
      *    "version": int, //The version number of the node object being updated. This is required
      *                    //to avoid conflicting writes.
      * } $queryParameters
      */
-    public function __construct(string $id, \Docker\Api\Model\NodeSpec $body, array $queryParameters)
+    public function __construct(string $id, ?\Docker\Api\Model\NodeSpec $body, array $queryParameters)
     {
         $this->id = $id;
         $this->body = $body;
@@ -26,7 +26,7 @@ class NodeUpdate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
     }
     public function getUri(): string
     {
-        return str_replace(['{id}'], [rawurlencode($this->id)], '/nodes/{id}/update');
+        return str_replace(['{id}'], [rawurlencode($this->id)], '/v1.41/nodes/{id}/update');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -34,7 +34,7 @@ class NodeUpdate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
@@ -64,16 +64,28 @@ class NodeUpdate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
             return null;
         }
         if (400 === $status) {
-            throw new \Docker\Api\Exception\NodeUpdateBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\NodeUpdateBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\NodeUpdateBadRequestException(null, $response);
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\NodeUpdateNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\NodeUpdateNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\NodeUpdateNotFoundException(null, $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\NodeUpdateInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\NodeUpdateInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\NodeUpdateInternalServerErrorException(null, $response);
         }
         if (503 === $status) {
-            throw new \Docker\Api\Exception\NodeUpdateServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\NodeUpdateServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\NodeUpdateServiceUnavailableException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

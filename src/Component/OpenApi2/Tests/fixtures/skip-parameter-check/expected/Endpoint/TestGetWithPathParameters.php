@@ -7,7 +7,7 @@ class TestGetWithPathParameters extends \Jane\OpenApi2\Tests\Expected\SkipParame
     protected $testPath;
     /**
      * @param string $testPath
-     * @param array $testBody
+     * @param array|null $testBody
      * @param array{
      *    "testQuery": string,
      *    "testQuerySkipped": string,
@@ -17,7 +17,7 @@ class TestGetWithPathParameters extends \Jane\OpenApi2\Tests\Expected\SkipParame
      *    "testHeaderSkipped"?: string,
      * } $headerParameters
      */
-    public function __construct(string $testPath, array $testBody, array $queryParameters, array $headerParameters = [])
+    public function __construct(string $testPath, ?array $testBody, array $queryParameters, array $headerParameters = [])
     {
         $this->testPath = $testPath;
         $this->body = $testBody;

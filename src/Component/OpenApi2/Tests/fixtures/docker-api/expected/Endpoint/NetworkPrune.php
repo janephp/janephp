@@ -24,7 +24,7 @@ class NetworkPrune extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
     }
     public function getUri(): string
     {
-        return '/networks/prune';
+        return '/v1.41/networks/prune';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

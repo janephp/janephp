@@ -32,10 +32,6 @@ class DeleteRkszonesApgroupsRadioConfigRadio6gMulticastDownlinkRateLimitById ext
     {
         return [[], null];
     }
-    public function getExtraHeaders(): array
-    {
-        return ['Accept' => ['application/json']];
-    }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
         $optionsResolver = parent::getQueryOptionsResolver();

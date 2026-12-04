@@ -21,7 +21,7 @@ class NetworkDisconnect extends \Docker\Api\Runtime\Client\BaseEndpoint implemen
     }
     public function getUri(): string
     {
-        return str_replace(['{id}'], [rawurlencode($this->id)], '/networks/{id}/disconnect');
+        return str_replace(['{id}'], [rawurlencode($this->id)], '/v1.41/networks/{id}/disconnect');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -29,7 +29,7 @@ class NetworkDisconnect extends \Docker\Api\Runtime\Client\BaseEndpoint implemen
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     /**
      * {@inheritdoc}
@@ -49,13 +49,22 @@ class NetworkDisconnect extends \Docker\Api\Runtime\Client\BaseEndpoint implemen
             return null;
         }
         if (403 === $status) {
-            throw new \Docker\Api\Exception\NetworkDisconnectForbiddenException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\NetworkDisconnectForbiddenException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\NetworkDisconnectForbiddenException(null, $response);
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\NetworkDisconnectNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\NetworkDisconnectNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\NetworkDisconnectNotFoundException(null, $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\NetworkDisconnectInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\NetworkDisconnectInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\NetworkDisconnectInternalServerErrorException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

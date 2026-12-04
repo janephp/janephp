@@ -6,9 +6,9 @@ class ContainerArchiveInfoBadRequestException extends BadRequestException
 {
     public function __construct(
         /**
-         * @var \Docker\Api\Model\ContainersIdArchiveHeadResponse400
+         * @var \Docker\Api\Model\ContainersIdArchiveHeadResponse400|null
          */
-        private readonly \Docker\Api\Model\ContainersIdArchiveHeadResponse400 $containersIdArchiveHeadResponse400,
+        private readonly ?\Docker\Api\Model\ContainersIdArchiveHeadResponse400 $containersIdArchiveHeadResponse400,
         /**
          * @var \Symfony\Contracts\HttpClient\ResponseInterface
          */
@@ -17,7 +17,7 @@ class ContainerArchiveInfoBadRequestException extends BadRequestException
     {
         parent::__construct('Bad parameter');
     }
-    public function getContainersIdArchiveHeadResponse400(): \Docker\Api\Model\ContainersIdArchiveHeadResponse400
+    public function getContainersIdArchiveHeadResponse400(): ?\Docker\Api\Model\ContainersIdArchiveHeadResponse400
     {
         return $this->containersIdArchiveHeadResponse400;
     }

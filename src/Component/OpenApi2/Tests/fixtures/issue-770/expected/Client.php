@@ -282,7 +282,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\AddApsApPacketCaptureDownloadByApMacUnprocessableEntityException
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException
      *
-     * @return null
+     * @return string
      */
     public function addApsApPacketCaptureDownloadByApMac(string $apMac, array $queryParameters)
     {
@@ -4216,7 +4216,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindApsPictureByApMacInternalServerErrorException
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException
      *
-     * @return null
+     * @return string
      */
     public function findApsPictureByApMac(string $apMac, array $queryParameters)
     {
@@ -4339,7 +4339,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindApsSupportLogByApMacInternalServerErrorException
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException
      *
-     * @return null
+     * @return string
      */
     public function findApsSupportLogByApMac(string $apMac, array $queryParameters)
     {
@@ -7142,7 +7142,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindLinemanWorkflowInternalServerErrorException
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException
      *
-     * @return null
+     * @return string
      */
     public function findLinemanWorkflow(array $queryParameters)
     {
@@ -15758,7 +15758,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindApplicationsDownloadByBladeUUIDInternalServerErrorException
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException
      *
-     * @return null
+     * @return string
      */
     public function findApplicationsDownloadByBladeUUID(string $bladeUUID, array $queryParameters)
     {
@@ -15774,7 +15774,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindApplicationsDownloadsnapByBladeUUIDInternalServerErrorException
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException
      *
-     * @return null
+     * @return string
      */
     public function findApplicationsDownloadsnapByBladeUUID(string $bladeUUID, array $queryParameters)
     {
@@ -16120,7 +16120,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindConfigurationDownloadInternalServerErrorException
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException
      *
-     * @return null
+     * @return string
      */
     public function findConfigurationDownload(array $queryParameters)
     {
@@ -17018,7 +17018,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindRkszonesDownloadDpskCsvSampleInternalServerErrorException
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException
      *
-     * @return null
+     * @return string
      */
     public function findRkszonesDownloadDpskCsvSample(array $queryParameters)
     {

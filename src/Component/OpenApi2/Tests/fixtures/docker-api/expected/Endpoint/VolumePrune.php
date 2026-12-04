@@ -23,7 +23,7 @@ class VolumePrune extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Do
     }
     public function getUri(): string
     {
-        return '/volumes/prune';
+        return '/v1.41/volumes/prune';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

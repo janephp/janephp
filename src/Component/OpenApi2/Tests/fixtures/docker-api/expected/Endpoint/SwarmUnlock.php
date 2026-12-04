@@ -18,7 +18,7 @@ class SwarmUnlock extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Do
     }
     public function getUri(): string
     {
-        return '/swarm/unlock';
+        return '/v1.41/swarm/unlock';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

@@ -30,7 +30,7 @@ class VolumeList extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
     }
     public function getUri(): string
     {
-        return '/volumes';
+        return '/v1.41/volumes';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

@@ -28,7 +28,7 @@ class FindLinemanWorkflow extends \Jane\Component\OpenApi3\Tests\Expected\Issue7
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/octet-stream']];
     }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
@@ -47,7 +47,7 @@ class FindLinemanWorkflow extends \Jane\Component\OpenApi3\Tests\Expected\Issue7
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindLinemanWorkflowInternalServerErrorException
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException
      *
-     * @return null
+     * @return string
      */
     protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
@@ -63,12 +63,7 @@ class FindLinemanWorkflow extends \Jane\Component\OpenApi3\Tests\Expected\Issue7
             throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindLinemanWorkflowInternalServerErrorException($response);
         }
         if (200 === $status) {
-            try {
-                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                return $decodedBody;
-            } catch (\JsonException $jsonException) {
-                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
-            }
+            return $body;
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException($status, $body, $response);
     }

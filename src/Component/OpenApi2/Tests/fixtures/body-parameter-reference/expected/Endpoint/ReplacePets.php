@@ -5,9 +5,9 @@ namespace Jane\Component\OpenApi2\Tests\Expected\BodyParameterReference\Endpoint
 class ReplacePets extends \Jane\Component\OpenApi2\Tests\Expected\BodyParameterReference\Runtime\Client\BaseEndpoint implements \Jane\Component\OpenApi2\Tests\Expected\BodyParameterReference\Runtime\Client\Endpoint
 {
     /**
-     * @param \Jane\Component\OpenApi2\Tests\Expected\BodyParameterReference\Model\InlinePetsBody $pets
+     * @param \Jane\Component\OpenApi2\Tests\Expected\BodyParameterReference\Model\InlinePetsBody|null $pets
      */
-    public function __construct(\Jane\Component\OpenApi2\Tests\Expected\BodyParameterReference\Model\InlinePetsBody $pets)
+    public function __construct(?\Jane\Component\OpenApi2\Tests\Expected\BodyParameterReference\Model\InlinePetsBody $pets = null)
     {
         $this->body = $pets;
     }

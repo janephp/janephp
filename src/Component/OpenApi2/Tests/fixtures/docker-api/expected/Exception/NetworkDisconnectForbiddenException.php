@@ -6,9 +6,9 @@ class NetworkDisconnectForbiddenException extends ForbiddenException
 {
     public function __construct(
         /**
-         * @var \Docker\Api\Model\ErrorResponse
+         * @var \Docker\Api\Model\ErrorResponse|null
          */
-        private readonly \Docker\Api\Model\ErrorResponse $errorResponse,
+        private readonly ?\Docker\Api\Model\ErrorResponse $errorResponse,
         /**
          * @var \Symfony\Contracts\HttpClient\ResponseInterface
          */
@@ -17,7 +17,7 @@ class NetworkDisconnectForbiddenException extends ForbiddenException
     {
         parent::__construct('Operation not supported for swarm scoped networks');
     }
-    public function getErrorResponse(): \Docker\Api\Model\ErrorResponse
+    public function getErrorResponse(): ?\Docker\Api\Model\ErrorResponse
     {
         return $this->errorResponse;
     }

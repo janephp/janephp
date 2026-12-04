@@ -30,7 +30,7 @@ class TaskList extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docke
     }
     public function getUri(): string
     {
-        return '/tasks';
+        return '/v1.41/tasks';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

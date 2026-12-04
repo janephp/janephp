@@ -7,7 +7,7 @@ class ConfigUpdate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
     protected $id;
     /**
     * @param string $id The ID or name of the config
-    * @param \Docker\Api\Model\ConfigSpec $body The spec of the config to update. Currently, only the Labels field
+    * @param \Docker\Api\Model\ConfigSpec|null $body The spec of the config to update. Currently, only the Labels field
     can be updated. All other fields must remain unchanged from the
     [ConfigInspect endpoint](#operation/ConfigInspect) response values.
     * @param array{
@@ -15,7 +15,7 @@ class ConfigUpdate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
     *                    //required to avoid conflicting writes.
     * } $queryParameters
     */
-    public function __construct(string $id, \Docker\Api\Model\ConfigSpec $body, array $queryParameters)
+    public function __construct(string $id, ?\Docker\Api\Model\ConfigSpec $body, array $queryParameters)
     {
         $this->id = $id;
         $this->body = $body;
@@ -28,7 +28,7 @@ class ConfigUpdate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
     }
     public function getUri(): string
     {
-        return str_replace(['{id}'], [rawurlencode($this->id)], '/configs/{id}/update');
+        return str_replace(['{id}'], [rawurlencode($this->id)], '/v1.41/configs/{id}/update');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -36,7 +36,7 @@ class ConfigUpdate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
@@ -66,16 +66,28 @@ class ConfigUpdate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
             return null;
         }
         if (400 === $status) {
-            throw new \Docker\Api\Exception\ConfigUpdateBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\ConfigUpdateBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ConfigUpdateBadRequestException(null, $response);
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\ConfigUpdateNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\ConfigUpdateNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ConfigUpdateNotFoundException(null, $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\ConfigUpdateInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\ConfigUpdateInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ConfigUpdateInternalServerErrorException(null, $response);
         }
         if (503 === $status) {
-            throw new \Docker\Api\Exception\ConfigUpdateServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\ConfigUpdateServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ConfigUpdateServiceUnavailableException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

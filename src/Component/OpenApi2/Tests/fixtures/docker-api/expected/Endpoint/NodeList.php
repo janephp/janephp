@@ -28,7 +28,7 @@ class NodeList extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docke
     }
     public function getUri(): string
     {
-        return '/nodes';
+        return '/v1.41/nodes';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -36,7 +36,7 @@ class NodeList extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docke
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
@@ -64,10 +64,16 @@ class NodeList extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docke
             return $this->deserializeListResponse($serializer, $body, 'Docker\Api\Model\Node[]', 'json');
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\NodeListInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\NodeListInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\NodeListInternalServerErrorException(null, $response);
         }
         if (503 === $status) {
-            throw new \Docker\Api\Exception\NodeListServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\NodeListServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\NodeListServiceUnavailableException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

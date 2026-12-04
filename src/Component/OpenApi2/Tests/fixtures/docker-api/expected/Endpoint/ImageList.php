@@ -32,7 +32,7 @@ class ImageList extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Dock
     }
     public function getUri(): string
     {
-        return '/images/json';
+        return '/v1.41/images/json';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

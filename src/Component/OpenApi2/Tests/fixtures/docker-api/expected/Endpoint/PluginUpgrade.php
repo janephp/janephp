@@ -9,7 +9,7 @@ class PluginUpgrade extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
      * @param string $name The name of the plugin. The `:latest` tag is optional, and is the
      * default if omitted.
      * 
-     * @param \Docker\Api\Model\PluginPrivilege[] $body
+     * @param \Docker\Api\Model\PluginPrivilege[]|null $body
      * @param array{
      *    "remote": string, //Remote reference to upgrade to.
      *                      //
@@ -23,7 +23,7 @@ class PluginUpgrade extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
      *                                //details.
      * } $headerParameters
      */
-    public function __construct(string $name, array $body, array $queryParameters, array $headerParameters = [])
+    public function __construct(string $name, ?array $body, array $queryParameters, array $headerParameters = [])
     {
         $this->name = $name;
         $this->body = $body;
@@ -37,7 +37,7 @@ class PluginUpgrade extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
     }
     public function getUri(): string
     {
-        return str_replace(['{name}'], [rawurlencode($this->name)], '/plugins/{name}/upgrade');
+        return str_replace(['{name}'], [rawurlencode($this->name)], '/v1.41/plugins/{name}/upgrade');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -45,7 +45,7 @@ class PluginUpgrade extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
@@ -82,10 +82,16 @@ class PluginUpgrade extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
             return null;
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\PluginUpgradeNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\PluginUpgradeNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\PluginUpgradeNotFoundException(null, $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\PluginUpgradeInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\PluginUpgradeInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\PluginUpgradeInternalServerErrorException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

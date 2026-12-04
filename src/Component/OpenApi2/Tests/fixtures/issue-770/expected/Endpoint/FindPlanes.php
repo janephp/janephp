@@ -26,10 +26,6 @@ class FindPlanes extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtim
     {
         return [[], null];
     }
-    public function getExtraHeaders(): array
-    {
-        return ['Accept' => ['application/json']];
-    }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
         $optionsResolver = parent::getQueryOptionsResolver();
