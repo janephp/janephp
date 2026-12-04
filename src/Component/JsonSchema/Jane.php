@@ -13,6 +13,7 @@ use Jane\Component\JsonSchema\Generator\Options;
 use Jane\Component\JsonSchema\Generator\RuntimeGenerator;
 use Jane\Component\JsonSchema\Generator\ValidatorGenerator;
 use Jane\Component\JsonSchema\Guesser\ChainGuesser;
+use Jane\Component\JsonSchema\Guesser\ClassFingerprinter;
 use Jane\Component\JsonSchema\Guesser\Guess\NonObjectGuessInterface;
 use Jane\Component\JsonSchema\Guesser\JsonSchema\JsonSchemaGuesserFactory;
 use Jane\Component\JsonSchema\Guesser\Validator\ChainValidatorFactory;
@@ -50,6 +51,8 @@ class Jane extends ChainGenerator
         // to have a fixed list of schemas
         $schemas = array_values($registry->getSchemas());
 
+        $registry->startDeferringMappedReferences();
+
         /** @var Schema $schema */
         foreach ($schemas as $schema) {
             $jsonSchema = $this->serializer->deserialize(file_get_contents($schema->getOrigin()), 'Jane\Component\JsonSchema\JsonSchema\Model\JsonSchema', 'json', [
@@ -57,6 +60,14 @@ class Jane extends ChainGenerator
             ]);
 
             $this->chainGuesser->guessClass($jsonSchema, $schema->getRootName(), $schema->getOrigin() . '#', $registry);
+        }
+
+        foreach ($registry->stopDeferringMappedReferences() as [$reference, $name, $referringReference]) {
+            $this->chainGuesser->guessClass($reference, $name, $referringReference, $registry);
+        }
+
+        foreach ($registry->getSchemas() as $schema) {
+            $schema->deduplicateClassNames((new ClassFingerprinter($this->chainGuesser, $registry, $schema->getRootName()))(...));
         }
 
         $chainValidator = $this->chainValidatorFactory->create($this->naming, $registry, $this->serializer);

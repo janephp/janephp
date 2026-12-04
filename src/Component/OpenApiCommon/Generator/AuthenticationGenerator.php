@@ -7,6 +7,7 @@ use Jane\Component\JsonSchema\Generator\Context\Context;
 use Jane\Component\JsonSchema\Generator\File;
 use Jane\Component\JsonSchema\Generator\GeneratorInterface;
 use Jane\Component\JsonSchema\Generator\Naming;
+use Jane\Component\JsonSchema\Generator\UniqueNameRegistry;
 use Jane\Component\JsonSchema\Registry\Schema as BaseSchema;
 use Jane\Component\OpenApiCommon\Generator\Authentication\AuthenticationGenerator as AuthenticationMethodGenerator;
 use Jane\Component\OpenApiCommon\Generator\Authentication\ClassGenerator;
@@ -43,9 +44,15 @@ class AuthenticationGenerator implements GeneratorInterface
         if ($schema instanceof Schema) {
             $baseNamespace = \sprintf('%s\\%s', $schema->getNamespace(), self::REFERENCE);
 
+            // Scheme names differing only by characters a class name cannot hold
+            // (api-key, api_key) give the same class name: the later schemes get a
+            // suffix instead of overwriting the first one's file. getScope() keeps
+            // the raw scheme name, so the AuthenticationRegistry still tells them apart.
+            $classNames = new UniqueNameRegistry();
+
             $securitySchemes = $schema->getSecuritySchemes();
             foreach ($securitySchemes as $securityScheme) {
-                $className = $this->getNaming()->getAuthName($securityScheme->getName());
+                $className = $classNames->reserve($this->getNaming()->getAuthName($securityScheme->getName()), $securityScheme->getName());
 
                 $statements = $this->createConstruct($securityScheme);
                 $statements[] = $this->createAuthentication($securityScheme);

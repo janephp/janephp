@@ -34,6 +34,11 @@ class ReferenceGuesser implements ClassGuesserInterface, GuesserInterface, TypeG
 
         $mergedReference = (string) $object->getMergedUri();
 
+        // another mapped schema names its own classes first (see Registry::startDeferringMappedReferences())
+        if ($registry->deferMappedReference($object, $name, $reference, $mergedReference)) {
+            return;
+        }
+
         if (null === $registry->getSchema($mergedReference)) {
             $schema = $registry->getSchema((string) $object->getOriginUri());
             $schema->addReference((string) $object->getMergedUri()->withFragment(''));

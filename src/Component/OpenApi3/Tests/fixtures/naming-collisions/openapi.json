@@ -1,0 +1,329 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "Invalid and colliding names",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/this/{this}": {
+            "get": {
+                "operationId": "getThis",
+                "parameters": [
+                    {
+                        "name": "this",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No content"
+                    }
+                }
+            }
+        },
+        "/first/{1st}": {
+            "get": {
+                "operationId": "getFirst",
+                "parameters": [
+                    {
+                        "name": "1st",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No content"
+                    }
+                }
+            }
+        },
+        "/reserved/{queryParameters}/{headerParameters}/{body}/{accept}/{requestBody}": {
+            "post": {
+                "operationId": "postReserved",
+                "parameters": [
+                    {
+                        "name": "queryParameters",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "headerParameters",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "body",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "accept",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "requestBody",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "X-Trace",
+                        "in": "header",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Foo-Bar"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Foo-Bar"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Foo-Bar"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/accept/{accept}": {
+            "get": {
+                "operationId": "getAccept",
+                "parameters": [
+                    {
+                        "name": "accept",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No content"
+                    }
+                }
+            }
+        },
+        "/users/{user_id}/{userId}": {
+            "get": {
+                "operationId": "getUser",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "userId",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No content"
+                    }
+                }
+            }
+        },
+        "/items/{item-id}": {
+            "get": {
+                "parameters": [
+                    {
+                        "name": "item-id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No content"
+                    }
+                }
+            }
+        },
+        "/numbers": {
+            "get": {
+                "operationId": "123start",
+                "responses": {
+                    "204": {
+                        "description": "No content"
+                    }
+                }
+            }
+        },
+        "/create": {
+            "post": {
+                "operationId": "create",
+                "responses": {
+                    "204": {
+                        "description": "No content"
+                    }
+                }
+            }
+        },
+        "/execute": {
+            "post": {
+                "operationId": "executeEndpoint",
+                "responses": {
+                    "204": {
+                        "description": "No content"
+                    }
+                }
+            }
+        },
+        "/stream": {
+            "get": {
+                "operationId": "stream",
+                "responses": {
+                    "204": {
+                        "description": "No content"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "api-key": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "X-Api-Key"
+            },
+            "api_key": {
+                "type": "apiKey",
+                "in": "query",
+                "name": "api_key"
+            }
+        },
+        "schemas": {
+            "Foo-Bar": {
+                "type": "object",
+                "properties": {
+                    "a": {
+                        "type": "string"
+                    }
+                }
+            },
+            "Foo_Bar": {
+                "type": "object",
+                "properties": {
+                    "b": {
+                        "type": "integer"
+                    }
+                }
+            },
+            "foo.bar": {
+                "type": "object",
+                "properties": {
+                    "c": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "Holder": {
+                "type": "object",
+                "properties": {
+                    "nest.inner": {
+                        "type": "object",
+                        "properties": {
+                            "x": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "nestInner": {
+                        "type": "object",
+                        "properties": {
+                            "y": {
+                                "type": "integer"
+                            }
+                        }
+                    },
+                    "fooBar": {
+                        "$ref": "#/components/schemas/Foo_Bar"
+                    },
+                    "Ελληνικά": {
+                        "type": "object",
+                        "properties": {
+                            "όνομα": {
+                                "type": "string"
+                            },
+                            "名前": {
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "security": [
+        {
+            "api-key": []
+        },
+        {
+            "api_key": []
+        }
+    ]
+}

@@ -2,6 +2,7 @@
 
 namespace Jane\Component\OpenApiCommon\Generator\Endpoint;
 
+use Jane\Component\JsonSchema\Generator\UniqueNameRegistry;
 use Jane\Component\JsonSchema\Tools\InflectorTrait;
 use PhpParser\Node\Arg;
 use PhpParser\Node\ArrayItem;
@@ -29,7 +30,64 @@ trait PathParameterNameTrait
      */
     protected function normalizePathVariableName(string $parameterName): string
     {
-        return $this->getInflector()->camelize($this->normalizePathPropertyName($parameterName));
+        $variableName = $this->getInflector()->camelize($this->normalizePathPropertyName($parameterName));
+
+        // camelize() drops the "_" added before a leading digit ("{1st}")
+        if (is_numeric(substr($variableName, 0, 1))) {
+            $variableName = '_' . $variableName;
+        }
+
+        return $variableName;
+    }
+
+    /**
+     * The endpoint property of each path parameter, unique within the endpoint
+     * class: a name declared by the runtime BaseEndpoint (or the generated
+     * "accept" property) or already taken by an earlier parameter gets a
+     * numeric suffix. Property names are case-sensitive.
+     *
+     * @param list<string> $parameterNames raw path parameter names, in declaration order
+     * @param bool         $hasAccept      whether the endpoint declares an "accept" property (several response content types)
+     *
+     * @return list<string> the property names, in the same order
+     */
+    protected function resolvePathPropertyNames(array $parameterNames, bool $hasAccept = false): array
+    {
+        // declared by the runtime BaseEndpoint
+        $reservedProperties = ['formParameters', 'queryParameters', 'headerParameters', 'body'];
+        if ($hasAccept) {
+            $reservedProperties[] = 'accept';
+        }
+
+        $registry = new UniqueNameRegistry($reservedProperties, true);
+        $propertyNames = [];
+        foreach (array_values($parameterNames) as $index => $name) {
+            $propertyNames[] = $registry->reserve($this->normalizePathPropertyName($name), (string) $index);
+        }
+
+        return $propertyNames;
+    }
+
+    /**
+     * The constructor (and client method) variable of each parameter, unique
+     * within the method: "$this", a variable the method already declares
+     * ($queryParameters, $accept...) or one taken by an earlier parameter gets a
+     * numeric suffix ({user_id} then {userId}: $userId then $userId2).
+     *
+     * @param list<string> $parameterNames    raw parameter names, in declaration order
+     * @param list<string> $reservedVariables variables the generated method declares besides the parameters
+     *
+     * @return list<string> the variable names, in the same order
+     */
+    protected function resolveParameterVariableNames(array $parameterNames, array $reservedVariables = []): array
+    {
+        $registry = new UniqueNameRegistry(array_merge(['this'], $reservedVariables), true);
+        $variableNames = [];
+        foreach (array_values($parameterNames) as $index => $name) {
+            $variableNames[] = $registry->reserve($this->normalizePathVariableName($name), (string) $index);
+        }
+
+        return $variableNames;
     }
 
     /**

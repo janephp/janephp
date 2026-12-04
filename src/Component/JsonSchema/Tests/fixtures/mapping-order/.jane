@@ -1,0 +1,40 @@
+<?php
+
+// The same three documents, mapped in both orders: a $ref into another mapped
+// document must not name its class after the referring property, so both
+// orders give the classes the names of their own documents (Foo, Bar).
+return [
+    'mapping' => [
+        __DIR__ . '/forward/schema1.json' => [
+            'root-class' => 'Test',
+            'namespace' => 'Jane\Component\JsonSchema\Tests\Expected\MappingOrder\Forward\Schema1',
+            'directory' => __DIR__ . '/generated/Forward/Schema1',
+        ],
+        __DIR__ . '/forward/schema2.json' => [
+            'root-class' => 'Test',
+            'namespace' => 'Jane\Component\JsonSchema\Tests\Expected\MappingOrder\Forward\Schema2',
+            'directory' => __DIR__ . '/generated/Forward/Schema2',
+        ],
+        __DIR__ . '/forward/schema3.json' => [
+            'root-class' => 'Test',
+            'namespace' => 'Jane\Component\JsonSchema\Tests\Expected\MappingOrder\Forward\Schema3',
+            'directory' => __DIR__ . '/generated/Forward/Schema3',
+        ],
+        __DIR__ . '/reversed/schema3.json' => [
+            'root-class' => 'Test',
+            'namespace' => 'Jane\Component\JsonSchema\Tests\Expected\MappingOrder\Reversed\Schema3',
+            'directory' => __DIR__ . '/generated/Reversed/Schema3',
+        ],
+        __DIR__ . '/reversed/schema2.json' => [
+            'root-class' => 'Test',
+            'namespace' => 'Jane\Component\JsonSchema\Tests\Expected\MappingOrder\Reversed\Schema2',
+            'directory' => __DIR__ . '/generated/Reversed/Schema2',
+        ],
+        __DIR__ . '/reversed/schema1.json' => [
+            'root-class' => 'Test',
+            'namespace' => 'Jane\Component\JsonSchema\Tests\Expected\MappingOrder\Reversed\Schema1',
+            'directory' => __DIR__ . '/generated/Reversed/Schema1',
+        ],
+    ],
+    'reference' => false,
+];

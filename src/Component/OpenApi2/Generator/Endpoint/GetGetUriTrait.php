@@ -24,7 +24,6 @@ trait GetGetUriTrait
     public function getGetUri(OperationGuess $operation, GuessClass $guessClass): Stmt\ClassMethod
     {
         $placeholders = [];
-        $propertyNames = [];
         $types = [];
 
         foreach ($operation->getParameters() as $parameter) {
@@ -35,10 +34,11 @@ trait GetGetUriTrait
             if ($parameter instanceof PathParameterSubSchema) {
                 // $url = str_replace('{param}', $param, $url)
                 $placeholders[] = $parameter->name;
-                $propertyNames[] = $this->normalizePathPropertyName($parameter->name);
                 $types[] = $parameter->type ?? null;
             }
         }
+
+        $propertyNames = $this->resolvePathPropertyNames($placeholders);
 
         if (\count($placeholders) === 0) {
             return new Stmt\ClassMethod('getUri', [

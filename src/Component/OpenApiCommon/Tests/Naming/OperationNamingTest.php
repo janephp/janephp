@@ -58,6 +58,43 @@ final class OperationNamingTest extends TestCase
         self::assertSame('GetListByListId', $naming->getEndpointName($operation));
     }
 
+    public function testOperationIdStartingWithADigitGivesAValidMethodName(): void
+    {
+        $naming = new OperationIdNaming();
+        $operation = $this->createOperationGuess('123start', '/numbers', 'GET');
+
+        self::assertSame('_123start', $naming->getFunctionName($operation));
+        self::assertSame('_123start', $naming->getEndpointName($operation));
+    }
+
+    public static function provideUrlNames(): iterable
+    {
+        // valid names, unchanged
+        yield 'collection' => ['/users', 'getUser', 'GetUser'];
+        yield 'parameter' => ['/users/{id}', 'getUserById', 'GetUserById'];
+        yield 'snake_case parameter' => ['/lists/{list_id}', 'getListByListId', 'GetListByListId'];
+        yield 'extension' => ['/files/{name}.json', 'getFileByName', 'GetFileByName'];
+        yield 'hyphen outside a template' => ['/api-url', 'getApiUrl', 'GetApiUrl'];
+        yield 'adjacent templates' => ['/v1/{a}{b}', 'getV1ByAByB', 'GetV1ByAByB'];
+        yield 'root' => ['/', 'get', 'Get'];
+
+        // a template cut at a character the historical pattern did not expect leaked braces into the name
+        yield 'hyphen in a template' => ['/items/{item-id}', 'getItemByItemId', 'GetItemByItemId'];
+        yield 'space in a template' => ['/items/{item id}', 'getItemByItemId', 'GetItemByItemId'];
+        yield 'dot in a template' => ['/a.b/{c.d}', 'getABByCD', 'GetABByCD'];
+        yield 'regex constraint' => ['/cluster/{id:.+}', 'getClusterById', 'GetClusterById'];
+    }
+
+    #[DataProvider('provideUrlNames')]
+    public function testUrlNames(string $path, string $functionName, string $endpointName): void
+    {
+        $naming = new OperationUrlNaming();
+        $operation = $this->createOperationGuess('irrelevant', $path, 'GET');
+
+        self::assertSame($functionName, $naming->getFunctionName($operation));
+        self::assertSame($endpointName, $naming->getEndpointName($operation));
+    }
+
     public function testUrlNamingToleratesEmptyContentMapOn200Response(): void
     {
         $response = new OA3Response();

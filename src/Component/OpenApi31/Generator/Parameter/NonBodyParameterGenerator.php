@@ -35,9 +35,9 @@ class NonBodyParameterGenerator extends ParameterGenerator
     /**
      * @param Parameter $parameter
      */
-    public function generateMethodParameter($parameter, Context $context, string $reference): ?Node\Param
+    public function generateMethodParameter($parameter, Context $context, string $reference, ?string $variableName = null): ?Node\Param
     {
-        $name = $this->normalizePathVariableName(($parameter->name ?? null) ?? null);
+        $name = $variableName ?? $this->normalizePathVariableName(($parameter->name ?? null) ?? null);
         $methodParameter = new Node\Param(new Expr\Variable($name));
 
         $schema = ($parameter->schema ?? null);
@@ -137,7 +137,7 @@ class NonBodyParameterGenerator extends ParameterGenerator
     /**
      * @param Parameter $parameter
      */
-    public function generateMethodDocParameter($parameter, Context $context, string $reference): string
+    public function generateMethodDocParameter($parameter, Context $context, string $reference, ?string $variableName = null): string
     {
         $type = 'mixed';
         $schema = ($parameter->schema ?? null);
@@ -146,7 +146,7 @@ class NonBodyParameterGenerator extends ParameterGenerator
             $type = implode('|', $this->convertParameterType($schema));
         }
 
-        return rtrim(\sprintf(' * @param %s $%s %s', $type, str_replace('*/', '*\\/', $this->normalizePathVariableName(($parameter->name ?? null) ?? null)), str_replace('*/', '*\\/', (($parameter->description ?? null) ?? null) ?: '')));
+        return rtrim(\sprintf(' * @param %s $%s %s', $type, str_replace('*/', '*\\/', $variableName ?? $this->normalizePathVariableName(($parameter->name ?? null) ?? null)), str_replace('*/', '*\\/', (($parameter->description ?? null) ?? null) ?: '')));
     }
 
     public function generateOptionDocParameter(Parameter $parameter): string

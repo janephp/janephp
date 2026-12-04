@@ -15,6 +15,8 @@ class OperationUrlNaming implements OperationNamingInterface
         '.asp',
     ];
 
+    private const VALID_NAME_REGEX = '/^[a-zA-Z_\x80-\xff][a-zA-Z0-9_\x80-\xff]*$/D';
+
     private Naming $naming;
 
     public function __construct()
@@ -52,8 +54,33 @@ class OperationUrlNaming implements OperationNamingInterface
             }
         }
 
+        $name = $this->buildName($operation->getPath(), $prefix, $shouldSingularize, false);
+
+        // The historical algorithm cuts a path template at any character it does
+        // not expect ({item-id}, {id:.+}), leaking braces into the name. Only such
+        // invalid names are built again with whole templates, every valid name
+        // stays as it was.
+        if (1 !== preg_match(self::VALID_NAME_REGEX, $name)) {
+            $name = $this->buildName($operation->getPath(), $prefix, $shouldSingularize, true);
+        }
+
+        return $name;
+    }
+
+    /**
+     * @param bool $wholeTemplates keep each "{...}" template whole and turn the characters of its parameter name
+     *                             that cannot be part of a PHP name into "_"
+     */
+    private function buildName(string $path, string $prefix, bool $shouldSingularize, bool $wholeTemplates): string
+    {
         $matches = [];
-        preg_match_all('/(?<separator>[^a-zA-Z0-9_{}])+(?<part>[a-zA-Z0-9_{}]*)/', $operation->getPath(), $matches);
+        preg_match_all(
+            $wholeTemplates
+                ? '/(?<separator>[^a-zA-Z0-9_{}])+(?<part>(?:\{[^{}]*\}|[a-zA-Z0-9_])*)/'
+                : '/(?<separator>[^a-zA-Z0-9_{}])+(?<part>[a-zA-Z0-9_{}]*)/',
+            $path,
+            $matches
+        );
 
         $methodNameParts = [];
         $lastNonParameterPartIndex = 0;
@@ -67,12 +94,18 @@ class OperationUrlNaming implements OperationNamingInterface
 
             if (preg_match_all('/{(?P<parameter>[^{}]+)}/', $part, $parameterMatches)) {
                 foreach ($parameterMatches[0] as $parameterIndex => $parameterMatch) {
+                    $parameter = $parameterMatches['parameter'][$parameterIndex];
+                    if ($wholeTemplates) {
+                        // "." keeps its historical meaning below
+                        $parameter = (string) preg_replace('/[^a-zA-Z0-9_.]/', '_', $parameter);
+                    }
+
                     $withoutSnakes = preg_replace_callback(
                         '/(^|_|\.)+(.)/',
                         function ($match) {
                             return ('.' === $match[1] ? '_' : '') . strtoupper($match[2]);
                         },
-                        $parameterMatches['parameter'][$parameterIndex]
+                        $parameter
                     );
 
                     $methodNameParts[] = 'By' . ucfirst($withoutSnakes);

@@ -24,6 +24,62 @@ final class PathParameterNameTraitTest extends TestCase
         yield 'snake_case' => ['pet_id', 'petId'];
         yield 'dashed' => ['pet-id', 'petId'];
         yield 'camelCase' => ['petId', 'petId'];
+        // a variable cannot start with a digit, the property already got a "_"
+        yield 'leading digit' => ['1st', '_1st'];
+    }
+
+    public function testResolvedPathPropertyNames(): void
+    {
+        $subject = $this->createSubject();
+
+        // valid and distinct names are unchanged; property names are case-sensitive
+        self::assertSame(['id', 'user_id', 'userId', 'userid', 'this', '_1st', 'accept'], $subject->propertyNames(['id', 'user_id', 'userId', 'userid', 'this', '1st', 'accept'], false));
+        // the properties of the runtime BaseEndpoint, and "accept" when the endpoint declares it
+        self::assertSame(['queryParameters2', 'formParameters2', 'headerParameters2', 'body2', 'accept2'], $subject->propertyNames(['queryParameters', 'formParameters', 'headerParameters', 'body', 'accept'], true));
+        // names cleaned alike: the first declared keeps its name
+        self::assertSame(['item_id', 'item_id2', 'item_id3'], $subject->propertyNames(['item-id', 'item_id', 'item.id'], false));
+    }
+
+    public function testResolvedParameterVariableNames(): void
+    {
+        $subject = $this->createSubject();
+
+        // valid and distinct names are unchanged; variable names are case-sensitive
+        self::assertSame(['id', 'petId', 'userid', 'userId'], $subject->variableNames(['id', 'pet_id', 'userid', 'userId'], []));
+        self::assertSame(['this2', '_1st'], $subject->variableNames(['this', '1st'], []));
+        // the first declared keeps its name
+        self::assertSame(['userId', 'userId2', 'userId3'], $subject->variableNames(['user_id', 'userId', 'user-id'], []));
+        // only the variables the method declares are taken
+        self::assertSame(['queryParameters2', 'accept'], $subject->variableNames(['queryParameters', 'accept'], ['queryParameters']));
+    }
+
+    private function createSubject(): object
+    {
+        return new class() {
+            use InflectorTrait;
+            use PathParameterNameTrait;
+
+            /**
+             * @param list<string> $names
+             *
+             * @return list<string>
+             */
+            public function propertyNames(array $names, bool $hasAccept): array
+            {
+                return $this->resolvePathPropertyNames($names, $hasAccept);
+            }
+
+            /**
+             * @param list<string> $names
+             * @param list<string> $reserved
+             *
+             * @return list<string>
+             */
+            public function variableNames(array $names, array $reserved): array
+            {
+                return $this->resolveParameterVariableNames($names, $reserved);
+            }
+        };
     }
 
     #[DataProvider('provideParameterNames')]

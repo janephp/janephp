@@ -45,7 +45,7 @@ trait DenormalizerGenerator
                                 'denormalize',
                                 [
                                     new Expr\Variable('data'),
-                                    new Scalar\String_(\sprintf('%s\\Model\\%s', $context->getCurrentSchema()->getNamespace(), $this->getNaming()->getClassName($classGuess->getChildEntryClassNameByKey($discriminatorValue)))),
+                                    new Scalar\String_(\sprintf('%s\\Model\\%s', $context->getCurrentSchema()->getNamespace(), $this->getChildClassName($classGuess, (string) $discriminatorValue, $context))),
                                     new Expr\Variable('format'),
                                     new Expr\Variable('context'),
                                 ]
@@ -57,5 +57,21 @@ trait DenormalizerGenerator
         }
 
         return $statements;
+    }
+
+    /**
+     * The name of the class guessed for the child schema, which a name
+     * collision may have suffixed; the name derived from the mapping otherwise.
+     */
+    private function getChildClassName(ParentClass $classGuess, string $discriminatorValue, Context $context): string
+    {
+        $reference = $classGuess->getChildEntryReferenceByKey($discriminatorValue);
+        $childGuess = null !== $reference ? $context->getRegistry()->getClass($reference) : null;
+
+        if (null !== $childGuess) {
+            return $childGuess->getName();
+        }
+
+        return $this->getNaming()->getClassName((string) $classGuess->getChildEntryClassNameByKey($discriminatorValue));
     }
 }

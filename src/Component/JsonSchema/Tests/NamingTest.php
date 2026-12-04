@@ -40,4 +40,38 @@ final class NamingTest extends TestCase
 
         self::assertSame($expected, $naming->getClassName($name));
     }
+
+    public static function provideNamesCleanedToNothing(): iterable
+    {
+        // valid names, unchanged
+        yield 'accented Latin' => ['café', 'Caf', 'caf', true];
+        yield 'mixed scripts' => ['nameΌνομα', 'Name', 'name', true];
+        yield 'separators' => ['foo-bar.baz', 'FooBarBaz', 'fooBarBaz', true];
+
+        // nothing usable left: the generic fallback instead of an empty name
+        yield 'Greek' => ['Ελληνικά', 'Model', 'property', false];
+        yield 'Japanese' => ['名前', 'Model', 'property', false];
+        yield 'symbols only' => ['$$$', 'Model', 'property', false];
+        yield 'underscore only' => ['_', 'Model', 'property', false];
+    }
+
+    #[DataProvider('provideNamesCleanedToNothing')]
+    public function testNamesCleanedToNothing(string $name, string $className, string $propertyName, bool $usable): void
+    {
+        $naming = new Naming();
+
+        self::assertSame($className, $naming->getClassName($name));
+        self::assertSame($propertyName, $naming->getPropertyName($name));
+        self::assertSame($usable, $naming->hasUsableClassName($name));
+    }
+
+    public function testPropertyNamesCleanedToNothingAreDeduplicated(): void
+    {
+        $naming = new Naming();
+        $names = [];
+
+        self::assertSame('property', $naming->getDeduplicatedName('όνομα', $names));
+        self::assertSame('property2', $naming->getDeduplicatedName('名前', $names));
+        self::assertSame('name', $naming->getDeduplicatedName('name', $names));
+    }
 }

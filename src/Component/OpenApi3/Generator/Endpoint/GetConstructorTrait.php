@@ -34,6 +34,7 @@ trait GetConstructorTrait
         $pathParams = $pathParamsDoc = $pathParamsWithDefaultValue = $pathParamsWithDefaultValueDoc = $queryParamsDoc = $headerParamsDoc = $methodStatements = $pathProperties = $queryParamsInfo = [];
         $bodyParam = $bodyDoc = $bodyAssign = null;
         $queryParamsRequired = $headerParamsRequired = false;
+        $parameters = [];
         $contentTypes = $this->getContentTypes($operation, $guessClass, $context);
 
         foreach ($operation->getParameters() as $key => $parameter) {
@@ -46,15 +47,23 @@ trait GetConstructorTrait
                 $parameter->schema = $schema;
             }
 
+            $parameters[$key] = $parameter;
+        }
+
+        $requestBody = $operation->getOperation()->requestBody ?? null;
+        $hasRequestBody = $requestBody instanceof RequestBody && null !== $requestBody->content;
+        [$pathPropertyNames, $pathVariableNames] = $this->resolveConstructorParameterNames($parameters, $hasRequestBody, \count($contentTypes) > 1);
+
+        foreach ($parameters as $key => $parameter) {
             if ($parameter instanceof Parameter && EndpointGenerator::IN_PATH === ($parameter->in ?? null)) {
-                $pathPropertyName = $this->normalizePathPropertyName($parameter->name ?? null);
-                $pathVariableName = $this->normalizePathVariableName($parameter->name ?? null);
+                $pathPropertyName = $pathPropertyNames[$key];
+                $pathVariableName = $pathVariableNames[$key];
                 if (null === $parameter->schema?->default) {
-                    $pathParams[] = $nonBodyParameterGenerator->generateMethodParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key);
-                    $pathParamsDoc[] = $nonBodyParameterGenerator->generateMethodDocParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key);
+                    $pathParams[] = $nonBodyParameterGenerator->generateMethodParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key, $pathVariableName);
+                    $pathParamsDoc[] = $nonBodyParameterGenerator->generateMethodDocParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key, $pathVariableName);
                 } else {
-                    $pathParamsWithDefaultValue[] = $nonBodyParameterGenerator->generateMethodParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key);
-                    $pathParamsWithDefaultValueDoc[] = $nonBodyParameterGenerator->generateMethodDocParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key);
+                    $pathParamsWithDefaultValue[] = $nonBodyParameterGenerator->generateMethodParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key, $pathVariableName);
+                    $pathParamsWithDefaultValueDoc[] = $nonBodyParameterGenerator->generateMethodDocParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key, $pathVariableName);
                 }
 
                 $methodStatements[] = new Stmt\Expression(new Expr\Assign(new Expr\PropertyFetch(new Expr\Variable('this'), $pathPropertyName), new Expr\Variable($pathVariableName)));
@@ -152,6 +161,41 @@ trait GetConstructorTrait
             $methodParamsDoc,
             $pathProperties,
             $queryParamsInfo,
+        ];
+    }
+
+    /**
+     * @param array<int|string, mixed> $parameters resolved parameters, indexed by their key in the operation
+     *
+     * @return array{0: array<int|string, string>, 1: array<int|string, string>} path property names and path variable names, indexed by parameter key
+     */
+    private function resolveConstructorParameterNames(array $parameters, bool $hasRequestBody, bool $hasAccept): array
+    {
+        $pathKeys = $names = [];
+        $reservedVariables = $hasRequestBody ? ['requestBody'] : [];
+
+        foreach ($parameters as $key => $parameter) {
+            if (!$parameter instanceof Parameter) {
+                continue;
+            }
+
+            if (EndpointGenerator::IN_PATH === ($parameter->in ?? null)) {
+                $pathKeys[] = $key;
+                $names[] = $parameter->name ?? null;
+            } elseif (EndpointGenerator::IN_QUERY === ($parameter->in ?? null)) {
+                $reservedVariables[] = 'queryParameters';
+            } elseif (EndpointGenerator::IN_HEADER === ($parameter->in ?? null)) {
+                $reservedVariables[] = 'headerParameters';
+            }
+        }
+
+        if ($hasAccept) {
+            $reservedVariables[] = 'accept';
+        }
+
+        return [
+            array_combine($pathKeys, $this->resolvePathPropertyNames($names, $hasAccept)),
+            array_combine($pathKeys, $this->resolveParameterVariableNames($names, array_values(array_unique($reservedVariables)))),
         ];
     }
 }

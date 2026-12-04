@@ -25,9 +25,9 @@ class NonBodyParameterGenerator extends ParameterGenerator
     /**
      * @param PathParameterSubSchema|HeaderParameterSubSchema|FormDataParameterSubSchema|QueryParameterSubSchema $parameter
      */
-    public function generateMethodParameter($parameter, Context $context, string $reference): Node\Param
+    public function generateMethodParameter($parameter, Context $context, string $reference, ?string $variableName = null): Node\Param
     {
-        $name = $this->normalizePathVariableName($parameter->name ?? null);
+        $name = $variableName ?? $this->normalizePathVariableName($parameter->name ?? null);
         $methodParameter = new Node\Param(new Expr\Variable($name));
 
         if (!$parameter->required || null !== ($parameter->default ?? null)) {
@@ -110,13 +110,13 @@ class NonBodyParameterGenerator extends ParameterGenerator
      *
      * @param PathParameterSubSchema|HeaderParameterSubSchema|FormDataParameterSubSchema|QueryParameterSubSchema $parameter
      */
-    public function generateMethodDocParameter($parameter, Context $context, string $reference): string
+    public function generateMethodDocParameter($parameter, Context $context, string $reference, ?string $variableName = null): string
     {
         $type = implode('|', $this->convertParameterType($parameter));
         $description = array_map(rtrim(...), explode("\n", ($parameter->description ?? null) ?: ''));
 
         $description = array_map(fn (string $line): string => str_replace('*/', '*\\/', $line), $description);
-        $param = [rtrim(\sprintf(' * @param %s $%s %s', $type, str_replace('*/', '*\\/', $this->normalizePathVariableName($parameter->name ?? null)), array_shift($description)))];
+        $param = [rtrim(\sprintf(' * @param %s $%s %s', $type, str_replace('*/', '*\\/', $variableName ?? $this->normalizePathVariableName($parameter->name ?? null)), array_shift($description)))];
         foreach ($description as $line) {
             $param[] = \sprintf(' * %s', $line);
         }

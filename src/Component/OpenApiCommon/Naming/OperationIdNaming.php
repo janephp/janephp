@@ -23,7 +23,14 @@ class OperationIdNaming implements OperationNamingInterface
 
     public function getFunctionName(OperationGuess $operation): string
     {
-        return $this->getInflector()->camelize($this->slugger->slug((string) ($operation->getOperation()->operationId ?? null)));
+        $name = $this->getInflector()->camelize($this->slugger->slug((string) ($operation->getOperation()->operationId ?? null)));
+
+        // a PHP method name cannot start with a digit ("123start")
+        if (is_numeric(substr($name, 0, 1))) {
+            $name = '_' . $name;
+        }
+
+        return $name;
     }
 
     public function getEndpointName(OperationGuess $operation): string

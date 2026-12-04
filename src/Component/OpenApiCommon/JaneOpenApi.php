@@ -8,6 +8,7 @@ use Jane\Component\JsonSchema\Generator\Context\Context;
 use Jane\Component\JsonSchema\Generator\Naming;
 use Jane\Component\JsonSchema\Generator\Options;
 use Jane\Component\JsonSchema\Guesser\ChainGuesser;
+use Jane\Component\JsonSchema\Guesser\ClassFingerprinter;
 use Jane\Component\JsonSchema\Guesser\Guess\NonObjectGuessInterface;
 use Jane\Component\JsonSchema\Guesser\Validator\ChainValidatorFactory;
 use Jane\Component\JsonSchema\Registry\Registry;
@@ -73,10 +74,20 @@ abstract class JaneOpenApi extends ChainGenerator
         /** @var Schema[] $schemas */
         $schemas = array_values($registry->getSchemas());
 
+        $registry->startDeferringMappedReferences();
+
         foreach ($schemas as $schema) {
             $openApiSpec = $this->schemaParser->parseSchema($schema->getOrigin());
             $this->chainGuesser->guessClass($openApiSpec, $schema->getRootName(), $schema->getOrigin() . '#', $registry);
             $schema->setParsed($openApiSpec);
+        }
+
+        foreach ($registry->stopDeferringMappedReferences() as [$reference, $name, $referringReference]) {
+            $this->chainGuesser->guessClass($reference, $name, $referringReference, $registry);
+        }
+
+        foreach ($registry->getSchemas() as $schema) {
+            $schema->deduplicateClassNames((new ClassFingerprinter($this->chainGuesser, $registry, $schema->getRootName()))(...));
         }
 
         $chainValidator = $this->chainValidatorFactory->create($this->naming, $registry, $this->serializer);
