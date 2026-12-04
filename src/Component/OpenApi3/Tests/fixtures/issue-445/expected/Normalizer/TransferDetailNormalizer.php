@@ -116,7 +116,7 @@ class TransferDetailNormalizer implements DenormalizerInterface, NormalizerInter
         if (\array_key_exists('lastDataExtractionProgressTimeStamp', $data) && $data['lastDataExtractionProgressTimeStamp'] !== null) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['lastDataExtractionProgressTimeStamp']);
             if (false === $date) {
-                if (is_string($data['lastDataExtractionProgressTimeStamp']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['lastDataExtractionProgressTimeStamp'])) {
+                if (is_string($data['lastDataExtractionProgressTimeStamp']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['lastDataExtractionProgressTimeStamp'])) {
                     try {
                         $date = new \DateTime($data['lastDataExtractionProgressTimeStamp']);
                     } catch (\Exception) {
@@ -136,7 +136,7 @@ class TransferDetailNormalizer implements DenormalizerInterface, NormalizerInter
         if (\array_key_exists('lastFileUploadProgressTimeStamp', $data) && $data['lastFileUploadProgressTimeStamp'] !== null) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['lastFileUploadProgressTimeStamp']);
             if (false === $date_1) {
-                if (is_string($data['lastFileUploadProgressTimeStamp']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['lastFileUploadProgressTimeStamp'])) {
+                if (is_string($data['lastFileUploadProgressTimeStamp']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['lastFileUploadProgressTimeStamp'])) {
                     try {
                         $date_1 = new \DateTime($data['lastFileUploadProgressTimeStamp']);
                     } catch (\Exception) {
@@ -163,13 +163,25 @@ class TransferDetailNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\TransferDetail::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\TransferDetail::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('state', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\TransferDetail::class, 'state');
+        }
         $value = $data->state;
         if (is_string($data->state)) {
             $value = $data->state;
         }
         $dataArray['state'] = $value;
+        if (!array_key_exists('transferType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\TransferDetail::class, 'transferType');
+        }
         $value_1 = $data->transferType;
         if (is_string($data->transferType)) {
             $value_1 = $data->transferType;
@@ -178,9 +190,15 @@ class TransferDetailNormalizer implements DenormalizerInterface, NormalizerInter
         if (array_key_exists('businessProcessId', get_object_vars($data)) && null !== ($data->businessProcessId ?? null)) {
             $dataArray['businessProcessId'] = $data->businessProcessId;
         }
+        if (!array_key_exists('fileTransferCount', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\TransferDetail::class, 'fileTransferCount');
+        }
         $dataArray['fileTransferCount'] = $data->fileTransferCount;
         if (array_key_exists('collectionId', get_object_vars($data)) && null !== ($data->collectionId ?? null)) {
             $dataArray['collectionId'] = $data->collectionId;
+        }
+        if (!array_key_exists('audit', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\TransferDetail::class, 'audit');
         }
         $value_2 = $data->audit;
         if (is_object($data->audit)) {
@@ -207,10 +225,10 @@ class TransferDetailNormalizer implements DenormalizerInterface, NormalizerInter
             $dataArray['itemsCancelled'] = $data->itemsCancelled;
         }
         if (array_key_exists('lastDataExtractionProgressTimeStamp', get_object_vars($data)) && null !== ($data->lastDataExtractionProgressTimeStamp ?? null)) {
-            $dataArray['lastDataExtractionProgressTimeStamp'] = $data->lastDataExtractionProgressTimeStamp?->format('Y-m-d\TH:i:sP');
+            $dataArray['lastDataExtractionProgressTimeStamp'] = $data->lastDataExtractionProgressTimeStamp?->format('000000' === $data->lastDataExtractionProgressTimeStamp?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('lastFileUploadProgressTimeStamp', get_object_vars($data)) && null !== ($data->lastFileUploadProgressTimeStamp ?? null)) {
-            $dataArray['lastFileUploadProgressTimeStamp'] = $data->lastFileUploadProgressTimeStamp?->format('Y-m-d\TH:i:sP');
+            $dataArray['lastFileUploadProgressTimeStamp'] = $data->lastFileUploadProgressTimeStamp?->format('000000' === $data->lastFileUploadProgressTimeStamp?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         foreach ($data->additionalPropertyEntries() as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {

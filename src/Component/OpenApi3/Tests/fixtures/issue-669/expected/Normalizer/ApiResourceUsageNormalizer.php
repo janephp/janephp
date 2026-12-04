@@ -52,7 +52,7 @@ class ApiResourceUsageNormalizer implements DenormalizerInterface, NormalizerInt
         if (\array_key_exists('start', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['start']);
             if (false === $date) {
-                if (is_string($data['start']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['start'])) {
+                if (is_string($data['start']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['start'])) {
                     try {
                         $date = new \DateTime($data['start']);
                     } catch (\Exception) {
@@ -68,7 +68,7 @@ class ApiResourceUsageNormalizer implements DenormalizerInterface, NormalizerInt
         if (\array_key_exists('stop', $data)) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['stop']);
             if (false === $date_1) {
-                if (is_string($data['stop']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['stop'])) {
+                if (is_string($data['stop']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['stop'])) {
                     try {
                         $date_1 = new \DateTime($data['stop']);
                     } catch (\Exception) {
@@ -103,10 +103,10 @@ class ApiResourceUsageNormalizer implements DenormalizerInterface, NormalizerInt
             $dataArray['resource_uuid'] = $data->resourceUuid;
         }
         if (array_key_exists('start', get_object_vars($data)) && null !== ($data->start ?? null)) {
-            $dataArray['start'] = $data->start->format('Y-m-d\TH:i:sP');
+            $dataArray['start'] = $data->start->format('000000' === $data->start->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('stop', get_object_vars($data)) && null !== ($data->stop ?? null)) {
-            $dataArray['stop'] = $data->stop->format('Y-m-d\TH:i:sP');
+            $dataArray['stop'] = $data->stop->format('000000' === $data->stop->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {

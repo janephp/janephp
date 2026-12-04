@@ -73,9 +73,21 @@ class ApSnmpAgentProfileApSnmpCommunityNormalizer implements DenormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('communityName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSnmpAgentProfileApSnmpCommunity::class, 'communityName');
+        }
         $dataArray['communityName'] = $data->communityName;
+        if (!array_key_exists('readEnabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSnmpAgentProfileApSnmpCommunity::class, 'readEnabled');
+        }
         $dataArray['readEnabled'] = $data->readEnabled;
+        if (!array_key_exists('writeEnabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSnmpAgentProfileApSnmpCommunity::class, 'writeEnabled');
+        }
         $dataArray['writeEnabled'] = $data->writeEnabled;
+        if (!array_key_exists('notificationEnabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSnmpAgentProfileApSnmpCommunity::class, 'notificationEnabled');
+        }
         $dataArray['notificationEnabled'] = $data->notificationEnabled;
         if (array_key_exists('notificationType', get_object_vars($data)) && null !== ($data->notificationType ?? null)) {
             $dataArray['notificationType'] = $data->notificationType;

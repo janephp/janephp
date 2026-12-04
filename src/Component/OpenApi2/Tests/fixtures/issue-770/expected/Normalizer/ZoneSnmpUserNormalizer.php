@@ -85,6 +85,9 @@ class ZoneSnmpUserNormalizer implements DenormalizerInterface, NormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('userName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneSnmpUser::class, 'userName');
+        }
         $dataArray['userName'] = $data->userName;
         if (array_key_exists('authProtocol', get_object_vars($data)) && null !== ($data->authProtocol ?? null)) {
             $dataArray['authProtocol'] = $data->authProtocol;
@@ -98,8 +101,17 @@ class ZoneSnmpUserNormalizer implements DenormalizerInterface, NormalizerInterfa
         if (array_key_exists('privPassword', get_object_vars($data)) && null !== ($data->privPassword ?? null)) {
             $dataArray['privPassword'] = $data->privPassword;
         }
+        if (!array_key_exists('readEnabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneSnmpUser::class, 'readEnabled');
+        }
         $dataArray['readEnabled'] = $data->readEnabled;
+        if (!array_key_exists('writeEnabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneSnmpUser::class, 'writeEnabled');
+        }
         $dataArray['writeEnabled'] = $data->writeEnabled;
+        if (!array_key_exists('notificationEnabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneSnmpUser::class, 'notificationEnabled');
+        }
         $dataArray['notificationEnabled'] = $data->notificationEnabled;
         if (array_key_exists('notificationType', get_object_vars($data)) && null !== ($data->notificationType ?? null)) {
             $dataArray['notificationType'] = $data->notificationType;

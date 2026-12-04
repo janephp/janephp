@@ -59,9 +59,15 @@ class VolumeActionPostResizeNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\VolumeActionPostResize::class, 'type');
+        }
         $dataArray['type'] = $data->type;
         if (array_key_exists('region', get_object_vars($data)) && null !== ($data->region ?? null)) {
             $dataArray['region'] = $data->region;
+        }
+        if (!array_key_exists('sizeGigabytes', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\VolumeActionPostResize::class, 'sizeGigabytes');
         }
         $dataArray['size_gigabytes'] = $data->sizeGigabytes;
         foreach ($data->additionalPropertyEntries() as $key => $value) {

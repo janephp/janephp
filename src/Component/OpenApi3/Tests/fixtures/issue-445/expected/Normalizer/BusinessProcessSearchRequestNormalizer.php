@@ -83,6 +83,9 @@ class BusinessProcessSearchRequestNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('limit', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcessSearchRequest::class, 'limit');
+        }
         $dataArray['limit'] = $data->limit;
         if (array_key_exists('pageToken', get_object_vars($data)) && null !== ($data->pageToken ?? null)) {
             $dataArray['pageToken'] = $data->pageToken;
@@ -104,6 +107,9 @@ class BusinessProcessSearchRequestNormalizer implements DenormalizerInterface, N
                 $values[] = $value_1;
             }
             $dataArray['searchBehaviors'] = $values;
+        }
+        if (!array_key_exists('debugMode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcessSearchRequest::class, 'debugMode');
         }
         $dataArray['debugMode'] = $data->debugMode;
         return $dataArray;

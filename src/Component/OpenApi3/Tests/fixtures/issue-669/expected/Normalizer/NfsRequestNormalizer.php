@@ -67,9 +67,21 @@ class NfsRequestNormalizer implements DenormalizerInterface, NormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\NfsRequest::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('sizeGib', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\NfsRequest::class, 'sizeGib');
+        }
         $dataArray['size_gib'] = $data->sizeGib;
+        if (!array_key_exists('region', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\NfsRequest::class, 'region');
+        }
         $dataArray['region'] = $data->region;
+        if (!array_key_exists('vpcIds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\NfsRequest::class, 'vpcIds');
+        }
         $values = null;
         if (null !== $data->vpcIds) {
             $values = [];

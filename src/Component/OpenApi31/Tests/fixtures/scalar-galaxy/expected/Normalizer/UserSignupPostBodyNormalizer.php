@@ -69,7 +69,13 @@ class UserSignupPostBodyNormalizer implements DenormalizerInterface, NormalizerI
         if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
             $dataArray['name'] = $data->name;
         }
+        if (!array_key_exists('email', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\UserSignupPostBody::class, 'email');
+        }
         $dataArray['email'] = $data->email;
+        if (!array_key_exists('password', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\UserSignupPostBody::class, 'password');
+        }
         $dataArray['password'] = $data->password;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

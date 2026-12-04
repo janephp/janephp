@@ -113,6 +113,9 @@ class XmpMappingEntrySearchRequestNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('debugMode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\XmpMappingEntrySearchRequest::class, 'debugMode');
+        }
         $dataArray['debugMode'] = $data->debugMode;
         if (array_key_exists('aggregationFilters', get_object_vars($data)) && null !== ($data->aggregationFilters ?? null)) {
             $values = [];
@@ -137,6 +140,9 @@ class XmpMappingEntrySearchRequestNormalizer implements DenormalizerInterface, N
                 $value_2 = \is_iterable($normalized_2) ? new \PicturePark\API\Runtime\JsonObject($normalized_2) : $normalized_2;
             }
             $dataArray['filter'] = $value_2;
+        }
+        if (!array_key_exists('limit', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\XmpMappingEntrySearchRequest::class, 'limit');
         }
         $dataArray['limit'] = $data->limit;
         if (array_key_exists('pageToken', get_object_vars($data)) && null !== ($data->pageToken ?? null)) {

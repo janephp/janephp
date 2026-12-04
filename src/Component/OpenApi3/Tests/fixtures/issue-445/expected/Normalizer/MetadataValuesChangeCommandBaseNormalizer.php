@@ -90,7 +90,13 @@ class MetadataValuesChangeCommandBaseNormalizer implements DenormalizerInterface
         if (null !== ($data->kind ?? null) and 'MetadataValuesSchemaItemRemoveCommand' === $data->kind) {
             return $this->normalizer->normalize($data, $format, $context);
         }
+        if (!array_key_exists('schemaId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataValuesChangeCommandBase::class, 'schemaId');
+        }
         $dataArray['schemaId'] = $data->schemaId;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataValuesChangeCommandBase::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         return $dataArray;
     }

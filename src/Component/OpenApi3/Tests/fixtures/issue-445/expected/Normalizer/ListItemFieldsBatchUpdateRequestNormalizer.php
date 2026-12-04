@@ -68,6 +68,9 @@ class ListItemFieldsBatchUpdateRequestNormalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('listItemIds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemFieldsBatchUpdateRequest::class, 'listItemIds');
+        }
         $values = null;
         if (null !== $data->listItemIds) {
             $values = [];
@@ -76,6 +79,9 @@ class ListItemFieldsBatchUpdateRequestNormalizer implements DenormalizerInterfac
             }
         }
         $dataArray['listItemIds'] = $values;
+        if (!array_key_exists('changeCommands', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemFieldsBatchUpdateRequest::class, 'changeCommands');
+        }
         $values_1 = null;
         if (null !== $data->changeCommands) {
             $values_1 = [];
@@ -85,7 +91,13 @@ class ListItemFieldsBatchUpdateRequestNormalizer implements DenormalizerInterfac
             }
         }
         $dataArray['changeCommands'] = $values_1;
+        if (!array_key_exists('allowMissingDependencies', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemFieldsBatchUpdateRequest::class, 'allowMissingDependencies');
+        }
         $dataArray['allowMissingDependencies'] = $data->allowMissingDependencies;
+        if (!array_key_exists('notifyProgress', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemFieldsBatchUpdateRequest::class, 'notifyProgress');
+        }
         $dataArray['notifyProgress'] = $data->notifyProgress;
         return $dataArray;
     }

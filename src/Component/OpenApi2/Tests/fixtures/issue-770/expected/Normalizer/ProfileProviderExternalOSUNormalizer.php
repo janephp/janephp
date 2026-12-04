@@ -75,6 +75,9 @@ class ProfileProviderExternalOSUNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('provisioningProtocals', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileProviderExternalOSU::class, 'provisioningProtocals');
+        }
         $values = null;
         if (null !== $data->provisioningProtocals) {
             $values = [];
@@ -83,12 +86,24 @@ class ProfileProviderExternalOSUNormalizer implements DenormalizerInterface, Nor
             }
         }
         $dataArray['provisioningProtocals'] = $values;
+        if (!array_key_exists('osuServiceUrl', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileProviderExternalOSU::class, 'osuServiceUrl');
+        }
         $dataArray['osuServiceUrl'] = $data->osuServiceUrl;
+        if (!array_key_exists('osuNaiRealm', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileProviderExternalOSU::class, 'osuNaiRealm');
+        }
         $dataArray['osuNaiRealm'] = $data->osuNaiRealm;
         if (array_key_exists('singleSsidNai', get_object_vars($data)) && null !== ($data->singleSsidNai ?? null)) {
             $dataArray['singleSsidNai'] = $data->singleSsidNai;
         }
+        if (!array_key_exists('commonLanguageIcon', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileProviderExternalOSU::class, 'commonLanguageIcon');
+        }
         $dataArray['commonLanguageIcon'] = $data->commonLanguageIcon;
+        if (!array_key_exists('subscriptionDescriptions', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileProviderExternalOSU::class, 'subscriptionDescriptions');
+        }
         $values_1 = null;
         if (null !== $data->subscriptionDescriptions) {
             $values_1 = [];

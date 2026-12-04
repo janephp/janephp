@@ -48,7 +48,13 @@ class BlacklistItemNormalizer implements DenormalizerInterface, NormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BlacklistItem::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('match', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BlacklistItem::class, 'match');
+        }
         $dataArray['match'] = $data->match;
         return $dataArray;
     }

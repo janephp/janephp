@@ -72,6 +72,9 @@ class RelationTypeNormalizer implements DenormalizerInterface, NormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\RelationType::class, 'id');
+        }
         $dataArray['id'] = $data->id;
         if (array_key_exists('names', get_object_vars($data)) && null !== ($data->names ?? null)) {
             $value = $data->names;
@@ -83,6 +86,9 @@ class RelationTypeNormalizer implements DenormalizerInterface, NormalizerInterfa
                 $value = $values;
             }
             $dataArray['names'] = $value;
+        }
+        if (!array_key_exists('targetDocType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\RelationType::class, 'targetDocType');
         }
         $dataArray['targetDocType'] = $data->targetDocType;
         if (array_key_exists('filter', get_object_vars($data)) && null !== ($data->filter ?? null)) {

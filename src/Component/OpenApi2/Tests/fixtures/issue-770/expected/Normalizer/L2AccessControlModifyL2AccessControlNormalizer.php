@@ -81,6 +81,9 @@ class L2AccessControlModifyL2AccessControlNormalizer implements DenormalizerInte
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
         }
+        if (!array_key_exists('restriction', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\L2AccessControlModifyL2AccessControl::class, 'restriction');
+        }
         $dataArray['restriction'] = $data->restriction;
         if (array_key_exists('rules', get_object_vars($data)) && null !== ($data->rules ?? null)) {
             $values = [];
@@ -89,6 +92,9 @@ class L2AccessControlModifyL2AccessControlNormalizer implements DenormalizerInte
                 $values[] = \is_iterable($normalized) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['rules'] = $values;
+        }
+        if (!array_key_exists('etherTypeRestriction', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\L2AccessControlModifyL2AccessControl::class, 'etherTypeRestriction');
         }
         $dataArray['etherTypeRestriction'] = $data->etherTypeRestriction;
         if (array_key_exists('etherTypes', get_object_vars($data)) && null !== ($data->etherTypes ?? null)) {

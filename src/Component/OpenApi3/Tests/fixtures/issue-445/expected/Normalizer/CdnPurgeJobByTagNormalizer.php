@@ -66,9 +66,21 @@ class CdnPurgeJobByTagNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('success', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CdnPurgeJobByTag::class, 'success');
+        }
         $dataArray['success'] = $data->success;
+        if (!array_key_exists('retriesLeft', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CdnPurgeJobByTag::class, 'retriesLeft');
+        }
         $dataArray['retriesLeft'] = $data->retriesLeft;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CdnPurgeJobByTag::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
+        if (!array_key_exists('tag', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CdnPurgeJobByTag::class, 'tag');
+        }
         $dataArray['tag'] = $data->tag;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

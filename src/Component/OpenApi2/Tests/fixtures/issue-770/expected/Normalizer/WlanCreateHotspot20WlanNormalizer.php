@@ -214,7 +214,13 @@ class WlanCreateHotspot20WlanNormalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateHotspot20Wlan::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('ssid', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateHotspot20Wlan::class, 'ssid');
+        }
         $dataArray['ssid'] = $data->ssid;
         if (array_key_exists('hessid', get_object_vars($data)) && null !== ($data->hessid ?? null)) {
             $dataArray['hessid'] = $data->hessid;
@@ -266,6 +272,9 @@ class WlanCreateHotspot20WlanNormalizer implements DenormalizerInterface, Normal
         if (array_key_exists('portalServiceProfile', get_object_vars($data)) && null !== ($data->portalServiceProfile ?? null)) {
             $normalized_5 = $this->normalizer->normalize($data->portalServiceProfile, 'json', $context);
             $dataArray['portalServiceProfile'] = \is_iterable($normalized_5) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_5) : $normalized_5;
+        }
+        if (!array_key_exists('hotspot20Profile', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateHotspot20Wlan::class, 'hotspot20Profile');
         }
         $normalized_6 = $data->hotspot20Profile === null ? null : $this->normalizer->normalize($data->hotspot20Profile, 'json', $context);
         $dataArray['hotspot20Profile'] = \is_iterable($normalized_6) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_6) : $normalized_6;

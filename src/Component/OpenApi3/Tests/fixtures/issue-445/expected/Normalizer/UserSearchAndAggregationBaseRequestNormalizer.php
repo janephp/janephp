@@ -125,6 +125,9 @@ class UserSearchAndAggregationBaseRequestNormalizer implements DenormalizerInter
             }
             $dataArray['filter'] = $value_1;
         }
+        if (!array_key_exists('lifeCycleFilter', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserSearchAndAggregationBaseRequest::class, 'lifeCycleFilter');
+        }
         $value_2 = $data->lifeCycleFilter;
         if (is_string($data->lifeCycleFilter)) {
             $value_2 = $data->lifeCycleFilter;
@@ -145,7 +148,13 @@ class UserSearchAndAggregationBaseRequestNormalizer implements DenormalizerInter
             }
             $dataArray['aggregationFilters'] = $values_2;
         }
+        if (!array_key_exists('includeServiceUser', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserSearchAndAggregationBaseRequest::class, 'includeServiceUser');
+        }
         $dataArray['includeServiceUser'] = $data->includeServiceUser;
+        if (!array_key_exists('editableOnly', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserSearchAndAggregationBaseRequest::class, 'editableOnly');
+        }
         $dataArray['editableOnly'] = $data->editableOnly;
         return $dataArray;
     }

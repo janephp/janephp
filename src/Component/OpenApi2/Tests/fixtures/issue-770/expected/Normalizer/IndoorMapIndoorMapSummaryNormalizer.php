@@ -108,7 +108,13 @@ class IndoorMapIndoorMapSummaryNormalizer implements DenormalizerInterface, Norm
         if (array_key_exists('apCount', get_object_vars($data)) && null !== ($data->apCount ?? null)) {
             $dataArray['apCount'] = $data->apCount;
         }
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IndoorMapIndoorMapSummary::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('description', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IndoorMapIndoorMapSummary::class, 'description');
+        }
         $dataArray['description'] = $data->description;
         if (array_key_exists('address', get_object_vars($data)) && null !== ($data->address ?? null)) {
             $dataArray['address'] = $data->address;
@@ -121,6 +127,9 @@ class IndoorMapIndoorMapSummaryNormalizer implements DenormalizerInterface, Norm
         }
         if (array_key_exists('longitude', get_object_vars($data)) && null !== ($data->longitude ?? null)) {
             $dataArray['longitude'] = $data->longitude;
+        }
+        if (!array_key_exists('groupType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IndoorMapIndoorMapSummary::class, 'groupType');
         }
         $dataArray['groupType'] = $data->groupType;
         if (array_key_exists('domainId', get_object_vars($data)) && null !== ($data->domainId ?? null)) {

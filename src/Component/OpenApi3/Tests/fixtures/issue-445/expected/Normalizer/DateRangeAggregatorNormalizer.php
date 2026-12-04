@@ -107,6 +107,9 @@ class DateRangeAggregatorNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\DateRangeAggregator::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('names', get_object_vars($data)) && null !== ($data->names ?? null)) {
             $value = $data->names;
@@ -135,8 +138,17 @@ class DateRangeAggregatorNormalizer implements DenormalizerInterface, Normalizer
             }
             $dataArray['filter'] = $value_3;
         }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\DateRangeAggregator::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
+        if (!array_key_exists('field', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\DateRangeAggregator::class, 'field');
+        }
         $dataArray['field'] = $data->field;
+        if (!array_key_exists('ranges', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\DateRangeAggregator::class, 'ranges');
+        }
         $values_2 = null;
         if (null !== $data->ranges) {
             $values_2 = [];

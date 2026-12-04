@@ -102,6 +102,9 @@ class TaggingOptionsBaseNormalizer implements DenormalizerInterface, NormalizerI
         if (array_key_exists('missingKeywordsFieldId', get_object_vars($data)) && null !== ($data->missingKeywordsFieldId ?? null)) {
             $dataArray['missingKeywordsFieldId'] = $data->missingKeywordsFieldId;
         }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\TaggingOptionsBase::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         return $dataArray;
     }

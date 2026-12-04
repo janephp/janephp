@@ -87,8 +87,17 @@ class UrlEntityNormalizer implements DenormalizerInterface, NormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('start', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\UrlEntity::class, 'start');
+        }
         $dataArray['start'] = $data->start;
+        if (!array_key_exists('end', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\UrlEntity::class, 'end');
+        }
         $dataArray['end'] = $data->end;
+        if (!array_key_exists('url', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\UrlEntity::class, 'url');
+        }
         $dataArray['url'] = $data->url;
         if (array_key_exists('expandedUrl', get_object_vars($data)) && null !== ($data->expandedUrl ?? null)) {
             $dataArray['expanded_url'] = $data->expandedUrl;

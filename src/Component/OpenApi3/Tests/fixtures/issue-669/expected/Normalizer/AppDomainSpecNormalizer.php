@@ -70,6 +70,9 @@ class AppDomainSpecNormalizer implements DenormalizerInterface, NormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('domain', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AppDomainSpec::class, 'domain');
+        }
         $dataArray['domain'] = $data->domain;
         if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null)) {
             $dataArray['type'] = $data->type;

@@ -70,6 +70,9 @@ class ProjectsNormalizer implements DenormalizerInterface, NormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('projects', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation\Model\Projects::class, 'projects');
+        }
         $values = null;
         if (null !== $data->projects) {
             $values = [];
@@ -79,12 +82,33 @@ class ProjectsNormalizer implements DenormalizerInterface, NormalizerInterface, 
             }
         }
         $dataArray['projects'] = $values;
+        if (!array_key_exists('perPage', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation\Model\Projects::class, 'perPage');
+        }
         $dataArray['per_page'] = $data->perPage;
+        if (!array_key_exists('totalPages', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation\Model\Projects::class, 'totalPages');
+        }
         $dataArray['total_pages'] = $data->totalPages;
+        if (!array_key_exists('totalEntries', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation\Model\Projects::class, 'totalEntries');
+        }
         $dataArray['total_entries'] = $data->totalEntries;
+        if (!array_key_exists('nextPage', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation\Model\Projects::class, 'nextPage');
+        }
         $dataArray['next_page'] = $data->nextPage;
+        if (!array_key_exists('previousPage', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation\Model\Projects::class, 'previousPage');
+        }
         $dataArray['previous_page'] = $data->previousPage;
+        if (!array_key_exists('page', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation\Model\Projects::class, 'page');
+        }
         $dataArray['page'] = $data->page;
+        if (!array_key_exists('links', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation\Model\Projects::class, 'links');
+        }
         $normalized_1 = $data->links === null ? null : $this->normalizer->normalize($data->links, 'json', $context);
         $dataArray['links'] = \is_iterable($normalized_1) ? new \Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation\Runtime\JsonObject($normalized_1) : $normalized_1;
         return $dataArray;

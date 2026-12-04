@@ -63,8 +63,17 @@ class NumericRangeFilterNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\NumericRangeFilter::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
+        if (!array_key_exists('field', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\NumericRangeFilter::class, 'field');
+        }
         $dataArray['field'] = $data->field;
+        if (!array_key_exists('range', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\NumericRangeFilter::class, 'range');
+        }
         $value = $data->range;
         if (is_object($data->range)) {
             $normalized = $this->normalizer->normalize($data->range, 'json', $context);

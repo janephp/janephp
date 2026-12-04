@@ -48,7 +48,7 @@ class CertificateNormalizer implements DenormalizerInterface, NormalizerInterfac
         if (\array_key_exists('not_after', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['not_after']);
             if (false === $date) {
-                if (is_string($data['not_after']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['not_after'])) {
+                if (is_string($data['not_after']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['not_after'])) {
                     try {
                         $date = new \DateTime($data['not_after']);
                     } catch (\Exception) {
@@ -68,7 +68,7 @@ class CertificateNormalizer implements DenormalizerInterface, NormalizerInterfac
         if (\array_key_exists('created_at', $data)) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['created_at']);
             if (false === $date_1) {
-                if (is_string($data['created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['created_at'])) {
+                if (is_string($data['created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['created_at'])) {
                     try {
                         $date_1 = new \DateTime($data['created_at']);
                     } catch (\Exception) {

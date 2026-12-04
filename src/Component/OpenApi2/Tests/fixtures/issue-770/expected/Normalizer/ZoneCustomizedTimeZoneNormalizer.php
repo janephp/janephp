@@ -57,8 +57,17 @@ class ZoneCustomizedTimeZoneNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('abbreviation', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneCustomizedTimeZone::class, 'abbreviation');
+        }
         $dataArray['abbreviation'] = $data->abbreviation;
+        if (!array_key_exists('gmtOffset', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneCustomizedTimeZone::class, 'gmtOffset');
+        }
         $dataArray['gmtOffset'] = $data->gmtOffset;
+        if (!array_key_exists('gmtOffsetMinute', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneCustomizedTimeZone::class, 'gmtOffsetMinute');
+        }
         $dataArray['gmtOffsetMinute'] = $data->gmtOffsetMinute;
         if (array_key_exists('start', get_object_vars($data)) && null !== ($data->start ?? null)) {
             $normalized = $this->normalizer->normalize($data->start, 'json', $context);

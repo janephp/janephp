@@ -61,6 +61,9 @@ class ListItemDeleteManyRequestNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('listItemIds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemDeleteManyRequest::class, 'listItemIds');
+        }
         $values = null;
         if (null !== $data->listItemIds) {
             $values = [];
@@ -69,7 +72,13 @@ class ListItemDeleteManyRequestNormalizer implements DenormalizerInterface, Norm
             }
         }
         $dataArray['listItemIds'] = $values;
+        if (!array_key_exists('forceReferenceRemoval', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemDeleteManyRequest::class, 'forceReferenceRemoval');
+        }
         $dataArray['forceReferenceRemoval'] = $data->forceReferenceRemoval;
+        if (!array_key_exists('notifyProgress', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemDeleteManyRequest::class, 'notifyProgress');
+        }
         $dataArray['notifyProgress'] = $data->notifyProgress;
         return $dataArray;
     }

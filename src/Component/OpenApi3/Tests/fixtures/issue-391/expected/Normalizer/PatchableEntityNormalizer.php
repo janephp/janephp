@@ -66,6 +66,9 @@ class PatchableEntityNormalizer implements DenormalizerInterface, NormalizerInte
         if (array_key_exists('nullableProperty', get_object_vars($data)) && null !== ($data->nullableProperty ?? null)) {
             $dataArray['nullable_property'] = $data->nullableProperty;
         }
+        if (!array_key_exists('nullableAndRequiredProperty', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Gounlaf\JanephpBug\Model\PatchableEntity::class, 'nullableAndRequiredProperty');
+        }
         $dataArray['nullable_and_required_property'] = $data->nullableAndRequiredProperty;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

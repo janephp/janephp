@@ -116,6 +116,9 @@ class OutputResetRetryAttemptsRequestNormalizer implements DenormalizerInterface
             }
             $dataArray['outputFormatIds'] = $values_3;
         }
+        if (!array_key_exists('includeCompleted', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\OutputResetRetryAttemptsRequest::class, 'includeCompleted');
+        }
         $dataArray['includeCompleted'] = $data->includeCompleted;
         return $dataArray;
     }

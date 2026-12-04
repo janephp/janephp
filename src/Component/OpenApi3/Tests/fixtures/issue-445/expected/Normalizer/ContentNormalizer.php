@@ -127,7 +127,13 @@ class ContentNormalizer implements DenormalizerInterface, NormalizerInterface, D
             }
             $dataArray['audit'] = $value;
         }
+        if (!array_key_exists('contentSchemaId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Content::class, 'contentSchemaId');
+        }
         $dataArray['contentSchemaId'] = $data->contentSchemaId;
+        if (!array_key_exists('contentType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Content::class, 'contentType');
+        }
         $value_1 = $data->contentType;
         if (is_string($data->contentType)) {
             $value_1 = $data->contentType;
@@ -140,6 +146,9 @@ class ContentNormalizer implements DenormalizerInterface, NormalizerInterface, D
             }
             $dataArray['layerSchemaIds'] = $values;
         }
+        if (!array_key_exists('displayValues', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Content::class, 'displayValues');
+        }
         $values_1 = null;
         if (null !== $data->displayValues) {
             $values_1 = new \PicturePark\API\Runtime\JsonObject();
@@ -148,6 +157,9 @@ class ContentNormalizer implements DenormalizerInterface, NormalizerInterface, D
             }
         }
         $dataArray['displayValues'] = $values_1;
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Content::class, 'id');
+        }
         $dataArray['id'] = $data->id;
         if (array_key_exists('brokenReferenceIds', get_object_vars($data)) && null !== ($data->brokenReferenceIds ?? null)) {
             $values_2 = [];
@@ -169,6 +181,9 @@ class ContentNormalizer implements DenormalizerInterface, NormalizerInterface, D
                 $values_4[] = $value_6;
             }
             $dataArray['brokenRelationTargetIds'] = $values_4;
+        }
+        if (!array_key_exists('lifeCycle', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Content::class, 'lifeCycle');
         }
         $value_7 = $data->lifeCycle;
         if (is_string($data->lifeCycle)) {

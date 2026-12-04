@@ -83,6 +83,9 @@ class ResponseInvoicesNormalizer implements DenormalizerInterface, NormalizerInt
             $normalized_2 = $this->normalizer->normalize($data->links, 'json', $context);
             $dataArray['links'] = \is_iterable($normalized_2) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
+        if (!array_key_exists('meta', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ResponseInvoices::class, 'meta');
+        }
         $normalized_3 = $data->meta === null ? null : $this->normalizer->normalize($data->meta, 'json', $context);
         $dataArray['meta'] = \is_iterable($normalized_3) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized_3) : $normalized_3;
         foreach ($data->additionalPropertyEntries() as $key => $value_1) {

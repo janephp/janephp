@@ -69,7 +69,13 @@ class ProjectProposalNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\JsonSchema\Tests\Expected\Issue949\Model\ProjectProposal::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\JsonSchema\Tests\Expected\Issue949\Model\ProjectProposal::class, 'name');
+        }
         $value = $data->name;
         if (is_string($data->name)) {
             $value = $data->name;
@@ -77,6 +83,9 @@ class ProjectProposalNormalizer implements DenormalizerInterface, NormalizerInte
             $value = $data->name;
         }
         $dataArray['name'] = $value;
+        if (!array_key_exists('ecoScore', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\JsonSchema\Tests\Expected\Issue949\Model\ProjectProposal::class, 'ecoScore');
+        }
         $value_1 = $data->ecoScore;
         if (is_object($data->ecoScore)) {
             $normalized = $this->normalizer->normalize($data->ecoScore, 'json', $context);

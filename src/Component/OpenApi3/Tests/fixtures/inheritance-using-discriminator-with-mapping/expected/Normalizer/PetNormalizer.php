@@ -67,7 +67,13 @@ class PetNormalizer implements DenormalizerInterface, NormalizerInterface, Denor
         if (null !== ($data->petType ?? null) and 'weird-pet-type-for-dog' === $data->petType) {
             return $this->normalizer->normalize($data, $format, $context);
         }
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\InheritanceUsingDiscriminatorWithMapping\Model\Pet::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('petType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\InheritanceUsingDiscriminatorWithMapping\Model\Pet::class, 'petType');
+        }
         $dataArray['petType'] = $data->petType;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

@@ -97,10 +97,25 @@ class BookingPaymentSourceOneOf0Normalizer implements DenormalizerInterface, Nor
         if (array_key_exists('object', get_object_vars($data)) && null !== ($data->object ?? null)) {
             $dataArray['object'] = $data->object;
         }
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingPaymentSourceOneOf0::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('number', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingPaymentSourceOneOf0::class, 'number');
+        }
         $dataArray['number'] = $data->number;
+        if (!array_key_exists('cvc', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingPaymentSourceOneOf0::class, 'cvc');
+        }
         $dataArray['cvc'] = $data->cvc;
+        if (!array_key_exists('expMonth', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingPaymentSourceOneOf0::class, 'expMonth');
+        }
         $dataArray['exp_month'] = $data->expMonth;
+        if (!array_key_exists('expYear', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingPaymentSourceOneOf0::class, 'expYear');
+        }
         $dataArray['exp_year'] = $data->expYear;
         if (array_key_exists('addressLine1', get_object_vars($data)) && null !== ($data->addressLine1 ?? null)) {
             $dataArray['address_line1'] = $data->addressLine1;
@@ -110,6 +125,9 @@ class BookingPaymentSourceOneOf0Normalizer implements DenormalizerInterface, Nor
         }
         if (array_key_exists('addressCity', get_object_vars($data)) && null !== ($data->addressCity ?? null)) {
             $dataArray['address_city'] = $data->addressCity;
+        }
+        if (!array_key_exists('addressCountry', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingPaymentSourceOneOf0::class, 'addressCountry');
         }
         $dataArray['address_country'] = $data->addressCountry;
         if (array_key_exists('addressPostCode', get_object_vars($data)) && null !== ($data->addressPostCode ?? null)) {

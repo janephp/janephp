@@ -127,6 +127,9 @@ class UserRoleSearchRequestNormalizer implements DenormalizerInterface, Normaliz
             }
             $dataArray['sort'] = $values_1;
         }
+        if (!array_key_exists('limit', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserRoleSearchRequest::class, 'limit');
+        }
         $dataArray['limit'] = $data->limit;
         if (array_key_exists('pageToken', get_object_vars($data)) && null !== ($data->pageToken ?? null)) {
             $dataArray['pageToken'] = $data->pageToken;
@@ -139,6 +142,9 @@ class UserRoleSearchRequestNormalizer implements DenormalizerInterface, Normaliz
             }
             $dataArray['filter'] = $value_2;
         }
+        if (!array_key_exists('debugMode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserRoleSearchRequest::class, 'debugMode');
+        }
         $dataArray['debugMode'] = $data->debugMode;
         if (array_key_exists('searchLanguages', get_object_vars($data)) && null !== ($data->searchLanguages ?? null)) {
             $values_2 = [];
@@ -146,6 +152,9 @@ class UserRoleSearchRequestNormalizer implements DenormalizerInterface, Normaliz
                 $values_2[] = $value_3;
             }
             $dataArray['searchLanguages'] = $values_2;
+        }
+        if (!array_key_exists('includeAdministratorSystemUserRole', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserRoleSearchRequest::class, 'includeAdministratorSystemUserRole');
         }
         $dataArray['includeAdministratorSystemUserRole'] = $data->includeAdministratorSystemUserRole;
         return $dataArray;

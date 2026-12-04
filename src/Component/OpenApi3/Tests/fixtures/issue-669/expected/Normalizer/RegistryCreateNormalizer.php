@@ -59,7 +59,13 @@ class RegistryCreateNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\RegistryCreate::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('subscriptionTierSlug', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\RegistryCreate::class, 'subscriptionTierSlug');
+        }
         $dataArray['subscription_tier_slug'] = $data->subscriptionTierSlug;
         if (array_key_exists('region', get_object_vars($data)) && null !== ($data->region ?? null)) {
             $dataArray['region'] = $data->region;

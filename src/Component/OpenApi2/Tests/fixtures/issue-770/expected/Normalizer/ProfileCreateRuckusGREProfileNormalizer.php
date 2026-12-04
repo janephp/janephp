@@ -81,6 +81,9 @@ class ProfileCreateRuckusGREProfileNormalizer implements DenormalizerInterface, 
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['id'] = $data->id;
         }
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateRuckusGREProfile::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
@@ -90,6 +93,9 @@ class ProfileCreateRuckusGREProfileNormalizer implements DenormalizerInterface, 
         }
         if (array_key_exists('tunnelEncryption', get_object_vars($data)) && null !== ($data->tunnelEncryption ?? null)) {
             $dataArray['tunnelEncryption'] = $data->tunnelEncryption;
+        }
+        if (!array_key_exists('tunnelMtuAutoEnabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateRuckusGREProfile::class, 'tunnelMtuAutoEnabled');
         }
         $dataArray['tunnelMtuAutoEnabled'] = $data->tunnelMtuAutoEnabled;
         if (array_key_exists('tunnelMtuSize', get_object_vars($data)) && null !== ($data->tunnelMtuSize ?? null)) {

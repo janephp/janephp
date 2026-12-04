@@ -47,8 +47,10 @@ abstract class Client
     }
     private function executeDeferredEndpoint(Endpoint $endpoint): mixed
     {
-        $targetClass = GhostFactory::canCreate() ? $endpoint->getTargetClass() : null;
-        if (null === $targetClass) {
+        $targetClass = $endpoint->getTargetClass();
+        // An enum, an abstract class or a missing class cannot be ghosted, and
+        // neither can anything before PHP 8.4: run eagerly.
+        if (null === $targetClass || !GhostFactory::supports($targetClass)) {
             return $endpoint->parseResponse($this->processEndpoint($endpoint), $this->serializer);
         }
         // preload registers the request immediately (the transfer still

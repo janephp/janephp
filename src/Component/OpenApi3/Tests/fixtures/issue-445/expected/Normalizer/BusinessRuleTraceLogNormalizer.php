@@ -117,6 +117,9 @@ class BusinessRuleTraceLogNormalizer implements DenormalizerInterface, Normalize
         if (array_key_exists('documentId', get_object_vars($data)) && null !== ($data->documentId ?? null)) {
             $dataArray['documentId'] = $data->documentId;
         }
+        if (!array_key_exists('documentType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessRuleTraceLog::class, 'documentType');
+        }
         $value = $data->documentType;
         if (is_string($data->documentType)) {
             $value = $data->documentType;

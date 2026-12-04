@@ -51,6 +51,9 @@ class WidgetSettingsNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('color', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Issue1006\Model\WidgetSettings::class, 'color');
+        }
         $dataArray['color'] = $data->color;
         if (array_key_exists('size', get_object_vars($data)) && null !== ($data->size ?? null)) {
             $dataArray['size'] = $data->size;

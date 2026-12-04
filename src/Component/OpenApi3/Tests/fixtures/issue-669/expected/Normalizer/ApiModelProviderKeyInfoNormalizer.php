@@ -44,7 +44,7 @@ class ApiModelProviderKeyInfoNormalizer implements DenormalizerInterface, Normal
         if (\array_key_exists('created_at', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['created_at']);
             if (false === $date) {
-                if (is_string($data['created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['created_at'])) {
+                if (is_string($data['created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['created_at'])) {
                     try {
                         $date = new \DateTime($data['created_at']);
                     } catch (\Exception) {
@@ -64,7 +64,7 @@ class ApiModelProviderKeyInfoNormalizer implements DenormalizerInterface, Normal
         if (\array_key_exists('deleted_at', $data)) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['deleted_at']);
             if (false === $date_1) {
-                if (is_string($data['deleted_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['deleted_at'])) {
+                if (is_string($data['deleted_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['deleted_at'])) {
                     try {
                         $date_1 = new \DateTime($data['deleted_at']);
                     } catch (\Exception) {
@@ -96,7 +96,7 @@ class ApiModelProviderKeyInfoNormalizer implements DenormalizerInterface, Normal
         if (\array_key_exists('updated_at', $data)) {
             $date_2 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['updated_at']);
             if (false === $date_2) {
-                if (is_string($data['updated_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['updated_at'])) {
+                if (is_string($data['updated_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['updated_at'])) {
                     try {
                         $date_2 = new \DateTime($data['updated_at']);
                     } catch (\Exception) {
@@ -123,13 +123,13 @@ class ApiModelProviderKeyInfoNormalizer implements DenormalizerInterface, Normal
             $dataArray['api_key_uuid'] = $data->apiKeyUuid;
         }
         if (array_key_exists('createdAt', get_object_vars($data)) && null !== ($data->createdAt ?? null)) {
-            $dataArray['created_at'] = $data->createdAt->format('Y-m-d\TH:i:sP');
+            $dataArray['created_at'] = $data->createdAt->format('000000' === $data->createdAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('createdBy', get_object_vars($data)) && null !== ($data->createdBy ?? null)) {
             $dataArray['created_by'] = $data->createdBy;
         }
         if (array_key_exists('deletedAt', get_object_vars($data)) && null !== ($data->deletedAt ?? null)) {
-            $dataArray['deleted_at'] = $data->deletedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['deleted_at'] = $data->deletedAt->format('000000' === $data->deletedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('models', get_object_vars($data)) && null !== ($data->models ?? null)) {
             $values = [];
@@ -146,7 +146,7 @@ class ApiModelProviderKeyInfoNormalizer implements DenormalizerInterface, Normal
             $dataArray['provider'] = $data->provider;
         }
         if (array_key_exists('updatedAt', get_object_vars($data)) && null !== ($data->updatedAt ?? null)) {
-            $dataArray['updated_at'] = $data->updatedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['updated_at'] = $data->updatedAt->format('000000' === $data->updatedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {

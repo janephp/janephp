@@ -105,9 +105,21 @@ class ConsoleMessageNormalizer implements DenormalizerInterface, NormalizerInter
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['id'] = $data->id;
         }
+        if (!array_key_exists('retries', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ConsoleMessage::class, 'retries');
+        }
         $dataArray['retries'] = $data->retries;
+        if (!array_key_exists('priority', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ConsoleMessage::class, 'priority');
+        }
         $dataArray['priority'] = $data->priority;
+        if (!array_key_exists('deduplicate', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ConsoleMessage::class, 'deduplicate');
+        }
         $dataArray['deduplicate'] = $data->deduplicate;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ConsoleMessage::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('command', get_object_vars($data)) && null !== ($data->command ?? null)) {
             $dataArray['command'] = $data->command;

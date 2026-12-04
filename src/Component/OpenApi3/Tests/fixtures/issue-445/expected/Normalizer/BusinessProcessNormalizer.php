@@ -84,7 +84,7 @@ class BusinessProcessNormalizer implements DenormalizerInterface, NormalizerInte
         if (\array_key_exists('startDate', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['startDate']);
             if (false === $date) {
-                if (is_string($data['startDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['startDate'])) {
+                if (is_string($data['startDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['startDate'])) {
                     try {
                         $date = new \DateTime($data['startDate']);
                     } catch (\Exception) {
@@ -99,7 +99,7 @@ class BusinessProcessNormalizer implements DenormalizerInterface, NormalizerInte
         if (\array_key_exists('endDate', $data)) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['endDate']);
             if (false === $date_1) {
-                if (is_string($data['endDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['endDate'])) {
+                if (is_string($data['endDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['endDate'])) {
                     try {
                         $date_1 = new \DateTime($data['endDate']);
                     } catch (\Exception) {
@@ -133,7 +133,7 @@ class BusinessProcessNormalizer implements DenormalizerInterface, NormalizerInte
         if (\array_key_exists('lastReportedProgress', $data) && $data['lastReportedProgress'] !== null) {
             $date_2 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['lastReportedProgress']);
             if (false === $date_2) {
-                if (is_string($data['lastReportedProgress']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['lastReportedProgress'])) {
+                if (is_string($data['lastReportedProgress']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['lastReportedProgress'])) {
                     try {
                         $date_2 = new \DateTime($data['lastReportedProgress']);
                     } catch (\Exception) {
@@ -165,7 +165,13 @@ class BusinessProcessNormalizer implements DenormalizerInterface, NormalizerInte
         if (null !== ($data->kind ?? null) and 'BusinessProcessDetails' === $data->kind) {
             return $this->normalizer->normalize($data, $format, $context);
         }
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcess::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('processDefinitionId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcess::class, 'processDefinitionId');
+        }
         $dataArray['processDefinitionId'] = $data->processDefinitionId;
         if (array_key_exists('referenceId', get_object_vars($data)) && null !== ($data->referenceId ?? null)) {
             $dataArray['referenceId'] = $data->referenceId;
@@ -173,19 +179,37 @@ class BusinessProcessNormalizer implements DenormalizerInterface, NormalizerInte
         if (array_key_exists('referenceDocType', get_object_vars($data)) && null !== ($data->referenceDocType ?? null)) {
             $dataArray['referenceDocType'] = $data->referenceDocType;
         }
+        if (!array_key_exists('supportsCancellation', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcess::class, 'supportsCancellation');
+        }
         $dataArray['supportsCancellation'] = $data->supportsCancellation;
+        if (!array_key_exists('businessProcessScope', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcess::class, 'businessProcessScope');
+        }
         $value = $data->businessProcessScope;
         if (is_string($data->businessProcessScope)) {
             $value = $data->businessProcessScope;
         }
         $dataArray['businessProcessScope'] = $value;
+        if (!array_key_exists('lifeCycle', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcess::class, 'lifeCycle');
+        }
         $value_1 = $data->lifeCycle;
         if (is_string($data->lifeCycle)) {
             $value_1 = $data->lifeCycle;
         }
         $dataArray['lifeCycle'] = $value_1;
-        $dataArray['startDate'] = $data->startDate->format('Y-m-d\TH:i:sP');
-        $dataArray['endDate'] = $data->endDate->format('Y-m-d\TH:i:sP');
+        if (!array_key_exists('startDate', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcess::class, 'startDate');
+        }
+        $dataArray['startDate'] = $data->startDate->format('000000' === $data->startDate->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
+        if (!array_key_exists('endDate', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcess::class, 'endDate');
+        }
+        $dataArray['endDate'] = $data->endDate->format('000000' === $data->endDate->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
+        if (!array_key_exists('finished', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcess::class, 'finished');
+        }
         $dataArray['finished'] = $data->finished;
         if (array_key_exists('stateHistory', get_object_vars($data)) && null !== ($data->stateHistory ?? null)) {
             $values = [];
@@ -199,10 +223,13 @@ class BusinessProcessNormalizer implements DenormalizerInterface, NormalizerInte
             $dataArray['currentState'] = $data->currentState;
         }
         if (array_key_exists('lastReportedProgress', get_object_vars($data)) && null !== ($data->lastReportedProgress ?? null)) {
-            $dataArray['lastReportedProgress'] = $data->lastReportedProgress?->format('Y-m-d\TH:i:sP');
+            $dataArray['lastReportedProgress'] = $data->lastReportedProgress?->format('000000' === $data->lastReportedProgress?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('continuationBusinessProcessId', get_object_vars($data)) && null !== ($data->continuationBusinessProcessId ?? null)) {
             $dataArray['continuationBusinessProcessId'] = $data->continuationBusinessProcessId;
+        }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcess::class, 'kind');
         }
         $dataArray['kind'] = $data->kind;
         return $dataArray;

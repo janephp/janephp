@@ -63,6 +63,9 @@ class UserEmailNormalizer implements DenormalizerInterface, NormalizerInterface,
         if (array_key_exists('lastName', get_object_vars($data)) && null !== ($data->lastName ?? null)) {
             $dataArray['lastName'] = $data->lastName;
         }
+        if (!array_key_exists('emailAddress', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserEmail::class, 'emailAddress');
+        }
         $dataArray['emailAddress'] = $data->emailAddress;
         return $dataArray;
     }

@@ -59,8 +59,17 @@ class MetadataValuesFieldRemoveCommandNormalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('schemaId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataValuesFieldRemoveCommand::class, 'schemaId');
+        }
         $dataArray['schemaId'] = $data->schemaId;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataValuesFieldRemoveCommand::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
+        if (!array_key_exists('fieldPath', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataValuesFieldRemoveCommand::class, 'fieldPath');
+        }
         $dataArray['fieldPath'] = $data->fieldPath;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

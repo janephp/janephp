@@ -149,6 +149,9 @@ class DropletCreateNormalizer implements DenormalizerInterface, NormalizerInterf
         if (array_key_exists('region', get_object_vars($data)) && null !== ($data->region ?? null)) {
             $dataArray['region'] = $data->region;
         }
+        if (!array_key_exists('size', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\DropletCreate::class, 'size');
+        }
         $dataArray['size'] = $data->size;
         $value = $data->image;
         if (is_string($data->image)) {

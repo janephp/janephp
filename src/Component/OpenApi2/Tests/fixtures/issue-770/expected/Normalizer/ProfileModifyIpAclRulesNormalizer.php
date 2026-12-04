@@ -228,7 +228,13 @@ class ProfileModifyIpAclRulesNormalizer implements DenormalizerInterface, Normal
         if (array_key_exists('customProtocol', get_object_vars($data)) && null !== ($data->customProtocol ?? null)) {
             $dataArray['customProtocol'] = $data->customProtocol;
         }
+        if (!array_key_exists('action', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyIpAclRules::class, 'action');
+        }
         $dataArray['action'] = $data->action;
+        if (!array_key_exists('direction', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyIpAclRules::class, 'direction');
+        }
         $dataArray['direction'] = $data->direction;
         return $dataArray;
     }

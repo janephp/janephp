@@ -120,14 +120,26 @@ class ScguserScgUserGroupNormalizer implements DenormalizerInterface, Normalizer
         if (array_key_exists('domainId', get_object_vars($data)) && null !== ($data->domainId ?? null)) {
             $dataArray['domainId'] = $data->domainId;
         }
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ScguserScgUserGroup::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
         }
+        if (!array_key_exists('role', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ScguserScgUserGroup::class, 'role');
+        }
         $dataArray['role'] = $data->role;
+        if (!array_key_exists('accountSecurityProfileId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ScguserScgUserGroup::class, 'accountSecurityProfileId');
+        }
         $dataArray['accountSecurityProfileId'] = $data->accountSecurityProfileId;
         if (array_key_exists('accountSecurityProfileName', get_object_vars($data)) && null !== ($data->accountSecurityProfileName ?? null)) {
             $dataArray['accountSecurityProfileName'] = $data->accountSecurityProfileName;
+        }
+        if (!array_key_exists('permissions', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ScguserScgUserGroup::class, 'permissions');
         }
         $values = null;
         if (null !== $data->permissions) {
@@ -138,6 +150,9 @@ class ScguserScgUserGroupNormalizer implements DenormalizerInterface, Normalizer
             }
         }
         $dataArray['permissions'] = $values;
+        if (!array_key_exists('resourceGroups', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ScguserScgUserGroup::class, 'resourceGroups');
+        }
         $values_1 = null;
         if (null !== $data->resourceGroups) {
             $values_1 = [];

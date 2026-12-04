@@ -40,7 +40,7 @@ class DropletBackupPolicyRecordNextBackupWindowNormalizer implements Denormalize
         if (\array_key_exists('start', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['start']);
             if (false === $date) {
-                if (is_string($data['start']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['start'])) {
+                if (is_string($data['start']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['start'])) {
                     try {
                         $date = new \DateTime($data['start']);
                     } catch (\Exception) {
@@ -56,7 +56,7 @@ class DropletBackupPolicyRecordNextBackupWindowNormalizer implements Denormalize
         if (\array_key_exists('end', $data)) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['end']);
             if (false === $date_1) {
-                if (is_string($data['end']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['end'])) {
+                if (is_string($data['end']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['end'])) {
                     try {
                         $date_1 = new \DateTime($data['end']);
                     } catch (\Exception) {
@@ -80,10 +80,10 @@ class DropletBackupPolicyRecordNextBackupWindowNormalizer implements Denormalize
     {
         $dataArray = [];
         if (array_key_exists('start', get_object_vars($data)) && null !== ($data->start ?? null)) {
-            $dataArray['start'] = $data->start->format('Y-m-d\TH:i:sP');
+            $dataArray['start'] = $data->start->format('000000' === $data->start->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('end', get_object_vars($data)) && null !== ($data->end ?? null)) {
-            $dataArray['end'] = $data->end->format('Y-m-d\TH:i:sP');
+            $dataArray['end'] = $data->end->format('000000' === $data->end->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

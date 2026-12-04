@@ -129,6 +129,9 @@ class VolumesExt4Normalizer implements DenormalizerInterface, NormalizerInterfac
         if (array_key_exists('filesystemType', get_object_vars($data)) && null !== ($data->filesystemType ?? null)) {
             $dataArray['filesystem_type'] = $data->filesystemType;
         }
+        if (!array_key_exists('region', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\VolumesExt4::class, 'region');
+        }
         $dataArray['region'] = $data->region;
         if (array_key_exists('filesystemLabel', get_object_vars($data)) && null !== ($data->filesystemLabel ?? null)) {
             $dataArray['filesystem_label'] = $data->filesystemLabel;

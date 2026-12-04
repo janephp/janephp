@@ -144,6 +144,9 @@ class VideoStreamNormalizer implements DenormalizerInterface, NormalizerInterfac
         if (array_key_exists('displayAspectRatio', get_object_vars($data)) && null !== ($data->displayAspectRatio ?? null)) {
             $dataArray['displayAspectRatio'] = $data->displayAspectRatio;
         }
+        if (!array_key_exists('durationInSeconds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\VideoStream::class, 'durationInSeconds');
+        }
         $dataArray['durationInSeconds'] = $data->durationInSeconds;
         if (array_key_exists('format', get_object_vars($data)) && null !== ($data->format ?? null)) {
             $dataArray['format'] = $data->format;

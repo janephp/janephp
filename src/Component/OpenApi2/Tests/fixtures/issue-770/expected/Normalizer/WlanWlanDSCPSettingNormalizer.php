@@ -64,7 +64,13 @@ class WlanWlanDSCPSettingNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('enable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanWlanDSCPSetting::class, 'enable');
+        }
         $dataArray['enable'] = $data->enable;
+        if (!array_key_exists('priority', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanWlanDSCPSetting::class, 'priority');
+        }
         $dataArray['priority'] = $data->priority;
         if (array_key_exists('low', get_object_vars($data)) && null !== ($data->low ?? null)) {
             $dataArray['low'] = $data->low;

@@ -67,9 +67,21 @@ class AddonsAppInfoNormalizer implements DenormalizerInterface, NormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('appSlug', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsAppInfo::class, 'appSlug');
+        }
         $dataArray['app_slug'] = $data->appSlug;
+        if (!array_key_exists('tos', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsAppInfo::class, 'tos');
+        }
         $dataArray['tos'] = $data->tos;
+        if (!array_key_exists('eula', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsAppInfo::class, 'eula');
+        }
         $dataArray['eula'] = $data->eula;
+        if (!array_key_exists('plans', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsAppInfo::class, 'plans');
+        }
         $values = null;
         if (null !== $data->plans) {
             $values = [];

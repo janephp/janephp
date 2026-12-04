@@ -102,6 +102,9 @@ class ListItemFilterRequestNormalizer implements DenormalizerInterface, Normaliz
             }
             $dataArray['filter'] = $value;
         }
+        if (!array_key_exists('includeAllSchemaChildren', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemFilterRequest::class, 'includeAllSchemaChildren');
+        }
         $dataArray['includeAllSchemaChildren'] = $data->includeAllSchemaChildren;
         if (array_key_exists('schemaIds', get_object_vars($data)) && null !== ($data->schemaIds ?? null)) {
             $values = [];
@@ -116,6 +119,9 @@ class ListItemFilterRequestNormalizer implements DenormalizerInterface, Normaliz
                 $values_1[] = $value_2;
             }
             $dataArray['searchLanguages'] = $values_1;
+        }
+        if (!array_key_exists('brokenDependenciesFilter', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemFilterRequest::class, 'brokenDependenciesFilter');
         }
         $value_3 = $data->brokenDependenciesFilter;
         if (is_string($data->brokenDependenciesFilter)) {

@@ -83,7 +83,7 @@ class NodeInfoMessageNormalizer implements DenormalizerInterface, NormalizerInte
         if (\array_key_exists('lastResponseTime', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['lastResponseTime']);
             if (false === $date) {
-                if (is_string($data['lastResponseTime']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['lastResponseTime'])) {
+                if (is_string($data['lastResponseTime']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['lastResponseTime'])) {
                     try {
                         $date = new \DateTime($data['lastResponseTime']);
                     } catch (\Exception) {
@@ -149,9 +149,21 @@ class NodeInfoMessageNormalizer implements DenormalizerInterface, NormalizerInte
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['id'] = $data->id;
         }
+        if (!array_key_exists('retries', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\NodeInfoMessage::class, 'retries');
+        }
         $dataArray['retries'] = $data->retries;
+        if (!array_key_exists('priority', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\NodeInfoMessage::class, 'priority');
+        }
         $dataArray['priority'] = $data->priority;
+        if (!array_key_exists('deduplicate', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\NodeInfoMessage::class, 'deduplicate');
+        }
         $dataArray['deduplicate'] = $data->deduplicate;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\NodeInfoMessage::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('nodeId', get_object_vars($data)) && null !== ($data->nodeId ?? null)) {
             $dataArray['nodeId'] = $data->nodeId;
@@ -160,7 +172,7 @@ class NodeInfoMessageNormalizer implements DenormalizerInterface, NormalizerInte
             $dataArray['hostName'] = $data->hostName;
         }
         if (array_key_exists('lastResponseTime', get_object_vars($data)) && null !== ($data->lastResponseTime ?? null)) {
-            $dataArray['lastResponseTime'] = $data->lastResponseTime->format('Y-m-d\TH:i:sP');
+            $dataArray['lastResponseTime'] = $data->lastResponseTime->format('000000' === $data->lastResponseTime->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('serviceName', get_object_vars($data)) && null !== ($data->serviceName ?? null)) {
             $dataArray['serviceName'] = $data->serviceName;

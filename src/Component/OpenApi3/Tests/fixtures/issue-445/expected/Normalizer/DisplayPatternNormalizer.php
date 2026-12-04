@@ -70,11 +70,17 @@ class DisplayPatternNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('templateEngine', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\DisplayPattern::class, 'templateEngine');
+        }
         $value = $data->templateEngine;
         if (is_string($data->templateEngine)) {
             $value = $data->templateEngine;
         }
         $dataArray['templateEngine'] = $value;
+        if (!array_key_exists('displayPatternType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\DisplayPattern::class, 'displayPatternType');
+        }
         $value_1 = $data->displayPatternType;
         if (is_string($data->displayPatternType)) {
             $value_1 = $data->displayPatternType;

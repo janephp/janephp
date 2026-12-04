@@ -56,7 +56,7 @@ class PollNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
         if (\array_key_exists('end_datetime', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['end_datetime']);
             if (false === $date) {
-                if (is_string($data['end_datetime']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['end_datetime'])) {
+                if (is_string($data['end_datetime']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['end_datetime'])) {
                     try {
                         $date = new \DateTime($data['end_datetime']);
                     } catch (\Exception) {
@@ -83,7 +83,13 @@ class PollNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\Poll::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('options', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\Poll::class, 'options');
+        }
         $values = null;
         if (null !== $data->options) {
             $values = [];
@@ -93,8 +99,14 @@ class PollNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
             }
         }
         $dataArray['options'] = $values;
+        if (!array_key_exists('votingStatus', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\Poll::class, 'votingStatus');
+        }
         $dataArray['voting_status'] = $data->votingStatus;
-        $dataArray['end_datetime'] = $data->endDatetime->format('Y-m-d\TH:i:sP');
+        if (!array_key_exists('endDatetime', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\Poll::class, 'endDatetime');
+        }
+        $dataArray['end_datetime'] = $data->endDatetime->format('000000' === $data->endDatetime->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         if (array_key_exists('durationMinutes', get_object_vars($data)) && null !== ($data->durationMinutes ?? null)) {
             $dataArray['duration_minutes'] = $data->durationMinutes;
         }

@@ -70,7 +70,13 @@ class FullTextEntitiesAnnotationsItemNormalizer implements DenormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('start', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\FullTextEntitiesAnnotationsItem::class, 'start');
+        }
         $dataArray['start'] = $data->start;
+        if (!array_key_exists('end', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\FullTextEntitiesAnnotationsItem::class, 'end');
+        }
         $dataArray['end'] = $data->end;
         if (array_key_exists('probability', get_object_vars($data)) && null !== ($data->probability ?? null)) {
             $dataArray['probability'] = $data->probability;

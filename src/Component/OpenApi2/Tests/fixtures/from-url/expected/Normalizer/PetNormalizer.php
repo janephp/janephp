@@ -51,7 +51,13 @@ class PetNormalizer implements DenormalizerInterface, NormalizerInterface, Denor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi2\Tests\Expected\FromUrl\Model\Pet::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi2\Tests\Expected\FromUrl\Model\Pet::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('tag', get_object_vars($data)) && null !== ($data->tag ?? null)) {
             $dataArray['tag'] = $data->tag;

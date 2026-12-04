@@ -51,8 +51,17 @@ class CatNormalizer implements DenormalizerInterface, NormalizerInterface, Denor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi2\Tests\Expected\Discriminator\Model\Cat::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('petType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi2\Tests\Expected\Discriminator\Model\Cat::class, 'petType');
+        }
         $dataArray['petType'] = $data->petType;
+        if (!array_key_exists('huntingSkill', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi2\Tests\Expected\Discriminator\Model\Cat::class, 'huntingSkill');
+        }
         $dataArray['huntingSkill'] = $data->huntingSkill;
         return $dataArray;
     }

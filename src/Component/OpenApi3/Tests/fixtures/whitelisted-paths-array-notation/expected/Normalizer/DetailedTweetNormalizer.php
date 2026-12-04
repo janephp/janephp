@@ -51,7 +51,7 @@ class DetailedTweetNormalizer implements DenormalizerInterface, NormalizerInterf
         if (\array_key_exists('created_at', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['created_at']);
             if (false === $date) {
-                if (is_string($data['created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['created_at'])) {
+                if (is_string($data['created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['created_at'])) {
                     try {
                         $date = new \DateTime($data['created_at']);
                     } catch (\Exception) {
@@ -137,9 +137,21 @@ class DetailedTweetNormalizer implements DenormalizerInterface, NormalizerInterf
         if (array_key_exists('format', get_object_vars($data)) && null !== ($data->format ?? null)) {
             $dataArray['format'] = $data->format;
         }
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\DetailedTweet::class, 'id');
+        }
         $dataArray['id'] = $data->id;
-        $dataArray['created_at'] = $data->createdAt->format('Y-m-d\TH:i:sP');
+        if (!array_key_exists('createdAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\DetailedTweet::class, 'createdAt');
+        }
+        $dataArray['created_at'] = $data->createdAt->format('000000' === $data->createdAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
+        if (!array_key_exists('text', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\DetailedTweet::class, 'text');
+        }
         $dataArray['text'] = $data->text;
+        if (!array_key_exists('authorId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\DetailedTweet::class, 'authorId');
+        }
         $dataArray['author_id'] = $data->authorId;
         if (array_key_exists('inReplyToUserId', get_object_vars($data)) && null !== ($data->inReplyToUserId ?? null)) {
             $dataArray['in_reply_to_user_id'] = $data->inReplyToUserId;
@@ -168,6 +180,9 @@ class DetailedTweetNormalizer implements DenormalizerInterface, NormalizerInterf
             $normalized_4 = $this->normalizer->normalize($data->entities, 'json', $context);
             $dataArray['entities'] = \is_iterable($normalized_4) ? new \Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
+        if (!array_key_exists('stats', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\DetailedTweet::class, 'stats');
+        }
         $normalized_5 = $data->stats === null ? null : $this->normalizer->normalize($data->stats, 'json', $context);
         $dataArray['stats'] = \is_iterable($normalized_5) ? new \Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Runtime\JsonObject($normalized_5) : $normalized_5;
         if (array_key_exists('contextAnnotation', get_object_vars($data)) && null !== ($data->contextAnnotation ?? null)) {
@@ -177,6 +192,9 @@ class DetailedTweetNormalizer implements DenormalizerInterface, NormalizerInterf
                 $values_1[] = \is_iterable($normalized_6) ? new \Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Runtime\JsonObject($normalized_6) : $normalized_6;
             }
             $dataArray['context_annotation'] = $values_1;
+        }
+        if (!array_key_exists('possiblySensitive', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\DetailedTweet::class, 'possiblySensitive');
         }
         $dataArray['possibly_sensitive'] = $data->possiblySensitive;
         if (array_key_exists('lang', get_object_vars($data)) && null !== ($data->lang ?? null)) {

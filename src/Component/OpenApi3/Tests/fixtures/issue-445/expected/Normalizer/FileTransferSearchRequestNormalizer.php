@@ -87,6 +87,9 @@ class FileTransferSearchRequestNormalizer implements DenormalizerInterface, Norm
             }
             $dataArray['searchBehaviors'] = $values;
         }
+        if (!array_key_exists('limit', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FileTransferSearchRequest::class, 'limit');
+        }
         $dataArray['limit'] = $data->limit;
         if (array_key_exists('pageToken', get_object_vars($data)) && null !== ($data->pageToken ?? null)) {
             $dataArray['pageToken'] = $data->pageToken;

@@ -248,6 +248,9 @@ class SchemaUpdateItemNormalizer implements DenormalizerInterface, NormalizerInt
             }
             $dataArray['sort'] = $values_6;
         }
+        if (!array_key_exists('viewForAll', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SchemaUpdateItem::class, 'viewForAll');
+        }
         $dataArray['viewForAll'] = $data->viewForAll;
         if (array_key_exists('schemaPermissionSetIds', get_object_vars($data)) && null !== ($data->schemaPermissionSetIds ?? null)) {
             $values_7 = [];
@@ -269,6 +272,9 @@ class SchemaUpdateItemNormalizer implements DenormalizerInterface, NormalizerInt
                 $values_9[] = $value_11;
             }
             $dataArray['referencedInContentSchemaIds'] = $values_9;
+        }
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SchemaUpdateItem::class, 'id');
         }
         $dataArray['id'] = $data->id;
         foreach ($data->additionalPropertyEntries() as $key_2 => $value_12) {

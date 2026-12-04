@@ -73,6 +73,9 @@ class PluginSettingsNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('mounts', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginSettings::class, 'mounts');
+        }
         $values = null;
         if (null !== $data->mounts) {
             $values = [];
@@ -82,6 +85,9 @@ class PluginSettingsNormalizer implements DenormalizerInterface, NormalizerInter
             }
         }
         $dataArray['Mounts'] = $values;
+        if (!array_key_exists('env', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginSettings::class, 'env');
+        }
         $values_1 = null;
         if (null !== $data->env) {
             $values_1 = [];
@@ -90,6 +96,9 @@ class PluginSettingsNormalizer implements DenormalizerInterface, NormalizerInter
             }
         }
         $dataArray['Env'] = $values_1;
+        if (!array_key_exists('args', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginSettings::class, 'args');
+        }
         $values_2 = null;
         if (null !== $data->args) {
             $values_2 = [];
@@ -98,6 +107,9 @@ class PluginSettingsNormalizer implements DenormalizerInterface, NormalizerInter
             }
         }
         $dataArray['Args'] = $values_2;
+        if (!array_key_exists('devices', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginSettings::class, 'devices');
+        }
         $values_3 = null;
         if (null !== $data->devices) {
             $values_3 = [];

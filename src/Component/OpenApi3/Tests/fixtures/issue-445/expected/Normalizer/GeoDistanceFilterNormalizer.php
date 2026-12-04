@@ -70,8 +70,17 @@ class GeoDistanceFilterNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\GeoDistanceFilter::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
+        if (!array_key_exists('field', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\GeoDistanceFilter::class, 'field');
+        }
         $dataArray['field'] = $data->field;
+        if (!array_key_exists('location', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\GeoDistanceFilter::class, 'location');
+        }
         $value = $data->location;
         if (is_object($data->location)) {
             $normalized = $this->normalizer->normalize($data->location, 'json', $context);

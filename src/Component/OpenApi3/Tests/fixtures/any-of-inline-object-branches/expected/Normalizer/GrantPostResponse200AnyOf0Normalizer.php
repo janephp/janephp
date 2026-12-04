@@ -55,6 +55,9 @@ class GrantPostResponse200AnyOf0Normalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('tokenType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\GrantPostResponse200AnyOf0::class, 'tokenType');
+        }
         $dataArray['token_type'] = $data->tokenType->value;
         if (array_key_exists('accessToken', get_object_vars($data)) && null !== ($data->accessToken ?? null)) {
             $dataArray['access_token'] = $data->accessToken;

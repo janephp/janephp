@@ -48,7 +48,7 @@ class AssociatedResourceStatusNormalizer implements DenormalizerInterface, Norma
         if (\array_key_exists('completed_at', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['completed_at']);
             if (false === $date) {
-                if (is_string($data['completed_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['completed_at'])) {
+                if (is_string($data['completed_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['completed_at'])) {
                     try {
                         $date = new \DateTime($data['completed_at']);
                     } catch (\Exception) {
@@ -84,7 +84,7 @@ class AssociatedResourceStatusNormalizer implements DenormalizerInterface, Norma
             $dataArray['resources'] = \is_iterable($normalized_1) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('completedAt', get_object_vars($data)) && null !== ($data->completedAt ?? null)) {
-            $dataArray['completed_at'] = $data->completedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['completed_at'] = $data->completedAt->format('000000' === $data->completedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('failures', get_object_vars($data)) && null !== ($data->failures ?? null)) {
             $dataArray['failures'] = $data->failures;

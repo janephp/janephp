@@ -110,6 +110,9 @@ class OutputDataDocumentNormalizer implements DenormalizerInterface, NormalizerI
         if (array_key_exists('originalFileName', get_object_vars($data)) && null !== ($data->originalFileName ?? null)) {
             $dataArray['originalFileName'] = $data->originalFileName;
         }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\OutputDataDocument::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('pageCount', get_object_vars($data)) && null !== ($data->pageCount ?? null)) {
             $dataArray['pageCount'] = $data->pageCount;

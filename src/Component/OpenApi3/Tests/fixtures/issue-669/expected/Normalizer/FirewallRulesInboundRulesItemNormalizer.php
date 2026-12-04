@@ -59,8 +59,17 @@ class FirewallRulesInboundRulesItemNormalizer implements DenormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('protocol', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\FirewallRulesInboundRulesItem::class, 'protocol');
+        }
         $dataArray['protocol'] = $data->protocol;
+        if (!array_key_exists('ports', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\FirewallRulesInboundRulesItem::class, 'ports');
+        }
         $dataArray['ports'] = $data->ports;
+        if (!array_key_exists('sources', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\FirewallRulesInboundRulesItem::class, 'sources');
+        }
         $normalized = $data->sources === null ? null : $this->normalizer->normalize($data->sources, 'json', $context);
         $dataArray['sources'] = \is_iterable($normalized) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized) : $normalized;
         foreach ($data->additionalPropertyEntries() as $key => $value) {

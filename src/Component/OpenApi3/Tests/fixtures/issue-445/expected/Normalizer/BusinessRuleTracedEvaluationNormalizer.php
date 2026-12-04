@@ -88,6 +88,9 @@ class BusinessRuleTracedEvaluationNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('conditionSatisfied', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessRuleTracedEvaluation::class, 'conditionSatisfied');
+        }
         $dataArray['conditionSatisfied'] = $data->conditionSatisfied;
         if (array_key_exists('conditions', get_object_vars($data)) && null !== ($data->conditions ?? null)) {
             $values = [];

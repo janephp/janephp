@@ -59,6 +59,9 @@ class VolumesGetResponse200Normalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('volumes', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\VolumesGetResponse200::class, 'volumes');
+        }
         $values = null;
         if (null !== $data->volumes) {
             $values = [];
@@ -68,6 +71,9 @@ class VolumesGetResponse200Normalizer implements DenormalizerInterface, Normaliz
             }
         }
         $dataArray['Volumes'] = $values;
+        if (!array_key_exists('warnings', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\VolumesGetResponse200::class, 'warnings');
+        }
         $values_1 = null;
         if (null !== $data->warnings) {
             $values_1 = [];

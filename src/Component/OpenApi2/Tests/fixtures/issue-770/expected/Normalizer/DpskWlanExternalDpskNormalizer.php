@@ -54,6 +54,9 @@ class DpskWlanExternalDpskNormalizer implements DenormalizerInterface, Normalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('enabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpskWlanExternalDpsk::class, 'enabled');
+        }
         $dataArray['enabled'] = $data->enabled;
         if (array_key_exists('encryption', get_object_vars($data)) && null !== ($data->encryption ?? null)) {
             $normalized = $this->normalizer->normalize($data->encryption, 'json', $context);

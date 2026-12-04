@@ -59,6 +59,9 @@ class MetricsDataNormalizer implements DenormalizerInterface, NormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('result', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\MetricsData::class, 'result');
+        }
         $values = null;
         if (null !== $data->result) {
             $values = [];
@@ -68,6 +71,9 @@ class MetricsDataNormalizer implements DenormalizerInterface, NormalizerInterfac
             }
         }
         $dataArray['result'] = $values;
+        if (!array_key_exists('resultType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\MetricsData::class, 'resultType');
+        }
         $dataArray['resultType'] = $data->resultType;
         foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {

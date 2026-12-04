@@ -67,11 +67,20 @@ class CertificateRequestCustomNormalizer implements DenormalizerInterface, Norma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\CertificateRequestCustom::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null)) {
             $dataArray['type'] = $data->type;
         }
+        if (!array_key_exists('privateKey', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\CertificateRequestCustom::class, 'privateKey');
+        }
         $dataArray['private_key'] = $data->privateKey;
+        if (!array_key_exists('leafCertificate', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\CertificateRequestCustom::class, 'leafCertificate');
+        }
         $dataArray['leaf_certificate'] = $data->leafCertificate;
         if (array_key_exists('certificateChain', get_object_vars($data)) && null !== ($data->certificateChain ?? null)) {
             $dataArray['certificate_chain'] = $data->certificateChain;

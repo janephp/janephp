@@ -60,9 +60,15 @@ class PortNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
         if (array_key_exists('iP', get_object_vars($data)) && null !== ($data->iP ?? null)) {
             $dataArray['IP'] = $data->iP;
         }
+        if (!array_key_exists('privatePort', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\Port::class, 'privatePort');
+        }
         $dataArray['PrivatePort'] = $data->privatePort;
         if (array_key_exists('publicPort', get_object_vars($data)) && null !== ($data->publicPort ?? null)) {
             $dataArray['PublicPort'] = $data->publicPort;
+        }
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\Port::class, 'type');
         }
         $dataArray['Type'] = $data->type;
         if (!($context['skip_validation'] ?? false)) {

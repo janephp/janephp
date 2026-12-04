@@ -114,6 +114,9 @@ class SchemaNormalizer implements DenormalizerInterface, NormalizerInterface, De
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Schema::class, 'id');
+        }
         $dataArray['id'] = $data->id;
         if (array_key_exists('parentSchemaId', get_object_vars($data)) && null !== ($data->parentSchemaId ?? null)) {
             $dataArray['parentSchemaId'] = $data->parentSchemaId;
@@ -154,9 +157,21 @@ class SchemaNormalizer implements DenormalizerInterface, NormalizerInterface, De
             }
             $dataArray['layerSchemaIds'] = $values_3;
         }
+        if (!array_key_exists('fieldCount', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Schema::class, 'fieldCount');
+        }
         $dataArray['fieldCount'] = $data->fieldCount;
+        if (!array_key_exists('childCount', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Schema::class, 'childCount');
+        }
         $dataArray['childCount'] = $data->childCount;
+        if (!array_key_exists('level', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Schema::class, 'level');
+        }
         $dataArray['level'] = $data->level;
+        if (!array_key_exists('system', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Schema::class, 'system');
+        }
         $dataArray['system'] = $data->system;
         return $dataArray;
     }

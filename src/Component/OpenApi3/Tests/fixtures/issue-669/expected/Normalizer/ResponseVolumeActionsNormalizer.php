@@ -85,6 +85,9 @@ class ResponseVolumeActionsNormalizer implements DenormalizerInterface, Normaliz
             $normalized = $this->normalizer->normalize($data->links, 'json', $context);
             $dataArray['links'] = \is_iterable($normalized) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized) : $normalized;
         }
+        if (!array_key_exists('meta', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ResponseVolumeActions::class, 'meta');
+        }
         $normalized_1 = $data->meta === null ? null : $this->normalizer->normalize($data->meta, 'json', $context);
         $dataArray['meta'] = \is_iterable($normalized_1) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized_1) : $normalized_1;
         foreach ($data->additionalPropertyEntries() as $key_1 => $value_2) {

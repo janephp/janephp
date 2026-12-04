@@ -61,13 +61,22 @@ class ContentDeleteManyFilterRequestNormalizer implements DenormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('filterRequest', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentDeleteManyFilterRequest::class, 'filterRequest');
+        }
         $value = $data->filterRequest;
         if (is_object($data->filterRequest)) {
             $normalized = $this->normalizer->normalize($data->filterRequest, 'json', $context);
             $value = \is_iterable($normalized) ? new \PicturePark\API\Runtime\JsonObject($normalized) : $normalized;
         }
         $dataArray['filterRequest'] = $value;
+        if (!array_key_exists('forceReferenceRemoval', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentDeleteManyFilterRequest::class, 'forceReferenceRemoval');
+        }
         $dataArray['forceReferenceRemoval'] = $data->forceReferenceRemoval;
+        if (!array_key_exists('notifyProgress', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentDeleteManyFilterRequest::class, 'notifyProgress');
+        }
         $dataArray['notifyProgress'] = $data->notifyProgress;
         return $dataArray;
     }

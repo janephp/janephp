@@ -69,18 +69,39 @@ class CertificateCreateCSRNormalizer implements DenormalizerInterface, Normalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CertificateCreateCSR::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
         }
+        if (!array_key_exists('commonName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CertificateCreateCSR::class, 'commonName');
+        }
         $dataArray['commonName'] = $data->commonName;
+        if (!array_key_exists('email', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CertificateCreateCSR::class, 'email');
+        }
         $dataArray['email'] = $data->email;
+        if (!array_key_exists('organization', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CertificateCreateCSR::class, 'organization');
+        }
         $dataArray['organization'] = $data->organization;
         if (array_key_exists('organizationUnit', get_object_vars($data)) && null !== ($data->organizationUnit ?? null)) {
             $dataArray['organizationUnit'] = $data->organizationUnit;
         }
+        if (!array_key_exists('city', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CertificateCreateCSR::class, 'city');
+        }
         $dataArray['city'] = $data->city;
+        if (!array_key_exists('state', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CertificateCreateCSR::class, 'state');
+        }
         $dataArray['state'] = $data->state;
+        if (!array_key_exists('countryCode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CertificateCreateCSR::class, 'countryCode');
+        }
         $dataArray['countryCode'] = $data->countryCode;
         return $dataArray;
     }

@@ -190,21 +190,33 @@ class ContentAggregationRequestNormalizer implements DenormalizerInterface, Norm
         if (array_key_exists('collectionId', get_object_vars($data)) && null !== ($data->collectionId ?? null)) {
             $dataArray['collectionId'] = $data->collectionId;
         }
+        if (!array_key_exists('lifeCycleFilter', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentAggregationRequest::class, 'lifeCycleFilter');
+        }
         $value_4 = $data->lifeCycleFilter;
         if (is_string($data->lifeCycleFilter)) {
             $value_4 = $data->lifeCycleFilter;
         }
         $dataArray['lifeCycleFilter'] = $value_4;
+        if (!array_key_exists('brokenDependenciesFilter', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentAggregationRequest::class, 'brokenDependenciesFilter');
+        }
         $value_5 = $data->brokenDependenciesFilter;
         if (is_string($data->brokenDependenciesFilter)) {
             $value_5 = $data->brokenDependenciesFilter;
         }
         $dataArray['brokenDependenciesFilter'] = $value_5;
+        if (!array_key_exists('searchType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentAggregationRequest::class, 'searchType');
+        }
         $value_6 = $data->searchType;
         if (is_string($data->searchType)) {
             $value_6 = $data->searchType;
         }
         $dataArray['searchType'] = $value_6;
+        if (!array_key_exists('aggregators', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentAggregationRequest::class, 'aggregators');
+        }
         $values_3 = null;
         if (null !== $data->aggregators) {
             $values_3 = [];

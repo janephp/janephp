@@ -66,7 +66,13 @@ class ToolSpeedFlexNormalizer implements DenormalizerInterface, NormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('tool', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ToolSpeedFlex::class, 'tool');
+        }
         $dataArray['tool'] = $data->tool;
+        if (!array_key_exists('protocol', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ToolSpeedFlex::class, 'protocol');
+        }
         $dataArray['protocol'] = $data->protocol;
         if (array_key_exists('model', get_object_vars($data)) && null !== ($data->model ?? null)) {
             $dataArray['model'] = $data->model;

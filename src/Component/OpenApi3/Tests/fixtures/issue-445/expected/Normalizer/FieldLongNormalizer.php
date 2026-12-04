@@ -175,6 +175,9 @@ class FieldLongNormalizer implements DenormalizerInterface, NormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldLong::class, 'id');
+        }
         $dataArray['id'] = $data->id;
         if (array_key_exists('indexId', get_object_vars($data)) && null !== ($data->indexId ?? null)) {
             $dataArray['indexId'] = $data->indexId;
@@ -204,11 +207,29 @@ class FieldLongNormalizer implements DenormalizerInterface, NormalizerInterface,
             }
             $dataArray['descriptions'] = $value_2;
         }
+        if (!array_key_exists('required', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldLong::class, 'required');
+        }
         $dataArray['required'] = $data->required;
+        if (!array_key_exists('fixed', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldLong::class, 'fixed');
+        }
         $dataArray['fixed'] = $data->fixed;
+        if (!array_key_exists('index', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldLong::class, 'index');
+        }
         $dataArray['index'] = $data->index;
+        if (!array_key_exists('simpleSearch', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldLong::class, 'simpleSearch');
+        }
         $dataArray['simpleSearch'] = $data->simpleSearch;
+        if (!array_key_exists('sortable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldLong::class, 'sortable');
+        }
         $dataArray['sortable'] = $data->sortable;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldLong::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('pattern', get_object_vars($data)) && null !== ($data->pattern ?? null)) {
             $dataArray['pattern'] = $data->pattern;

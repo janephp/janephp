@@ -69,12 +69,24 @@ class BulkResponseRowNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BulkResponseRow::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('version', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BulkResponseRow::class, 'version');
+        }
         $dataArray['version'] = $data->version;
         if (array_key_exists('error', get_object_vars($data)) && null !== ($data->error ?? null)) {
             $dataArray['error'] = $data->error;
         }
+        if (!array_key_exists('succeeded', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BulkResponseRow::class, 'succeeded');
+        }
         $dataArray['succeeded'] = $data->succeeded;
+        if (!array_key_exists('status', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BulkResponseRow::class, 'status');
+        }
         $dataArray['status'] = $data->status;
         if (array_key_exists('requestId', get_object_vars($data)) && null !== ($data->requestId ?? null)) {
             $dataArray['requestId'] = $data->requestId;

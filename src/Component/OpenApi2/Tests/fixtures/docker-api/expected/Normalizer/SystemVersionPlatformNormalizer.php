@@ -48,6 +48,9 @@ class SystemVersionPlatformNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\SystemVersionPlatform::class, 'name');
+        }
         $dataArray['Name'] = $data->name;
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\SystemVersionPlatformConstraint::class, static fn() => new \Docker\Api\Validator\SystemVersionPlatformConstraint()));

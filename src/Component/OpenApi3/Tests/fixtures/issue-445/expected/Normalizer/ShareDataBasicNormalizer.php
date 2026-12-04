@@ -79,8 +79,17 @@ class ShareDataBasicNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('url', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareDataBasic::class, 'url');
+        }
         $dataArray['url'] = $data->url;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareDataBasic::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
+        if (!array_key_exists('mailRecipients', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareDataBasic::class, 'mailRecipients');
+        }
         $values = null;
         if (null !== $data->mailRecipients) {
             $values = [];
@@ -90,6 +99,9 @@ class ShareDataBasicNormalizer implements DenormalizerInterface, NormalizerInter
             }
         }
         $dataArray['mailRecipients'] = $values;
+        if (!array_key_exists('internalRecipients', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareDataBasic::class, 'internalRecipients');
+        }
         $values_1 = null;
         if (null !== $data->internalRecipients) {
             $values_1 = [];

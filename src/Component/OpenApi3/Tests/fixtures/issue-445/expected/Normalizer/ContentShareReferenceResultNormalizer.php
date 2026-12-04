@@ -71,7 +71,13 @@ class ContentShareReferenceResultNormalizer implements DenormalizerInterface, No
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('totalResults', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentShareReferenceResult::class, 'totalResults');
+        }
         $dataArray['totalResults'] = $data->totalResults;
+        if (!array_key_exists('results', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentShareReferenceResult::class, 'results');
+        }
         $values = null;
         if (null !== $data->results) {
             $values = [];
@@ -81,6 +87,9 @@ class ContentShareReferenceResultNormalizer implements DenormalizerInterface, No
             }
         }
         $dataArray['results'] = $values;
+        if (!array_key_exists('elapsedMilliseconds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentShareReferenceResult::class, 'elapsedMilliseconds');
+        }
         $dataArray['elapsedMilliseconds'] = $data->elapsedMilliseconds;
         if (array_key_exists('pageToken', get_object_vars($data)) && null !== ($data->pageToken ?? null)) {
             $dataArray['pageToken'] = $data->pageToken;

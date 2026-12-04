@@ -75,6 +75,9 @@ class ResponseAllClustersNormalizer implements DenormalizerInterface, Normalizer
             $normalized_1 = $this->normalizer->normalize($data->links, 'json', $context);
             $dataArray['links'] = \is_iterable($normalized_1) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
+        if (!array_key_exists('meta', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ResponseAllClusters::class, 'meta');
+        }
         $normalized_2 = $data->meta === null ? null : $this->normalizer->normalize($data->meta, 'json', $context);
         $dataArray['meta'] = \is_iterable($normalized_2) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized_2) : $normalized_2;
         foreach ($data->additionalPropertyEntries() as $key => $value_1) {

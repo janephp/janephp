@@ -55,7 +55,7 @@ class ApiAgentLoggingConfigNormalizer implements DenormalizerInterface, Normaliz
         if (\array_key_exists('insights_enabled_at', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['insights_enabled_at']);
             if (false === $date) {
-                if (is_string($data['insights_enabled_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['insights_enabled_at'])) {
+                if (is_string($data['insights_enabled_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['insights_enabled_at'])) {
                     try {
                         $date = new \DateTime($data['insights_enabled_at']);
                     } catch (\Exception) {
@@ -96,7 +96,7 @@ class ApiAgentLoggingConfigNormalizer implements DenormalizerInterface, Normaliz
             $dataArray['insights_enabled'] = $data->insightsEnabled;
         }
         if (array_key_exists('insightsEnabledAt', get_object_vars($data)) && null !== ($data->insightsEnabledAt ?? null)) {
-            $dataArray['insights_enabled_at'] = $data->insightsEnabledAt->format('Y-m-d\TH:i:sP');
+            $dataArray['insights_enabled_at'] = $data->insightsEnabledAt->format('000000' === $data->insightsEnabledAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('logStreamId', get_object_vars($data)) && null !== ($data->logStreamId ?? null)) {
             $dataArray['log_stream_id'] = $data->logStreamId;

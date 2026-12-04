@@ -48,6 +48,9 @@ class CertificateServiceCertificateNormalizer implements DenormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('service', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CertificateServiceCertificate::class, 'service');
+        }
         $dataArray['service'] = $data->service;
         if (array_key_exists('certificate', get_object_vars($data)) && null !== ($data->certificate ?? null)) {
             $normalized = $this->normalizer->normalize($data->certificate, 'json', $context);

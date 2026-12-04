@@ -73,7 +73,13 @@ class AutoscalePoolDynamicConfigNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('minInstances', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AutoscalePoolDynamicConfig::class, 'minInstances');
+        }
         $dataArray['min_instances'] = $data->minInstances;
+        if (!array_key_exists('maxInstances', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AutoscalePoolDynamicConfig::class, 'maxInstances');
+        }
         $dataArray['max_instances'] = $data->maxInstances;
         if (array_key_exists('targetCpuUtilization', get_object_vars($data)) && null !== ($data->targetCpuUtilization ?? null)) {
             $dataArray['target_cpu_utilization'] = $data->targetCpuUtilization;

@@ -83,6 +83,9 @@ class UserRoleDetailNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('names', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserRoleDetail::class, 'names');
+        }
         $value = $data->names;
         if (is_iterable($data->names)) {
             $values = new \PicturePark\API\Runtime\JsonObject();
@@ -92,6 +95,9 @@ class UserRoleDetailNormalizer implements DenormalizerInterface, NormalizerInter
             $value = $values;
         }
         $dataArray['names'] = $value;
+        if (!array_key_exists('userRights', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserRoleDetail::class, 'userRights');
+        }
         $values_1 = null;
         if (null !== $data->userRights) {
             $values_1 = [];
@@ -100,6 +106,9 @@ class UserRoleDetailNormalizer implements DenormalizerInterface, NormalizerInter
             }
         }
         $dataArray['userRights'] = $values_1;
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserRoleDetail::class, 'id');
+        }
         $dataArray['id'] = $data->id;
         if (array_key_exists('audit', get_object_vars($data)) && null !== ($data->audit ?? null)) {
             $value_3 = $data->audit;

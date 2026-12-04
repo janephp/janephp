@@ -85,15 +85,36 @@ class ApSnmpAgentProfileApSnmpUserNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('userName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSnmpAgentProfileApSnmpUser::class, 'userName');
+        }
         $dataArray['userName'] = $data->userName;
+        if (!array_key_exists('authProtocol', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSnmpAgentProfileApSnmpUser::class, 'authProtocol');
+        }
         $dataArray['authProtocol'] = $data->authProtocol;
+        if (!array_key_exists('authPassword', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSnmpAgentProfileApSnmpUser::class, 'authPassword');
+        }
         $dataArray['authPassword'] = $data->authPassword;
+        if (!array_key_exists('privProtocol', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSnmpAgentProfileApSnmpUser::class, 'privProtocol');
+        }
         $dataArray['privProtocol'] = $data->privProtocol;
         if (array_key_exists('privPassword', get_object_vars($data)) && null !== ($data->privPassword ?? null)) {
             $dataArray['privPassword'] = $data->privPassword;
         }
+        if (!array_key_exists('readEnabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSnmpAgentProfileApSnmpUser::class, 'readEnabled');
+        }
         $dataArray['readEnabled'] = $data->readEnabled;
+        if (!array_key_exists('writeEnabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSnmpAgentProfileApSnmpUser::class, 'writeEnabled');
+        }
         $dataArray['writeEnabled'] = $data->writeEnabled;
+        if (!array_key_exists('notificationEnabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSnmpAgentProfileApSnmpUser::class, 'notificationEnabled');
+        }
         $dataArray['notificationEnabled'] = $data->notificationEnabled;
         if (array_key_exists('notificationType', get_object_vars($data)) && null !== ($data->notificationType ?? null)) {
             $dataArray['notificationType'] = $data->notificationType;

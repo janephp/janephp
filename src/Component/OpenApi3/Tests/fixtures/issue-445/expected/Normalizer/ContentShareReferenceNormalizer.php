@@ -91,6 +91,9 @@ class ContentShareReferenceNormalizer implements DenormalizerInterface, Normaliz
             }
             $dataArray['audit'] = $value;
         }
+        if (!array_key_exists('shareType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentShareReference::class, 'shareType');
+        }
         $value_1 = $data->shareType;
         if (is_string($data->shareType)) {
             $value_1 = $data->shareType;

@@ -146,7 +146,13 @@ class ProjectsPostBodyNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('clientId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\ProjectsPostBody::class, 'clientId');
+        }
         $dataArray['client_id'] = $data->clientId;
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\ProjectsPostBody::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('code', get_object_vars($data)) && null !== ($data->code ?? null)) {
             $dataArray['code'] = $data->code;
@@ -154,9 +160,15 @@ class ProjectsPostBodyNormalizer implements DenormalizerInterface, NormalizerInt
         if (array_key_exists('isActive', get_object_vars($data)) && null !== ($data->isActive ?? null)) {
             $dataArray['is_active'] = $data->isActive;
         }
+        if (!array_key_exists('isBillable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\ProjectsPostBody::class, 'isBillable');
+        }
         $dataArray['is_billable'] = $data->isBillable;
         if (array_key_exists('isFixedFee', get_object_vars($data)) && null !== ($data->isFixedFee ?? null)) {
             $dataArray['is_fixed_fee'] = $data->isFixedFee;
+        }
+        if (!array_key_exists('billBy', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\ProjectsPostBody::class, 'billBy');
         }
         $dataArray['bill_by'] = $data->billBy;
         if (array_key_exists('hourlyRate', get_object_vars($data)) && null !== ($data->hourlyRate ?? null)) {
@@ -164,6 +176,9 @@ class ProjectsPostBodyNormalizer implements DenormalizerInterface, NormalizerInt
         }
         if (array_key_exists('budget', get_object_vars($data)) && null !== ($data->budget ?? null)) {
             $dataArray['budget'] = $data->budget;
+        }
+        if (!array_key_exists('budgetBy', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\ProjectsPostBody::class, 'budgetBy');
         }
         $dataArray['budget_by'] = $data->budgetBy;
         if (array_key_exists('budgetIsMonthly', get_object_vars($data)) && null !== ($data->budgetIsMonthly ?? null)) {

@@ -60,7 +60,13 @@ class FieldExistsResponseNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('exists', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldExistsResponse::class, 'exists');
+        }
         $dataArray['exists'] = $data->exists;
+        if (!array_key_exists('previouslyUsed', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldExistsResponse::class, 'previouslyUsed');
+        }
         $dataArray['previouslyUsed'] = $data->previouslyUsed;
         if (array_key_exists('schemaId', get_object_vars($data)) && null !== ($data->schemaId ?? null)) {
             $dataArray['schemaId'] = $data->schemaId;

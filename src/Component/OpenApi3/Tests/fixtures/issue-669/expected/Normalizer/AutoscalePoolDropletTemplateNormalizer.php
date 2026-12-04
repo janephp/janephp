@@ -108,9 +108,21 @@ class AutoscalePoolDropletTemplateNormalizer implements DenormalizerInterface, N
         if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
             $dataArray['name'] = $data->name;
         }
+        if (!array_key_exists('region', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AutoscalePoolDropletTemplate::class, 'region');
+        }
         $dataArray['region'] = $data->region;
+        if (!array_key_exists('size', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AutoscalePoolDropletTemplate::class, 'size');
+        }
         $dataArray['size'] = $data->size;
+        if (!array_key_exists('image', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AutoscalePoolDropletTemplate::class, 'image');
+        }
         $dataArray['image'] = $data->image;
+        if (!array_key_exists('sshKeys', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AutoscalePoolDropletTemplate::class, 'sshKeys');
+        }
         $values = null;
         if (null !== $data->sshKeys) {
             $values = [];

@@ -70,6 +70,9 @@ class FieldEmptyConditionNormalizer implements DenormalizerInterface, Normalizer
         if (array_key_exists('traceRefId', get_object_vars($data)) && null !== ($data->traceRefId ?? null)) {
             $dataArray['traceRefId'] = $data->traceRefId;
         }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldEmptyCondition::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('fieldPath', get_object_vars($data)) && null !== ($data->fieldPath ?? null)) {
             $dataArray['fieldPath'] = $data->fieldPath;

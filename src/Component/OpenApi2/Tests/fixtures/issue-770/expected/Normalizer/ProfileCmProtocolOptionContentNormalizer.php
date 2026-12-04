@@ -63,6 +63,9 @@ class ProfileCmProtocolOptionContentNormalizer implements DenormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('cmpDhcpOpt43Subcode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCmProtocolOptionContent::class, 'cmpDhcpOpt43Subcode');
+        }
         $dataArray['cmpDhcpOpt43Subcode'] = $data->cmpDhcpOpt43Subcode;
         if (array_key_exists('cmpServerAddr', get_object_vars($data)) && null !== ($data->cmpServerAddr ?? null)) {
             $dataArray['cmpServerAddr'] = $data->cmpServerAddr;

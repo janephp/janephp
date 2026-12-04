@@ -223,7 +223,13 @@ class WlanCreateWebAuthWlanNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateWebAuthWlan::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('ssid', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateWebAuthWlan::class, 'ssid');
+        }
         $dataArray['ssid'] = $data->ssid;
         if (array_key_exists('hessid', get_object_vars($data)) && null !== ($data->hessid ?? null)) {
             $dataArray['hessid'] = $data->hessid;
@@ -264,6 +270,9 @@ class WlanCreateWebAuthWlanNormalizer implements DenormalizerInterface, Normaliz
             $normalized_2 = $this->normalizer->normalize($data->encryption, 'json', $context);
             $dataArray['encryption'] = \is_iterable($normalized_2) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
+        if (!array_key_exists('authServiceOrProfile', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateWebAuthWlan::class, 'authServiceOrProfile');
+        }
         $normalized_3 = $data->authServiceOrProfile === null ? null : $this->normalizer->normalize($data->authServiceOrProfile, 'json', $context);
         $dataArray['authServiceOrProfile'] = \is_iterable($normalized_3) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_3) : $normalized_3;
         if (array_key_exists('operatorRealm', get_object_vars($data)) && null !== ($data->operatorRealm ?? null)) {
@@ -272,6 +281,9 @@ class WlanCreateWebAuthWlanNormalizer implements DenormalizerInterface, Normaliz
         if (array_key_exists('accountingServiceOrProfile', get_object_vars($data)) && null !== ($data->accountingServiceOrProfile ?? null)) {
             $normalized_4 = $this->normalizer->normalize($data->accountingServiceOrProfile, 'json', $context);
             $dataArray['accountingServiceOrProfile'] = \is_iterable($normalized_4) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_4) : $normalized_4;
+        }
+        if (!array_key_exists('portalServiceProfile', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateWebAuthWlan::class, 'portalServiceProfile');
         }
         $normalized_5 = $data->portalServiceProfile === null ? null : $this->normalizer->normalize($data->portalServiceProfile, 'json', $context);
         $dataArray['portalServiceProfile'] = \is_iterable($normalized_5) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_5) : $normalized_5;

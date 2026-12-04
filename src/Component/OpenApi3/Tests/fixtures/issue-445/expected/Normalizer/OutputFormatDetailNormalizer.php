@@ -181,6 +181,9 @@ class OutputFormatDetailNormalizer implements DenormalizerInterface, NormalizerI
             }
             $dataArray['format'] = $value_1;
         }
+        if (!array_key_exists('names', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\OutputFormatDetail::class, 'names');
+        }
         $value_2 = $data->names;
         if (is_iterable($data->names)) {
             $values = new \PicturePark\API\Runtime\JsonObject();

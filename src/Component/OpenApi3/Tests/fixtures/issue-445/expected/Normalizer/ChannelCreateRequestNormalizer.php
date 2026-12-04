@@ -156,7 +156,13 @@ class ChannelCreateRequestNormalizer implements DenormalizerInterface, Normalize
             }
             $dataArray['sort'] = $values;
         }
+        if (!array_key_exists('sortOrder', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ChannelCreateRequest::class, 'sortOrder');
+        }
         $dataArray['sortOrder'] = $data->sortOrder;
+        if (!array_key_exists('sortFields', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ChannelCreateRequest::class, 'sortFields');
+        }
         $values_1 = null;
         if (null !== $data->sortFields) {
             $values_1 = [];
@@ -166,6 +172,9 @@ class ChannelCreateRequestNormalizer implements DenormalizerInterface, Normalize
             }
         }
         $dataArray['sortFields'] = $values_1;
+        if (!array_key_exists('names', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ChannelCreateRequest::class, 'names');
+        }
         $value_2 = $data->names;
         if (is_iterable($data->names)) {
             $values_2 = new \PicturePark\API\Runtime\JsonObject();
@@ -218,6 +227,9 @@ class ChannelCreateRequestNormalizer implements DenormalizerInterface, Normalize
                 $value_8 = $values_6;
             }
             $dataArray['missingResultsDisplayPatterns'] = $value_8;
+        }
+        if (!array_key_exists('viewForAll', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ChannelCreateRequest::class, 'viewForAll');
         }
         $dataArray['viewForAll'] = $data->viewForAll;
         return $dataArray;

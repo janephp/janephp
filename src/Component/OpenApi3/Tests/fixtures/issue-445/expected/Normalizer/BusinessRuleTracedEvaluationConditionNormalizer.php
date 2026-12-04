@@ -63,6 +63,9 @@ class BusinessRuleTracedEvaluationConditionNormalizer implements DenormalizerInt
         if (array_key_exists('traceRefId', get_object_vars($data)) && null !== ($data->traceRefId ?? null)) {
             $dataArray['traceRefId'] = $data->traceRefId;
         }
+        if (!array_key_exists('satisfied', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessRuleTracedEvaluationCondition::class, 'satisfied');
+        }
         $dataArray['satisfied'] = $data->satisfied;
         if (array_key_exists('reason', get_object_vars($data)) && null !== ($data->reason ?? null)) {
             $dataArray['reason'] = $data->reason;

@@ -207,7 +207,13 @@ class UserDetailNormalizer implements DenormalizerInterface, NormalizerInterface
         if (array_key_exists('lastName', get_object_vars($data)) && null !== ($data->lastName ?? null)) {
             $dataArray['lastName'] = $data->lastName;
         }
+        if (!array_key_exists('emailAddress', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserDetail::class, 'emailAddress');
+        }
         $dataArray['emailAddress'] = $data->emailAddress;
+        if (!array_key_exists('isDeleted', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserDetail::class, 'isDeleted');
+        }
         $dataArray['isDeleted'] = $data->isDeleted;
         if (array_key_exists('userRoles', get_object_vars($data)) && null !== ($data->userRoles ?? null)) {
             $values = [];

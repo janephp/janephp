@@ -48,6 +48,9 @@ class SystemNtpServerValidationNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('ntpServer', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemNtpServerValidation::class, 'ntpServer');
+        }
         $dataArray['ntpServer'] = $data->ntpServer;
         if (array_key_exists('authenticationKey', get_object_vars($data)) && null !== ($data->authenticationKey ?? null)) {
             $normalized = $this->normalizer->normalize($data->authenticationKey, 'json', $context);

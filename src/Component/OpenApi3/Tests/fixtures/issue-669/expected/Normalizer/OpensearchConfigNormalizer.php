@@ -82,6 +82,9 @@ class OpensearchConfigNormalizer implements DenormalizerInterface, NormalizerInt
             $normalized = $this->normalizer->normalize($data->credentials, 'json', $context);
             $dataArray['credentials'] = \is_iterable($normalized) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized) : $normalized;
         }
+        if (!array_key_exists('endpoint', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\OpensearchConfig::class, 'endpoint');
+        }
         $dataArray['endpoint'] = $data->endpoint;
         if (array_key_exists('clusterUuid', get_object_vars($data)) && null !== ($data->clusterUuid ?? null)) {
             $dataArray['cluster_uuid'] = $data->clusterUuid;

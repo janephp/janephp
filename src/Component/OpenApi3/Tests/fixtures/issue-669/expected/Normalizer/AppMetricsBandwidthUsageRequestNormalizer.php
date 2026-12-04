@@ -48,7 +48,7 @@ class AppMetricsBandwidthUsageRequestNormalizer implements DenormalizerInterface
         if (\array_key_exists('date', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['date']);
             if (false === $date) {
-                if (is_string($data['date']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['date'])) {
+                if (is_string($data['date']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['date'])) {
                     try {
                         $date = new \DateTime($data['date']);
                     } catch (\Exception) {
@@ -71,6 +71,9 @@ class AppMetricsBandwidthUsageRequestNormalizer implements DenormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('appIds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AppMetricsBandwidthUsageRequest::class, 'appIds');
+        }
         $values = null;
         if (null !== $data->appIds) {
             $values = [];
@@ -80,7 +83,7 @@ class AppMetricsBandwidthUsageRequestNormalizer implements DenormalizerInterface
         }
         $dataArray['app_ids'] = $values;
         if (array_key_exists('date', get_object_vars($data)) && null !== ($data->date ?? null)) {
-            $dataArray['date'] = $data->date->format('Y-m-d\TH:i:sP');
+            $dataArray['date'] = $data->date->format('000000' === $data->date->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {

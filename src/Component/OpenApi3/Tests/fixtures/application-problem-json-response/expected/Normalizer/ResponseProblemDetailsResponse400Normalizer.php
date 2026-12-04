@@ -69,6 +69,9 @@ class ResponseProblemDetailsResponse400Normalizer implements DenormalizerInterfa
         if (array_key_exists('title', get_object_vars($data)) && null !== ($data->title ?? null)) {
             $dataArray['title'] = $data->title;
         }
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\ApplicationProblemJsonResponse\Model\ResponseProblemDetailsResponse400::class, 'type');
+        }
         $dataArray['type'] = $data->type;
         if (array_key_exists('detail', get_object_vars($data)) && null !== ($data->detail ?? null)) {
             $dataArray['detail'] = $data->detail;

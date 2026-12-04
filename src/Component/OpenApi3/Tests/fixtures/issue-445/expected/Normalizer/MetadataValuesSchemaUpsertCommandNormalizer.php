@@ -63,8 +63,17 @@ class MetadataValuesSchemaUpsertCommandNormalizer implements DenormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('schemaId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataValuesSchemaUpsertCommand::class, 'schemaId');
+        }
         $dataArray['schemaId'] = $data->schemaId;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataValuesSchemaUpsertCommand::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
+        if (!array_key_exists('value', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataValuesSchemaUpsertCommand::class, 'value');
+        }
         $values = null;
         if (null !== $data->value) {
             $values = new \PicturePark\API\Runtime\JsonObject();

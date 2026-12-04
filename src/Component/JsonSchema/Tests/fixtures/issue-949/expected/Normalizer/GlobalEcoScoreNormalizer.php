@@ -61,6 +61,9 @@ class GlobalEcoScoreNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('emissionFactors', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\JsonSchema\Tests\Expected\Issue949\Model\GlobalEcoScore::class, 'emissionFactors');
+        }
         $value = $data->emissionFactors;
         if (is_array($data->emissionFactors)) {
             $values = [];
@@ -72,6 +75,9 @@ class GlobalEcoScoreNormalizer implements DenormalizerInterface, NormalizerInter
             $value = $data->emissionFactors;
         }
         $dataArray['emission_factors'] = $value;
+        if (!array_key_exists('tracingId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\JsonSchema\Tests\Expected\Issue949\Model\GlobalEcoScore::class, 'tracingId');
+        }
         $dataArray['tracingId'] = $data->tracingId;
         return $dataArray;
     }

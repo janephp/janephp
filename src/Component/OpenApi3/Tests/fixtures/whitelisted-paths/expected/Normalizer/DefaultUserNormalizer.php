@@ -54,7 +54,7 @@ class DefaultUserNormalizer implements DenormalizerInterface, NormalizerInterfac
         if (\array_key_exists('created_at', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['created_at']);
             if (false === $date) {
-                if (is_string($data['created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['created_at'])) {
+                if (is_string($data['created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['created_at'])) {
                     try {
                         $date = new \DateTime($data['created_at']);
                     } catch (\Exception) {
@@ -128,11 +128,29 @@ class DefaultUserNormalizer implements DenormalizerInterface, NormalizerInterfac
         if (array_key_exists('format', get_object_vars($data)) && null !== ($data->format ?? null)) {
             $dataArray['format'] = $data->format;
         }
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\DefaultUser::class, 'id');
+        }
         $dataArray['id'] = $data->id;
-        $dataArray['created_at'] = $data->createdAt->format('Y-m-d\TH:i:sP');
+        if (!array_key_exists('createdAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\DefaultUser::class, 'createdAt');
+        }
+        $dataArray['created_at'] = $data->createdAt->format('000000' === $data->createdAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\DefaultUser::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('username', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\DefaultUser::class, 'username');
+        }
         $dataArray['username'] = $data->username;
+        if (!array_key_exists('protected', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\DefaultUser::class, 'protected');
+        }
         $dataArray['protected'] = $data->protected;
+        if (!array_key_exists('verified', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\DefaultUser::class, 'verified');
+        }
         $dataArray['verified'] = $data->verified;
         if (array_key_exists('withheld', get_object_vars($data)) && null !== ($data->withheld ?? null)) {
             $normalized = $this->normalizer->normalize($data->withheld, 'json', $context);
@@ -144,7 +162,13 @@ class DefaultUserNormalizer implements DenormalizerInterface, NormalizerInterfac
         if (array_key_exists('location', get_object_vars($data)) && null !== ($data->location ?? null)) {
             $dataArray['location'] = $data->location;
         }
+        if (!array_key_exists('url', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\DefaultUser::class, 'url');
+        }
         $dataArray['url'] = $data->url;
+        if (!array_key_exists('description', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\DefaultUser::class, 'description');
+        }
         $dataArray['description'] = $data->description;
         if (array_key_exists('entities', get_object_vars($data)) && null !== ($data->entities ?? null)) {
             $normalized_1 = $this->normalizer->normalize($data->entities, 'json', $context);

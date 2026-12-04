@@ -62,6 +62,9 @@ class UserReviewManyRequestNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('userIds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserReviewManyRequest::class, 'userIds');
+        }
         $values = null;
         if (null !== $data->userIds) {
             $values = [];
@@ -70,6 +73,9 @@ class UserReviewManyRequestNormalizer implements DenormalizerInterface, Normaliz
             }
         }
         $dataArray['userIds'] = $values;
+        if (!array_key_exists('reviewed', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserReviewManyRequest::class, 'reviewed');
+        }
         $dataArray['reviewed'] = $data->reviewed;
         foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {

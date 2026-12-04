@@ -58,6 +58,9 @@ class AppLogDestinationDatadogSpecNormalizer implements DenormalizerInterface, N
         if (array_key_exists('endpoint', get_object_vars($data)) && null !== ($data->endpoint ?? null)) {
             $dataArray['endpoint'] = $data->endpoint;
         }
+        if (!array_key_exists('apiKey', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AppLogDestinationDatadogSpec::class, 'apiKey');
+        }
         $dataArray['api_key'] = $data->apiKey;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

@@ -48,7 +48,7 @@ class AppPendingDeploymentNormalizer implements DenormalizerInterface, Normalize
         if (\array_key_exists('created_at', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['created_at']);
             if (false === $date) {
-                if (is_string($data['created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['created_at'])) {
+                if (is_string($data['created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['created_at'])) {
                     try {
                         $date = new \DateTime($data['created_at']);
                     } catch (\Exception) {
@@ -88,7 +88,7 @@ class AppPendingDeploymentNormalizer implements DenormalizerInterface, Normalize
         if (\array_key_exists('phase_last_updated_at', $data)) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['phase_last_updated_at']);
             if (false === $date_1) {
-                if (is_string($data['phase_last_updated_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['phase_last_updated_at'])) {
+                if (is_string($data['phase_last_updated_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['phase_last_updated_at'])) {
                     try {
                         $date_1 = new \DateTime($data['phase_last_updated_at']);
                     } catch (\Exception) {
@@ -132,7 +132,7 @@ class AppPendingDeploymentNormalizer implements DenormalizerInterface, Normalize
         if (\array_key_exists('updated_at', $data)) {
             $date_2 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['updated_at']);
             if (false === $date_2) {
-                if (is_string($data['updated_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['updated_at'])) {
+                if (is_string($data['updated_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['updated_at'])) {
                     try {
                         $date_2 = new \DateTime($data['updated_at']);
                     } catch (\Exception) {
@@ -170,7 +170,7 @@ class AppPendingDeploymentNormalizer implements DenormalizerInterface, Normalize
             $dataArray['cloned_from'] = $data->clonedFrom;
         }
         if (array_key_exists('createdAt', get_object_vars($data)) && null !== ($data->createdAt ?? null)) {
-            $dataArray['created_at'] = $data->createdAt->format('Y-m-d\TH:i:sP');
+            $dataArray['created_at'] = $data->createdAt->format('000000' === $data->createdAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['id'] = $data->id;
@@ -195,7 +195,7 @@ class AppPendingDeploymentNormalizer implements DenormalizerInterface, Normalize
             $dataArray['phase'] = $data->phase;
         }
         if (array_key_exists('phaseLastUpdatedAt', get_object_vars($data)) && null !== ($data->phaseLastUpdatedAt ?? null)) {
-            $dataArray['phase_last_updated_at'] = $data->phaseLastUpdatedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['phase_last_updated_at'] = $data->phaseLastUpdatedAt->format('000000' === $data->phaseLastUpdatedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('progress', get_object_vars($data)) && null !== ($data->progress ?? null)) {
             $normalized_2 = $this->normalizer->normalize($data->progress, 'json', $context);
@@ -222,7 +222,7 @@ class AppPendingDeploymentNormalizer implements DenormalizerInterface, Normalize
             $dataArray['static_sites'] = $values_3;
         }
         if (array_key_exists('updatedAt', get_object_vars($data)) && null !== ($data->updatedAt ?? null)) {
-            $dataArray['updated_at'] = $data->updatedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['updated_at'] = $data->updatedAt->format('000000' === $data->updatedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('workers', get_object_vars($data)) && null !== ($data->workers ?? null)) {
             $values_4 = [];

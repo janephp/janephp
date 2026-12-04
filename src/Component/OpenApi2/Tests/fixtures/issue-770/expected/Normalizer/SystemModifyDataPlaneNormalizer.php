@@ -76,9 +76,18 @@ class SystemModifyDataPlaneNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('interfaceMode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemModifyDataPlane::class, 'interfaceMode');
+        }
         $dataArray['interfaceMode'] = $data->interfaceMode;
+        if (!array_key_exists('primaryInterface', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemModifyDataPlane::class, 'primaryInterface');
+        }
         $normalized = $data->primaryInterface === null ? null : $this->normalizer->normalize($data->primaryInterface, 'json', $context);
         $dataArray['primaryInterface'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('ipv6PrimaryInterface', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemModifyDataPlane::class, 'ipv6PrimaryInterface');
+        }
         $normalized_1 = $data->ipv6PrimaryInterface === null ? null : $this->normalizer->normalize($data->ipv6PrimaryInterface, 'json', $context);
         $dataArray['ipv6PrimaryInterface'] = \is_iterable($normalized_1) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_1) : $normalized_1;
         if (array_key_exists('ipv6SecondaryInterface', get_object_vars($data)) && null !== ($data->ipv6SecondaryInterface ?? null)) {

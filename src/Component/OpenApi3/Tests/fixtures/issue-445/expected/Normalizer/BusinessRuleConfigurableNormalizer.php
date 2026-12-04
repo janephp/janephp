@@ -164,6 +164,9 @@ class BusinessRuleConfigurableNormalizer implements DenormalizerInterface, Norma
             }
             $dataArray['triggerPoint'] = $value;
         }
+        if (!array_key_exists('isEnabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessRuleConfigurable::class, 'isEnabled');
+        }
         $dataArray['isEnabled'] = $data->isEnabled;
         if (array_key_exists('names', get_object_vars($data)) && null !== ($data->names ?? null)) {
             $value_1 = $data->names;
@@ -187,7 +190,13 @@ class BusinessRuleConfigurableNormalizer implements DenormalizerInterface, Norma
             }
             $dataArray['description'] = $value_3;
         }
+        if (!array_key_exists('enableTracing', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessRuleConfigurable::class, 'enableTracing');
+        }
         $dataArray['enableTracing'] = $data->enableTracing;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessRuleConfigurable::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('condition', get_object_vars($data)) && null !== ($data->condition ?? null)) {
             $value_5 = $data->condition;

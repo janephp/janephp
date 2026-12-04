@@ -91,11 +91,20 @@ class PortalserviceCreateHotspotExternalNormalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateHotspotExternal::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
         }
+        if (!array_key_exists('smartClientSupport', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateHotspotExternal::class, 'smartClientSupport');
+        }
         $dataArray['smartClientSupport'] = $data->smartClientSupport;
+        if (!array_key_exists('portalUrl', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateHotspotExternal::class, 'portalUrl');
+        }
         $dataArray['portalUrl'] = $data->portalUrl;
         if (array_key_exists('backupPortalUrl', get_object_vars($data)) && null !== ($data->backupPortalUrl ?? null)) {
             $dataArray['backupPortalUrl'] = $data->backupPortalUrl;
@@ -127,6 +136,9 @@ class PortalserviceCreateHotspotExternalNormalizer implements DenormalizerInterf
         }
         if (array_key_exists('internalNode', get_object_vars($data)) && null !== ($data->internalNode ?? null)) {
             $dataArray['internalNode'] = $data->internalNode;
+        }
+        if (!array_key_exists('macAddressFormat', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateHotspotExternal::class, 'macAddressFormat');
         }
         $dataArray['macAddressFormat'] = $data->macAddressFormat;
         if (array_key_exists('httpsRedirect', get_object_vars($data)) && null !== ($data->httpsRedirect ?? null)) {

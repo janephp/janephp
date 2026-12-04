@@ -62,7 +62,13 @@ class BusinessProcessStateChangeRequestNormalizer implements DenormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('state', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcessStateChangeRequest::class, 'state');
+        }
         $dataArray['state'] = $data->state;
+        if (!array_key_exists('lifeCycle', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcessStateChangeRequest::class, 'lifeCycle');
+        }
         $value = $data->lifeCycle;
         if (is_string($data->lifeCycle)) {
             $value = $data->lifeCycle;

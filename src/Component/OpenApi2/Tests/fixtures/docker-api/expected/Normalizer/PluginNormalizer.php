@@ -69,12 +69,24 @@ class PluginNormalizer implements DenormalizerInterface, NormalizerInterface, De
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['Id'] = $data->id;
         }
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\Plugin::class, 'name');
+        }
         $dataArray['Name'] = $data->name;
+        if (!array_key_exists('enabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\Plugin::class, 'enabled');
+        }
         $dataArray['Enabled'] = $data->enabled;
+        if (!array_key_exists('settings', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\Plugin::class, 'settings');
+        }
         $normalized = $data->settings === null ? null : $this->normalizer->normalize($data->settings, 'json', $context);
         $dataArray['Settings'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         if (array_key_exists('pluginReference', get_object_vars($data)) && null !== ($data->pluginReference ?? null)) {
             $dataArray['PluginReference'] = $data->pluginReference;
+        }
+        if (!array_key_exists('config', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\Plugin::class, 'config');
         }
         $normalized_1 = $data->config === null ? null : $this->normalizer->normalize($data->config, 'json', $context);
         $dataArray['Config'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;

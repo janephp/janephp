@@ -63,6 +63,9 @@ class NotificationNormalizer implements DenormalizerInterface, NormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('email', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Notification::class, 'email');
+        }
         $values = null;
         if (null !== $data->email) {
             $values = [];
@@ -71,6 +74,9 @@ class NotificationNormalizer implements DenormalizerInterface, NormalizerInterfa
             }
         }
         $dataArray['email'] = $values;
+        if (!array_key_exists('slack', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Notification::class, 'slack');
+        }
         $values_1 = null;
         if (null !== $data->slack) {
             $values_1 = [];

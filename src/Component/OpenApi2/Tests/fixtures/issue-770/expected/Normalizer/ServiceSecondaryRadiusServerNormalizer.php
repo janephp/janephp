@@ -60,12 +60,24 @@ class ServiceSecondaryRadiusServerNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('autoFallbackDisable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceSecondaryRadiusServer::class, 'autoFallbackDisable');
+        }
         $dataArray['autoFallbackDisable'] = $data->autoFallbackDisable;
         if (array_key_exists('ip', get_object_vars($data)) && null !== ($data->ip ?? null)) {
             $dataArray['ip'] = $data->ip;
         }
+        if (!array_key_exists('port', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceSecondaryRadiusServer::class, 'port');
+        }
         $dataArray['port'] = $data->port;
+        if (!array_key_exists('sharedSecret', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceSecondaryRadiusServer::class, 'sharedSecret');
+        }
         $dataArray['sharedSecret'] = $data->sharedSecret;
+        if (!array_key_exists('ipFqdn', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceSecondaryRadiusServer::class, 'ipFqdn');
+        }
         $dataArray['ipFqdn'] = $data->ipFqdn;
         return $dataArray;
     }

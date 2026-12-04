@@ -106,6 +106,9 @@ class CustomerHostNotFoundExceptionNormalizer implements DenormalizerInterface, 
         if (array_key_exists('exceptionMessage', get_object_vars($data)) && null !== ($data->exceptionMessage ?? null)) {
             $dataArray['exceptionMessage'] = $data->exceptionMessage;
         }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CustomerHostNotFoundException::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('hostName', get_object_vars($data)) && null !== ($data->hostName ?? null)) {
             $dataArray['hostName'] = $data->hostName;

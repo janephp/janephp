@@ -149,7 +149,7 @@ class ModelFoooooooNormalizer implements DenormalizerInterface, NormalizerInterf
         if (\array_key_exists('dateTimeFormat', $data)) {
             $date_2 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['dateTimeFormat']);
             if (false === $date_2) {
-                if (is_string($data['dateTimeFormat']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['dateTimeFormat'])) {
+                if (is_string($data['dateTimeFormat']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['dateTimeFormat'])) {
                     try {
                         $date_2 = new \DateTime($data['dateTimeFormat']);
                     } catch (\Exception) {
@@ -196,6 +196,9 @@ class ModelFoooooooNormalizer implements DenormalizerInterface, NormalizerInterf
         if (array_key_exists('enumNoType', get_object_vars($data)) && null !== ($data->enumNoType ?? null)) {
             $dataArray['enumNoType'] = $data->enumNoType;
         }
+        if (!array_key_exists('constString', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\JsonSchema\Tests\Expected\Validator\Model\ModelFooooooo::class, 'constString');
+        }
         $dataArray['constString'] = $data->constString;
         if (array_key_exists('minLengthString', get_object_vars($data)) && null !== ($data->minLengthString ?? null)) {
             $dataArray['minLengthString'] = $data->minLengthString;
@@ -205,6 +208,9 @@ class ModelFoooooooNormalizer implements DenormalizerInterface, NormalizerInterf
         }
         if (array_key_exists('minMaxLengthString', get_object_vars($data)) && null !== ($data->minMaxLengthString ?? null)) {
             $dataArray['minMaxLengthString'] = $data->minMaxLengthString;
+        }
+        if (!array_key_exists('patternString', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\JsonSchema\Tests\Expected\Validator\Model\ModelFooooooo::class, 'patternString');
         }
         $dataArray['patternString'] = $data->patternString;
         if (array_key_exists('arrayMinItems', get_object_vars($data)) && null !== ($data->arrayMinItems ?? null)) {
@@ -275,7 +281,7 @@ class ModelFoooooooNormalizer implements DenormalizerInterface, NormalizerInterf
             $dataArray['dateNullableFormat'] = $data->dateNullableFormat?->format('Y-m-d');
         }
         if (array_key_exists('dateTimeFormat', get_object_vars($data)) && null !== ($data->dateTimeFormat ?? null)) {
-            $dataArray['dateTimeFormat'] = $data->dateTimeFormat->format('Y-m-d\TH:i:sP');
+            $dataArray['dateTimeFormat'] = $data->dateTimeFormat->format('000000' === $data->dateTimeFormat->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('foo', get_object_vars($data)) && null !== ($data->foo ?? null)) {
             $normalized = $this->normalizer->normalize($data->foo, 'json', $context);

@@ -51,6 +51,9 @@ class XmpMappingEntryConfigurationBaseNormalizer implements DenormalizerInterfac
         if (null !== ($data->kind ?? null) and 'XmpMappingEntryConfigurationTagbox' === $data->kind) {
             return $this->normalizer->normalize($data, $format, $context);
         }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\XmpMappingEntryConfigurationBase::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         return $dataArray;
     }

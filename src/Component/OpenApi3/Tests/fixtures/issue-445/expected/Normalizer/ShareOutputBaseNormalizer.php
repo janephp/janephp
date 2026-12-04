@@ -91,7 +91,13 @@ class ShareOutputBaseNormalizer implements DenormalizerInterface, NormalizerInte
         if (null !== ($data->kind ?? null) and 'ShareOutputEmbed' === $data->kind) {
             return $this->normalizer->normalize($data, $format, $context);
         }
+        if (!array_key_exists('contentId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareOutputBase::class, 'contentId');
+        }
         $dataArray['contentId'] = $data->contentId;
+        if (!array_key_exists('outputFormatId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareOutputBase::class, 'outputFormatId');
+        }
         $dataArray['outputFormatId'] = $data->outputFormatId;
         if (array_key_exists('viewUrl', get_object_vars($data)) && null !== ($data->viewUrl ?? null)) {
             $dataArray['viewUrl'] = $data->viewUrl;
@@ -107,7 +113,13 @@ class ShareOutputBaseNormalizer implements DenormalizerInterface, NormalizerInte
             }
             $dataArray['detail'] = $value;
         }
+        if (!array_key_exists('dynamicRendering', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareOutputBase::class, 'dynamicRendering');
+        }
         $dataArray['dynamicRendering'] = $data->dynamicRendering;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareOutputBase::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         return $dataArray;
     }

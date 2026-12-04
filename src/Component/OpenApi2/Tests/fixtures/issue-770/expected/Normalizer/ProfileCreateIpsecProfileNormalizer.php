@@ -102,6 +102,9 @@ class ProfileCreateIpsecProfileNormalizer implements DenormalizerInterface, Norm
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['id'] = $data->id;
         }
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateIpsecProfile::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
@@ -126,9 +129,15 @@ class ProfileCreateIpsecProfileNormalizer implements DenormalizerInterface, Norm
             $normalized_1 = $this->normalizer->normalize($data->espSecurityAssociation, 'json', $context);
             $dataArray['espSecurityAssociation'] = \is_iterable($normalized_1) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
+        if (!array_key_exists('ikeRekeyTime', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateIpsecProfile::class, 'ikeRekeyTime');
+        }
         $dataArray['ikeRekeyTime'] = $data->ikeRekeyTime;
         if (array_key_exists('ikeRekeyTimeUnit', get_object_vars($data)) && null !== ($data->ikeRekeyTimeUnit ?? null)) {
             $dataArray['ikeRekeyTimeUnit'] = $data->ikeRekeyTimeUnit;
+        }
+        if (!array_key_exists('espRekeyTime', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateIpsecProfile::class, 'espRekeyTime');
         }
         $dataArray['espRekeyTime'] = $data->espRekeyTime;
         if (array_key_exists('espRekeyTimeUnit', get_object_vars($data)) && null !== ($data->espRekeyTimeUnit ?? null)) {
@@ -141,6 +150,9 @@ class ProfileCreateIpsecProfileNormalizer implements DenormalizerInterface, Norm
         if (array_key_exists('advancedOption', get_object_vars($data)) && null !== ($data->advancedOption ?? null)) {
             $normalized_3 = $this->normalizer->normalize($data->advancedOption, 'json', $context);
             $dataArray['advancedOption'] = \is_iterable($normalized_3) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_3) : $normalized_3;
+        }
+        if (!array_key_exists('ipMode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateIpsecProfile::class, 'ipMode');
         }
         $dataArray['ipMode'] = $data->ipMode;
         if (array_key_exists('domainId', get_object_vars($data)) && null !== ($data->domainId ?? null)) {

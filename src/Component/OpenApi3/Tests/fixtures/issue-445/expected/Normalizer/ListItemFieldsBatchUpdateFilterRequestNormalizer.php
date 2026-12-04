@@ -68,12 +68,18 @@ class ListItemFieldsBatchUpdateFilterRequestNormalizer implements DenormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('filterRequest', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemFieldsBatchUpdateFilterRequest::class, 'filterRequest');
+        }
         $value = $data->filterRequest;
         if (is_object($data->filterRequest)) {
             $normalized = $this->normalizer->normalize($data->filterRequest, 'json', $context);
             $value = \is_iterable($normalized) ? new \PicturePark\API\Runtime\JsonObject($normalized) : $normalized;
         }
         $dataArray['filterRequest'] = $value;
+        if (!array_key_exists('changeCommands', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemFieldsBatchUpdateFilterRequest::class, 'changeCommands');
+        }
         $values = null;
         if (null !== $data->changeCommands) {
             $values = [];
@@ -83,7 +89,13 @@ class ListItemFieldsBatchUpdateFilterRequestNormalizer implements DenormalizerIn
             }
         }
         $dataArray['changeCommands'] = $values;
+        if (!array_key_exists('allowMissingDependencies', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemFieldsBatchUpdateFilterRequest::class, 'allowMissingDependencies');
+        }
         $dataArray['allowMissingDependencies'] = $data->allowMissingDependencies;
+        if (!array_key_exists('notifyProgress', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemFieldsBatchUpdateFilterRequest::class, 'notifyProgress');
+        }
         $dataArray['notifyProgress'] = $data->notifyProgress;
         return $dataArray;
     }

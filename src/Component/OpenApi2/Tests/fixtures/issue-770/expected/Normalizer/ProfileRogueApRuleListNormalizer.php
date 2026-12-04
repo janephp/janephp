@@ -57,12 +57,24 @@ class ProfileRogueApRuleListNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileRogueApRuleList::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileRogueApRuleList::class, 'type');
+        }
         $dataArray['type'] = $data->type;
         if (array_key_exists('value', get_object_vars($data)) && null !== ($data->value ?? null)) {
             $dataArray['value'] = $data->value;
         }
+        if (!array_key_exists('priority', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileRogueApRuleList::class, 'priority');
+        }
         $dataArray['priority'] = $data->priority;
+        if (!array_key_exists('classification', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileRogueApRuleList::class, 'classification');
+        }
         $dataArray['classification'] = $data->classification;
         return $dataArray;
     }

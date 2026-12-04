@@ -131,6 +131,9 @@ class PermissionSetSearchRequestNormalizer implements DenormalizerInterface, Nor
             }
             $dataArray['sort'] = $values_1;
         }
+        if (!array_key_exists('limit', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\PermissionSetSearchRequest::class, 'limit');
+        }
         $dataArray['limit'] = $data->limit;
         if (array_key_exists('pageToken', get_object_vars($data)) && null !== ($data->pageToken ?? null)) {
             $dataArray['pageToken'] = $data->pageToken;
@@ -149,6 +152,9 @@ class PermissionSetSearchRequestNormalizer implements DenormalizerInterface, Nor
                 $value_3 = $data->rightFilter;
             }
             $dataArray['rightFilter'] = $value_3;
+        }
+        if (!array_key_exists('debugMode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\PermissionSetSearchRequest::class, 'debugMode');
         }
         $dataArray['debugMode'] = $data->debugMode;
         if (array_key_exists('searchLanguages', get_object_vars($data)) && null !== ($data->searchLanguages ?? null)) {

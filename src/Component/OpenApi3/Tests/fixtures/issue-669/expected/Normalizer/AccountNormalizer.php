@@ -86,15 +86,36 @@ class AccountNormalizer implements DenormalizerInterface, NormalizerInterface, D
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('dropletLimit', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Account::class, 'dropletLimit');
+        }
         $dataArray['droplet_limit'] = $data->dropletLimit;
+        if (!array_key_exists('floatingIpLimit', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Account::class, 'floatingIpLimit');
+        }
         $dataArray['floating_ip_limit'] = $data->floatingIpLimit;
+        if (!array_key_exists('email', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Account::class, 'email');
+        }
         $dataArray['email'] = $data->email;
         if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
             $dataArray['name'] = $data->name;
         }
+        if (!array_key_exists('uuid', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Account::class, 'uuid');
+        }
         $dataArray['uuid'] = $data->uuid;
+        if (!array_key_exists('emailVerified', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Account::class, 'emailVerified');
+        }
         $dataArray['email_verified'] = $data->emailVerified;
+        if (!array_key_exists('status', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Account::class, 'status');
+        }
         $dataArray['status'] = $data->status;
+        if (!array_key_exists('statusMessage', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Account::class, 'statusMessage');
+        }
         $dataArray['status_message'] = $data->statusMessage;
         if (array_key_exists('team', get_object_vars($data)) && null !== ($data->team ?? null)) {
             $normalized = $this->normalizer->normalize($data->team, 'json', $context);

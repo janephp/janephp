@@ -43,7 +43,7 @@ class ApiKnowledgeBaseNormalizer implements DenormalizerInterface, NormalizerInt
         if (\array_key_exists('added_to_agent_at', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['added_to_agent_at']);
             if (false === $date) {
-                if (is_string($data['added_to_agent_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['added_to_agent_at'])) {
+                if (is_string($data['added_to_agent_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['added_to_agent_at'])) {
                     try {
                         $date = new \DateTime($data['added_to_agent_at']);
                     } catch (\Exception) {
@@ -59,7 +59,7 @@ class ApiKnowledgeBaseNormalizer implements DenormalizerInterface, NormalizerInt
         if (\array_key_exists('created_at', $data)) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['created_at']);
             if (false === $date_1) {
-                if (is_string($data['created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['created_at'])) {
+                if (is_string($data['created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['created_at'])) {
                     try {
                         $date_1 = new \DateTime($data['created_at']);
                     } catch (\Exception) {
@@ -111,7 +111,7 @@ class ApiKnowledgeBaseNormalizer implements DenormalizerInterface, NormalizerInt
         if (\array_key_exists('updated_at', $data)) {
             $date_2 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['updated_at']);
             if (false === $date_2) {
-                if (is_string($data['updated_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['updated_at'])) {
+                if (is_string($data['updated_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['updated_at'])) {
                     try {
                         $date_2 = new \DateTime($data['updated_at']);
                     } catch (\Exception) {
@@ -143,10 +143,10 @@ class ApiKnowledgeBaseNormalizer implements DenormalizerInterface, NormalizerInt
     {
         $dataArray = [];
         if (array_key_exists('addedToAgentAt', get_object_vars($data)) && null !== ($data->addedToAgentAt ?? null)) {
-            $dataArray['added_to_agent_at'] = $data->addedToAgentAt->format('Y-m-d\TH:i:sP');
+            $dataArray['added_to_agent_at'] = $data->addedToAgentAt->format('000000' === $data->addedToAgentAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('createdAt', get_object_vars($data)) && null !== ($data->createdAt ?? null)) {
-            $dataArray['created_at'] = $data->createdAt->format('Y-m-d\TH:i:sP');
+            $dataArray['created_at'] = $data->createdAt->format('000000' === $data->createdAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('databaseId', get_object_vars($data)) && null !== ($data->databaseId ?? null)) {
             $dataArray['database_id'] = $data->databaseId;
@@ -178,7 +178,7 @@ class ApiKnowledgeBaseNormalizer implements DenormalizerInterface, NormalizerInt
             $dataArray['tags'] = $values;
         }
         if (array_key_exists('updatedAt', get_object_vars($data)) && null !== ($data->updatedAt ?? null)) {
-            $dataArray['updated_at'] = $data->updatedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['updated_at'] = $data->updatedAt->format('000000' === $data->updatedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('userId', get_object_vars($data)) && null !== ($data->userId ?? null)) {
             $dataArray['user_id'] = $data->userId;

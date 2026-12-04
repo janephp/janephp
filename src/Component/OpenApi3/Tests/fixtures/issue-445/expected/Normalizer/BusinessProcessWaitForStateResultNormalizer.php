@@ -58,6 +58,9 @@ class BusinessProcessWaitForStateResultNormalizer implements DenormalizerInterfa
         if (array_key_exists('stateHit', get_object_vars($data)) && null !== ($data->stateHit ?? null)) {
             $dataArray['stateHit'] = $data->stateHit;
         }
+        if (!array_key_exists('businessProcess', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BusinessProcessWaitForStateResult::class, 'businessProcess');
+        }
         $value = $data->businessProcess;
         if (is_object($data->businessProcess)) {
             $normalized = $this->normalizer->normalize($data->businessProcess, 'json', $context);

@@ -63,9 +63,21 @@ class DetailedUserFieldsStatsNormalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('followersCount', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\DetailedUserFieldsStats::class, 'followersCount');
+        }
         $dataArray['followers_count'] = $data->followersCount;
+        if (!array_key_exists('followingCount', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\DetailedUserFieldsStats::class, 'followingCount');
+        }
         $dataArray['following_count'] = $data->followingCount;
+        if (!array_key_exists('tweetCount', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\DetailedUserFieldsStats::class, 'tweetCount');
+        }
         $dataArray['tweet_count'] = $data->tweetCount;
+        if (!array_key_exists('listedCount', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\DetailedUserFieldsStats::class, 'listedCount');
+        }
         $dataArray['listed_count'] = $data->listedCount;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

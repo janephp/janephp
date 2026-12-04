@@ -86,9 +86,21 @@ class RsyslogLogsinkNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('server', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\RsyslogLogsink::class, 'server');
+        }
         $dataArray['server'] = $data->server;
+        if (!array_key_exists('port', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\RsyslogLogsink::class, 'port');
+        }
         $dataArray['port'] = $data->port;
+        if (!array_key_exists('tls', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\RsyslogLogsink::class, 'tls');
+        }
         $dataArray['tls'] = $data->tls;
+        if (!array_key_exists('format', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\RsyslogLogsink::class, 'format');
+        }
         $dataArray['format'] = $data->format;
         if (array_key_exists('logline', get_object_vars($data)) && null !== ($data->logline ?? null)) {
             $dataArray['logline'] = $data->logline;

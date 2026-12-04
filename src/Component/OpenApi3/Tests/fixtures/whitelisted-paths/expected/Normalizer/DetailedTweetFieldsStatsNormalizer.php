@@ -63,8 +63,17 @@ class DetailedTweetFieldsStatsNormalizer implements DenormalizerInterface, Norma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('retweetCount', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\DetailedTweetFieldsStats::class, 'retweetCount');
+        }
         $dataArray['retweet_count'] = $data->retweetCount;
+        if (!array_key_exists('replyCount', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\DetailedTweetFieldsStats::class, 'replyCount');
+        }
         $dataArray['reply_count'] = $data->replyCount;
+        if (!array_key_exists('likeCount', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\DetailedTweetFieldsStats::class, 'likeCount');
+        }
         $dataArray['like_count'] = $data->likeCount;
         if (array_key_exists('quoteCount', get_object_vars($data)) && null !== ($data->quoteCount ?? null)) {
             $dataArray['quote_count'] = $data->quoteCount;

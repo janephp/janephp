@@ -48,7 +48,7 @@ class DestroyedAssociatedResourceNormalizer implements DenormalizerInterface, No
         if (\array_key_exists('destroyed_at', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['destroyed_at']);
             if (false === $date) {
-                if (is_string($data['destroyed_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['destroyed_at'])) {
+                if (is_string($data['destroyed_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['destroyed_at'])) {
                     try {
                         $date = new \DateTime($data['destroyed_at']);
                     } catch (\Exception) {
@@ -82,7 +82,7 @@ class DestroyedAssociatedResourceNormalizer implements DenormalizerInterface, No
             $dataArray['name'] = $data->name;
         }
         if (array_key_exists('destroyedAt', get_object_vars($data)) && null !== ($data->destroyedAt ?? null)) {
-            $dataArray['destroyed_at'] = $data->destroyedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['destroyed_at'] = $data->destroyedAt->format('000000' === $data->destroyedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('errorMessage', get_object_vars($data)) && null !== ($data->errorMessage ?? null)) {
             $dataArray['error_message'] = $data->errorMessage;

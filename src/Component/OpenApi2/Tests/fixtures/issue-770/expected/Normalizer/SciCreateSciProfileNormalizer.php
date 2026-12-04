@@ -60,11 +60,29 @@ class SciCreateSciProfileNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('sciProfile', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SciCreateSciProfile::class, 'sciProfile');
+        }
         $dataArray['sciProfile'] = $data->sciProfile;
+        if (!array_key_exists('sciSystemId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SciCreateSciProfile::class, 'sciSystemId');
+        }
         $dataArray['sciSystemId'] = $data->sciSystemId;
+        if (!array_key_exists('sciServerHost', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SciCreateSciProfile::class, 'sciServerHost');
+        }
         $dataArray['sciServerHost'] = $data->sciServerHost;
+        if (!array_key_exists('sciServerPort', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SciCreateSciProfile::class, 'sciServerPort');
+        }
         $dataArray['sciServerPort'] = $data->sciServerPort;
+        if (!array_key_exists('sciUser', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SciCreateSciProfile::class, 'sciUser');
+        }
         $dataArray['sciUser'] = $data->sciUser;
+        if (!array_key_exists('sciPassword', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SciCreateSciProfile::class, 'sciPassword');
+        }
         $dataArray['sciPassword'] = $data->sciPassword;
         return $dataArray;
     }

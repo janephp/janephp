@@ -51,7 +51,13 @@ class GdprReportNormalizer implements DenormalizerInterface, NormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('clientMac', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\GdprReport::class, 'clientMac');
+        }
         $dataArray['clientMac'] = $data->clientMac;
+        if (!array_key_exists('action', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\GdprReport::class, 'action');
+        }
         $dataArray['action'] = $data->action;
         if (array_key_exists('ftp', get_object_vars($data)) && null !== ($data->ftp ?? null)) {
             $normalized = $this->normalizer->normalize($data->ftp, 'json', $context);

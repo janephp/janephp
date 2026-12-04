@@ -51,6 +51,9 @@ class CommonWebAuthenticationPortalCustomizationNormalizer implements Denormaliz
         if (array_key_exists('title', get_object_vars($data)) && null !== ($data->title ?? null)) {
             $dataArray['title'] = $data->title;
         }
+        if (!array_key_exists('logo', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonWebAuthenticationPortalCustomization::class, 'logo');
+        }
         $dataArray['logo'] = $data->logo;
         return $dataArray;
     }

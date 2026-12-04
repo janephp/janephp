@@ -56,7 +56,13 @@ class SortFieldNormalizer implements DenormalizerInterface, NormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('path', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SortField::class, 'path');
+        }
         $dataArray['path'] = $data->path;
+        if (!array_key_exists('names', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SortField::class, 'names');
+        }
         $value = $data->names;
         if (is_iterable($data->names)) {
             $values = new \PicturePark\API\Runtime\JsonObject();

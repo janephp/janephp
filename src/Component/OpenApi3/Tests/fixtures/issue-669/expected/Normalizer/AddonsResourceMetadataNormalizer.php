@@ -61,6 +61,9 @@ class AddonsResourceMetadataNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AddonsResourceMetadata::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         $value = $data->value;
         if (is_string($data->value)) {

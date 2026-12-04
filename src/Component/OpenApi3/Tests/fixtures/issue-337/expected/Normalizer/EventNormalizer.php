@@ -81,7 +81,7 @@ class EventNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         if (\array_key_exists('eventDate', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['eventDate']);
             if (false === $date) {
-                if (is_string($data['eventDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['eventDate'])) {
+                if (is_string($data['eventDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['eventDate'])) {
                     try {
                         $date = new \DateTime($data['eventDate']);
                     } catch (\Exception) {
@@ -97,7 +97,7 @@ class EventNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         if (\array_key_exists('createdDate', $data)) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['createdDate']);
             if (false === $date_1) {
-                if (is_string($data['createdDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['createdDate'])) {
+                if (is_string($data['createdDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['createdDate'])) {
                     try {
                         $date_1 = new \DateTime($data['createdDate']);
                     } catch (\Exception) {
@@ -145,10 +145,10 @@ class EventNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             $dataArray['oldValue'] = $data->oldValue;
         }
         if (array_key_exists('eventDate', get_object_vars($data)) && null !== ($data->eventDate ?? null)) {
-            $dataArray['eventDate'] = $data->eventDate->format('Y-m-d\TH:i:sP');
+            $dataArray['eventDate'] = $data->eventDate->format('000000' === $data->eventDate->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('createdDate', get_object_vars($data)) && null !== ($data->createdDate ?? null)) {
-            $dataArray['createdDate'] = $data->createdDate->format('Y-m-d\TH:i:sP');
+            $dataArray['createdDate'] = $data->createdDate->format('000000' === $data->createdDate->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

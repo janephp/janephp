@@ -57,11 +57,20 @@ class ZoneBonjourPolicyRuleNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('bridgeService', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneBonjourPolicyRule::class, 'bridgeService');
+        }
         $dataArray['bridgeService'] = $data->bridgeService;
         if (array_key_exists('protocol', get_object_vars($data)) && null !== ($data->protocol ?? null)) {
             $dataArray['protocol'] = $data->protocol;
         }
+        if (!array_key_exists('fromVlan', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneBonjourPolicyRule::class, 'fromVlan');
+        }
         $dataArray['fromVlan'] = $data->fromVlan;
+        if (!array_key_exists('toVlan', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneBonjourPolicyRule::class, 'toVlan');
+        }
         $dataArray['toVlan'] = $data->toVlan;
         if (array_key_exists('notes', get_object_vars($data)) && null !== ($data->notes ?? null)) {
             $dataArray['notes'] = $data->notes;

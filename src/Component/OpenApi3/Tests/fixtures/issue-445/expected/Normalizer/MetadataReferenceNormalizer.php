@@ -63,7 +63,13 @@ class MetadataReferenceNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('targetMetadataItemId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataReference::class, 'targetMetadataItemId');
+        }
         $dataArray['targetMetadataItemId'] = $data->targetMetadataItemId;
+        if (!array_key_exists('isRestricted', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\MetadataReference::class, 'isRestricted');
+        }
         $dataArray['isRestricted'] = $data->isRestricted;
         if (array_key_exists('sourceMetadataItemId', get_object_vars($data)) && null !== ($data->sourceMetadataItemId ?? null)) {
             $dataArray['sourceMetadataItemId'] = $data->sourceMetadataItemId;

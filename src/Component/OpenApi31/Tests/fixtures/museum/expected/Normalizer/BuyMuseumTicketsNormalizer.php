@@ -80,7 +80,13 @@ class BuyMuseumTicketsNormalizer implements DenormalizerInterface, NormalizerInt
         if (array_key_exists('ticketId', get_object_vars($data)) && null !== ($data->ticketId ?? null)) {
             $dataArray['ticketId'] = $data->ticketId;
         }
+        if (!array_key_exists('ticketDate', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\Museum\Model\BuyMuseumTickets::class, 'ticketDate');
+        }
         $dataArray['ticketDate'] = $data->ticketDate->format('Y-m-d');
+        if (!array_key_exists('ticketType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\Museum\Model\BuyMuseumTickets::class, 'ticketType');
+        }
         $dataArray['ticketType'] = $data->ticketType;
         if (array_key_exists('eventId', get_object_vars($data)) && null !== ($data->eventId ?? null)) {
             $dataArray['eventId'] = $data->eventId;

@@ -140,8 +140,17 @@ class FieldOverwriteMultiTagboxNormalizer implements DenormalizerInterface, Norm
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['id'] = $data->id;
         }
+        if (!array_key_exists('required', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldOverwriteMultiTagbox::class, 'required');
+        }
         $dataArray['required'] = $data->required;
+        if (!array_key_exists('overwriteRequired', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldOverwriteMultiTagbox::class, 'overwriteRequired');
+        }
         $dataArray['overwriteRequired'] = $data->overwriteRequired;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldOverwriteMultiTagbox::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('filter', get_object_vars($data)) && null !== ($data->filter ?? null)) {
             $value = $data->filter;

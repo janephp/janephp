@@ -69,6 +69,9 @@ class AdministrationActiveDirectoryServerNormalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('realm', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationActiveDirectoryServer::class, 'realm');
+        }
         $dataArray['realm'] = $data->realm;
         if (array_key_exists('tlsEnabled', get_object_vars($data)) && null !== ($data->tlsEnabled ?? null)) {
             $dataArray['tlsEnabled'] = $data->tlsEnabled;
@@ -76,8 +79,17 @@ class AdministrationActiveDirectoryServerNormalizer implements DenormalizerInter
         if (array_key_exists('cnIdentity', get_object_vars($data)) && null !== ($data->cnIdentity ?? null)) {
             $dataArray['cnIdentity'] = $data->cnIdentity;
         }
+        if (!array_key_exists('ip', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationActiveDirectoryServer::class, 'ip');
+        }
         $dataArray['ip'] = $data->ip;
+        if (!array_key_exists('port', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationActiveDirectoryServer::class, 'port');
+        }
         $dataArray['port'] = $data->port;
+        if (!array_key_exists('windowsDomainName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationActiveDirectoryServer::class, 'windowsDomainName');
+        }
         $dataArray['windowsDomainName'] = $data->windowsDomainName;
         if (array_key_exists('proxyUserPrincipalName', get_object_vars($data)) && null !== ($data->proxyUserPrincipalName ?? null)) {
             $dataArray['proxyUserPrincipalName'] = $data->proxyUserPrincipalName;

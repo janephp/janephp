@@ -114,6 +114,9 @@ class ServiceModifyEntireRadiusAccountingNormalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceModifyEntireRadiusAccounting::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('domainId', get_object_vars($data)) && null !== ($data->domainId ?? null)) {
             $dataArray['domainId'] = $data->domainId;
@@ -121,9 +124,15 @@ class ServiceModifyEntireRadiusAccountingNormalizer implements DenormalizerInter
         if (array_key_exists('protocol', get_object_vars($data)) && null !== ($data->protocol ?? null)) {
             $dataArray['protocol'] = $data->protocol;
         }
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceModifyEntireRadiusAccounting::class, 'type');
+        }
         $dataArray['type'] = $data->type;
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
+        }
+        if (!array_key_exists('primary', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceModifyEntireRadiusAccounting::class, 'primary');
         }
         $normalized = $data->primary === null ? null : $this->normalizer->normalize($data->primary, 'json', $context);
         $dataArray['primary'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized) : $normalized;
@@ -134,6 +143,9 @@ class ServiceModifyEntireRadiusAccountingNormalizer implements DenormalizerInter
         if (array_key_exists('healthCheckPolicy', get_object_vars($data)) && null !== ($data->healthCheckPolicy ?? null)) {
             $normalized_2 = $this->normalizer->normalize($data->healthCheckPolicy, 'json', $context);
             $dataArray['healthCheckPolicy'] = \is_iterable($normalized_2) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_2) : $normalized_2;
+        }
+        if (!array_key_exists('rateLimiting', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceModifyEntireRadiusAccounting::class, 'rateLimiting');
         }
         $normalized_3 = $data->rateLimiting === null ? null : $this->normalizer->normalize($data->rateLimiting, 'json', $context);
         $dataArray['rateLimiting'] = \is_iterable($normalized_3) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_3) : $normalized_3;

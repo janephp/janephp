@@ -59,6 +59,9 @@ class ProfileHs20AdviceOfChargeNaiRealmNormalizer implements DenormalizerInterfa
             }
             $dataArray['names'] = $values;
         }
+        if (!array_key_exists('encoding', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileHs20AdviceOfChargeNaiRealm::class, 'encoding');
+        }
         $dataArray['encoding'] = $data->encoding;
         return $dataArray;
     }

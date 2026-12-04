@@ -74,8 +74,17 @@ class PluginMountNormalizer implements DenormalizerInterface, NormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginMount::class, 'name');
+        }
         $dataArray['Name'] = $data->name;
+        if (!array_key_exists('description', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginMount::class, 'description');
+        }
         $dataArray['Description'] = $data->description;
+        if (!array_key_exists('settable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginMount::class, 'settable');
+        }
         $values = null;
         if (null !== $data->settable) {
             $values = [];
@@ -84,9 +93,21 @@ class PluginMountNormalizer implements DenormalizerInterface, NormalizerInterfac
             }
         }
         $dataArray['Settable'] = $values;
+        if (!array_key_exists('source', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginMount::class, 'source');
+        }
         $dataArray['Source'] = $data->source;
+        if (!array_key_exists('destination', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginMount::class, 'destination');
+        }
         $dataArray['Destination'] = $data->destination;
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginMount::class, 'type');
+        }
         $dataArray['Type'] = $data->type;
+        if (!array_key_exists('options', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginMount::class, 'options');
+        }
         $values_1 = null;
         if (null !== $data->options) {
             $values_1 = [];

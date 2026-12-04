@@ -48,7 +48,13 @@ class ApSwapApConfigureNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('swapInMac', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSwapApConfigure::class, 'swapInMac');
+        }
         $dataArray['swapInMac'] = $data->swapInMac;
+        if (!array_key_exists('swapOutMac', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSwapApConfigure::class, 'swapOutMac');
+        }
         $dataArray['swapOutMac'] = $data->swapOutMac;
         return $dataArray;
     }

@@ -55,6 +55,9 @@ class DriverNormalizer implements DenormalizerInterface, NormalizerInterface, De
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\Driver::class, 'name');
+        }
         $dataArray['Name'] = $data->name;
         if (array_key_exists('options', get_object_vars($data)) && null !== ($data->options ?? null)) {
             $values = new \Docker\Api\Runtime\JsonObject();

@@ -103,11 +103,20 @@ class AaaCreateActiveDirectoryServerNormalizer implements DenormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AaaCreateActiveDirectoryServer::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
         }
+        if (!array_key_exists('ip', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AaaCreateActiveDirectoryServer::class, 'ip');
+        }
         $dataArray['ip'] = $data->ip;
+        if (!array_key_exists('port', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AaaCreateActiveDirectoryServer::class, 'port');
+        }
         $dataArray['port'] = $data->port;
         if (array_key_exists('windowsDomainName', get_object_vars($data)) && null !== ($data->windowsDomainName ?? null)) {
             $dataArray['windowsDomainName'] = $data->windowsDomainName;
@@ -117,6 +126,9 @@ class AaaCreateActiveDirectoryServerNormalizer implements DenormalizerInterface,
         }
         if (array_key_exists('password', get_object_vars($data)) && null !== ($data->password ?? null)) {
             $dataArray['password'] = $data->password;
+        }
+        if (!array_key_exists('globalCatalogEnabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AaaCreateActiveDirectoryServer::class, 'globalCatalogEnabled');
         }
         $dataArray['globalCatalogEnabled'] = $data->globalCatalogEnabled;
         if (array_key_exists('mappings', get_object_vars($data)) && null !== ($data->mappings ?? null)) {

@@ -102,7 +102,13 @@ class ScguserCreateScgUserNormalizer implements DenormalizerInterface, Normalize
         if (array_key_exists('domainId', get_object_vars($data)) && null !== ($data->domainId ?? null)) {
             $dataArray['domainId'] = $data->domainId;
         }
+        if (!array_key_exists('newPassphrase', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ScguserCreateScgUser::class, 'newPassphrase');
+        }
         $dataArray['newPassphrase'] = $data->newPassphrase;
+        if (!array_key_exists('userName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ScguserCreateScgUser::class, 'userName');
+        }
         $dataArray['userName'] = $data->userName;
         if (array_key_exists('realName', get_object_vars($data)) && null !== ($data->realName ?? null)) {
             $dataArray['realName'] = $data->realName;

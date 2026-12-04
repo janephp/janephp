@@ -63,7 +63,13 @@ class ProfileProviderAuthenticationNormalizer implements DenormalizerInterface, 
         if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
             $dataArray['name'] = $data->name;
         }
+        if (!array_key_exists('realm', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileProviderAuthentication::class, 'realm');
+        }
         $dataArray['realm'] = $data->realm;
+        if (!array_key_exists('serviceType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileProviderAuthentication::class, 'serviceType');
+        }
         $dataArray['serviceType'] = $data->serviceType;
         if (array_key_exists('vlanId', get_object_vars($data)) && null !== ($data->vlanId ?? null)) {
             $dataArray['vlanId'] = $data->vlanId;

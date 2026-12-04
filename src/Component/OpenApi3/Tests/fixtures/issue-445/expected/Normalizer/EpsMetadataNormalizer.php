@@ -60,8 +60,17 @@ class EpsMetadataNormalizer implements DenormalizerInterface, NormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('isRasterized', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\EpsMetadata::class, 'isRasterized');
+        }
         $dataArray['isRasterized'] = $data->isRasterized;
+        if (!array_key_exists('widthInPoints', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\EpsMetadata::class, 'widthInPoints');
+        }
         $dataArray['widthInPoints'] = $data->widthInPoints;
+        if (!array_key_exists('heightInPoints', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\EpsMetadata::class, 'heightInPoints');
+        }
         $dataArray['heightInPoints'] = $data->heightInPoints;
         return $dataArray;
     }

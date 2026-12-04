@@ -51,6 +51,9 @@ class ContainersIdWaitPostResponse200Normalizer implements DenormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('statusCode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\ContainersIdWaitPostResponse200::class, 'statusCode');
+        }
         $dataArray['StatusCode'] = $data->statusCode;
         if (array_key_exists('error', get_object_vars($data)) && null !== ($data->error ?? null)) {
             $normalized = $this->normalizer->normalize($data->error, 'json', $context);

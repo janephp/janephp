@@ -40,7 +40,7 @@ class ApiIndexedDataSourceNormalizer implements DenormalizerInterface, Normalize
         if (\array_key_exists('completed_at', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['completed_at']);
             if (false === $date) {
-                if (is_string($data['completed_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['completed_at'])) {
+                if (is_string($data['completed_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['completed_at'])) {
                     try {
                         $date = new \DateTime($data['completed_at']);
                     } catch (\Exception) {
@@ -88,7 +88,7 @@ class ApiIndexedDataSourceNormalizer implements DenormalizerInterface, Normalize
         if (\array_key_exists('started_at', $data)) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['started_at']);
             if (false === $date_1) {
-                if (is_string($data['started_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['started_at'])) {
+                if (is_string($data['started_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['started_at'])) {
                     try {
                         $date_1 = new \DateTime($data['started_at']);
                     } catch (\Exception) {
@@ -128,7 +128,7 @@ class ApiIndexedDataSourceNormalizer implements DenormalizerInterface, Normalize
     {
         $dataArray = [];
         if (array_key_exists('completedAt', get_object_vars($data)) && null !== ($data->completedAt ?? null)) {
-            $dataArray['completed_at'] = $data->completedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['completed_at'] = $data->completedAt->format('000000' === $data->completedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('dataSourceUuid', get_object_vars($data)) && null !== ($data->dataSourceUuid ?? null)) {
             $dataArray['data_source_uuid'] = $data->dataSourceUuid;
@@ -155,7 +155,7 @@ class ApiIndexedDataSourceNormalizer implements DenormalizerInterface, Normalize
             $dataArray['skipped_item_count'] = $data->skippedItemCount;
         }
         if (array_key_exists('startedAt', get_object_vars($data)) && null !== ($data->startedAt ?? null)) {
-            $dataArray['started_at'] = $data->startedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['started_at'] = $data->startedAt->format('000000' === $data->startedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('status', get_object_vars($data)) && null !== ($data->status ?? null)) {
             $dataArray['status'] = $data->status;

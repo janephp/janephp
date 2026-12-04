@@ -55,6 +55,9 @@ class SessionPostResponse200OneOf0Normalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('status', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\SessionPostResponse200OneOf0::class, 'status');
+        }
         $dataArray['status'] = $data->status->value;
         if (array_key_exists('expiresIn', get_object_vars($data)) && null !== ($data->expiresIn ?? null)) {
             $dataArray['expires_in'] = $data->expiresIn;

@@ -63,9 +63,21 @@ class PartnerAttachmentUpdatableAnyOf2BgpNormalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('localRouterIp', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOf2Bgp::class, 'localRouterIp');
+        }
         $dataArray['local_router_ip'] = $data->localRouterIp;
+        if (!array_key_exists('peerRouterIp', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOf2Bgp::class, 'peerRouterIp');
+        }
         $dataArray['peer_router_ip'] = $data->peerRouterIp;
+        if (!array_key_exists('peerRouterAsn', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOf2Bgp::class, 'peerRouterAsn');
+        }
         $dataArray['peer_router_asn'] = $data->peerRouterAsn;
+        if (!array_key_exists('authKey', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOf2Bgp::class, 'authKey');
+        }
         $dataArray['auth_key'] = $data->authKey;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

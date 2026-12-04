@@ -47,7 +47,7 @@ class ApiIndexingJobNormalizer implements DenormalizerInterface, NormalizerInter
         if (\array_key_exists('created_at', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['created_at']);
             if (false === $date) {
-                if (is_string($data['created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['created_at'])) {
+                if (is_string($data['created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['created_at'])) {
                     try {
                         $date = new \DateTime($data['created_at']);
                     } catch (\Exception) {
@@ -79,7 +79,7 @@ class ApiIndexingJobNormalizer implements DenormalizerInterface, NormalizerInter
         if (\array_key_exists('finished_at', $data)) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['finished_at']);
             if (false === $date_1) {
-                if (is_string($data['finished_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['finished_at'])) {
+                if (is_string($data['finished_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['finished_at'])) {
                     try {
                         $date_1 = new \DateTime($data['finished_at']);
                     } catch (\Exception) {
@@ -107,7 +107,7 @@ class ApiIndexingJobNormalizer implements DenormalizerInterface, NormalizerInter
         if (\array_key_exists('started_at', $data)) {
             $date_2 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['started_at']);
             if (false === $date_2) {
-                if (is_string($data['started_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['started_at'])) {
+                if (is_string($data['started_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['started_at'])) {
                     try {
                         $date_2 = new \DateTime($data['started_at']);
                     } catch (\Exception) {
@@ -139,7 +139,7 @@ class ApiIndexingJobNormalizer implements DenormalizerInterface, NormalizerInter
         if (\array_key_exists('updated_at', $data)) {
             $date_3 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['updated_at']);
             if (false === $date_3) {
-                if (is_string($data['updated_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['updated_at'])) {
+                if (is_string($data['updated_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['updated_at'])) {
                     try {
                         $date_3 = new \DateTime($data['updated_at']);
                     } catch (\Exception) {
@@ -170,7 +170,7 @@ class ApiIndexingJobNormalizer implements DenormalizerInterface, NormalizerInter
             $dataArray['completed_datasources'] = $data->completedDatasources;
         }
         if (array_key_exists('createdAt', get_object_vars($data)) && null !== ($data->createdAt ?? null)) {
-            $dataArray['created_at'] = $data->createdAt->format('Y-m-d\TH:i:sP');
+            $dataArray['created_at'] = $data->createdAt->format('000000' === $data->createdAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('dataSourceJobs', get_object_vars($data)) && null !== ($data->dataSourceJobs ?? null)) {
             $values = [];
@@ -188,7 +188,7 @@ class ApiIndexingJobNormalizer implements DenormalizerInterface, NormalizerInter
             $dataArray['data_source_uuids'] = $values_1;
         }
         if (array_key_exists('finishedAt', get_object_vars($data)) && null !== ($data->finishedAt ?? null)) {
-            $dataArray['finished_at'] = $data->finishedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['finished_at'] = $data->finishedAt->format('000000' === $data->finishedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('isReportAvailable', get_object_vars($data)) && null !== ($data->isReportAvailable ?? null)) {
             $dataArray['is_report_available'] = $data->isReportAvailable;
@@ -200,7 +200,7 @@ class ApiIndexingJobNormalizer implements DenormalizerInterface, NormalizerInter
             $dataArray['phase'] = $data->phase;
         }
         if (array_key_exists('startedAt', get_object_vars($data)) && null !== ($data->startedAt ?? null)) {
-            $dataArray['started_at'] = $data->startedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['started_at'] = $data->startedAt->format('000000' === $data->startedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('status', get_object_vars($data)) && null !== ($data->status ?? null)) {
             $dataArray['status'] = $data->status;
@@ -215,7 +215,7 @@ class ApiIndexingJobNormalizer implements DenormalizerInterface, NormalizerInter
             $dataArray['total_tokens'] = $data->totalTokens;
         }
         if (array_key_exists('updatedAt', get_object_vars($data)) && null !== ($data->updatedAt ?? null)) {
-            $dataArray['updated_at'] = $data->updatedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['updated_at'] = $data->updatedAt->format('000000' === $data->updatedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('uuid', get_object_vars($data)) && null !== ($data->uuid ?? null)) {
             $dataArray['uuid'] = $data->uuid;

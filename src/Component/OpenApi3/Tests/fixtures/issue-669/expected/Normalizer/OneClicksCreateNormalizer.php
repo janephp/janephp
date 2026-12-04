@@ -59,6 +59,9 @@ class OneClicksCreateNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('addonSlugs', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\OneClicksCreate::class, 'addonSlugs');
+        }
         $values = null;
         if (null !== $data->addonSlugs) {
             $values = [];
@@ -67,6 +70,9 @@ class OneClicksCreateNormalizer implements DenormalizerInterface, NormalizerInte
             }
         }
         $dataArray['addon_slugs'] = $values;
+        if (!array_key_exists('clusterUuid', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\OneClicksCreate::class, 'clusterUuid');
+        }
         $dataArray['cluster_uuid'] = $data->clusterUuid;
         foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {

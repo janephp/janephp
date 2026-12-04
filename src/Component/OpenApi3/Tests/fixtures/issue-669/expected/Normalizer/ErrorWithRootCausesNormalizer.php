@@ -71,6 +71,9 @@ class ErrorWithRootCausesNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('error', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ErrorWithRootCauses::class, 'error');
+        }
         $dataArray['error'] = $data->error;
         if (array_key_exists('messages', get_object_vars($data)) && null !== ($data->messages ?? null)) {
             $values = [];
@@ -78,6 +81,9 @@ class ErrorWithRootCausesNormalizer implements DenormalizerInterface, Normalizer
                 $values[] = $value;
             }
             $dataArray['messages'] = $values;
+        }
+        if (!array_key_exists('rootCauses', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ErrorWithRootCauses::class, 'rootCauses');
         }
         $values_1 = null;
         if (null !== $data->rootCauses) {

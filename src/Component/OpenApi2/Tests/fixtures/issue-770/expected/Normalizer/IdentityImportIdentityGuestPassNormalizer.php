@@ -69,10 +69,19 @@ class IdentityImportIdentityGuestPassNormalizer implements DenormalizerInterface
         if (array_key_exists('domainId', get_object_vars($data)) && null !== ($data->domainId ?? null)) {
             $dataArray['domainId'] = $data->domainId;
         }
+        if (!array_key_exists('wlan', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityImportIdentityGuestPass::class, 'wlan');
+        }
         $normalized = $data->wlan === null ? null : $this->normalizer->normalize($data->wlan, 'json', $context);
         $dataArray['wlan'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('zone', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityImportIdentityGuestPass::class, 'zone');
+        }
         $normalized_1 = $data->zone === null ? null : $this->normalizer->normalize($data->zone, 'json', $context);
         $dataArray['zone'] = \is_iterable($normalized_1) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_1) : $normalized_1;
+        if (!array_key_exists('passValidFor', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityImportIdentityGuestPass::class, 'passValidFor');
+        }
         $normalized_2 = $data->passValidFor === null ? null : $this->normalizer->normalize($data->passValidFor, 'json', $context);
         $dataArray['passValidFor'] = \is_iterable($normalized_2) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_2) : $normalized_2;
         if (array_key_exists('passEffectSince', get_object_vars($data)) && null !== ($data->passEffectSince ?? null)) {
@@ -80,6 +89,9 @@ class IdentityImportIdentityGuestPassNormalizer implements DenormalizerInterface
         }
         if (array_key_exists('passUseDays', get_object_vars($data)) && null !== ($data->passUseDays ?? null)) {
             $dataArray['passUseDays'] = $data->passUseDays;
+        }
+        if (!array_key_exists('maxDevices', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityImportIdentityGuestPass::class, 'maxDevices');
         }
         $normalized_3 = $data->maxDevices === null ? null : $this->normalizer->normalize($data->maxDevices, 'json', $context);
         $dataArray['maxDevices'] = \is_iterable($normalized_3) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_3) : $normalized_3;

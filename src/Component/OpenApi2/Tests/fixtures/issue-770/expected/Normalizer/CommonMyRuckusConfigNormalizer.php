@@ -48,6 +48,9 @@ class CommonMyRuckusConfigNormalizer implements DenormalizerInterface, Normalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('aclForTunnelWlanAndVlanEnable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonMyRuckusConfig::class, 'aclForTunnelWlanAndVlanEnable');
+        }
         $dataArray['aclForTunnelWlanAndVlanEnable'] = $data->aclForTunnelWlanAndVlanEnable;
         return $dataArray;
     }

@@ -67,9 +67,21 @@ class ImagesNameHistoryGetResponse200ItemNormalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\ImagesNameHistoryGetResponse200Item::class, 'id');
+        }
         $dataArray['Id'] = $data->id;
+        if (!array_key_exists('created', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\ImagesNameHistoryGetResponse200Item::class, 'created');
+        }
         $dataArray['Created'] = $data->created;
+        if (!array_key_exists('createdBy', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\ImagesNameHistoryGetResponse200Item::class, 'createdBy');
+        }
         $dataArray['CreatedBy'] = $data->createdBy;
+        if (!array_key_exists('tags', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\ImagesNameHistoryGetResponse200Item::class, 'tags');
+        }
         $values = null;
         if (null !== $data->tags) {
             $values = [];
@@ -78,7 +90,13 @@ class ImagesNameHistoryGetResponse200ItemNormalizer implements DenormalizerInter
             }
         }
         $dataArray['Tags'] = $values;
+        if (!array_key_exists('size', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\ImagesNameHistoryGetResponse200Item::class, 'size');
+        }
         $dataArray['Size'] = $data->size;
+        if (!array_key_exists('comment', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\ImagesNameHistoryGetResponse200Item::class, 'comment');
+        }
         $dataArray['Comment'] = $data->comment;
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ImagesNameHistoryGetResponse200ItemConstraint::class, static fn() => new \Docker\Api\Validator\ImagesNameHistoryGetResponse200ItemConstraint()));

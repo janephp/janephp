@@ -69,6 +69,9 @@ class ImageActionBaseNormalizer implements DenormalizerInterface, NormalizerInte
         if (null !== ($data->kind ?? null) and 'WatermarkAction' === $data->kind) {
             return $this->normalizer->normalize($data, $format, $context);
         }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ImageActionBase::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         return $dataArray;
     }

@@ -70,8 +70,17 @@ class CdnPurgeJobByUriNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('success', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CdnPurgeJobByUri::class, 'success');
+        }
         $dataArray['success'] = $data->success;
+        if (!array_key_exists('retriesLeft', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CdnPurgeJobByUri::class, 'retriesLeft');
+        }
         $dataArray['retriesLeft'] = $data->retriesLeft;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\CdnPurgeJobByUri::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('uri', get_object_vars($data)) && null !== ($data->uri ?? null)) {
             $dataArray['uri'] = $data->uri;

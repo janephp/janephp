@@ -73,9 +73,21 @@ class BatchResponseRowNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BatchResponseRow::class, 'id');
+        }
         $dataArray['id'] = $data->id;
+        if (!array_key_exists('succeeded', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BatchResponseRow::class, 'succeeded');
+        }
         $dataArray['succeeded'] = $data->succeeded;
+        if (!array_key_exists('status', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BatchResponseRow::class, 'status');
+        }
         $dataArray['status'] = $data->status;
+        if (!array_key_exists('version', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\BatchResponseRow::class, 'version');
+        }
         $dataArray['version'] = $data->version;
         if (array_key_exists('error', get_object_vars($data)) && null !== ($data->error ?? null)) {
             $value = $data->error;

@@ -84,9 +84,21 @@ class MessageNormalizer implements DenormalizerInterface, NormalizerInterface, D
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['id'] = $data->id;
         }
+        if (!array_key_exists('retries', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Message::class, 'retries');
+        }
         $dataArray['retries'] = $data->retries;
+        if (!array_key_exists('priority', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Message::class, 'priority');
+        }
         $dataArray['priority'] = $data->priority;
+        if (!array_key_exists('deduplicate', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Message::class, 'deduplicate');
+        }
         $dataArray['deduplicate'] = $data->deduplicate;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\Message::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         return $dataArray;
     }

@@ -54,9 +54,21 @@ class AdministrationTacacsServerNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('service', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationTacacsServer::class, 'service');
+        }
         $dataArray['service'] = $data->service;
+        if (!array_key_exists('ip', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationTacacsServer::class, 'ip');
+        }
         $dataArray['ip'] = $data->ip;
+        if (!array_key_exists('port', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationTacacsServer::class, 'port');
+        }
         $dataArray['port'] = $data->port;
+        if (!array_key_exists('sharedSecret', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationTacacsServer::class, 'sharedSecret');
+        }
         $dataArray['sharedSecret'] = $data->sharedSecret;
         return $dataArray;
     }

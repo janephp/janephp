@@ -67,7 +67,13 @@ class MonitoringPortfoliosPortfolioIdEventRulesCountryCodePutBodyItemNormalizer 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('ruleCode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdEventRulesCountryCodePutBodyItem::class, 'ruleCode');
+        }
         $dataArray['ruleCode'] = $data->ruleCode;
+        if (!array_key_exists('isActive', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdEventRulesCountryCodePutBodyItem::class, 'isActive');
+        }
         $dataArray['isActive'] = $data->isActive;
         if (array_key_exists('param0', get_object_vars($data)) && null !== ($data->param0 ?? null)) {
             $dataArray['param0'] = $data->param0;

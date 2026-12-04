@@ -115,13 +115,37 @@ class SizeNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('slug', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Size::class, 'slug');
+        }
         $dataArray['slug'] = $data->slug;
+        if (!array_key_exists('memory', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Size::class, 'memory');
+        }
         $dataArray['memory'] = $data->memory;
+        if (!array_key_exists('vcpus', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Size::class, 'vcpus');
+        }
         $dataArray['vcpus'] = $data->vcpus;
+        if (!array_key_exists('disk', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Size::class, 'disk');
+        }
         $dataArray['disk'] = $data->disk;
+        if (!array_key_exists('transfer', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Size::class, 'transfer');
+        }
         $dataArray['transfer'] = $data->transfer;
+        if (!array_key_exists('priceMonthly', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Size::class, 'priceMonthly');
+        }
         $dataArray['price_monthly'] = $data->priceMonthly;
+        if (!array_key_exists('priceHourly', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Size::class, 'priceHourly');
+        }
         $dataArray['price_hourly'] = $data->priceHourly;
+        if (!array_key_exists('regions', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Size::class, 'regions');
+        }
         $values = null;
         if (null !== $data->regions) {
             $values = [];
@@ -130,7 +154,13 @@ class SizeNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
             }
         }
         $dataArray['regions'] = $values;
+        if (!array_key_exists('available', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Size::class, 'available');
+        }
         $dataArray['available'] = $data->available;
+        if (!array_key_exists('description', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\Size::class, 'description');
+        }
         $dataArray['description'] = $data->description;
         if (array_key_exists('diskInfo', get_object_vars($data)) && null !== ($data->diskInfo ?? null)) {
             $values_1 = [];

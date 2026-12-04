@@ -83,10 +83,25 @@ class PartnerAttachmentWritableNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\PartnerAttachmentWritable::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('connectionBandwidthInMbps', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\PartnerAttachmentWritable::class, 'connectionBandwidthInMbps');
+        }
         $dataArray['connection_bandwidth_in_mbps'] = $data->connectionBandwidthInMbps;
+        if (!array_key_exists('region', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\PartnerAttachmentWritable::class, 'region');
+        }
         $dataArray['region'] = $data->region;
+        if (!array_key_exists('naasProvider', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\PartnerAttachmentWritable::class, 'naasProvider');
+        }
         $dataArray['naas_provider'] = $data->naasProvider;
+        if (!array_key_exists('vpcIds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\PartnerAttachmentWritable::class, 'vpcIds');
+        }
         $values = null;
         if (null !== $data->vpcIds) {
             $values = [];

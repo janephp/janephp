@@ -65,6 +65,9 @@ class AutoscalePoolCreateNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AutoscalePoolCreate::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         $value = $data->config;
         if (is_object($data->config)) {
@@ -75,6 +78,9 @@ class AutoscalePoolCreateNormalizer implements DenormalizerInterface, Normalizer
             $value = \is_iterable($normalized_1) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         $dataArray['config'] = $value;
+        if (!array_key_exists('dropletTemplate', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AutoscalePoolCreate::class, 'dropletTemplate');
+        }
         $normalized_2 = $data->dropletTemplate === null ? null : $this->normalizer->normalize($data->dropletTemplate, 'json', $context);
         $dataArray['droplet_template'] = \is_iterable($normalized_2) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized_2) : $normalized_2;
         foreach ($data->additionalPropertyEntries() as $key => $value_1) {

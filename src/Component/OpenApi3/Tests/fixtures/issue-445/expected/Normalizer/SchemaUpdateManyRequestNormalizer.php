@@ -49,6 +49,9 @@ class SchemaUpdateManyRequestNormalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('schemas', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\SchemaUpdateManyRequest::class, 'schemas');
+        }
         $values = null;
         if (null !== $data->schemas) {
             $values = [];

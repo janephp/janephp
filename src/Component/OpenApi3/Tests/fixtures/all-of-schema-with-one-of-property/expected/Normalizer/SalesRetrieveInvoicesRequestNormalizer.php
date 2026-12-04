@@ -55,6 +55,9 @@ class SalesRetrieveInvoicesRequestNormalizer implements DenormalizerInterface, N
             $normalized = $this->normalizer->normalize($data->filter, 'json', $context);
             $dataArray['filter'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Runtime\JsonObject($normalized) : $normalized;
         }
+        if (!array_key_exists('discriminator', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Model\SalesRetrieveInvoicesRequest::class, 'discriminator');
+        }
         $dataArray['discriminator'] = $data->discriminator;
         return $dataArray;
     }

@@ -114,6 +114,9 @@ class OutputDataImageNormalizer implements DenormalizerInterface, NormalizerInte
         if (array_key_exists('originalFileName', get_object_vars($data)) && null !== ($data->originalFileName ?? null)) {
             $dataArray['originalFileName'] = $data->originalFileName;
         }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\OutputDataImage::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('width', get_object_vars($data)) && null !== ($data->width ?? null)) {
             $dataArray['width'] = $data->width;

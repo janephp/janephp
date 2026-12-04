@@ -106,6 +106,9 @@ class EnvironmentDeactivationExceptionNormalizer implements DenormalizerInterfac
         if (array_key_exists('exceptionMessage', get_object_vars($data)) && null !== ($data->exceptionMessage ?? null)) {
             $dataArray['exceptionMessage'] = $data->exceptionMessage;
         }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\EnvironmentDeactivationException::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('deactivationMessage', get_object_vars($data)) && null !== ($data->deactivationMessage ?? null)) {
             $dataArray['deactivationMessage'] = $data->deactivationMessage;

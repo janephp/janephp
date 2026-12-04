@@ -78,7 +78,13 @@ class UserNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
         if (array_key_exists('lastName', get_object_vars($data)) && null !== ($data->lastName ?? null)) {
             $dataArray['lastName'] = $data->lastName;
         }
+        if (!array_key_exists('emailAddress', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\User::class, 'emailAddress');
+        }
         $dataArray['emailAddress'] = $data->emailAddress;
+        if (!array_key_exists('isDeleted', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\User::class, 'isDeleted');
+        }
         $dataArray['isDeleted'] = $data->isDeleted;
         return $dataArray;
     }

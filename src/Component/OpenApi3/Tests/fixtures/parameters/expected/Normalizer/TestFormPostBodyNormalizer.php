@@ -94,6 +94,9 @@ class TestFormPostBodyNormalizer implements DenormalizerInterface, NormalizerInt
             }
             $dataArray['testArray'] = $values;
         }
+        if (!array_key_exists('testRequired', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Parameters\Model\TestFormPostBody::class, 'testRequired');
+        }
         $dataArray['testRequired'] = $data->testRequired;
         if (array_key_exists('testDefault', get_object_vars($data)) && null !== ($data->testDefault ?? null)) {
             $dataArray['testDefault'] = $data->testDefault;

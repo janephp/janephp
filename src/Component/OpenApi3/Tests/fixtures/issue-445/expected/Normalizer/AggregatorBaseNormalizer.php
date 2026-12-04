@@ -124,6 +124,9 @@ class AggregatorBaseNormalizer implements DenormalizerInterface, NormalizerInter
         if (null !== ($data->kind ?? null) and 'TermsEnumAggregator' === $data->kind) {
             return $this->normalizer->normalize($data, $format, $context);
         }
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\AggregatorBase::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('names', get_object_vars($data)) && null !== ($data->names ?? null)) {
             $value = $data->names;
@@ -151,6 +154,9 @@ class AggregatorBaseNormalizer implements DenormalizerInterface, NormalizerInter
                 $value_3 = \is_iterable($normalized_1) ? new \PicturePark\API\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['filter'] = $value_3;
+        }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\AggregatorBase::class, 'kind');
         }
         $dataArray['kind'] = $data->kind;
         return $dataArray;

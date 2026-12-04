@@ -81,13 +81,28 @@ class BookingPaymentSourceOneOf1Normalizer implements DenormalizerInterface, Nor
         if (array_key_exists('object', get_object_vars($data)) && null !== ($data->object ?? null)) {
             $dataArray['object'] = $data->object;
         }
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingPaymentSourceOneOf1::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('number', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingPaymentSourceOneOf1::class, 'number');
+        }
         $dataArray['number'] = $data->number;
         if (array_key_exists('sortCode', get_object_vars($data)) && null !== ($data->sortCode ?? null)) {
             $dataArray['sort_code'] = $data->sortCode;
         }
+        if (!array_key_exists('accountType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingPaymentSourceOneOf1::class, 'accountType');
+        }
         $dataArray['account_type'] = $data->accountType;
+        if (!array_key_exists('bankName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingPaymentSourceOneOf1::class, 'bankName');
+        }
         $dataArray['bank_name'] = $data->bankName;
+        if (!array_key_exists('country', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingPaymentSourceOneOf1::class, 'country');
+        }
         $dataArray['country'] = $data->country;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

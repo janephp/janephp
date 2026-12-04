@@ -114,6 +114,9 @@ class ElasticVersionUpdateExceptionNormalizer implements DenormalizerInterface, 
         if (array_key_exists('exceptionMessage', get_object_vars($data)) && null !== ($data->exceptionMessage ?? null)) {
             $dataArray['exceptionMessage'] = $data->exceptionMessage;
         }
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ElasticVersionUpdateException::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('expectedVersion', get_object_vars($data)) && null !== ($data->expectedVersion ?? null)) {
             $dataArray['expectedVersion'] = $data->expectedVersion;

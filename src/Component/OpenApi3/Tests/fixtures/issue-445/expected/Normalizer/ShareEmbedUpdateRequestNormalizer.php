@@ -44,7 +44,7 @@ class ShareEmbedUpdateRequestNormalizer implements DenormalizerInterface, Normal
         if (\array_key_exists('expirationDate', $data) && $data['expirationDate'] !== null) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['expirationDate']);
             if (false === $date) {
-                if (is_string($data['expirationDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['expirationDate'])) {
+                if (is_string($data['expirationDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['expirationDate'])) {
                     try {
                         $date = new \DateTime($data['expirationDate']);
                     } catch (\Exception) {
@@ -111,12 +111,18 @@ class ShareEmbedUpdateRequestNormalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareEmbedUpdateRequest::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('expirationDate', get_object_vars($data)) && null !== ($data->expirationDate ?? null)) {
-            $dataArray['expirationDate'] = $data->expirationDate?->format('Y-m-d\TH:i:sP');
+            $dataArray['expirationDate'] = $data->expirationDate?->format('000000' === $data->expirationDate?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
+        }
+        if (!array_key_exists('contents', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareEmbedUpdateRequest::class, 'contents');
         }
         $values = null;
         if (null !== $data->contents) {
@@ -134,11 +140,17 @@ class ShareEmbedUpdateRequestNormalizer implements DenormalizerInterface, Normal
             }
             $dataArray['layerSchemaIds'] = $values_1;
         }
+        if (!array_key_exists('outputAccess', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareEmbedUpdateRequest::class, 'outputAccess');
+        }
         $value_2 = $data->outputAccess;
         if (is_string($data->outputAccess)) {
             $value_2 = $data->outputAccess;
         }
         $dataArray['outputAccess'] = $value_2;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareEmbedUpdateRequest::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         foreach ($data->additionalPropertyEntries() as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {

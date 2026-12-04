@@ -199,6 +199,9 @@ class ContentDetailNormalizer implements DenormalizerInterface, NormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('contentSchemaId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentDetail::class, 'contentSchemaId');
+        }
         $dataArray['contentSchemaId'] = $data->contentSchemaId;
         if (array_key_exists('layerSchemaIds', get_object_vars($data)) && null !== ($data->layerSchemaIds ?? null)) {
             $values = [];
@@ -242,6 +245,9 @@ class ContentDetailNormalizer implements DenormalizerInterface, NormalizerInterf
             }
             $dataArray['metadata'] = $values_5;
         }
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentDetail::class, 'id');
+        }
         $dataArray['id'] = $data->id;
         if (array_key_exists('contentPermissionSetIds', get_object_vars($data)) && null !== ($data->contentPermissionSetIds ?? null)) {
             $values_6 = [];
@@ -266,6 +272,9 @@ class ContentDetailNormalizer implements DenormalizerInterface, NormalizerInterf
             }
             $dataArray['audit'] = $value_8;
         }
+        if (!array_key_exists('ownerTokenId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentDetail::class, 'ownerTokenId');
+        }
         $dataArray['ownerTokenId'] = $data->ownerTokenId;
         if (array_key_exists('owner', get_object_vars($data)) && null !== ($data->owner ?? null)) {
             $value_9 = $data->owner;
@@ -274,6 +283,9 @@ class ContentDetailNormalizer implements DenormalizerInterface, NormalizerInterf
                 $value_9 = \is_iterable($normalized_2) ? new \PicturePark\API\Runtime\JsonObject($normalized_2) : $normalized_2;
             }
             $dataArray['owner'] = $value_9;
+        }
+        if (!array_key_exists('contentType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentDetail::class, 'contentType');
         }
         $value_10 = $data->contentType;
         if (is_string($data->contentType)) {
@@ -290,6 +302,9 @@ class ContentDetailNormalizer implements DenormalizerInterface, NormalizerInterf
                 $value_11 = $values_8;
             }
             $dataArray['displayValues'] = $value_11;
+        }
+        if (!array_key_exists('lifeCycle', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentDetail::class, 'lifeCycle');
         }
         $value_13 = $data->lifeCycle;
         if (is_string($data->lifeCycle)) {

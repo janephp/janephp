@@ -40,7 +40,7 @@ class UserAuditNormalizer implements DenormalizerInterface, NormalizerInterface,
         if (\array_key_exists('creationDate', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['creationDate']);
             if (false === $date) {
-                if (is_string($data['creationDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['creationDate'])) {
+                if (is_string($data['creationDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['creationDate'])) {
                     try {
                         $date = new \DateTime($data['creationDate']);
                     } catch (\Exception) {
@@ -55,7 +55,7 @@ class UserAuditNormalizer implements DenormalizerInterface, NormalizerInterface,
         if (\array_key_exists('modificationDate', $data)) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['modificationDate']);
             if (false === $date_1) {
-                if (is_string($data['modificationDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['modificationDate'])) {
+                if (is_string($data['modificationDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['modificationDate'])) {
                     try {
                         $date_1 = new \DateTime($data['modificationDate']);
                     } catch (\Exception) {
@@ -84,8 +84,14 @@ class UserAuditNormalizer implements DenormalizerInterface, NormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['creationDate'] = $data->creationDate->format('Y-m-d\TH:i:sP');
-        $dataArray['modificationDate'] = $data->modificationDate->format('Y-m-d\TH:i:sP');
+        if (!array_key_exists('creationDate', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserAudit::class, 'creationDate');
+        }
+        $dataArray['creationDate'] = $data->creationDate->format('000000' === $data->creationDate->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
+        if (!array_key_exists('modificationDate', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserAudit::class, 'modificationDate');
+        }
+        $dataArray['modificationDate'] = $data->modificationDate->format('000000' === $data->modificationDate->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         if (array_key_exists('createdByUser', get_object_vars($data)) && null !== ($data->createdByUser ?? null)) {
             $dataArray['createdByUser'] = $data->createdByUser;
         }

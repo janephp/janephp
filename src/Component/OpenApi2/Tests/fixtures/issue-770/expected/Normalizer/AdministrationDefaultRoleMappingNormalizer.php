@@ -51,6 +51,9 @@ class AdministrationDefaultRoleMappingNormalizer implements DenormalizerInterfac
         if (array_key_exists('defaultAdmin', get_object_vars($data)) && null !== ($data->defaultAdmin ?? null)) {
             $dataArray['defaultAdmin'] = $data->defaultAdmin;
         }
+        if (!array_key_exists('defaultUserGroup', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationDefaultRoleMapping::class, 'defaultUserGroup');
+        }
         $dataArray['defaultUserGroup'] = $data->defaultUserGroup;
         return $dataArray;
     }

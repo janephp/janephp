@@ -70,10 +70,25 @@ class ItemNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('status', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\EnumAsObjects\Model\Item::class, 'status');
+        }
         $dataArray['status'] = $data->status->value;
+        if (!array_key_exists('priority', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\EnumAsObjects\Model\Item::class, 'priority');
+        }
         $dataArray['priority'] = $data->priority->value;
+        if (!array_key_exists('constType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\EnumAsObjects\Model\Item::class, 'constType');
+        }
         $dataArray['constType'] = $data->constType->value;
+        if (!array_key_exists('constStatus', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\EnumAsObjects\Model\Item::class, 'constStatus');
+        }
         $dataArray['constStatus'] = $data->constStatus->value;
+        if (!array_key_exists('constRef', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\EnumAsObjects\Model\Item::class, 'constRef');
+        }
         $dataArray['constRef'] = $data->constRef->value;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

@@ -55,6 +55,9 @@ class ContentRestoreManyRequestNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('contentIds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentRestoreManyRequest::class, 'contentIds');
+        }
         $values = null;
         if (null !== $data->contentIds) {
             $values = [];
@@ -63,6 +66,9 @@ class ContentRestoreManyRequestNormalizer implements DenormalizerInterface, Norm
             }
         }
         $dataArray['contentIds'] = $values;
+        if (!array_key_exists('allowMissingDependencies', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentRestoreManyRequest::class, 'allowMissingDependencies');
+        }
         $dataArray['allowMissingDependencies'] = $data->allowMissingDependencies;
         return $dataArray;
     }

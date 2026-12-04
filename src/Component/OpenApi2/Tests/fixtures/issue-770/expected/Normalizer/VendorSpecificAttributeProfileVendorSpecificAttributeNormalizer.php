@@ -57,10 +57,25 @@ class VendorSpecificAttributeProfileVendorSpecificAttributeNormalizer implements
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('vendorId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\VendorSpecificAttributeProfileVendorSpecificAttribute::class, 'vendorId');
+        }
         $dataArray['vendorId'] = $data->vendorId;
+        if (!array_key_exists('keyId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\VendorSpecificAttributeProfileVendorSpecificAttribute::class, 'keyId');
+        }
         $dataArray['keyId'] = $data->keyId;
+        if (!array_key_exists('value', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\VendorSpecificAttributeProfileVendorSpecificAttribute::class, 'value');
+        }
         $dataArray['value'] = $data->value;
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\VendorSpecificAttributeProfileVendorSpecificAttribute::class, 'type');
+        }
         $dataArray['type'] = $data->type;
+        if (!array_key_exists('supportedRadiusProtocol', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\VendorSpecificAttributeProfileVendorSpecificAttribute::class, 'supportedRadiusProtocol');
+        }
         $dataArray['supportedRadiusProtocol'] = $data->supportedRadiusProtocol;
         return $dataArray;
     }

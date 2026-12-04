@@ -73,8 +73,17 @@ class AnimatedGifNormalizer implements DenormalizerInterface, NormalizerInterfac
         if (array_key_exists('previewImageUrl', get_object_vars($data)) && null !== ($data->previewImageUrl ?? null)) {
             $dataArray['preview_image_url'] = $data->previewImageUrl;
         }
+        if (!array_key_exists('mediaKey', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\AnimatedGif::class, 'mediaKey');
+        }
         $dataArray['media_key'] = $data->mediaKey;
+        if (!array_key_exists('height', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\AnimatedGif::class, 'height');
+        }
         $dataArray['height'] = $data->height;
+        if (!array_key_exists('width', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\AnimatedGif::class, 'width');
+        }
         $dataArray['width'] = $data->width;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

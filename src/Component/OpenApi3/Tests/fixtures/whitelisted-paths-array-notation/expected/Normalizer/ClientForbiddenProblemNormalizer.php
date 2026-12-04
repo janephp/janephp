@@ -67,6 +67,9 @@ class ClientForbiddenProblemNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\ClientForbiddenProblem::class, 'type');
+        }
         $dataArray['type'] = $data->type;
         if (array_key_exists('reason', get_object_vars($data)) && null !== ($data->reason ?? null)) {
             $dataArray['reason'] = $data->reason;
@@ -74,7 +77,13 @@ class ClientForbiddenProblemNormalizer implements DenormalizerInterface, Normali
         if (array_key_exists('registrationUrl', get_object_vars($data)) && null !== ($data->registrationUrl ?? null)) {
             $dataArray['registration_url'] = $data->registrationUrl;
         }
+        if (!array_key_exists('title', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\ClientForbiddenProblem::class, 'title');
+        }
         $dataArray['title'] = $data->title;
+        if (!array_key_exists('detail', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Model\ClientForbiddenProblem::class, 'detail');
+        }
         $dataArray['detail'] = $data->detail;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

@@ -73,6 +73,9 @@ class TransferUploadFileNormalizer implements DenormalizerInterface, NormalizerI
         if (array_key_exists('requestId', get_object_vars($data)) && null !== ($data->requestId ?? null)) {
             $dataArray['requestId'] = $data->requestId;
         }
+        if (!array_key_exists('fileName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\TransferUploadFile::class, 'fileName');
+        }
         $dataArray['fileName'] = $data->fileName;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

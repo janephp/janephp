@@ -89,6 +89,9 @@ class UserCreateRequestNormalizer implements DenormalizerInterface, NormalizerIn
         if (array_key_exists('lastName', get_object_vars($data)) && null !== ($data->lastName ?? null)) {
             $dataArray['lastName'] = $data->lastName;
         }
+        if (!array_key_exists('emailAddress', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserCreateRequest::class, 'emailAddress');
+        }
         $dataArray['emailAddress'] = $data->emailAddress;
         if (array_key_exists('languageCode', get_object_vars($data)) && null !== ($data->languageCode ?? null)) {
             $dataArray['languageCode'] = $data->languageCode;

@@ -69,14 +69,32 @@ class AdministrationSecondaryRadiusServerNormalizer implements DenormalizerInter
         if (array_key_exists('ip', get_object_vars($data)) && null !== ($data->ip ?? null)) {
             $dataArray['ip'] = $data->ip;
         }
+        if (!array_key_exists('port', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationSecondaryRadiusServer::class, 'port');
+        }
         $dataArray['port'] = $data->port;
         if (array_key_exists('protocol', get_object_vars($data)) && null !== ($data->protocol ?? null)) {
             $dataArray['protocol'] = $data->protocol;
         }
+        if (!array_key_exists('sharedSecret', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationSecondaryRadiusServer::class, 'sharedSecret');
+        }
         $dataArray['sharedSecret'] = $data->sharedSecret;
+        if (!array_key_exists('ipFqdn', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationSecondaryRadiusServer::class, 'ipFqdn');
+        }
         $dataArray['ipFqdn'] = $data->ipFqdn;
+        if (!array_key_exists('requestTimeOut', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationSecondaryRadiusServer::class, 'requestTimeOut');
+        }
         $dataArray['requestTimeOut'] = $data->requestTimeOut;
+        if (!array_key_exists('maxRetries', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationSecondaryRadiusServer::class, 'maxRetries');
+        }
         $dataArray['maxRetries'] = $data->maxRetries;
+        if (!array_key_exists('retryPriInvl', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationSecondaryRadiusServer::class, 'retryPriInvl');
+        }
         $dataArray['retryPriInvl'] = $data->retryPriInvl;
         return $dataArray;
     }

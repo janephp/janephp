@@ -67,6 +67,9 @@ class ProfileBonjourFencingRuleNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('deviceType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileBonjourFencingRule::class, 'deviceType');
+        }
         $dataArray['deviceType'] = $data->deviceType;
         if (array_key_exists('deviceMacList', get_object_vars($data)) && null !== ($data->deviceMacList ?? null)) {
             $values = [];
@@ -79,9 +82,15 @@ class ProfileBonjourFencingRuleNormalizer implements DenormalizerInterface, Norm
         if (array_key_exists('closestAp', get_object_vars($data)) && null !== ($data->closestAp ?? null)) {
             $dataArray['closestAp'] = $data->closestAp;
         }
+        if (!array_key_exists('serviceType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileBonjourFencingRule::class, 'serviceType');
+        }
         $dataArray['serviceType'] = $data->serviceType;
         if (array_key_exists('customServiceName', get_object_vars($data)) && null !== ($data->customServiceName ?? null)) {
             $dataArray['customServiceName'] = $data->customServiceName;
+        }
+        if (!array_key_exists('fencingRange', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileBonjourFencingRule::class, 'fencingRange');
         }
         $dataArray['fencingRange'] = $data->fencingRange;
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {

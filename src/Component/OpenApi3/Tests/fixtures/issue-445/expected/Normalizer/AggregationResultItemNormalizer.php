@@ -74,7 +74,13 @@ class AggregationResultItemNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\AggregationResultItem::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('count', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\AggregationResultItem::class, 'count');
+        }
         $dataArray['count'] = $data->count;
         if (array_key_exists('filter', get_object_vars($data)) && null !== ($data->filter ?? null)) {
             $value = $data->filter;
@@ -83,6 +89,9 @@ class AggregationResultItemNormalizer implements DenormalizerInterface, Normaliz
                 $value = \is_iterable($normalized) ? new \PicturePark\API\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['filter'] = $value;
+        }
+        if (!array_key_exists('active', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\AggregationResultItem::class, 'active');
         }
         $dataArray['active'] = $data->active;
         if (array_key_exists('aggregationResults', get_object_vars($data)) && null !== ($data->aggregationResults ?? null)) {

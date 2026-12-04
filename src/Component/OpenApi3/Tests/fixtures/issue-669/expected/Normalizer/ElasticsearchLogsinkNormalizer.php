@@ -70,7 +70,13 @@ class ElasticsearchLogsinkNormalizer implements DenormalizerInterface, Normalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('url', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ElasticsearchLogsink::class, 'url');
+        }
         $dataArray['url'] = $data->url;
+        if (!array_key_exists('indexPrefix', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ElasticsearchLogsink::class, 'indexPrefix');
+        }
         $dataArray['index_prefix'] = $data->indexPrefix;
         if (array_key_exists('indexDaysMax', get_object_vars($data)) && null !== ($data->indexDaysMax ?? null)) {
             $dataArray['index_days_max'] = $data->indexDaysMax;

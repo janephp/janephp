@@ -55,6 +55,9 @@ class DropletActionEnableBackupsNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\DropletActionEnableBackups::class, 'type');
+        }
         $dataArray['type'] = $data->type;
         if (array_key_exists('backupPolicy', get_object_vars($data)) && null !== ($data->backupPolicy ?? null)) {
             $normalized = $this->normalizer->normalize($data->backupPolicy, 'json', $context);

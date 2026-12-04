@@ -74,9 +74,21 @@ class ForwardingRuleNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('entryProtocol', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ForwardingRule::class, 'entryProtocol');
+        }
         $dataArray['entry_protocol'] = $data->entryProtocol;
+        if (!array_key_exists('entryPort', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ForwardingRule::class, 'entryPort');
+        }
         $dataArray['entry_port'] = $data->entryPort;
+        if (!array_key_exists('targetProtocol', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ForwardingRule::class, 'targetProtocol');
+        }
         $dataArray['target_protocol'] = $data->targetProtocol;
+        if (!array_key_exists('targetPort', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ForwardingRule::class, 'targetPort');
+        }
         $dataArray['target_port'] = $data->targetPort;
         if (array_key_exists('certificateId', get_object_vars($data)) && null !== ($data->certificateId ?? null)) {
             $dataArray['certificate_id'] = $data->certificateId;

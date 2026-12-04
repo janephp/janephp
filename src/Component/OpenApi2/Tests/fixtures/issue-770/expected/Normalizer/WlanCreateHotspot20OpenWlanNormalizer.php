@@ -217,7 +217,13 @@ class WlanCreateHotspot20OpenWlanNormalizer implements DenormalizerInterface, No
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateHotspot20OpenWlan::class, 'name');
+        }
         $dataArray['name'] = $data->name;
+        if (!array_key_exists('ssid', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateHotspot20OpenWlan::class, 'ssid');
+        }
         $dataArray['ssid'] = $data->ssid;
         if (array_key_exists('hessid', get_object_vars($data)) && null !== ($data->hessid ?? null)) {
             $dataArray['hessid'] = $data->hessid;

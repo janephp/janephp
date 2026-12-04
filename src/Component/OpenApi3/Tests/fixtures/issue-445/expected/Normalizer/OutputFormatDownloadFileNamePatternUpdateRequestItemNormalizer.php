@@ -59,6 +59,9 @@ class OutputFormatDownloadFileNamePatternUpdateRequestItemNormalizer implements 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\OutputFormatDownloadFileNamePatternUpdateRequestItem::class, 'id');
+        }
         $dataArray['id'] = $data->id;
         if (array_key_exists('patterns', get_object_vars($data)) && null !== ($data->patterns ?? null)) {
             $value = $data->patterns;

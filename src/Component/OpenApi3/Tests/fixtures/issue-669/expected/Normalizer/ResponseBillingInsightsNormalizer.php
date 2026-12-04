@@ -67,6 +67,9 @@ class ResponseBillingInsightsNormalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('dataPoints', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ResponseBillingInsights::class, 'dataPoints');
+        }
         $values = null;
         if (null !== $data->dataPoints) {
             $values = [];
@@ -76,8 +79,17 @@ class ResponseBillingInsightsNormalizer implements DenormalizerInterface, Normal
             }
         }
         $dataArray['data_points'] = $values;
+        if (!array_key_exists('totalItems', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ResponseBillingInsights::class, 'totalItems');
+        }
         $dataArray['total_items'] = $data->totalItems;
+        if (!array_key_exists('totalPages', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ResponseBillingInsights::class, 'totalPages');
+        }
         $dataArray['total_pages'] = $data->totalPages;
+        if (!array_key_exists('currentPage', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ResponseBillingInsights::class, 'currentPage');
+        }
         $dataArray['current_page'] = $data->currentPage;
         foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {

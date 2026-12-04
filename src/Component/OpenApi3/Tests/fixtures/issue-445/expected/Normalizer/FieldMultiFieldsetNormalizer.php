@@ -170,6 +170,9 @@ class FieldMultiFieldsetNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldMultiFieldset::class, 'id');
+        }
         $dataArray['id'] = $data->id;
         if (array_key_exists('indexId', get_object_vars($data)) && null !== ($data->indexId ?? null)) {
             $dataArray['indexId'] = $data->indexId;
@@ -199,12 +202,33 @@ class FieldMultiFieldsetNormalizer implements DenormalizerInterface, NormalizerI
             }
             $dataArray['descriptions'] = $value_2;
         }
+        if (!array_key_exists('required', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldMultiFieldset::class, 'required');
+        }
         $dataArray['required'] = $data->required;
+        if (!array_key_exists('fixed', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldMultiFieldset::class, 'fixed');
+        }
         $dataArray['fixed'] = $data->fixed;
+        if (!array_key_exists('index', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldMultiFieldset::class, 'index');
+        }
         $dataArray['index'] = $data->index;
+        if (!array_key_exists('simpleSearch', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldMultiFieldset::class, 'simpleSearch');
+        }
         $dataArray['simpleSearch'] = $data->simpleSearch;
+        if (!array_key_exists('sortable', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldMultiFieldset::class, 'sortable');
+        }
         $dataArray['sortable'] = $data->sortable;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldMultiFieldset::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
+        if (!array_key_exists('schemaId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldMultiFieldset::class, 'schemaId');
+        }
         $dataArray['schemaId'] = $data->schemaId;
         if (array_key_exists('schemaIndexingInfo', get_object_vars($data)) && null !== ($data->schemaIndexingInfo ?? null)) {
             $value_4 = $data->schemaIndexingInfo;

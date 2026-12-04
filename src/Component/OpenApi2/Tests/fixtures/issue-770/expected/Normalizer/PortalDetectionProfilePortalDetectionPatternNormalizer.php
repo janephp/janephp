@@ -57,11 +57,20 @@ class PortalDetectionProfilePortalDetectionPatternNormalizer implements Denormal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalDetectionProfilePortalDetectionPattern::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('patternType', get_object_vars($data)) && null !== ($data->patternType ?? null)) {
             $dataArray['patternType'] = $data->patternType;
         }
+        if (!array_key_exists('userAgentPattern', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalDetectionProfilePortalDetectionPattern::class, 'userAgentPattern');
+        }
         $dataArray['userAgentPattern'] = $data->userAgentPattern;
+        if (!array_key_exists('httpCode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalDetectionProfilePortalDetectionPattern::class, 'httpCode');
+        }
         $dataArray['httpCode'] = $data->httpCode;
         if (array_key_exists('httpResponseBody', get_object_vars($data)) && null !== ($data->httpResponseBody ?? null)) {
             $dataArray['httpResponseBody'] = $data->httpResponseBody;

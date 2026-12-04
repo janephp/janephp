@@ -63,7 +63,13 @@ class DocumentHistoryDifferenceNormalizer implements DenormalizerInterface, Norm
         if (array_key_exists('documentId', get_object_vars($data)) && null !== ($data->documentId ?? null)) {
             $dataArray['documentId'] = $data->documentId;
         }
+        if (!array_key_exists('oldDocumentVersion', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\DocumentHistoryDifference::class, 'oldDocumentVersion');
+        }
         $dataArray['oldDocumentVersion'] = $data->oldDocumentVersion;
+        if (!array_key_exists('newDocumentVersion', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\DocumentHistoryDifference::class, 'newDocumentVersion');
+        }
         $dataArray['newDocumentVersion'] = $data->newDocumentVersion;
         if (array_key_exists('patch', get_object_vars($data)) && null !== ($data->patch ?? null)) {
             $dataArray['patch'] = $data->patch;

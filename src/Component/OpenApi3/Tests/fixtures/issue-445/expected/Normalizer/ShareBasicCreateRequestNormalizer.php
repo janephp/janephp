@@ -55,7 +55,7 @@ class ShareBasicCreateRequestNormalizer implements DenormalizerInterface, Normal
         if (\array_key_exists('expirationDate', $data) && $data['expirationDate'] !== null) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['expirationDate']);
             if (false === $date) {
-                if (is_string($data['expirationDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['expirationDate'])) {
+                if (is_string($data['expirationDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['expirationDate'])) {
                     try {
                         $date = new \DateTime($data['expirationDate']);
                     } catch (\Exception) {
@@ -134,12 +134,18 @@ class ShareBasicCreateRequestNormalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareBasicCreateRequest::class, 'name');
+        }
         $dataArray['name'] = $data->name;
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
         }
         if (array_key_exists('expirationDate', get_object_vars($data)) && null !== ($data->expirationDate ?? null)) {
-            $dataArray['expirationDate'] = $data->expirationDate?->format('Y-m-d\TH:i:sP');
+            $dataArray['expirationDate'] = $data->expirationDate?->format('000000' === $data->expirationDate?->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
+        }
+        if (!array_key_exists('contents', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareBasicCreateRequest::class, 'contents');
         }
         $values = null;
         if (null !== $data->contents) {
@@ -157,11 +163,17 @@ class ShareBasicCreateRequestNormalizer implements DenormalizerInterface, Normal
             }
             $dataArray['layerSchemaIds'] = $values_1;
         }
+        if (!array_key_exists('outputAccess', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareBasicCreateRequest::class, 'outputAccess');
+        }
         $value_2 = $data->outputAccess;
         if (is_string($data->outputAccess)) {
             $value_2 = $data->outputAccess;
         }
         $dataArray['outputAccess'] = $value_2;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareBasicCreateRequest::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('recipientEmails', get_object_vars($data)) && null !== ($data->recipientEmails ?? null)) {
             $values_2 = [];
@@ -170,6 +182,9 @@ class ShareBasicCreateRequestNormalizer implements DenormalizerInterface, Normal
                 $values_2[] = \is_iterable($normalized_1) ? new \PicturePark\API\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['recipientEmails'] = $values_2;
+        }
+        if (!array_key_exists('languageCode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ShareBasicCreateRequest::class, 'languageCode');
         }
         $dataArray['languageCode'] = $data->languageCode;
         if (array_key_exists('suppressNotifications', get_object_vars($data)) && null !== ($data->suppressNotifications ?? null)) {

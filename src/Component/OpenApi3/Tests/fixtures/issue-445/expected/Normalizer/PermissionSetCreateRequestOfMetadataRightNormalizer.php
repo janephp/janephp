@@ -85,6 +85,9 @@ class PermissionSetCreateRequestOfMetadataRightNormalizer implements Denormalize
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('names', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\PermissionSetCreateRequestOfMetadataRight::class, 'names');
+        }
         $value = $data->names;
         if (is_iterable($data->names)) {
             $values = new \PicturePark\API\Runtime\JsonObject();
@@ -109,6 +112,9 @@ class PermissionSetCreateRequestOfMetadataRightNormalizer implements Denormalize
                 $values_2[] = \is_iterable($normalized_1) ? new \PicturePark\API\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['userRolesPermissionSetRights'] = $values_2;
+        }
+        if (!array_key_exists('exclusive', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\PermissionSetCreateRequestOfMetadataRight::class, 'exclusive');
         }
         $dataArray['exclusive'] = $data->exclusive;
         if (array_key_exists('requestId', get_object_vars($data)) && null !== ($data->requestId ?? null)) {

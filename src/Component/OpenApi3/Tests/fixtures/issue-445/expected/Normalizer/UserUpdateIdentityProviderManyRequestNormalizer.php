@@ -59,6 +59,9 @@ class UserUpdateIdentityProviderManyRequestNormalizer implements DenormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('userIds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserUpdateIdentityProviderManyRequest::class, 'userIds');
+        }
         $values = null;
         if (null !== $data->userIds) {
             $values = [];
@@ -67,6 +70,9 @@ class UserUpdateIdentityProviderManyRequestNormalizer implements DenormalizerInt
             }
         }
         $dataArray['userIds'] = $values;
+        if (!array_key_exists('identityProviderId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserUpdateIdentityProviderManyRequest::class, 'identityProviderId');
+        }
         $dataArray['identityProviderId'] = $data->identityProviderId;
         foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {

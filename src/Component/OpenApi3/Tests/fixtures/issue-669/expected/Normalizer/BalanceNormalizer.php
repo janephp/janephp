@@ -52,7 +52,7 @@ class BalanceNormalizer implements DenormalizerInterface, NormalizerInterface, D
         if (\array_key_exists('generated_at', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['generated_at']);
             if (false === $date) {
-                if (is_string($data['generated_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['generated_at'])) {
+                if (is_string($data['generated_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['generated_at'])) {
                     try {
                         $date = new \DateTime($data['generated_at']);
                     } catch (\Exception) {
@@ -85,7 +85,7 @@ class BalanceNormalizer implements DenormalizerInterface, NormalizerInterface, D
             $dataArray['month_to_date_usage'] = $data->monthToDateUsage;
         }
         if (array_key_exists('generatedAt', get_object_vars($data)) && null !== ($data->generatedAt ?? null)) {
-            $dataArray['generated_at'] = $data->generatedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['generated_at'] = $data->generatedAt->format('000000' === $data->generatedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

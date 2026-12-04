@@ -51,6 +51,9 @@ class ApmodelAuthenticatorAAAServerNormalizer implements DenormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('enableUseSCGasProxy', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApmodelAuthenticatorAAAServer::class, 'enableUseSCGasProxy');
+        }
         $dataArray['enableUseSCGasProxy'] = $data->enableUseSCGasProxy;
         if (array_key_exists('server', get_object_vars($data)) && null !== ($data->server ?? null)) {
             $normalized = $this->normalizer->normalize($data->server, 'json', $context);

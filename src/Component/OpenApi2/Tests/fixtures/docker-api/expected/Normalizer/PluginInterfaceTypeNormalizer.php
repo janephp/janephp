@@ -54,8 +54,17 @@ class PluginInterfaceTypeNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('prefix', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginInterfaceType::class, 'prefix');
+        }
         $dataArray['Prefix'] = $data->prefix;
+        if (!array_key_exists('capability', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginInterfaceType::class, 'capability');
+        }
         $dataArray['Capability'] = $data->capability;
+        if (!array_key_exists('version', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginInterfaceType::class, 'version');
+        }
         $dataArray['Version'] = $data->version;
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\PluginInterfaceTypeConstraint::class, static fn() => new \Docker\Api\Validator\PluginInterfaceTypeConstraint()));

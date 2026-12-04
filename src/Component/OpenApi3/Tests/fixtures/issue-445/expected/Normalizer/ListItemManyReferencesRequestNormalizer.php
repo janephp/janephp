@@ -59,6 +59,9 @@ class ListItemManyReferencesRequestNormalizer implements DenormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('listItemIds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ListItemManyReferencesRequest::class, 'listItemIds');
+        }
         $values = null;
         if (null !== $data->listItemIds) {
             $values = [];

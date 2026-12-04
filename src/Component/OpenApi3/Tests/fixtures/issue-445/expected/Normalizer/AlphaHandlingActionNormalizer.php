@@ -67,6 +67,9 @@ class AlphaHandlingActionNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\AlphaHandlingAction::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         if (array_key_exists('alphaHandling', get_object_vars($data)) && null !== ($data->alphaHandling ?? null)) {
             $value = $data->alphaHandling;

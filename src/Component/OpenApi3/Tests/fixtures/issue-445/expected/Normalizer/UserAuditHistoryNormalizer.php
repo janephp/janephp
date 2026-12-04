@@ -40,7 +40,7 @@ class UserAuditHistoryNormalizer implements DenormalizerInterface, NormalizerInt
         if (\array_key_exists('modificationDate', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['modificationDate']);
             if (false === $date) {
-                if (is_string($data['modificationDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['modificationDate'])) {
+                if (is_string($data['modificationDate']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['modificationDate'])) {
                     try {
                         $date = new \DateTime($data['modificationDate']);
                     } catch (\Exception) {
@@ -63,7 +63,10 @@ class UserAuditHistoryNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['modificationDate'] = $data->modificationDate->format('Y-m-d\TH:i:sP');
+        if (!array_key_exists('modificationDate', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserAuditHistory::class, 'modificationDate');
+        }
+        $dataArray['modificationDate'] = $data->modificationDate->format('000000' === $data->modificationDate->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         if (array_key_exists('modifiedByUser', get_object_vars($data)) && null !== ($data->modifiedByUser ?? null)) {
             $dataArray['modifiedByUser'] = $data->modifiedByUser;
         }

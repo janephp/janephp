@@ -45,6 +45,9 @@ class ContentOwnershipTransferRequestNormalizer implements DenormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('transferUserId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\ContentOwnershipTransferRequest::class, 'transferUserId');
+        }
         $dataArray['transferUserId'] = $data->transferUserId;
         return $dataArray;
     }

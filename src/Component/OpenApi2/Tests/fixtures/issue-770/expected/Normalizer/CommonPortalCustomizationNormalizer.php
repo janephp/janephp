@@ -60,6 +60,9 @@ class CommonPortalCustomizationNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('language', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonPortalCustomization::class, 'language');
+        }
         $dataArray['language'] = $data->language;
         if (array_key_exists('title', get_object_vars($data)) && null !== ($data->title ?? null)) {
             $dataArray['title'] = $data->title;

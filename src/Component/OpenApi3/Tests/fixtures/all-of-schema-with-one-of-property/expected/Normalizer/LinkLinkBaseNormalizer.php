@@ -51,6 +51,9 @@ class LinkLinkBaseNormalizer implements DenormalizerInterface, NormalizerInterfa
         if (null !== ($data->discriminator ?? null) and 'Link_InvoiceLink' === $data->discriminator) {
             return $this->normalizer->normalize($data, $format, $context);
         }
+        if (!array_key_exists('discriminator', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Model\LinkLinkBase::class, 'discriminator');
+        }
         $dataArray['discriminator'] = $data->discriminator;
         return $dataArray;
     }

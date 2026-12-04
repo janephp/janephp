@@ -166,11 +166,17 @@ class UserProfileNormalizer implements DenormalizerInterface, NormalizerInterfac
             }
             $dataArray['address'] = $value;
         }
+        if (!array_key_exists('authorizationState', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserProfile::class, 'authorizationState');
+        }
         $value_1 = $data->authorizationState;
         if (is_string($data->authorizationState)) {
             $value_1 = $data->authorizationState;
         }
         $dataArray['authorizationState'] = $value_1;
+        if (!array_key_exists('isLocked', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserProfile::class, 'isLocked');
+        }
         $dataArray['isLocked'] = $data->isLocked;
         if (array_key_exists('userRights', get_object_vars($data)) && null !== ($data->userRights ?? null)) {
             $values = [];
@@ -186,6 +192,9 @@ class UserProfileNormalizer implements DenormalizerInterface, NormalizerInterfac
             }
             $dataArray['userRoleIds'] = $values_1;
         }
+        if (!array_key_exists('termsConsentExpired', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserProfile::class, 'termsConsentExpired');
+        }
         $dataArray['termsConsentExpired'] = $data->termsConsentExpired;
         if (array_key_exists('systemUserRoles', get_object_vars($data)) && null !== ($data->systemUserRoles ?? null)) {
             $values_2 = [];
@@ -194,7 +203,13 @@ class UserProfileNormalizer implements DenormalizerInterface, NormalizerInterfac
             }
             $dataArray['systemUserRoles'] = $values_2;
         }
+        if (!array_key_exists('isDeveloper', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserProfile::class, 'isDeveloper');
+        }
         $dataArray['isDeveloper'] = $data->isDeveloper;
+        if (!array_key_exists('isFederated', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\UserProfile::class, 'isFederated');
+        }
         $dataArray['isFederated'] = $data->isFederated;
         return $dataArray;
     }

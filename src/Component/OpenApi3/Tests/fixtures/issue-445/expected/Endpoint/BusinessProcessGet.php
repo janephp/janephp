@@ -83,6 +83,6 @@ class BusinessProcessGet extends \PicturePark\API\Runtime\Client\BaseEndpoint im
     }
     public function getTargetClass(): ?string
     {
-        return \PicturePark\API\Model\BusinessProcess::class;
+        return null;
     }
 }

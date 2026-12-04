@@ -43,7 +43,7 @@ class ApiScheduledIndexingInfoNormalizer implements DenormalizerInterface, Norma
         if (\array_key_exists('created_at', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['created_at']);
             if (false === $date) {
-                if (is_string($data['created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['created_at'])) {
+                if (is_string($data['created_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['created_at'])) {
                     try {
                         $date = new \DateTime($data['created_at']);
                     } catch (\Exception) {
@@ -67,7 +67,7 @@ class ApiScheduledIndexingInfoNormalizer implements DenormalizerInterface, Norma
         if (\array_key_exists('deleted_at', $data)) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['deleted_at']);
             if (false === $date_1) {
-                if (is_string($data['deleted_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['deleted_at'])) {
+                if (is_string($data['deleted_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['deleted_at'])) {
                     try {
                         $date_1 = new \DateTime($data['deleted_at']);
                     } catch (\Exception) {
@@ -91,7 +91,7 @@ class ApiScheduledIndexingInfoNormalizer implements DenormalizerInterface, Norma
         if (\array_key_exists('last_ran_at', $data)) {
             $date_2 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['last_ran_at']);
             if (false === $date_2) {
-                if (is_string($data['last_ran_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['last_ran_at'])) {
+                if (is_string($data['last_ran_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['last_ran_at'])) {
                     try {
                         $date_2 = new \DateTime($data['last_ran_at']);
                     } catch (\Exception) {
@@ -107,7 +107,7 @@ class ApiScheduledIndexingInfoNormalizer implements DenormalizerInterface, Norma
         if (\array_key_exists('next_run_at', $data)) {
             $date_3 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['next_run_at']);
             if (false === $date_3) {
-                if (is_string($data['next_run_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['next_run_at'])) {
+                if (is_string($data['next_run_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['next_run_at'])) {
                     try {
                         $date_3 = new \DateTime($data['next_run_at']);
                     } catch (\Exception) {
@@ -127,7 +127,7 @@ class ApiScheduledIndexingInfoNormalizer implements DenormalizerInterface, Norma
         if (\array_key_exists('updated_at', $data)) {
             $date_4 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['updated_at']);
             if (false === $date_4) {
-                if (is_string($data['updated_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['updated_at'])) {
+                if (is_string($data['updated_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['updated_at'])) {
                     try {
                         $date_4 = new \DateTime($data['updated_at']);
                     } catch (\Exception) {
@@ -155,7 +155,7 @@ class ApiScheduledIndexingInfoNormalizer implements DenormalizerInterface, Norma
     {
         $dataArray = [];
         if (array_key_exists('createdAt', get_object_vars($data)) && null !== ($data->createdAt ?? null)) {
-            $dataArray['created_at'] = $data->createdAt->format('Y-m-d\TH:i:sP');
+            $dataArray['created_at'] = $data->createdAt->format('000000' === $data->createdAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('days', get_object_vars($data)) && null !== ($data->days ?? null)) {
             $values = [];
@@ -165,7 +165,7 @@ class ApiScheduledIndexingInfoNormalizer implements DenormalizerInterface, Norma
             $dataArray['days'] = $values;
         }
         if (array_key_exists('deletedAt', get_object_vars($data)) && null !== ($data->deletedAt ?? null)) {
-            $dataArray['deleted_at'] = $data->deletedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['deleted_at'] = $data->deletedAt->format('000000' === $data->deletedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('isActive', get_object_vars($data)) && null !== ($data->isActive ?? null)) {
             $dataArray['is_active'] = $data->isActive;
@@ -174,16 +174,16 @@ class ApiScheduledIndexingInfoNormalizer implements DenormalizerInterface, Norma
             $dataArray['knowledge_base_uuid'] = $data->knowledgeBaseUuid;
         }
         if (array_key_exists('lastRanAt', get_object_vars($data)) && null !== ($data->lastRanAt ?? null)) {
-            $dataArray['last_ran_at'] = $data->lastRanAt->format('Y-m-d\TH:i:sP');
+            $dataArray['last_ran_at'] = $data->lastRanAt->format('000000' === $data->lastRanAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('nextRunAt', get_object_vars($data)) && null !== ($data->nextRunAt ?? null)) {
-            $dataArray['next_run_at'] = $data->nextRunAt->format('Y-m-d\TH:i:sP');
+            $dataArray['next_run_at'] = $data->nextRunAt->format('000000' === $data->nextRunAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('time', get_object_vars($data)) && null !== ($data->time ?? null)) {
             $dataArray['time'] = $data->time;
         }
         if (array_key_exists('updatedAt', get_object_vars($data)) && null !== ($data->updatedAt ?? null)) {
-            $dataArray['updated_at'] = $data->updatedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['updated_at'] = $data->updatedAt->format('000000' === $data->updatedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('uuid', get_object_vars($data)) && null !== ($data->uuid ?? null)) {
             $dataArray['uuid'] = $data->uuid;

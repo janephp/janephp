@@ -58,6 +58,9 @@ class ApPacketCaptureApPacketCaptureReqNormalizer implements DenormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('captureInterface', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApPacketCaptureApPacketCaptureReq::class, 'captureInterface');
+        }
         $dataArray['captureInterface'] = $data->captureInterface;
         if (array_key_exists('hostIp', get_object_vars($data)) && null !== ($data->hostIp ?? null)) {
             $dataArray['hostIp'] = $data->hostIp;

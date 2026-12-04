@@ -48,7 +48,13 @@ class ProfileProviderPLMNNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (!array_key_exists('mcc', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileProviderPLMN::class, 'mcc');
+        }
         $dataArray['mcc'] = $data->mcc;
+        if (!array_key_exists('mnc', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileProviderPLMN::class, 'mnc');
+        }
         $dataArray['mnc'] = $data->mnc;
         return $dataArray;
     }

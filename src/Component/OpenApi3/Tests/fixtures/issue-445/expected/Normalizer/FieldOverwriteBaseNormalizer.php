@@ -78,8 +78,17 @@ class FieldOverwriteBaseNormalizer implements DenormalizerInterface, NormalizerI
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['id'] = $data->id;
         }
+        if (!array_key_exists('required', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldOverwriteBase::class, 'required');
+        }
         $dataArray['required'] = $data->required;
+        if (!array_key_exists('overwriteRequired', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldOverwriteBase::class, 'overwriteRequired');
+        }
         $dataArray['overwriteRequired'] = $data->overwriteRequired;
+        if (!array_key_exists('kind', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\PicturePark\API\Model\FieldOverwriteBase::class, 'kind');
+        }
         $dataArray['kind'] = $data->kind;
         return $dataArray;
     }

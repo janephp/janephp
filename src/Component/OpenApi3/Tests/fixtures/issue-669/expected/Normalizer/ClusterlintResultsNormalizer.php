@@ -44,7 +44,7 @@ class ClusterlintResultsNormalizer implements DenormalizerInterface, NormalizerI
         if (\array_key_exists('requested_at', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['requested_at']);
             if (false === $date) {
-                if (is_string($data['requested_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['requested_at'])) {
+                if (is_string($data['requested_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['requested_at'])) {
                     try {
                         $date = new \DateTime($data['requested_at']);
                     } catch (\Exception) {
@@ -60,7 +60,7 @@ class ClusterlintResultsNormalizer implements DenormalizerInterface, NormalizerI
         if (\array_key_exists('completed_at', $data)) {
             $date_1 = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['completed_at']);
             if (false === $date_1) {
-                if (is_string($data['completed_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/', $data['completed_at'])) {
+                if (is_string($data['completed_at']) and 1 === preg_match('/^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$/', $data['completed_at'])) {
                     try {
                         $date_1 = new \DateTime($data['completed_at']);
                     } catch (\Exception) {
@@ -95,10 +95,10 @@ class ClusterlintResultsNormalizer implements DenormalizerInterface, NormalizerI
             $dataArray['run_id'] = $data->runId;
         }
         if (array_key_exists('requestedAt', get_object_vars($data)) && null !== ($data->requestedAt ?? null)) {
-            $dataArray['requested_at'] = $data->requestedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['requested_at'] = $data->requestedAt->format('000000' === $data->requestedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('completedAt', get_object_vars($data)) && null !== ($data->completedAt ?? null)) {
-            $dataArray['completed_at'] = $data->completedAt->format('Y-m-d\TH:i:sP');
+            $dataArray['completed_at'] = $data->completedAt->format('000000' === $data->completedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('diagnostics', get_object_vars($data)) && null !== ($data->diagnostics ?? null)) {
             $values = [];
