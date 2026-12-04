@@ -58,7 +58,7 @@ class ApiUpdateAgentDeploymentVisibilityInputPublicNormalizer implements Denorma
         if (array_key_exists('uuid', get_object_vars($data)) && null !== ($data->uuid ?? null)) {
             $dataArray['uuid'] = $data->uuid;
         }
-        if (array_key_exists('visibility', get_object_vars($data)) && null !== ($data->visibility ?? null)) {
+        if (array_key_exists('visibility', get_object_vars($data)) && null !== ($data->visibility ?? null) && $data->visibility !== 'VISIBILITY_UNKNOWN') {
             $dataArray['visibility'] = $data->visibility;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {

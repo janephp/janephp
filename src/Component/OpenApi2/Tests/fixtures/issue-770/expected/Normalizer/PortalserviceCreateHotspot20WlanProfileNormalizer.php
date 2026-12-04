@@ -130,7 +130,7 @@ class PortalserviceCreateHotspot20WlanProfileNormalizer implements DenormalizerI
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateHotspot20WlanProfile::class, 'ipv6AddressType');
         }
         $dataArray['ipv6AddressType'] = $data->ipv6AddressType;
-        if (array_key_exists('singleSsidEnabled', get_object_vars($data)) && null !== ($data->singleSsidEnabled ?? null)) {
+        if (array_key_exists('singleSsidEnabled', get_object_vars($data)) && null !== ($data->singleSsidEnabled ?? null) && $data->singleSsidEnabled !== false) {
             $dataArray['singleSsidEnabled'] = $data->singleSsidEnabled;
         }
         return $dataArray;

@@ -97,7 +97,7 @@ class AppsDomainNormalizer implements DenormalizerInterface, NormalizerInterface
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['id'] = $data->id;
         }
-        if (array_key_exists('phase', get_object_vars($data)) && null !== ($data->phase ?? null)) {
+        if (array_key_exists('phase', get_object_vars($data)) && null !== ($data->phase ?? null) && $data->phase !== 'UNKNOWN') {
             $dataArray['phase'] = $data->phase;
         }
         if (array_key_exists('progress', get_object_vars($data)) && null !== ($data->progress ?? null)) {

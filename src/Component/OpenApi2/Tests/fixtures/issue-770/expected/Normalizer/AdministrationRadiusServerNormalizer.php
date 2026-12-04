@@ -89,7 +89,7 @@ class AdministrationRadiusServerNormalizer implements DenormalizerInterface, Nor
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationRadiusServer::class, 'port');
         }
         $dataArray['port'] = $data->port;
-        if (array_key_exists('protocol', get_object_vars($data)) && null !== ($data->protocol ?? null)) {
+        if (array_key_exists('protocol', get_object_vars($data)) && null !== ($data->protocol ?? null) && $data->protocol !== 'PAP') {
             $dataArray['protocol'] = $data->protocol;
         }
         if (array_key_exists('sharedSecret', get_object_vars($data)) && null !== ($data->sharedSecret ?? null)) {
@@ -103,7 +103,7 @@ class AdministrationRadiusServerNormalizer implements DenormalizerInterface, Nor
             $normalized = $this->normalizer->normalize($data->secondaryRadiusServer, 'json', $context);
             $dataArray['secondaryRadiusServer'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized) : $normalized;
         }
-        if (array_key_exists('tlsEnabled', get_object_vars($data)) && null !== ($data->tlsEnabled ?? null)) {
+        if (array_key_exists('tlsEnabled', get_object_vars($data)) && null !== ($data->tlsEnabled ?? null) && $data->tlsEnabled !== false) {
             $dataArray['tlsEnabled'] = $data->tlsEnabled;
         }
         if (array_key_exists('clientCertId', get_object_vars($data)) && null !== ($data->clientCertId ?? null)) {

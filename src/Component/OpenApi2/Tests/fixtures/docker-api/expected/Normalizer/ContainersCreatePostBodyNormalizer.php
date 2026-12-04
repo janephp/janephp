@@ -191,13 +191,13 @@ class ContainersCreatePostBodyNormalizer implements DenormalizerInterface, Norma
         if (array_key_exists('user', get_object_vars($data)) && null !== ($data->user ?? null)) {
             $dataArray['User'] = $data->user;
         }
-        if (array_key_exists('attachStdin', get_object_vars($data)) && null !== ($data->attachStdin ?? null)) {
+        if (array_key_exists('attachStdin', get_object_vars($data)) && null !== ($data->attachStdin ?? null) && $data->attachStdin !== false) {
             $dataArray['AttachStdin'] = $data->attachStdin;
         }
-        if (array_key_exists('attachStdout', get_object_vars($data)) && null !== ($data->attachStdout ?? null)) {
+        if (array_key_exists('attachStdout', get_object_vars($data)) && null !== ($data->attachStdout ?? null) && $data->attachStdout !== true) {
             $dataArray['AttachStdout'] = $data->attachStdout;
         }
-        if (array_key_exists('attachStderr', get_object_vars($data)) && null !== ($data->attachStderr ?? null)) {
+        if (array_key_exists('attachStderr', get_object_vars($data)) && null !== ($data->attachStderr ?? null) && $data->attachStderr !== true) {
             $dataArray['AttachStderr'] = $data->attachStderr;
         }
         if (array_key_exists('exposedPorts', get_object_vars($data)) && null !== ($data->exposedPorts ?? null)) {
@@ -207,13 +207,13 @@ class ContainersCreatePostBodyNormalizer implements DenormalizerInterface, Norma
             }
             $dataArray['ExposedPorts'] = $values;
         }
-        if (array_key_exists('tty', get_object_vars($data)) && null !== ($data->tty ?? null)) {
+        if (array_key_exists('tty', get_object_vars($data)) && null !== ($data->tty ?? null) && $data->tty !== false) {
             $dataArray['Tty'] = $data->tty;
         }
-        if (array_key_exists('openStdin', get_object_vars($data)) && null !== ($data->openStdin ?? null)) {
+        if (array_key_exists('openStdin', get_object_vars($data)) && null !== ($data->openStdin ?? null) && $data->openStdin !== false) {
             $dataArray['OpenStdin'] = $data->openStdin;
         }
-        if (array_key_exists('stdinOnce', get_object_vars($data)) && null !== ($data->stdinOnce ?? null)) {
+        if (array_key_exists('stdinOnce', get_object_vars($data)) && null !== ($data->stdinOnce ?? null) && $data->stdinOnce !== false) {
             $dataArray['StdinOnce'] = $data->stdinOnce;
         }
         if (array_key_exists('env', get_object_vars($data)) && null !== ($data->env ?? null)) {
@@ -277,10 +277,10 @@ class ContainersCreatePostBodyNormalizer implements DenormalizerInterface, Norma
             }
             $dataArray['Labels'] = $values_6;
         }
-        if (array_key_exists('stopSignal', get_object_vars($data)) && null !== ($data->stopSignal ?? null)) {
+        if (array_key_exists('stopSignal', get_object_vars($data)) && null !== ($data->stopSignal ?? null) && $data->stopSignal !== 'SIGTERM') {
             $dataArray['StopSignal'] = $data->stopSignal;
         }
-        if (array_key_exists('stopTimeout', get_object_vars($data)) && null !== ($data->stopTimeout ?? null)) {
+        if (array_key_exists('stopTimeout', get_object_vars($data)) && null !== ($data->stopTimeout ?? null) && $data->stopTimeout !== 10) {
             $dataArray['StopTimeout'] = $data->stopTimeout;
         }
         if (array_key_exists('shell', get_object_vars($data)) && null !== ($data->shell ?? null)) {

@@ -51,7 +51,7 @@ class AppComponentInstanceBaseAutoscalingMetricsCpuNormalizer implements Denorma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('percent', get_object_vars($data)) && null !== ($data->percent ?? null)) {
+        if (array_key_exists('percent', get_object_vars($data)) && null !== ($data->percent ?? null) && $data->percent !== 80) {
             $dataArray['percent'] = $data->percent;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {

@@ -157,7 +157,7 @@ class ApiIndexedDataSourceNormalizer implements DenormalizerInterface, Normalize
         if (array_key_exists('startedAt', get_object_vars($data)) && null !== ($data->startedAt ?? null)) {
             $dataArray['started_at'] = $data->startedAt->format('000000' === $data->startedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
-        if (array_key_exists('status', get_object_vars($data)) && null !== ($data->status ?? null)) {
+        if (array_key_exists('status', get_object_vars($data)) && null !== ($data->status ?? null) && $data->status !== 'DATA_SOURCE_STATUS_UNKNOWN') {
             $dataArray['status'] = $data->status;
         }
         if (array_key_exists('totalBytes', get_object_vars($data)) && null !== ($data->totalBytes ?? null)) {

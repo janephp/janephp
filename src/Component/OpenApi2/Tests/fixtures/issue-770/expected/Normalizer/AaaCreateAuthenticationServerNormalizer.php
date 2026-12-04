@@ -98,7 +98,7 @@ class AaaCreateAuthenticationServerNormalizer implements DenormalizerInterface, 
             $normalized_3 = $this->normalizer->normalize($data->standbyPrimary, 'json', $context);
             $dataArray['standbyPrimary'] = \is_iterable($normalized_3) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
-        if (array_key_exists('standbyServerEnabled', get_object_vars($data)) && null !== ($data->standbyServerEnabled ?? null)) {
+        if (array_key_exists('standbyServerEnabled', get_object_vars($data)) && null !== ($data->standbyServerEnabled ?? null) && $data->standbyServerEnabled !== false) {
             $dataArray['standbyServerEnabled'] = $data->standbyServerEnabled;
         }
         return $dataArray;

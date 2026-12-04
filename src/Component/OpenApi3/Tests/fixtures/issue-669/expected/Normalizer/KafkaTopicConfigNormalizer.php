@@ -140,67 +140,67 @@ class KafkaTopicConfigNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('cleanupPolicy', get_object_vars($data)) && null !== ($data->cleanupPolicy ?? null)) {
+        if (array_key_exists('cleanupPolicy', get_object_vars($data)) && null !== ($data->cleanupPolicy ?? null) && $data->cleanupPolicy !== 'delete') {
             $dataArray['cleanup_policy'] = $data->cleanupPolicy;
         }
-        if (array_key_exists('compressionType', get_object_vars($data)) && null !== ($data->compressionType ?? null)) {
+        if (array_key_exists('compressionType', get_object_vars($data)) && null !== ($data->compressionType ?? null) && $data->compressionType !== 'producer') {
             $dataArray['compression_type'] = $data->compressionType;
         }
-        if (array_key_exists('deleteRetentionMs', get_object_vars($data)) && null !== ($data->deleteRetentionMs ?? null)) {
+        if (array_key_exists('deleteRetentionMs', get_object_vars($data)) && null !== ($data->deleteRetentionMs ?? null) && $data->deleteRetentionMs !== 86400000) {
             $dataArray['delete_retention_ms'] = $data->deleteRetentionMs;
         }
-        if (array_key_exists('fileDeleteDelayMs', get_object_vars($data)) && null !== ($data->fileDeleteDelayMs ?? null)) {
+        if (array_key_exists('fileDeleteDelayMs', get_object_vars($data)) && null !== ($data->fileDeleteDelayMs ?? null) && $data->fileDeleteDelayMs !== 60000) {
             $dataArray['file_delete_delay_ms'] = $data->fileDeleteDelayMs;
         }
-        if (array_key_exists('flushMessages', get_object_vars($data)) && null !== ($data->flushMessages ?? null)) {
+        if (array_key_exists('flushMessages', get_object_vars($data)) && null !== ($data->flushMessages ?? null) && $data->flushMessages !== 9223372036854775807) {
             $dataArray['flush_messages'] = $data->flushMessages;
         }
-        if (array_key_exists('flushMs', get_object_vars($data)) && null !== ($data->flushMs ?? null)) {
+        if (array_key_exists('flushMs', get_object_vars($data)) && null !== ($data->flushMs ?? null) && $data->flushMs !== 9223372036854775807) {
             $dataArray['flush_ms'] = $data->flushMs;
         }
-        if (array_key_exists('indexIntervalBytes', get_object_vars($data)) && null !== ($data->indexIntervalBytes ?? null)) {
+        if (array_key_exists('indexIntervalBytes', get_object_vars($data)) && null !== ($data->indexIntervalBytes ?? null) && $data->indexIntervalBytes !== 4096) {
             $dataArray['index_interval_bytes'] = $data->indexIntervalBytes;
         }
-        if (array_key_exists('maxCompactionLagMs', get_object_vars($data)) && null !== ($data->maxCompactionLagMs ?? null)) {
+        if (array_key_exists('maxCompactionLagMs', get_object_vars($data)) && null !== ($data->maxCompactionLagMs ?? null) && $data->maxCompactionLagMs !== 9223372036854775807) {
             $dataArray['max_compaction_lag_ms'] = $data->maxCompactionLagMs;
         }
-        if (array_key_exists('maxMessageBytes', get_object_vars($data)) && null !== ($data->maxMessageBytes ?? null)) {
+        if (array_key_exists('maxMessageBytes', get_object_vars($data)) && null !== ($data->maxMessageBytes ?? null) && $data->maxMessageBytes !== 1048588) {
             $dataArray['max_message_bytes'] = $data->maxMessageBytes;
         }
-        if (array_key_exists('messageDownConversionEnable', get_object_vars($data)) && null !== ($data->messageDownConversionEnable ?? null)) {
+        if (array_key_exists('messageDownConversionEnable', get_object_vars($data)) && null !== ($data->messageDownConversionEnable ?? null) && $data->messageDownConversionEnable !== true) {
             $dataArray['message_down_conversion_enable'] = $data->messageDownConversionEnable;
         }
-        if (array_key_exists('messageFormatVersion', get_object_vars($data)) && null !== ($data->messageFormatVersion ?? null)) {
+        if (array_key_exists('messageFormatVersion', get_object_vars($data)) && null !== ($data->messageFormatVersion ?? null) && $data->messageFormatVersion !== '3.0-IV1') {
             $dataArray['message_format_version'] = $data->messageFormatVersion;
         }
-        if (array_key_exists('messageTimestampType', get_object_vars($data)) && null !== ($data->messageTimestampType ?? null)) {
+        if (array_key_exists('messageTimestampType', get_object_vars($data)) && null !== ($data->messageTimestampType ?? null) && $data->messageTimestampType !== 'create_time') {
             $dataArray['message_timestamp_type'] = $data->messageTimestampType;
         }
-        if (array_key_exists('minCleanableDirtyRatio', get_object_vars($data)) && null !== ($data->minCleanableDirtyRatio ?? null)) {
+        if (array_key_exists('minCleanableDirtyRatio', get_object_vars($data)) && null !== ($data->minCleanableDirtyRatio ?? null) && $data->minCleanableDirtyRatio !== 0.5) {
             $dataArray['min_cleanable_dirty_ratio'] = $data->minCleanableDirtyRatio;
         }
-        if (array_key_exists('minCompactionLagMs', get_object_vars($data)) && null !== ($data->minCompactionLagMs ?? null)) {
+        if (array_key_exists('minCompactionLagMs', get_object_vars($data)) && null !== ($data->minCompactionLagMs ?? null) && $data->minCompactionLagMs !== 0) {
             $dataArray['min_compaction_lag_ms'] = $data->minCompactionLagMs;
         }
-        if (array_key_exists('minInsyncReplicas', get_object_vars($data)) && null !== ($data->minInsyncReplicas ?? null)) {
+        if (array_key_exists('minInsyncReplicas', get_object_vars($data)) && null !== ($data->minInsyncReplicas ?? null) && $data->minInsyncReplicas !== 1) {
             $dataArray['min_insync_replicas'] = $data->minInsyncReplicas;
         }
-        if (array_key_exists('preallocate', get_object_vars($data)) && null !== ($data->preallocate ?? null)) {
+        if (array_key_exists('preallocate', get_object_vars($data)) && null !== ($data->preallocate ?? null) && $data->preallocate !== false) {
             $dataArray['preallocate'] = $data->preallocate;
         }
-        if (array_key_exists('retentionBytes', get_object_vars($data)) && null !== ($data->retentionBytes ?? null)) {
+        if (array_key_exists('retentionBytes', get_object_vars($data)) && null !== ($data->retentionBytes ?? null) && $data->retentionBytes !== -1) {
             $dataArray['retention_bytes'] = $data->retentionBytes;
         }
-        if (array_key_exists('retentionMs', get_object_vars($data)) && null !== ($data->retentionMs ?? null)) {
+        if (array_key_exists('retentionMs', get_object_vars($data)) && null !== ($data->retentionMs ?? null) && $data->retentionMs !== 604800000) {
             $dataArray['retention_ms'] = $data->retentionMs;
         }
-        if (array_key_exists('segmentBytes', get_object_vars($data)) && null !== ($data->segmentBytes ?? null)) {
+        if (array_key_exists('segmentBytes', get_object_vars($data)) && null !== ($data->segmentBytes ?? null) && $data->segmentBytes !== 209715200) {
             $dataArray['segment_bytes'] = $data->segmentBytes;
         }
-        if (array_key_exists('segmentJitterMs', get_object_vars($data)) && null !== ($data->segmentJitterMs ?? null)) {
+        if (array_key_exists('segmentJitterMs', get_object_vars($data)) && null !== ($data->segmentJitterMs ?? null) && $data->segmentJitterMs !== 0) {
             $dataArray['segment_jitter_ms'] = $data->segmentJitterMs;
         }
-        if (array_key_exists('segmentMs', get_object_vars($data)) && null !== ($data->segmentMs ?? null)) {
+        if (array_key_exists('segmentMs', get_object_vars($data)) && null !== ($data->segmentMs ?? null) && $data->segmentMs !== 604800000) {
             $dataArray['segment_ms'] = $data->segmentMs;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {

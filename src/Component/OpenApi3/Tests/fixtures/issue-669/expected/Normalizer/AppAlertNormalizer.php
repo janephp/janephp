@@ -105,7 +105,7 @@ class AppAlertNormalizer implements DenormalizerInterface, NormalizerInterface, 
             }
             $dataArray['slack_webhooks'] = $values_1;
         }
-        if (array_key_exists('phase', get_object_vars($data)) && null !== ($data->phase ?? null)) {
+        if (array_key_exists('phase', get_object_vars($data)) && null !== ($data->phase ?? null) && $data->phase !== 'UNKNOWN') {
             $dataArray['phase'] = $data->phase;
         }
         if (array_key_exists('progress', get_object_vars($data)) && null !== ($data->progress ?? null)) {

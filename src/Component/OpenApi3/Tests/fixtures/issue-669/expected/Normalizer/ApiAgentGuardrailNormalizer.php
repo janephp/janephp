@@ -167,7 +167,7 @@ class ApiAgentGuardrailNormalizer implements DenormalizerInterface, NormalizerIn
         if (array_key_exists('priority', get_object_vars($data)) && null !== ($data->priority ?? null)) {
             $dataArray['priority'] = $data->priority;
         }
-        if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null)) {
+        if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null) && $data->type !== 'GUARDRAIL_TYPE_UNKNOWN') {
             $dataArray['type'] = $data->type;
         }
         if (array_key_exists('updatedAt', get_object_vars($data)) && null !== ($data->updatedAt ?? null)) {

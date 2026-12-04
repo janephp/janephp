@@ -60,7 +60,7 @@ class LimitNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         if (array_key_exists('memoryBytes', get_object_vars($data)) && null !== ($data->memoryBytes ?? null)) {
             $dataArray['MemoryBytes'] = $data->memoryBytes;
         }
-        if (array_key_exists('pids', get_object_vars($data)) && null !== ($data->pids ?? null)) {
+        if (array_key_exists('pids', get_object_vars($data)) && null !== ($data->pids ?? null) && $data->pids !== 0) {
             $dataArray['Pids'] = $data->pids;
         }
         if (!($context['skip_validation'] ?? false)) {

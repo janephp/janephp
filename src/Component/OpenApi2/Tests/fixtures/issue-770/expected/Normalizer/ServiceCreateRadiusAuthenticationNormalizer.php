@@ -146,10 +146,10 @@ class ServiceCreateRadiusAuthenticationNormalizer implements DenormalizerInterfa
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
         }
-        if (array_key_exists('locationDeliveryEnabled', get_object_vars($data)) && null !== ($data->locationDeliveryEnabled ?? null)) {
+        if (array_key_exists('locationDeliveryEnabled', get_object_vars($data)) && null !== ($data->locationDeliveryEnabled ?? null) && $data->locationDeliveryEnabled !== false) {
             $dataArray['locationDeliveryEnabled'] = $data->locationDeliveryEnabled;
         }
-        if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null)) {
+        if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null) && $data->type !== 'RADIUS') {
             $dataArray['type'] = $data->type;
         }
         if (!array_key_exists('primary', get_object_vars($data))) {
@@ -181,10 +181,10 @@ class ServiceCreateRadiusAuthenticationNormalizer implements DenormalizerInterfa
             $normalized_5 = $this->normalizer->normalize($data->standbyPrimary, 'json', $context);
             $dataArray['standbyPrimary'] = \is_iterable($normalized_5) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
-        if (array_key_exists('standbyServerEnabled', get_object_vars($data)) && null !== ($data->standbyServerEnabled ?? null)) {
+        if (array_key_exists('standbyServerEnabled', get_object_vars($data)) && null !== ($data->standbyServerEnabled ?? null) && $data->standbyServerEnabled !== false) {
             $dataArray['standbyServerEnabled'] = $data->standbyServerEnabled;
         }
-        if (array_key_exists('tlsEnabled', get_object_vars($data)) && null !== ($data->tlsEnabled ?? null)) {
+        if (array_key_exists('tlsEnabled', get_object_vars($data)) && null !== ($data->tlsEnabled ?? null) && $data->tlsEnabled !== false) {
             $dataArray['tlsEnabled'] = $data->tlsEnabled;
         }
         if (array_key_exists('ocspUrl', get_object_vars($data)) && null !== ($data->ocspUrl ?? null)) {

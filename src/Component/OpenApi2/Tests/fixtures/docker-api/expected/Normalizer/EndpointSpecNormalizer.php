@@ -55,7 +55,7 @@ class EndpointSpecNormalizer implements DenormalizerInterface, NormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('mode', get_object_vars($data)) && null !== ($data->mode ?? null)) {
+        if (array_key_exists('mode', get_object_vars($data)) && null !== ($data->mode ?? null) && $data->mode !== 'vip') {
             $dataArray['Mode'] = $data->mode;
         }
         if (array_key_exists('ports', get_object_vars($data)) && null !== ($data->ports ?? null)) {

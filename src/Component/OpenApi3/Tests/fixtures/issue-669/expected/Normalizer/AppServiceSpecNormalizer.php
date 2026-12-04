@@ -219,7 +219,7 @@ class AppServiceSpecNormalizer implements DenormalizerInterface, NormalizerInter
             }
             $dataArray['log_destinations'] = $values_1;
         }
-        if (array_key_exists('instanceCount', get_object_vars($data)) && null !== ($data->instanceCount ?? null)) {
+        if (array_key_exists('instanceCount', get_object_vars($data)) && null !== ($data->instanceCount ?? null) && $data->instanceCount !== 1) {
             $dataArray['instance_count'] = $data->instanceCount;
         }
         if (array_key_exists('instanceSizeSlug', get_object_vars($data)) && null !== ($data->instanceSizeSlug ?? null)) {

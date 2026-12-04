@@ -137,7 +137,7 @@ class ApCreateAPNormalizer implements DenormalizerInterface, NormalizerInterface
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
         }
-        if (array_key_exists('administrativeState', get_object_vars($data)) && null !== ($data->administrativeState ?? null)) {
+        if (array_key_exists('administrativeState', get_object_vars($data)) && null !== ($data->administrativeState ?? null) && $data->administrativeState !== 'Unlocked') {
             $dataArray['administrativeState'] = $data->administrativeState;
         }
         if (array_key_exists('provisionChecklist', get_object_vars($data)) && null !== ($data->provisionChecklist ?? null)) {

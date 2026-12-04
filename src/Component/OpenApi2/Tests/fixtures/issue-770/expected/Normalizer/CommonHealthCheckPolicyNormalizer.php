@@ -69,7 +69,7 @@ class CommonHealthCheckPolicyNormalizer implements DenormalizerInterface, Normal
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonHealthCheckPolicy::class, 'zombiePeriod');
         }
         $dataArray['zombiePeriod'] = $data->zombiePeriod;
-        if (array_key_exists('responseFail', get_object_vars($data)) && null !== ($data->responseFail ?? null)) {
+        if (array_key_exists('responseFail', get_object_vars($data)) && null !== ($data->responseFail ?? null) && $data->responseFail !== false) {
             $dataArray['responseFail'] = $data->responseFail;
         }
         return $dataArray;

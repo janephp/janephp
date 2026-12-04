@@ -63,7 +63,7 @@ class ZoneMeshConfigurationNormalizer implements DenormalizerInterface, Normaliz
         if (array_key_exists('passphrase', get_object_vars($data)) && null !== ($data->passphrase ?? null)) {
             $dataArray['passphrase'] = $data->passphrase;
         }
-        if (array_key_exists('meshRadioIdx', get_object_vars($data)) && null !== ($data->meshRadioIdx ?? null)) {
+        if (array_key_exists('meshRadioIdx', get_object_vars($data)) && null !== ($data->meshRadioIdx ?? null) && $data->meshRadioIdx !== 'Radio5G') {
             $dataArray['meshRadioIdx'] = $data->meshRadioIdx;
         }
         if (array_key_exists('zeroTouchStatus', get_object_vars($data)) && null !== ($data->zeroTouchStatus ?? null)) {

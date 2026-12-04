@@ -74,7 +74,7 @@ class AppDomainSpecNormalizer implements DenormalizerInterface, NormalizerInterf
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AppDomainSpec::class, 'domain');
         }
         $dataArray['domain'] = $data->domain;
-        if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null)) {
+        if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null) && $data->type !== 'UNSPECIFIED') {
             $dataArray['type'] = $data->type;
         }
         if (array_key_exists('wildcard', get_object_vars($data)) && null !== ($data->wildcard ?? null)) {

@@ -139,7 +139,7 @@ class ApiEvaluationTraceSpanNormalizer implements DenormalizerInterface, Normali
             }
             $dataArray['span_level_metric_results'] = $values_3;
         }
-        if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null)) {
+        if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null) && $data->type !== 'TRACE_SPAN_TYPE_UNKNOWN') {
             $dataArray['type'] = $data->type;
         }
         foreach ($data->additionalPropertyEntries() as $key_2 => $value_4) {

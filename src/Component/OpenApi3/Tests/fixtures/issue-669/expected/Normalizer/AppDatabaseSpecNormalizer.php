@@ -87,7 +87,7 @@ class AppDatabaseSpecNormalizer implements DenormalizerInterface, NormalizerInte
         if (array_key_exists('dbUser', get_object_vars($data)) && null !== ($data->dbUser ?? null)) {
             $dataArray['db_user'] = $data->dbUser;
         }
-        if (array_key_exists('engine', get_object_vars($data)) && null !== ($data->engine ?? null)) {
+        if (array_key_exists('engine', get_object_vars($data)) && null !== ($data->engine ?? null) && $data->engine !== 'UNSET') {
             $dataArray['engine'] = $data->engine;
         }
         if (!array_key_exists('name', get_object_vars($data))) {

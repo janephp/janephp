@@ -439,83 +439,83 @@ class WlanWlanAdvancedNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('clientIsolationEnabled', get_object_vars($data)) && null !== ($data->clientIsolationEnabled ?? null)) {
+        if (array_key_exists('clientIsolationEnabled', get_object_vars($data)) && null !== ($data->clientIsolationEnabled ?? null) && $data->clientIsolationEnabled !== false) {
             $dataArray['clientIsolationEnabled'] = $data->clientIsolationEnabled;
         }
-        if (array_key_exists('clientIsolationUnicastEnabled', get_object_vars($data)) && null !== ($data->clientIsolationUnicastEnabled ?? null)) {
+        if (array_key_exists('clientIsolationUnicastEnabled', get_object_vars($data)) && null !== ($data->clientIsolationUnicastEnabled ?? null) && $data->clientIsolationUnicastEnabled !== true) {
             $dataArray['clientIsolationUnicastEnabled'] = $data->clientIsolationUnicastEnabled;
         }
         if (array_key_exists('clientIsolationMulticastEnabled', get_object_vars($data)) && null !== ($data->clientIsolationMulticastEnabled ?? null)) {
             $dataArray['clientIsolationMulticastEnabled'] = $data->clientIsolationMulticastEnabled;
         }
-        if (array_key_exists('clientIsolationAutoVrrpEnabled', get_object_vars($data)) && null !== ($data->clientIsolationAutoVrrpEnabled ?? null)) {
+        if (array_key_exists('clientIsolationAutoVrrpEnabled', get_object_vars($data)) && null !== ($data->clientIsolationAutoVrrpEnabled ?? null) && $data->clientIsolationAutoVrrpEnabled !== false) {
             $dataArray['clientIsolationAutoVrrpEnabled'] = $data->clientIsolationAutoVrrpEnabled;
         }
         if (array_key_exists('clientIsolationWhitelist', get_object_vars($data)) && null !== ($data->clientIsolationWhitelist ?? null)) {
             $normalized = $this->normalizer->normalize($data->clientIsolationWhitelist, 'json', $context);
             $dataArray['clientIsolationWhitelist'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized) : $normalized;
         }
-        if (array_key_exists('priority', get_object_vars($data)) && null !== ($data->priority ?? null)) {
+        if (array_key_exists('priority', get_object_vars($data)) && null !== ($data->priority ?? null) && $data->priority !== 'High') {
             $dataArray['priority'] = $data->priority;
         }
-        if (array_key_exists('hideSsidEnabled', get_object_vars($data)) && null !== ($data->hideSsidEnabled ?? null)) {
+        if (array_key_exists('hideSsidEnabled', get_object_vars($data)) && null !== ($data->hideSsidEnabled ?? null) && $data->hideSsidEnabled !== false) {
             $dataArray['hideSsidEnabled'] = $data->hideSsidEnabled;
         }
-        if (array_key_exists('hs20Onboarding', get_object_vars($data)) && null !== ($data->hs20Onboarding ?? null)) {
+        if (array_key_exists('hs20Onboarding', get_object_vars($data)) && null !== ($data->hs20Onboarding ?? null) && $data->hs20Onboarding !== false) {
             $dataArray['hs20Onboarding'] = $data->hs20Onboarding;
         }
-        if (array_key_exists('maxClientsPerRadio', get_object_vars($data)) && null !== ($data->maxClientsPerRadio ?? null)) {
+        if (array_key_exists('maxClientsPerRadio', get_object_vars($data)) && null !== ($data->maxClientsPerRadio ?? null) && $data->maxClientsPerRadio !== 100) {
             $dataArray['maxClientsPerRadio'] = $data->maxClientsPerRadio;
         }
-        if (array_key_exists('clientIdleTimeoutSec', get_object_vars($data)) && null !== ($data->clientIdleTimeoutSec ?? null)) {
+        if (array_key_exists('clientIdleTimeoutSec', get_object_vars($data)) && null !== ($data->clientIdleTimeoutSec ?? null) && $data->clientIdleTimeoutSec !== 120) {
             $dataArray['clientIdleTimeoutSec'] = $data->clientIdleTimeoutSec;
         }
-        if (array_key_exists('gtkRekeyEnabled', get_object_vars($data)) && null !== ($data->gtkRekeyEnabled ?? null)) {
+        if (array_key_exists('gtkRekeyEnabled', get_object_vars($data)) && null !== ($data->gtkRekeyEnabled ?? null) && $data->gtkRekeyEnabled !== true) {
             $dataArray['gtkRekeyEnabled'] = $data->gtkRekeyEnabled;
         }
-        if (array_key_exists('wifi6Enabled', get_object_vars($data)) && null !== ($data->wifi6Enabled ?? null)) {
+        if (array_key_exists('wifi6Enabled', get_object_vars($data)) && null !== ($data->wifi6Enabled ?? null) && $data->wifi6Enabled !== true) {
             $dataArray['wifi6Enabled'] = $data->wifi6Enabled;
         }
-        if (array_key_exists('userSessionTimeout', get_object_vars($data)) && null !== ($data->userSessionTimeout ?? null)) {
+        if (array_key_exists('userSessionTimeout', get_object_vars($data)) && null !== ($data->userSessionTimeout ?? null) && $data->userSessionTimeout !== 172800) {
             $dataArray['userSessionTimeout'] = $data->userSessionTimeout;
         }
         if (array_key_exists('dgafEnabled', get_object_vars($data)) && null !== ($data->dgafEnabled ?? null)) {
             $dataArray['dgafEnabled'] = $data->dgafEnabled;
         }
-        if (array_key_exists('clientLoadBalancingEnabled', get_object_vars($data)) && null !== ($data->clientLoadBalancingEnabled ?? null)) {
+        if (array_key_exists('clientLoadBalancingEnabled', get_object_vars($data)) && null !== ($data->clientLoadBalancingEnabled ?? null) && $data->clientLoadBalancingEnabled !== true) {
             $dataArray['clientLoadBalancingEnabled'] = $data->clientLoadBalancingEnabled;
         }
-        if (array_key_exists('proxyARPEnabled', get_object_vars($data)) && null !== ($data->proxyARPEnabled ?? null)) {
+        if (array_key_exists('proxyARPEnabled', get_object_vars($data)) && null !== ($data->proxyARPEnabled ?? null) && $data->proxyARPEnabled !== false) {
             $dataArray['proxyARPEnabled'] = $data->proxyARPEnabled;
         }
-        if (array_key_exists('ndProxyEnabled', get_object_vars($data)) && null !== ($data->ndProxyEnabled ?? null)) {
+        if (array_key_exists('ndProxyEnabled', get_object_vars($data)) && null !== ($data->ndProxyEnabled ?? null) && $data->ndProxyEnabled !== false) {
             $dataArray['ndProxyEnabled'] = $data->ndProxyEnabled;
         }
-        if (array_key_exists('suppressNsEnabled', get_object_vars($data)) && null !== ($data->suppressNsEnabled ?? null)) {
+        if (array_key_exists('suppressNsEnabled', get_object_vars($data)) && null !== ($data->suppressNsEnabled ?? null) && $data->suppressNsEnabled !== false) {
             $dataArray['suppressNsEnabled'] = $data->suppressNsEnabled;
         }
-        if (array_key_exists('raProxyEnabled', get_object_vars($data)) && null !== ($data->raProxyEnabled ?? null)) {
+        if (array_key_exists('raProxyEnabled', get_object_vars($data)) && null !== ($data->raProxyEnabled ?? null) && $data->raProxyEnabled !== false) {
             $dataArray['raProxyEnabled'] = $data->raProxyEnabled;
         }
-        if (array_key_exists('rsraGuardEnabled', get_object_vars($data)) && null !== ($data->rsraGuardEnabled ?? null)) {
+        if (array_key_exists('rsraGuardEnabled', get_object_vars($data)) && null !== ($data->rsraGuardEnabled ?? null) && $data->rsraGuardEnabled !== false) {
             $dataArray['rsraGuardEnabled'] = $data->rsraGuardEnabled;
         }
-        if (array_key_exists('raThrottlingEnabled', get_object_vars($data)) && null !== ($data->raThrottlingEnabled ?? null)) {
+        if (array_key_exists('raThrottlingEnabled', get_object_vars($data)) && null !== ($data->raThrottlingEnabled ?? null) && $data->raThrottlingEnabled !== false) {
             $dataArray['raThrottlingEnabled'] = $data->raThrottlingEnabled;
         }
-        if (array_key_exists('maxAllowedRA', get_object_vars($data)) && null !== ($data->maxAllowedRA ?? null)) {
+        if (array_key_exists('maxAllowedRA', get_object_vars($data)) && null !== ($data->maxAllowedRA ?? null) && $data->maxAllowedRA !== 10) {
             $dataArray['maxAllowedRA'] = $data->maxAllowedRA;
         }
-        if (array_key_exists('raInterval', get_object_vars($data)) && null !== ($data->raInterval ?? null)) {
+        if (array_key_exists('raInterval', get_object_vars($data)) && null !== ($data->raInterval ?? null) && $data->raInterval !== 10) {
             $dataArray['raInterval'] = $data->raInterval;
         }
-        if (array_key_exists('support80211dEnabled', get_object_vars($data)) && null !== ($data->support80211dEnabled ?? null)) {
+        if (array_key_exists('support80211dEnabled', get_object_vars($data)) && null !== ($data->support80211dEnabled ?? null) && $data->support80211dEnabled !== true) {
             $dataArray['support80211dEnabled'] = $data->support80211dEnabled;
         }
-        if (array_key_exists('support80211kEnabled', get_object_vars($data)) && null !== ($data->support80211kEnabled ?? null)) {
+        if (array_key_exists('support80211kEnabled', get_object_vars($data)) && null !== ($data->support80211kEnabled ?? null) && $data->support80211kEnabled !== true) {
             $dataArray['support80211kEnabled'] = $data->support80211kEnabled;
         }
-        if (array_key_exists('antiSpoofingEnabled', get_object_vars($data)) && null !== ($data->antiSpoofingEnabled ?? null)) {
+        if (array_key_exists('antiSpoofingEnabled', get_object_vars($data)) && null !== ($data->antiSpoofingEnabled ?? null) && $data->antiSpoofingEnabled !== false) {
             $dataArray['antiSpoofingEnabled'] = $data->antiSpoofingEnabled;
         }
         if (array_key_exists('arpRequestRateLimit', get_object_vars($data)) && null !== ($data->arpRequestRateLimit ?? null)) {
@@ -524,10 +524,10 @@ class WlanWlanAdvancedNormalizer implements DenormalizerInterface, NormalizerInt
         if (array_key_exists('dhcpRequestRateLimit', get_object_vars($data)) && null !== ($data->dhcpRequestRateLimit ?? null)) {
             $dataArray['dhcpRequestRateLimit'] = $data->dhcpRequestRateLimit;
         }
-        if (array_key_exists('forceClientDHCPTimeoutSec', get_object_vars($data)) && null !== ($data->forceClientDHCPTimeoutSec ?? null)) {
+        if (array_key_exists('forceClientDHCPTimeoutSec', get_object_vars($data)) && null !== ($data->forceClientDHCPTimeoutSec ?? null) && $data->forceClientDHCPTimeoutSec !== 0) {
             $dataArray['forceClientDHCPTimeoutSec'] = $data->forceClientDHCPTimeoutSec;
         }
-        if (array_key_exists('dhcpOption82Enabled', get_object_vars($data)) && null !== ($data->dhcpOption82Enabled ?? null)) {
+        if (array_key_exists('dhcpOption82Enabled', get_object_vars($data)) && null !== ($data->dhcpOption82Enabled ?? null) && $data->dhcpOption82Enabled !== false) {
             $dataArray['dhcpOption82Enabled'] = $data->dhcpOption82Enabled;
         }
         if (array_key_exists('dhcp82Format', get_object_vars($data)) && null !== ($data->dhcp82Format ?? null)) {
@@ -551,25 +551,25 @@ class WlanWlanAdvancedNormalizer implements DenormalizerInterface, NormalizerInt
         if (array_key_exists('dhcp82MacFormat', get_object_vars($data)) && null !== ($data->dhcp82MacFormat ?? null)) {
             $dataArray['dhcp82MacFormat'] = $data->dhcp82MacFormat;
         }
-        if (array_key_exists('unauthClientStatsEnabled', get_object_vars($data)) && null !== ($data->unauthClientStatsEnabled ?? null)) {
+        if (array_key_exists('unauthClientStatsEnabled', get_object_vars($data)) && null !== ($data->unauthClientStatsEnabled ?? null) && $data->unauthClientStatsEnabled !== false) {
             $dataArray['unauthClientStatsEnabled'] = $data->unauthClientStatsEnabled;
         }
-        if (array_key_exists('clientFingerprintingEnabled', get_object_vars($data)) && null !== ($data->clientFingerprintingEnabled ?? null)) {
+        if (array_key_exists('clientFingerprintingEnabled', get_object_vars($data)) && null !== ($data->clientFingerprintingEnabled ?? null) && $data->clientFingerprintingEnabled !== false) {
             $dataArray['clientFingerprintingEnabled'] = $data->clientFingerprintingEnabled;
         }
-        if (array_key_exists('multicastFilterDrop', get_object_vars($data)) && null !== ($data->multicastFilterDrop ?? null)) {
+        if (array_key_exists('multicastFilterDrop', get_object_vars($data)) && null !== ($data->multicastFilterDrop ?? null) && $data->multicastFilterDrop !== false) {
             $dataArray['multicastFilterDrop'] = $data->multicastFilterDrop;
         }
-        if (array_key_exists('ofdmOnlyEnabled', get_object_vars($data)) && null !== ($data->ofdmOnlyEnabled ?? null)) {
+        if (array_key_exists('ofdmOnlyEnabled', get_object_vars($data)) && null !== ($data->ofdmOnlyEnabled ?? null) && $data->ofdmOnlyEnabled !== false) {
             $dataArray['ofdmOnlyEnabled'] = $data->ofdmOnlyEnabled;
         }
-        if (array_key_exists('bandBalancing', get_object_vars($data)) && null !== ($data->bandBalancing ?? null)) {
+        if (array_key_exists('bandBalancing', get_object_vars($data)) && null !== ($data->bandBalancing ?? null) && $data->bandBalancing !== 'UseZoneSetting') {
             $dataArray['bandBalancing'] = $data->bandBalancing;
         }
-        if (array_key_exists('bssMinRateMbps', get_object_vars($data)) && null !== ($data->bssMinRateMbps ?? null)) {
+        if (array_key_exists('bssMinRateMbps', get_object_vars($data)) && null !== ($data->bssMinRateMbps ?? null) && $data->bssMinRateMbps !== 'Disable') {
             $dataArray['bssMinRateMbps'] = $data->bssMinRateMbps;
         }
-        if (array_key_exists('mgmtTxRateMbps', get_object_vars($data)) && null !== ($data->mgmtTxRateMbps ?? null)) {
+        if (array_key_exists('mgmtTxRateMbps', get_object_vars($data)) && null !== ($data->mgmtTxRateMbps ?? null) && $data->mgmtTxRateMbps !== '2 mbps') {
             $dataArray['mgmtTxRateMbps'] = $data->mgmtTxRateMbps;
         }
         if (array_key_exists('pmkCachingEnabled', get_object_vars($data)) && null !== ($data->pmkCachingEnabled ?? null)) {
@@ -578,19 +578,19 @@ class WlanWlanAdvancedNormalizer implements DenormalizerInterface, NormalizerInt
         if (array_key_exists('okcEnabled', get_object_vars($data)) && null !== ($data->okcEnabled ?? null)) {
             $dataArray['okcEnabled'] = $data->okcEnabled;
         }
-        if (array_key_exists('avcEnabled', get_object_vars($data)) && null !== ($data->avcEnabled ?? null)) {
+        if (array_key_exists('avcEnabled', get_object_vars($data)) && null !== ($data->avcEnabled ?? null) && $data->avcEnabled !== false) {
             $dataArray['avcEnabled'] = $data->avcEnabled;
         }
-        if (array_key_exists('clientVirtualIdExtractionEnabled', get_object_vars($data)) && null !== ($data->clientVirtualIdExtractionEnabled ?? null)) {
+        if (array_key_exists('clientVirtualIdExtractionEnabled', get_object_vars($data)) && null !== ($data->clientVirtualIdExtractionEnabled ?? null) && $data->clientVirtualIdExtractionEnabled !== false) {
             $dataArray['clientVirtualIdExtractionEnabled'] = $data->clientVirtualIdExtractionEnabled;
         }
-        if (array_key_exists('urlFilteringPolicyEnabled', get_object_vars($data)) && null !== ($data->urlFilteringPolicyEnabled ?? null)) {
+        if (array_key_exists('urlFilteringPolicyEnabled', get_object_vars($data)) && null !== ($data->urlFilteringPolicyEnabled ?? null) && $data->urlFilteringPolicyEnabled !== false) {
             $dataArray['urlFilteringPolicyEnabled'] = $data->urlFilteringPolicyEnabled;
         }
         if (array_key_exists('urlFilteringPolicyId', get_object_vars($data)) && null !== ($data->urlFilteringPolicyId ?? null)) {
             $dataArray['urlFilteringPolicyId'] = $data->urlFilteringPolicyId;
         }
-        if (array_key_exists('wifiCallingPolicyEnabled', get_object_vars($data)) && null !== ($data->wifiCallingPolicyEnabled ?? null)) {
+        if (array_key_exists('wifiCallingPolicyEnabled', get_object_vars($data)) && null !== ($data->wifiCallingPolicyEnabled ?? null) && $data->wifiCallingPolicyEnabled !== false) {
             $dataArray['wifiCallingPolicyEnabled'] = $data->wifiCallingPolicyEnabled;
         }
         if (array_key_exists('wifiCallingPolicyIds', get_object_vars($data)) && null !== ($data->wifiCallingPolicyIds ?? null)) {
@@ -600,25 +600,25 @@ class WlanWlanAdvancedNormalizer implements DenormalizerInterface, NormalizerInt
             }
             $dataArray['wifiCallingPolicyIds'] = $values;
         }
-        if (array_key_exists('uplinkEnabled', get_object_vars($data)) && null !== ($data->uplinkEnabled ?? null)) {
+        if (array_key_exists('uplinkEnabled', get_object_vars($data)) && null !== ($data->uplinkEnabled ?? null) && $data->uplinkEnabled !== false) {
             $dataArray['uplinkEnabled'] = $data->uplinkEnabled;
         }
-        if (array_key_exists('uplinkRate', get_object_vars($data)) && null !== ($data->uplinkRate ?? null)) {
+        if (array_key_exists('uplinkRate', get_object_vars($data)) && null !== ($data->uplinkRate ?? null) && $data->uplinkRate !== 0.0) {
             $dataArray['uplinkRate'] = $data->uplinkRate;
         }
-        if (array_key_exists('downlinkEnabled', get_object_vars($data)) && null !== ($data->downlinkEnabled ?? null)) {
+        if (array_key_exists('downlinkEnabled', get_object_vars($data)) && null !== ($data->downlinkEnabled ?? null) && $data->downlinkEnabled !== false) {
             $dataArray['downlinkEnabled'] = $data->downlinkEnabled;
         }
-        if (array_key_exists('downlinkRate', get_object_vars($data)) && null !== ($data->downlinkRate ?? null)) {
+        if (array_key_exists('downlinkRate', get_object_vars($data)) && null !== ($data->downlinkRate ?? null) && $data->downlinkRate !== 0.0) {
             $dataArray['downlinkRate'] = $data->downlinkRate;
         }
-        if (array_key_exists('multicastUplinkRateLimitEnabled', get_object_vars($data)) && null !== ($data->multicastUplinkRateLimitEnabled ?? null)) {
+        if (array_key_exists('multicastUplinkRateLimitEnabled', get_object_vars($data)) && null !== ($data->multicastUplinkRateLimitEnabled ?? null) && $data->multicastUplinkRateLimitEnabled !== false) {
             $dataArray['multicastUplinkRateLimitEnabled'] = $data->multicastUplinkRateLimitEnabled;
         }
         if (array_key_exists('multicastUplinkRateLimit', get_object_vars($data)) && null !== ($data->multicastUplinkRateLimit ?? null)) {
             $dataArray['multicastUplinkRateLimit'] = $data->multicastUplinkRateLimit;
         }
-        if (array_key_exists('multicastDownlinkRateLimitEnabled', get_object_vars($data)) && null !== ($data->multicastDownlinkRateLimitEnabled ?? null)) {
+        if (array_key_exists('multicastDownlinkRateLimitEnabled', get_object_vars($data)) && null !== ($data->multicastDownlinkRateLimitEnabled ?? null) && $data->multicastDownlinkRateLimitEnabled !== false) {
             $dataArray['multicastDownlinkRateLimitEnabled'] = $data->multicastDownlinkRateLimitEnabled;
         }
         if (array_key_exists('multicastDownlinkRateLimit', get_object_vars($data)) && null !== ($data->multicastDownlinkRateLimit ?? null)) {
@@ -636,34 +636,34 @@ class WlanWlanAdvancedNormalizer implements DenormalizerInterface, NormalizerInt
         if (array_key_exists('ratePerSTADownlink', get_object_vars($data)) && null !== ($data->ratePerSTADownlink ?? null)) {
             $dataArray['ratePerSTADownlink'] = $data->ratePerSTADownlink;
         }
-        if (array_key_exists('dtimInterval', get_object_vars($data)) && null !== ($data->dtimInterval ?? null)) {
+        if (array_key_exists('dtimInterval', get_object_vars($data)) && null !== ($data->dtimInterval ?? null) && $data->dtimInterval !== 1) {
             $dataArray['dtimInterval'] = $data->dtimInterval;
         }
-        if (array_key_exists('directedThreshold', get_object_vars($data)) && null !== ($data->directedThreshold ?? null)) {
+        if (array_key_exists('directedThreshold', get_object_vars($data)) && null !== ($data->directedThreshold ?? null) && $data->directedThreshold !== 5) {
             $dataArray['directedThreshold'] = $data->directedThreshold;
         }
-        if (array_key_exists('flowLogEnabled', get_object_vars($data)) && null !== ($data->flowLogEnabled ?? null)) {
+        if (array_key_exists('flowLogEnabled', get_object_vars($data)) && null !== ($data->flowLogEnabled ?? null) && $data->flowLogEnabled !== false) {
             $dataArray['flowLogEnabled'] = $data->flowLogEnabled;
         }
-        if (array_key_exists('hdOverheadOptimizeEnable', get_object_vars($data)) && null !== ($data->hdOverheadOptimizeEnable ?? null)) {
+        if (array_key_exists('hdOverheadOptimizeEnable', get_object_vars($data)) && null !== ($data->hdOverheadOptimizeEnable ?? null) && $data->hdOverheadOptimizeEnable !== false) {
             $dataArray['hdOverheadOptimizeEnable'] = $data->hdOverheadOptimizeEnable;
         }
-        if (array_key_exists('probeRssiThr', get_object_vars($data)) && null !== ($data->probeRssiThr ?? null)) {
+        if (array_key_exists('probeRssiThr', get_object_vars($data)) && null !== ($data->probeRssiThr ?? null) && $data->probeRssiThr !== -85) {
             $dataArray['probeRssiThr'] = $data->probeRssiThr;
         }
-        if (array_key_exists('transientClientMgmtEnable', get_object_vars($data)) && null !== ($data->transientClientMgmtEnable ?? null)) {
+        if (array_key_exists('transientClientMgmtEnable', get_object_vars($data)) && null !== ($data->transientClientMgmtEnable ?? null) && $data->transientClientMgmtEnable !== false) {
             $dataArray['transientClientMgmtEnable'] = $data->transientClientMgmtEnable;
         }
-        if (array_key_exists('joinIgnoreTimeout', get_object_vars($data)) && null !== ($data->joinIgnoreTimeout ?? null)) {
+        if (array_key_exists('joinIgnoreTimeout', get_object_vars($data)) && null !== ($data->joinIgnoreTimeout ?? null) && $data->joinIgnoreTimeout !== 30) {
             $dataArray['joinIgnoreTimeout'] = $data->joinIgnoreTimeout;
         }
-        if (array_key_exists('joinAcceptTimeout', get_object_vars($data)) && null !== ($data->joinAcceptTimeout ?? null)) {
+        if (array_key_exists('joinAcceptTimeout', get_object_vars($data)) && null !== ($data->joinAcceptTimeout ?? null) && $data->joinAcceptTimeout !== 300) {
             $dataArray['joinAcceptTimeout'] = $data->joinAcceptTimeout;
         }
-        if (array_key_exists('joinIgnoreThr', get_object_vars($data)) && null !== ($data->joinIgnoreThr ?? null)) {
+        if (array_key_exists('joinIgnoreThr', get_object_vars($data)) && null !== ($data->joinIgnoreThr ?? null) && $data->joinIgnoreThr !== 10) {
             $dataArray['joinIgnoreThr'] = $data->joinIgnoreThr;
         }
-        if (array_key_exists('dropRandomProbesEnabled', get_object_vars($data)) && null !== ($data->dropRandomProbesEnabled ?? null)) {
+        if (array_key_exists('dropRandomProbesEnabled', get_object_vars($data)) && null !== ($data->dropRandomProbesEnabled ?? null) && $data->dropRandomProbesEnabled !== false) {
             $dataArray['dropRandomProbesEnabled'] = $data->dropRandomProbesEnabled;
         }
         if (array_key_exists('authRssiThr', get_object_vars($data)) && null !== ($data->authRssiThr ?? null)) {
@@ -672,19 +672,19 @@ class WlanWlanAdvancedNormalizer implements DenormalizerInterface, NormalizerInt
         if (array_key_exists('assocRssiThr', get_object_vars($data)) && null !== ($data->assocRssiThr ?? null)) {
             $dataArray['assocRssiThr'] = $data->assocRssiThr;
         }
-        if (array_key_exists('oceEnabled', get_object_vars($data)) && null !== ($data->oceEnabled ?? null)) {
+        if (array_key_exists('oceEnabled', get_object_vars($data)) && null !== ($data->oceEnabled ?? null) && $data->oceEnabled !== false) {
             $dataArray['oceEnabled'] = $data->oceEnabled;
         }
-        if (array_key_exists('oceBroadcastProbeResponseDelay', get_object_vars($data)) && null !== ($data->oceBroadcastProbeResponseDelay ?? null)) {
+        if (array_key_exists('oceBroadcastProbeResponseDelay', get_object_vars($data)) && null !== ($data->oceBroadcastProbeResponseDelay ?? null) && $data->oceBroadcastProbeResponseDelay !== 15) {
             $dataArray['oceBroadcastProbeResponseDelay'] = $data->oceBroadcastProbeResponseDelay;
         }
-        if (array_key_exists('oceRssiBasedAssociationRejectionThreshold', get_object_vars($data)) && null !== ($data->oceRssiBasedAssociationRejectionThreshold ?? null)) {
+        if (array_key_exists('oceRssiBasedAssociationRejectionThreshold', get_object_vars($data)) && null !== ($data->oceRssiBasedAssociationRejectionThreshold ?? null) && $data->oceRssiBasedAssociationRejectionThreshold !== -75) {
             $dataArray['oceRssiBasedAssociationRejectionThreshold'] = $data->oceRssiBasedAssociationRejectionThreshold;
         }
-        if (array_key_exists('oceReduceNeighborReportEnabled', get_object_vars($data)) && null !== ($data->oceReduceNeighborReportEnabled ?? null)) {
+        if (array_key_exists('oceReduceNeighborReportEnabled', get_object_vars($data)) && null !== ($data->oceReduceNeighborReportEnabled ?? null) && $data->oceReduceNeighborReportEnabled !== false) {
             $dataArray['oceReduceNeighborReportEnabled'] = $data->oceReduceNeighborReportEnabled;
         }
-        if (array_key_exists('oceApChannelReportEnabled', get_object_vars($data)) && null !== ($data->oceApChannelReportEnabled ?? null)) {
+        if (array_key_exists('oceApChannelReportEnabled', get_object_vars($data)) && null !== ($data->oceApChannelReportEnabled ?? null) && $data->oceApChannelReportEnabled !== false) {
             $dataArray['oceApChannelReportEnabled'] = $data->oceApChannelReportEnabled;
         }
         if (array_key_exists('fils', get_object_vars($data)) && null !== ($data->fils ?? null)) {

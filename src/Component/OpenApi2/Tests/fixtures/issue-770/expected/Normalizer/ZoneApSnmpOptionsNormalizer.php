@@ -71,7 +71,7 @@ class ZoneApSnmpOptionsNormalizer implements DenormalizerInterface, NormalizerIn
         if (array_key_exists('apSnmpEnabled', get_object_vars($data)) && null !== ($data->apSnmpEnabled ?? null)) {
             $dataArray['apSnmpEnabled'] = $data->apSnmpEnabled;
         }
-        if (array_key_exists('snmpConfigType', get_object_vars($data)) && null !== ($data->snmpConfigType ?? null)) {
+        if (array_key_exists('snmpConfigType', get_object_vars($data)) && null !== ($data->snmpConfigType ?? null) && $data->snmpConfigType !== 'CUSTOM') {
             $dataArray['snmpConfigType'] = $data->snmpConfigType;
         }
         if (array_key_exists('apSnmpAgentProfileId', get_object_vars($data)) && null !== ($data->apSnmpAgentProfileId ?? null)) {

@@ -73,7 +73,7 @@ class ApiWebCrawlerDataSourceNormalizer implements DenormalizerInterface, Normal
         if (array_key_exists('baseUrl', get_object_vars($data)) && null !== ($data->baseUrl ?? null)) {
             $dataArray['base_url'] = $data->baseUrl;
         }
-        if (array_key_exists('crawlingOption', get_object_vars($data)) && null !== ($data->crawlingOption ?? null)) {
+        if (array_key_exists('crawlingOption', get_object_vars($data)) && null !== ($data->crawlingOption ?? null) && $data->crawlingOption !== 'UNKNOWN') {
             $dataArray['crawling_option'] = $data->crawlingOption;
         }
         if (array_key_exists('embedMedia', get_object_vars($data)) && null !== ($data->embedMedia ?? null)) {

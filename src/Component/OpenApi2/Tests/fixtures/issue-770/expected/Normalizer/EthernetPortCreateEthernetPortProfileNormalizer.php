@@ -170,13 +170,13 @@ class EthernetPortCreateEthernetPortProfileNormalizer implements DenormalizerInt
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\EthernetPortCreateEthernetPortProfile::class, 'type');
         }
         $dataArray['type'] = $data->type;
-        if (array_key_exists('tunnelEnabled', get_object_vars($data)) && null !== ($data->tunnelEnabled ?? null)) {
+        if (array_key_exists('tunnelEnabled', get_object_vars($data)) && null !== ($data->tunnelEnabled ?? null) && $data->tunnelEnabled !== false) {
             $dataArray['tunnelEnabled'] = $data->tunnelEnabled;
         }
         if (array_key_exists('accessNetworkType', get_object_vars($data)) && null !== ($data->accessNetworkType ?? null)) {
             $dataArray['accessNetworkType'] = $data->accessNetworkType;
         }
-        if (array_key_exists('untagId', get_object_vars($data)) && null !== ($data->untagId ?? null)) {
+        if (array_key_exists('untagId', get_object_vars($data)) && null !== ($data->untagId ?? null) && $data->untagId !== 1) {
             $dataArray['untagId'] = $data->untagId;
         }
         if (array_key_exists('vlanMembers', get_object_vars($data)) && null !== ($data->vlanMembers ?? null)) {
@@ -192,7 +192,7 @@ class EthernetPortCreateEthernetPortProfileNormalizer implements DenormalizerInt
             $normalized = $this->normalizer->normalize($data->qinq, 'json', $context);
             $dataArray['qinq'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized) : $normalized;
         }
-        if (array_key_exists('antiSpoofingEnabled', get_object_vars($data)) && null !== ($data->antiSpoofingEnabled ?? null)) {
+        if (array_key_exists('antiSpoofingEnabled', get_object_vars($data)) && null !== ($data->antiSpoofingEnabled ?? null) && $data->antiSpoofingEnabled !== false) {
             $dataArray['antiSpoofingEnabled'] = $data->antiSpoofingEnabled;
         }
         if (array_key_exists('arpRequestRateLimit', get_object_vars($data)) && null !== ($data->arpRequestRateLimit ?? null)) {
@@ -201,16 +201,16 @@ class EthernetPortCreateEthernetPortProfileNormalizer implements DenormalizerInt
         if (array_key_exists('dhcpRequestRateLimit', get_object_vars($data)) && null !== ($data->dhcpRequestRateLimit ?? null)) {
             $dataArray['dhcpRequestRateLimit'] = $data->dhcpRequestRateLimit;
         }
-        if (array_key_exists('userSidePortEnabled', get_object_vars($data)) && null !== ($data->userSidePortEnabled ?? null)) {
+        if (array_key_exists('userSidePortEnabled', get_object_vars($data)) && null !== ($data->userSidePortEnabled ?? null) && $data->userSidePortEnabled !== false) {
             $dataArray['userSidePortEnabled'] = $data->userSidePortEnabled;
         }
-        if (array_key_exists('userSidePortMaxClient', get_object_vars($data)) && null !== ($data->userSidePortMaxClient ?? null)) {
+        if (array_key_exists('userSidePortMaxClient', get_object_vars($data)) && null !== ($data->userSidePortMaxClient ?? null) && $data->userSidePortMaxClient !== 8) {
             $dataArray['userSidePortMaxClient'] = $data->userSidePortMaxClient;
         }
-        if (array_key_exists('userSidePortUplinkLimit', get_object_vars($data)) && null !== ($data->userSidePortUplinkLimit ?? null)) {
+        if (array_key_exists('userSidePortUplinkLimit', get_object_vars($data)) && null !== ($data->userSidePortUplinkLimit ?? null) && $data->userSidePortUplinkLimit !== 0) {
             $dataArray['userSidePortUplinkLimit'] = $data->userSidePortUplinkLimit;
         }
-        if (array_key_exists('userSidePortDownlinkLimit', get_object_vars($data)) && null !== ($data->userSidePortDownlinkLimit ?? null)) {
+        if (array_key_exists('userSidePortDownlinkLimit', get_object_vars($data)) && null !== ($data->userSidePortDownlinkLimit ?? null) && $data->userSidePortDownlinkLimit !== 0) {
             $dataArray['userSidePortDownlinkLimit'] = $data->userSidePortDownlinkLimit;
         }
         if (!array_key_exists('n8021X', get_object_vars($data))) {
@@ -238,16 +238,16 @@ class EthernetPortCreateEthernetPortProfileNormalizer implements DenormalizerInt
         if (array_key_exists('l2AccessControlPolicyId', get_object_vars($data)) && null !== ($data->l2AccessControlPolicyId ?? null)) {
             $dataArray['l2AccessControlPolicyId'] = $data->l2AccessControlPolicyId;
         }
-        if (array_key_exists('clientIsolationEnabled', get_object_vars($data)) && null !== ($data->clientIsolationEnabled ?? null)) {
+        if (array_key_exists('clientIsolationEnabled', get_object_vars($data)) && null !== ($data->clientIsolationEnabled ?? null) && $data->clientIsolationEnabled !== false) {
             $dataArray['clientIsolationEnabled'] = $data->clientIsolationEnabled;
         }
-        if (array_key_exists('clientIsolationUnicastEnabled', get_object_vars($data)) && null !== ($data->clientIsolationUnicastEnabled ?? null)) {
+        if (array_key_exists('clientIsolationUnicastEnabled', get_object_vars($data)) && null !== ($data->clientIsolationUnicastEnabled ?? null) && $data->clientIsolationUnicastEnabled !== true) {
             $dataArray['clientIsolationUnicastEnabled'] = $data->clientIsolationUnicastEnabled;
         }
         if (array_key_exists('clientIsolationMulticastEnabled', get_object_vars($data)) && null !== ($data->clientIsolationMulticastEnabled ?? null)) {
             $dataArray['clientIsolationMulticastEnabled'] = $data->clientIsolationMulticastEnabled;
         }
-        if (array_key_exists('clientIsolationAutoVrrpEnabled', get_object_vars($data)) && null !== ($data->clientIsolationAutoVrrpEnabled ?? null)) {
+        if (array_key_exists('clientIsolationAutoVrrpEnabled', get_object_vars($data)) && null !== ($data->clientIsolationAutoVrrpEnabled ?? null) && $data->clientIsolationAutoVrrpEnabled !== false) {
             $dataArray['clientIsolationAutoVrrpEnabled'] = $data->clientIsolationAutoVrrpEnabled;
         }
         if (array_key_exists('clientIsolationWhitelist', get_object_vars($data)) && null !== ($data->clientIsolationWhitelist ?? null)) {

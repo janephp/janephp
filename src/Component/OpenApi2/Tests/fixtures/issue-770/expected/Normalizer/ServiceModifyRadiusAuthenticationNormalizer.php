@@ -145,7 +145,7 @@ class ServiceModifyRadiusAuthenticationNormalizer implements DenormalizerInterfa
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
         }
-        if (array_key_exists('locationDeliveryEnabled', get_object_vars($data)) && null !== ($data->locationDeliveryEnabled ?? null)) {
+        if (array_key_exists('locationDeliveryEnabled', get_object_vars($data)) && null !== ($data->locationDeliveryEnabled ?? null) && $data->locationDeliveryEnabled !== false) {
             $dataArray['locationDeliveryEnabled'] = $data->locationDeliveryEnabled;
         }
         if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null)) {

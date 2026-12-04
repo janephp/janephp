@@ -48,10 +48,10 @@ class IdentityMaxDevicesNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('maxDevicesAllowed', get_object_vars($data)) && null !== ($data->maxDevicesAllowed ?? null)) {
+        if (array_key_exists('maxDevicesAllowed', get_object_vars($data)) && null !== ($data->maxDevicesAllowed ?? null) && $data->maxDevicesAllowed !== 'LIMITED') {
             $dataArray['maxDevicesAllowed'] = $data->maxDevicesAllowed;
         }
-        if (array_key_exists('maxDevicesNumber', get_object_vars($data)) && null !== ($data->maxDevicesNumber ?? null)) {
+        if (array_key_exists('maxDevicesNumber', get_object_vars($data)) && null !== ($data->maxDevicesNumber ?? null) && $data->maxDevicesNumber !== 3) {
             $dataArray['maxDevicesNumber'] = $data->maxDevicesNumber;
         }
         return $dataArray;

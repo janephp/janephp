@@ -67,10 +67,10 @@ class AppVariableDefinitionNormalizer implements DenormalizerInterface, Normaliz
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AppVariableDefinition::class, 'key');
         }
         $dataArray['key'] = $data->key;
-        if (array_key_exists('scope', get_object_vars($data)) && null !== ($data->scope ?? null)) {
+        if (array_key_exists('scope', get_object_vars($data)) && null !== ($data->scope ?? null) && $data->scope !== 'RUN_AND_BUILD_TIME') {
             $dataArray['scope'] = $data->scope;
         }
-        if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null)) {
+        if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null) && $data->type !== 'GENERAL') {
             $dataArray['type'] = $data->type;
         }
         if (array_key_exists('value', get_object_vars($data)) && null !== ($data->value ?? null)) {

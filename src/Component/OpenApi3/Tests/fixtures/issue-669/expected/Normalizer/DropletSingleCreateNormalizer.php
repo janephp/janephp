@@ -168,7 +168,7 @@ class DropletSingleCreateNormalizer implements DenormalizerInterface, Normalizer
             $value = $data->image;
         }
         $dataArray['image'] = $value;
-        if (array_key_exists('sshKeys', get_object_vars($data)) && null !== ($data->sshKeys ?? null)) {
+        if (array_key_exists('sshKeys', get_object_vars($data)) && null !== ($data->sshKeys ?? null) && $data->sshKeys !== array()) {
             $values = [];
             foreach ($data->sshKeys as $value_1) {
                 $value_2 = $value_1;
@@ -181,20 +181,20 @@ class DropletSingleCreateNormalizer implements DenormalizerInterface, Normalizer
             }
             $dataArray['ssh_keys'] = $values;
         }
-        if (array_key_exists('backups', get_object_vars($data)) && null !== ($data->backups ?? null)) {
+        if (array_key_exists('backups', get_object_vars($data)) && null !== ($data->backups ?? null) && $data->backups !== false) {
             $dataArray['backups'] = $data->backups;
         }
         if (array_key_exists('backupPolicy', get_object_vars($data)) && null !== ($data->backupPolicy ?? null)) {
             $normalized = $this->normalizer->normalize($data->backupPolicy, 'json', $context);
             $dataArray['backup_policy'] = \is_iterable($normalized) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized) : $normalized;
         }
-        if (array_key_exists('ipv6', get_object_vars($data)) && null !== ($data->ipv6 ?? null)) {
+        if (array_key_exists('ipv6', get_object_vars($data)) && null !== ($data->ipv6 ?? null) && $data->ipv6 !== false) {
             $dataArray['ipv6'] = $data->ipv6;
         }
-        if (array_key_exists('monitoring', get_object_vars($data)) && null !== ($data->monitoring ?? null)) {
+        if (array_key_exists('monitoring', get_object_vars($data)) && null !== ($data->monitoring ?? null) && $data->monitoring !== false) {
             $dataArray['monitoring'] = $data->monitoring;
         }
-        if (array_key_exists('tags', get_object_vars($data)) && null !== ($data->tags ?? null)) {
+        if (array_key_exists('tags', get_object_vars($data)) && null !== ($data->tags ?? null) && $data->tags !== array()) {
             $values_1 = [];
             foreach ($data->tags as $value_3) {
                 $values_1[] = $value_3;
@@ -204,10 +204,10 @@ class DropletSingleCreateNormalizer implements DenormalizerInterface, Normalizer
         if (array_key_exists('userData', get_object_vars($data)) && null !== ($data->userData ?? null)) {
             $dataArray['user_data'] = $data->userData;
         }
-        if (array_key_exists('privateNetworking', get_object_vars($data)) && null !== ($data->privateNetworking ?? null)) {
+        if (array_key_exists('privateNetworking', get_object_vars($data)) && null !== ($data->privateNetworking ?? null) && $data->privateNetworking !== false) {
             $dataArray['private_networking'] = $data->privateNetworking;
         }
-        if (array_key_exists('volumes', get_object_vars($data)) && null !== ($data->volumes ?? null)) {
+        if (array_key_exists('volumes', get_object_vars($data)) && null !== ($data->volumes ?? null) && $data->volumes !== array()) {
             $values_2 = [];
             foreach ($data->volumes as $value_4) {
                 $values_2[] = $value_4;

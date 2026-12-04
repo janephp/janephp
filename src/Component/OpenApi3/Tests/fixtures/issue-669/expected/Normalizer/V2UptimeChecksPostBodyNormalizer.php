@@ -90,7 +90,7 @@ class V2UptimeChecksPostBodyNormalizer implements DenormalizerInterface, Normali
             }
             $dataArray['regions'] = $values;
         }
-        if (array_key_exists('enabled', get_object_vars($data)) && null !== ($data->enabled ?? null)) {
+        if (array_key_exists('enabled', get_object_vars($data)) && null !== ($data->enabled ?? null) && $data->enabled !== true) {
             $dataArray['enabled'] = $data->enabled;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value_1) {

@@ -240,7 +240,7 @@ class WlanCreateGuestAccessWlanNormalizer implements DenormalizerInterface, Norm
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
         }
-        if (array_key_exists('bypassCNA', get_object_vars($data)) && null !== ($data->bypassCNA ?? null)) {
+        if (array_key_exists('bypassCNA', get_object_vars($data)) && null !== ($data->bypassCNA ?? null) && $data->bypassCNA !== false) {
             $dataArray['bypassCNA'] = $data->bypassCNA;
         }
         if (array_key_exists('caleaEnabled', get_object_vars($data)) && null !== ($data->caleaEnabled ?? null)) {
@@ -297,7 +297,7 @@ class WlanCreateGuestAccessWlanNormalizer implements DenormalizerInterface, Norm
         if (array_key_exists('firewallProfileId', get_object_vars($data)) && null !== ($data->firewallProfileId ?? null)) {
             $dataArray['firewallProfileId'] = $data->firewallProfileId;
         }
-        if (array_key_exists('firewallWlanSpecificEnabled', get_object_vars($data)) && null !== ($data->firewallWlanSpecificEnabled ?? null)) {
+        if (array_key_exists('firewallWlanSpecificEnabled', get_object_vars($data)) && null !== ($data->firewallWlanSpecificEnabled ?? null) && $data->firewallWlanSpecificEnabled !== false) {
             $dataArray['firewallWlanSpecificEnabled'] = $data->firewallWlanSpecificEnabled;
         }
         if (array_key_exists('firewallUplinkRateLimitingMbps', get_object_vars($data)) && null !== ($data->firewallUplinkRateLimitingMbps ?? null)) {
@@ -397,10 +397,10 @@ class WlanCreateGuestAccessWlanNormalizer implements DenormalizerInterface, Norm
             $normalized_21 = $this->normalizer->normalize($data->flexiVpnProfile, 'json', $context);
             $dataArray['flexiVpnProfile'] = \is_iterable($normalized_21) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_21) : $normalized_21;
         }
-        if (array_key_exists('wifiAgileMultibandEnabled', get_object_vars($data)) && null !== ($data->wifiAgileMultibandEnabled ?? null)) {
+        if (array_key_exists('wifiAgileMultibandEnabled', get_object_vars($data)) && null !== ($data->wifiAgileMultibandEnabled ?? null) && $data->wifiAgileMultibandEnabled !== false) {
             $dataArray['wifiAgileMultibandEnabled'] = $data->wifiAgileMultibandEnabled;
         }
-        if (array_key_exists('apHostNameAdvertisementEnabled', get_object_vars($data)) && null !== ($data->apHostNameAdvertisementEnabled ?? null)) {
+        if (array_key_exists('apHostNameAdvertisementEnabled', get_object_vars($data)) && null !== ($data->apHostNameAdvertisementEnabled ?? null) && $data->apHostNameAdvertisementEnabled !== false) {
             $dataArray['apHostNameAdvertisementEnabled'] = $data->apHostNameAdvertisementEnabled;
         }
         return $dataArray;

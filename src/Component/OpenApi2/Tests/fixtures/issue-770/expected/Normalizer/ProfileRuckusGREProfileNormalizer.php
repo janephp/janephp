@@ -117,10 +117,10 @@ class ProfileRuckusGREProfileNormalizer implements DenormalizerInterface, Normal
         if (array_key_exists('tunnelMtuSize', get_object_vars($data)) && null !== ($data->tunnelMtuSize ?? null)) {
             $dataArray['tunnelMtuSize'] = $data->tunnelMtuSize;
         }
-        if (array_key_exists('keepAlivePeriod', get_object_vars($data)) && null !== ($data->keepAlivePeriod ?? null)) {
+        if (array_key_exists('keepAlivePeriod', get_object_vars($data)) && null !== ($data->keepAlivePeriod ?? null) && $data->keepAlivePeriod !== 10) {
             $dataArray['keepAlivePeriod'] = $data->keepAlivePeriod;
         }
-        if (array_key_exists('keepAliveRetry', get_object_vars($data)) && null !== ($data->keepAliveRetry ?? null)) {
+        if (array_key_exists('keepAliveRetry', get_object_vars($data)) && null !== ($data->keepAliveRetry ?? null) && $data->keepAliveRetry !== 6) {
             $dataArray['keepAliveRetry'] = $data->keepAliveRetry;
         }
         if (array_key_exists('dualTunnel', get_object_vars($data)) && null !== ($data->dualTunnel ?? null)) {

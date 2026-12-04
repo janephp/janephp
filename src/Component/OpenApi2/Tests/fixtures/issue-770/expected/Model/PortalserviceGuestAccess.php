@@ -45,7 +45,7 @@ class PortalserviceGuestAccess
      *
      * @var bool
      */
-    public bool $selfRegistration = true;
+    public bool $selfRegistration = false;
     /**
      * Enable SMTP server setting.
      *

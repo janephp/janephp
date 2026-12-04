@@ -255,7 +255,7 @@ class WlanCreateStandardOpenWlanNormalizer implements DenormalizerInterface, Nor
         if (array_key_exists('awsVenueEnable', get_object_vars($data)) && null !== ($data->awsVenueEnable ?? null)) {
             $dataArray['awsVenueEnable'] = $data->awsVenueEnable;
         }
-        if (array_key_exists('accessTunnelType', get_object_vars($data)) && null !== ($data->accessTunnelType ?? null)) {
+        if (array_key_exists('accessTunnelType', get_object_vars($data)) && null !== ($data->accessTunnelType ?? null) && $data->accessTunnelType !== 'APLBO') {
             $dataArray['accessTunnelType'] = $data->accessTunnelType;
         }
         if (array_key_exists('coreTunnelProfile', get_object_vars($data)) && null !== ($data->coreTunnelProfile ?? null)) {
@@ -292,7 +292,7 @@ class WlanCreateStandardOpenWlanNormalizer implements DenormalizerInterface, Nor
         if (array_key_exists('firewallProfileId', get_object_vars($data)) && null !== ($data->firewallProfileId ?? null)) {
             $dataArray['firewallProfileId'] = $data->firewallProfileId;
         }
-        if (array_key_exists('firewallWlanSpecificEnabled', get_object_vars($data)) && null !== ($data->firewallWlanSpecificEnabled ?? null)) {
+        if (array_key_exists('firewallWlanSpecificEnabled', get_object_vars($data)) && null !== ($data->firewallWlanSpecificEnabled ?? null) && $data->firewallWlanSpecificEnabled !== false) {
             $dataArray['firewallWlanSpecificEnabled'] = $data->firewallWlanSpecificEnabled;
         }
         if (array_key_exists('firewallUplinkRateLimitingMbps', get_object_vars($data)) && null !== ($data->firewallUplinkRateLimitingMbps ?? null)) {
@@ -389,10 +389,10 @@ class WlanCreateStandardOpenWlanNormalizer implements DenormalizerInterface, Nor
             $normalized_21 = $this->normalizer->normalize($data->flexiVpnProfile, 'json', $context);
             $dataArray['flexiVpnProfile'] = \is_iterable($normalized_21) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized_21) : $normalized_21;
         }
-        if (array_key_exists('wifiAgileMultibandEnabled', get_object_vars($data)) && null !== ($data->wifiAgileMultibandEnabled ?? null)) {
+        if (array_key_exists('wifiAgileMultibandEnabled', get_object_vars($data)) && null !== ($data->wifiAgileMultibandEnabled ?? null) && $data->wifiAgileMultibandEnabled !== false) {
             $dataArray['wifiAgileMultibandEnabled'] = $data->wifiAgileMultibandEnabled;
         }
-        if (array_key_exists('apHostNameAdvertisementEnabled', get_object_vars($data)) && null !== ($data->apHostNameAdvertisementEnabled ?? null)) {
+        if (array_key_exists('apHostNameAdvertisementEnabled', get_object_vars($data)) && null !== ($data->apHostNameAdvertisementEnabled ?? null) && $data->apHostNameAdvertisementEnabled !== false) {
             $dataArray['apHostNameAdvertisementEnabled'] = $data->apHostNameAdvertisementEnabled;
         }
         return $dataArray;

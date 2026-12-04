@@ -304,7 +304,7 @@ class MysqlAdvancedConfigNormalizer implements DenormalizerInterface, Normalizer
         if (array_key_exists('netBufferLength', get_object_vars($data)) && null !== ($data->netBufferLength ?? null)) {
             $dataArray['net_buffer_length'] = $data->netBufferLength;
         }
-        if (array_key_exists('logOutput', get_object_vars($data)) && null !== ($data->logOutput ?? null)) {
+        if (array_key_exists('logOutput', get_object_vars($data)) && null !== ($data->logOutput ?? null) && $data->logOutput !== 'NONE') {
             $dataArray['log_output'] = $data->logOutput;
         }
         if (array_key_exists('mysqlIncrementalBackup', get_object_vars($data)) && null !== ($data->mysqlIncrementalBackup ?? null)) {

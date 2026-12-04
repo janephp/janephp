@@ -76,10 +76,10 @@ class RadioRadio24gZoneNormalizer implements DenormalizerInterface, NormalizerIn
         if (array_key_exists('autoCellSizing', get_object_vars($data)) && null !== ($data->autoCellSizing ?? null)) {
             $dataArray['autoCellSizing'] = $data->autoCellSizing;
         }
-        if (array_key_exists('txPower', get_object_vars($data)) && null !== ($data->txPower ?? null)) {
+        if (array_key_exists('txPower', get_object_vars($data)) && null !== ($data->txPower ?? null) && $data->txPower !== 'Full') {
             $dataArray['txPower'] = $data->txPower;
         }
-        if (array_key_exists('channelWidth', get_object_vars($data)) && null !== ($data->channelWidth ?? null)) {
+        if (array_key_exists('channelWidth', get_object_vars($data)) && null !== ($data->channelWidth ?? null) && $data->channelWidth !== 0) {
             $dataArray['channelWidth'] = $data->channelWidth;
         }
         if (array_key_exists('channel', get_object_vars($data)) && null !== ($data->channel ?? null)) {
@@ -96,7 +96,7 @@ class RadioRadio24gZoneNormalizer implements DenormalizerInterface, NormalizerIn
             $normalized = $this->normalizer->normalize($data->backgroundScanning, 'json', $context);
             $dataArray['backgroundScanning'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\JsonObject($normalized) : $normalized;
         }
-        if (array_key_exists('protectionMode', get_object_vars($data)) && null !== ($data->protectionMode ?? null)) {
+        if (array_key_exists('protectionMode', get_object_vars($data)) && null !== ($data->protectionMode ?? null) && $data->protectionMode !== 'RTS_CTS') {
             $dataArray['protectionMode'] = $data->protectionMode;
         }
         if (array_key_exists('autoChannelSelection', get_object_vars($data)) && null !== ($data->autoChannelSelection ?? null)) {

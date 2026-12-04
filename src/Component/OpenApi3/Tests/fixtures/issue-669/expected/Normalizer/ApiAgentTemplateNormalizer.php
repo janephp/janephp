@@ -218,7 +218,7 @@ class ApiAgentTemplateNormalizer implements DenormalizerInterface, NormalizerInt
         if (array_key_exists('temperature', get_object_vars($data)) && null !== ($data->temperature ?? null)) {
             $dataArray['temperature'] = $data->temperature;
         }
-        if (array_key_exists('templateType', get_object_vars($data)) && null !== ($data->templateType ?? null)) {
+        if (array_key_exists('templateType', get_object_vars($data)) && null !== ($data->templateType ?? null) && $data->templateType !== 'AGENT_TEMPLATE_TYPE_STANDARD') {
             $dataArray['template_type'] = $data->templateType;
         }
         if (array_key_exists('topP', get_object_vars($data)) && null !== ($data->topP ?? null)) {

@@ -57,7 +57,7 @@ class ManagerStatusNormalizer implements DenormalizerInterface, NormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('leader', get_object_vars($data)) && null !== ($data->leader ?? null)) {
+        if (array_key_exists('leader', get_object_vars($data)) && null !== ($data->leader ?? null) && $data->leader !== false) {
             $dataArray['Leader'] = $data->leader;
         }
         if (array_key_exists('reachability', get_object_vars($data)) && null !== ($data->reachability ?? null)) {

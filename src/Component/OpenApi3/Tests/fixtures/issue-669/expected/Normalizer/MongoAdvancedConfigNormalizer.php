@@ -67,19 +67,19 @@ class MongoAdvancedConfigNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('defaultReadConcern', get_object_vars($data)) && null !== ($data->defaultReadConcern ?? null)) {
+        if (array_key_exists('defaultReadConcern', get_object_vars($data)) && null !== ($data->defaultReadConcern ?? null) && $data->defaultReadConcern !== 'local') {
             $dataArray['default_read_concern'] = $data->defaultReadConcern;
         }
-        if (array_key_exists('defaultWriteConcern', get_object_vars($data)) && null !== ($data->defaultWriteConcern ?? null)) {
+        if (array_key_exists('defaultWriteConcern', get_object_vars($data)) && null !== ($data->defaultWriteConcern ?? null) && $data->defaultWriteConcern !== 'majority') {
             $dataArray['default_write_concern'] = $data->defaultWriteConcern;
         }
-        if (array_key_exists('transactionLifetimeLimitSeconds', get_object_vars($data)) && null !== ($data->transactionLifetimeLimitSeconds ?? null)) {
+        if (array_key_exists('transactionLifetimeLimitSeconds', get_object_vars($data)) && null !== ($data->transactionLifetimeLimitSeconds ?? null) && $data->transactionLifetimeLimitSeconds !== 60) {
             $dataArray['transaction_lifetime_limit_seconds'] = $data->transactionLifetimeLimitSeconds;
         }
-        if (array_key_exists('slowOpThresholdMs', get_object_vars($data)) && null !== ($data->slowOpThresholdMs ?? null)) {
+        if (array_key_exists('slowOpThresholdMs', get_object_vars($data)) && null !== ($data->slowOpThresholdMs ?? null) && $data->slowOpThresholdMs !== 100) {
             $dataArray['slow_op_threshold_ms'] = $data->slowOpThresholdMs;
         }
-        if (array_key_exists('verbosity', get_object_vars($data)) && null !== ($data->verbosity ?? null)) {
+        if (array_key_exists('verbosity', get_object_vars($data)) && null !== ($data->verbosity ?? null) && $data->verbosity !== 0) {
             $dataArray['verbosity'] = $data->verbosity;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {

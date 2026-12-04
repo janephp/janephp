@@ -60,19 +60,19 @@ class DpskWlanDpskSettingNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('dpskEnabled', get_object_vars($data)) && null !== ($data->dpskEnabled ?? null)) {
+        if (array_key_exists('dpskEnabled', get_object_vars($data)) && null !== ($data->dpskEnabled ?? null) && $data->dpskEnabled !== false) {
             $dataArray['dpskEnabled'] = $data->dpskEnabled;
         }
-        if (array_key_exists('length', get_object_vars($data)) && null !== ($data->length ?? null)) {
+        if (array_key_exists('length', get_object_vars($data)) && null !== ($data->length ?? null) && $data->length !== 62) {
             $dataArray['length'] = $data->length;
         }
-        if (array_key_exists('dpskType', get_object_vars($data)) && null !== ($data->dpskType ?? null)) {
+        if (array_key_exists('dpskType', get_object_vars($data)) && null !== ($data->dpskType ?? null) && $data->dpskType !== 'Secure') {
             $dataArray['dpskType'] = $data->dpskType;
         }
-        if (array_key_exists('expiration', get_object_vars($data)) && null !== ($data->expiration ?? null)) {
+        if (array_key_exists('expiration', get_object_vars($data)) && null !== ($data->expiration ?? null) && $data->expiration !== 'Unlimited') {
             $dataArray['expiration'] = $data->expiration;
         }
-        if (array_key_exists('dpskFromType', get_object_vars($data)) && null !== ($data->dpskFromType ?? null)) {
+        if (array_key_exists('dpskFromType', get_object_vars($data)) && null !== ($data->dpskFromType ?? null) && $data->dpskFromType !== 'CreateTime') {
             $dataArray['dpskFromType'] = $data->dpskFromType;
         }
         return $dataArray;

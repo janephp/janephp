@@ -66,7 +66,7 @@ class PortalserviceModifyWebAuthenticationNormalizer implements DenormalizerInte
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
         }
-        if (array_key_exists('portalLanguage', get_object_vars($data)) && null !== ($data->portalLanguage ?? null)) {
+        if (array_key_exists('portalLanguage', get_object_vars($data)) && null !== ($data->portalLanguage ?? null) && $data->portalLanguage !== 'en_US') {
             $dataArray['portalLanguage'] = $data->portalLanguage;
         }
         if (array_key_exists('redirect', get_object_vars($data)) && null !== ($data->redirect ?? null)) {

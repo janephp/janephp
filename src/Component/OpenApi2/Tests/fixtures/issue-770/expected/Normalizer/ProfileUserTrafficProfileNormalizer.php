@@ -115,7 +115,7 @@ class ProfileUserTrafficProfileNormalizer implements DenormalizerInterface, Norm
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
         }
-        if (array_key_exists('defaultAction', get_object_vars($data)) && null !== ($data->defaultAction ?? null)) {
+        if (array_key_exists('defaultAction', get_object_vars($data)) && null !== ($data->defaultAction ?? null) && $data->defaultAction !== 'ALLOW') {
             $dataArray['defaultAction'] = $data->defaultAction;
         }
         if (array_key_exists('uplinkRateLimiting', get_object_vars($data)) && null !== ($data->uplinkRateLimiting ?? null)) {

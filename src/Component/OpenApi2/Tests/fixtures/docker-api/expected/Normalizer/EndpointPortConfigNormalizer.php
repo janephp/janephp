@@ -72,7 +72,7 @@ class EndpointPortConfigNormalizer implements DenormalizerInterface, NormalizerI
         if (array_key_exists('publishedPort', get_object_vars($data)) && null !== ($data->publishedPort ?? null)) {
             $dataArray['PublishedPort'] = $data->publishedPort;
         }
-        if (array_key_exists('publishMode', get_object_vars($data)) && null !== ($data->publishMode ?? null)) {
+        if (array_key_exists('publishMode', get_object_vars($data)) && null !== ($data->publishMode ?? null) && $data->publishMode !== 'ingress') {
             $dataArray['PublishMode'] = $data->publishMode;
         }
         if (!($context['skip_validation'] ?? false)) {

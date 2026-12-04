@@ -92,10 +92,10 @@ class RadioRadio24gResponseNormalizer implements DenormalizerInterface, Normaliz
         if (array_key_exists('autoCellSizing', get_object_vars($data)) && null !== ($data->autoCellSizing ?? null)) {
             $dataArray['autoCellSizing'] = $data->autoCellSizing;
         }
-        if (array_key_exists('txPower', get_object_vars($data)) && null !== ($data->txPower ?? null)) {
+        if (array_key_exists('txPower', get_object_vars($data)) && null !== ($data->txPower ?? null) && $data->txPower !== 'Full') {
             $dataArray['txPower'] = $data->txPower;
         }
-        if (array_key_exists('channelWidth', get_object_vars($data)) && null !== ($data->channelWidth ?? null)) {
+        if (array_key_exists('channelWidth', get_object_vars($data)) && null !== ($data->channelWidth ?? null) && $data->channelWidth !== 0) {
             $dataArray['channelWidth'] = $data->channelWidth;
         }
         if (array_key_exists('channel', get_object_vars($data)) && null !== ($data->channel ?? null)) {
@@ -121,7 +121,7 @@ class RadioRadio24gResponseNormalizer implements DenormalizerInterface, Normaliz
         if (array_key_exists('wlanServiceEnabled', get_object_vars($data)) && null !== ($data->wlanServiceEnabled ?? null)) {
             $dataArray['wlanServiceEnabled'] = $data->wlanServiceEnabled;
         }
-        if (array_key_exists('protectionMode', get_object_vars($data)) && null !== ($data->protectionMode ?? null)) {
+        if (array_key_exists('protectionMode', get_object_vars($data)) && null !== ($data->protectionMode ?? null) && $data->protectionMode !== 'RTS_CTS') {
             $dataArray['protectionMode'] = $data->protectionMode;
         }
         if (array_key_exists('backgroundScanning', get_object_vars($data)) && null !== ($data->backgroundScanning ?? null)) {

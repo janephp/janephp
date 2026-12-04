@@ -29,54 +29,16 @@ trait PropertyGenerator
         $propertyName = $property->getPhpName();
         $propertyStmt = new Stmt\PropertyProperty($propertyName);
 
-        if (null === $default) {
-            $default = $property->getDefault();
-        }
-
+        $default ??= $property->getDefault();
         $nativeType = $this->getNativeType($property, $namespace, $strict);
-        $default = $this->coerceDefault($default, $property->getType()->getTypeHint($namespace));
-
-        if (\is_scalar($default) || (Type::TYPE_ARRAY === $property->getType()->getTypeHint($namespace)?->toString() && \is_array($default))) {
-            $propertyStmt->default = $this->getDefaultAsExpr($default)->expr;
-        }
+        // A default that does not fit the native type would make the class fatal: it is left out.
+        $propertyStmt->default = DefaultValue::createExpr($property, $namespace, $strict, $default);
 
         return new Stmt\Property(Modifiers::PUBLIC, [
             $propertyStmt,
         ], [
-            'comments' => [$this->createPropertyDoc($property, $namespace, $strict, $default)],
+            'comments' => [$this->createPropertyDoc($property, $namespace, $strict, null === $propertyStmt->default ? null : $default)],
         ], $nativeType);
-    }
-
-    /**
-     * Decoded OpenAPI / JSON Schema defaults are raw JSON values: a numeric
-     * string default on an integer, float or boolean property emits a default
-     * literal whose PHP type does not match the declared one. PHP coerces such
-     * assignments at runtime, so pre-coercing the emitted literal is purely a
-     * statically-visible change (Mago invalid-property-default-value).
-     */
-    private function coerceDefault(mixed $default, Node\Identifier|Node\Name|null $typeHint): mixed
-    {
-        if (!\is_scalar($default) || !$typeHint instanceof Node\Identifier) {
-            return $default;
-        }
-
-        // Only coerce when PHP would coerce at runtime too: casting a
-        // non-numeric string to a numeric property would turn a TypeError
-        // into a silently-accepted default.
-        if (\in_array($typeHint->toString(), ['int', 'float'], true) && !is_numeric($default)) {
-            return $default;
-        }
-
-        return match ($typeHint->toString()) {
-            'int' => (int) $default,
-            'float' => (float) $default,
-            // PHP accepts any scalar default on a bool-typed property by
-            // casting it, so a plain cast mirrors the runtime exactly
-            // (filter_var would diverge on strings like 'off' or 'no').
-            'bool' => (bool) $default,
-            'string' => (string) $default,
-            default => $default,
-        };
     }
 
     private function getNativeType(Property $property, string $namespace, bool $strict): Node\ComplexType|Node\Identifier|Node\Name|null
@@ -128,13 +90,5 @@ trait PropertyGenerator
         $description[] = ' */';
 
         return new Doc(implode("\n", $description));
-    }
-
-    private function getDefaultAsExpr($value): Stmt\Expression
-    {
-        /** @var Stmt\Expression $expression */
-        $expression = $this->parser->parse('<?php ' . var_export($value, true) . ';')[0];
-
-        return $expression;
     }
 }

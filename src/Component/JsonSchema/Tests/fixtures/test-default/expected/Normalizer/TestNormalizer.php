@@ -98,26 +98,26 @@ class TestNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('string', get_object_vars($data)) && null !== ($data->string ?? null)) {
+        if (array_key_exists('string', get_object_vars($data)) && null !== ($data->string ?? null) && $data->string !== 'content') {
             $dataArray['string'] = $data->string;
         }
-        if (array_key_exists('bool', get_object_vars($data)) && null !== ($data->bool ?? null)) {
+        if (array_key_exists('bool', get_object_vars($data)) && null !== ($data->bool ?? null) && $data->bool !== true) {
             $dataArray['bool'] = $data->bool;
         }
-        if (array_key_exists('integer', get_object_vars($data)) && null !== ($data->integer ?? null)) {
+        if (array_key_exists('integer', get_object_vars($data)) && null !== ($data->integer ?? null) && $data->integer !== 10) {
             $dataArray['integer'] = $data->integer;
         }
-        if (array_key_exists('float', get_object_vars($data)) && null !== ($data->float ?? null)) {
+        if (array_key_exists('float', get_object_vars($data)) && null !== ($data->float ?? null) && $data->float !== 3.4) {
             $dataArray['float'] = $data->float;
         }
-        if (array_key_exists('array', get_object_vars($data)) && null !== ($data->array ?? null)) {
+        if (array_key_exists('array', get_object_vars($data)) && null !== ($data->array ?? null) && $data->array !== array(0 => 'value')) {
             $values = [];
             foreach ($data->array as $value) {
                 $values[] = $value;
             }
             $dataArray['array'] = $values;
         }
-        if (array_key_exists('object', get_object_vars($data)) && null !== ($data->object ?? null)) {
+        if (array_key_exists('object', get_object_vars($data)) && null !== ($data->object ?? null) && $data->object !== array('key' => 'value')) {
             $values_1 = [];
             foreach ($data->object as $value_1) {
                 $values_1[] = $value_1;

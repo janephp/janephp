@@ -54,13 +54,13 @@ class CommonClientAdmissionControlNormalizer implements DenormalizerInterface, N
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('maxRadioLoadPercent', get_object_vars($data)) && null !== ($data->maxRadioLoadPercent ?? null)) {
+        if (array_key_exists('maxRadioLoadPercent', get_object_vars($data)) && null !== ($data->maxRadioLoadPercent ?? null) && $data->maxRadioLoadPercent !== 75) {
             $dataArray['maxRadioLoadPercent'] = $data->maxRadioLoadPercent;
         }
-        if (array_key_exists('minClientCount', get_object_vars($data)) && null !== ($data->minClientCount ?? null)) {
+        if (array_key_exists('minClientCount', get_object_vars($data)) && null !== ($data->minClientCount ?? null) && $data->minClientCount !== 10) {
             $dataArray['minClientCount'] = $data->minClientCount;
         }
-        if (array_key_exists('minClientThroughputMbps', get_object_vars($data)) && null !== ($data->minClientThroughputMbps ?? null)) {
+        if (array_key_exists('minClientThroughputMbps', get_object_vars($data)) && null !== ($data->minClientThroughputMbps ?? null) && $data->minClientThroughputMbps !== 0.0) {
             $dataArray['minClientThroughputMbps'] = $data->minClientThroughputMbps;
         }
         return $dataArray;

@@ -135,7 +135,7 @@ class ProfileL3AclRuleListNormalizer implements DenormalizerInterface, Normalize
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
         }
-        if (array_key_exists('ipType', get_object_vars($data)) && null !== ($data->ipType ?? null)) {
+        if (array_key_exists('ipType', get_object_vars($data)) && null !== ($data->ipType ?? null) && $data->ipType !== 'IPv4') {
             $dataArray['ipType'] = $data->ipType;
         }
         if (array_key_exists('enableSourceIpSubnet', get_object_vars($data)) && null !== ($data->enableSourceIpSubnet ?? null)) {
@@ -192,10 +192,10 @@ class ProfileL3AclRuleListNormalizer implements DenormalizerInterface, Normalize
         if (array_key_exists('customProtocol', get_object_vars($data)) && null !== ($data->customProtocol ?? null)) {
             $dataArray['customProtocol'] = $data->customProtocol;
         }
-        if (array_key_exists('action', get_object_vars($data)) && null !== ($data->action ?? null)) {
+        if (array_key_exists('action', get_object_vars($data)) && null !== ($data->action ?? null) && $data->action !== 'ALLOW') {
             $dataArray['action'] = $data->action;
         }
-        if (array_key_exists('direction', get_object_vars($data)) && null !== ($data->direction ?? null)) {
+        if (array_key_exists('direction', get_object_vars($data)) && null !== ($data->direction ?? null) && $data->direction !== 'INBOUND') {
             $dataArray['direction'] = $data->direction;
         }
         return $dataArray;

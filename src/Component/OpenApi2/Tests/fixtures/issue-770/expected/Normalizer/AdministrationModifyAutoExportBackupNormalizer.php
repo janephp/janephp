@@ -54,7 +54,7 @@ class AdministrationModifyAutoExportBackupNormalizer implements DenormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('enableAutoExportBackup', get_object_vars($data)) && null !== ($data->enableAutoExportBackup ?? null)) {
+        if (array_key_exists('enableAutoExportBackup', get_object_vars($data)) && null !== ($data->enableAutoExportBackup ?? null) && $data->enableAutoExportBackup !== false) {
             $dataArray['enableAutoExportBackup'] = $data->enableAutoExportBackup;
         }
         if (array_key_exists('ftpNamePrefix', get_object_vars($data)) && null !== ($data->ftpNamePrefix ?? null)) {

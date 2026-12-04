@@ -86,7 +86,7 @@ class OpensearchConfigOmitCredentialsNormalizer implements DenormalizerInterface
         if (array_key_exists('indexName', get_object_vars($data)) && null !== ($data->indexName ?? null)) {
             $dataArray['index_name'] = $data->indexName;
         }
-        if (array_key_exists('retentionDays', get_object_vars($data)) && null !== ($data->retentionDays ?? null)) {
+        if (array_key_exists('retentionDays', get_object_vars($data)) && null !== ($data->retentionDays ?? null) && $data->retentionDays !== 14) {
             $dataArray['retention_days'] = $data->retentionDays;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {

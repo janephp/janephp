@@ -92,7 +92,7 @@ class AppComponentHealthNormalizer implements DenormalizerInterface, NormalizerI
         if (array_key_exists('replicasReady', get_object_vars($data)) && null !== ($data->replicasReady ?? null)) {
             $dataArray['replicas_ready'] = $data->replicasReady;
         }
-        if (array_key_exists('state', get_object_vars($data)) && null !== ($data->state ?? null)) {
+        if (array_key_exists('state', get_object_vars($data)) && null !== ($data->state ?? null) && $data->state !== 'UNKNOWN') {
             $dataArray['state'] = $data->state;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {

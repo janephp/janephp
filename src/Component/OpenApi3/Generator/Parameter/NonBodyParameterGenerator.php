@@ -46,7 +46,9 @@ class NonBodyParameterGenerator extends ParameterGenerator
             return $methodParameter;
         }
 
-        if (!$parameter->required || null !== ($schema->default ?? null)) {
+        if ($this->defaultsToNull($parameter)) {
+            $methodParameter->default = new Expr\ConstFetch(new Node\Name('null'));
+        } elseif (null !== ($schema->default ?? null)) {
             $methodParameter->default = $this->getDefaultAsExpr($schema);
         }
 
@@ -58,6 +60,11 @@ class NonBodyParameterGenerator extends ParameterGenerator
 
         if (\count($types) === 1) {
             $methodParameter->type = new Node\Name($types[0]);
+
+            // An optional parameter without a default defaults to null: its type must say so, PHP 8.4 deprecates an implicitly nullable one.
+            if ($this->defaultsToNull($parameter)) {
+                $methodParameter->type = new Node\NullableType($methodParameter->type);
+            }
         }
 
         return $methodParameter;
@@ -113,7 +120,8 @@ class NonBodyParameterGenerator extends ParameterGenerator
                 ]));
             }
 
-            if (!$parameter->required && null !== $schema && null !== ($schema->default ?? null)) {
+            // A required parameter with a default is not required from the caller (see setRequired above): the default fills it in.
+            if (null !== $schema && null !== ($schema->default ?? null)) {
                 $defaults[] = new Expr\ArrayItem($this->getDefaultAsExpr($schema), new Scalar\String_($parameterName));
             }
 
@@ -147,6 +155,10 @@ class NonBodyParameterGenerator extends ParameterGenerator
 
         if ($schema instanceof Schema && (null === ($schema->anyOf ?? null) || \count($schema->anyOf ?? null) === 0)) {
             $type = implode('|', $this->convertParameterType($schema));
+
+            if ($this->defaultsToNull($parameter)) {
+                $type .= '|null';
+            }
         }
 
         return rtrim(\sprintf(' * @param %s $%s %s', $type, str_replace('*/', '*\\/', $variableName ?? $this->normalizePathVariableName(($parameter->name ?? null) ?? null)), str_replace('*/', '*\\/', (($parameter->description ?? null) ?? null) ?: '')));
@@ -175,6 +187,16 @@ class NonBodyParameterGenerator extends ParameterGenerator
         $schema = ($parameter->schema ?? null);
 
         return $parameter->required && $schema instanceof Schema && null === ($schema->default ?? null);
+    }
+
+    /**
+     * Tell whether the method argument of an optional parameter defaults to null: it has no default of its own.
+     */
+    private function defaultsToNull(Parameter $parameter): bool
+    {
+        $schema = $parameter->schema ?? null;
+
+        return !$parameter->required && $schema instanceof Schema && null === ($schema->default ?? null);
     }
 
     /**

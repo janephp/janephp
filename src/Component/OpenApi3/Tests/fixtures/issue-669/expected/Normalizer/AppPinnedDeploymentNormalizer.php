@@ -191,7 +191,7 @@ class AppPinnedDeploymentNormalizer implements DenormalizerInterface, Normalizer
             }
             $dataArray['functions'] = $values_1;
         }
-        if (array_key_exists('phase', get_object_vars($data)) && null !== ($data->phase ?? null)) {
+        if (array_key_exists('phase', get_object_vars($data)) && null !== ($data->phase ?? null) && $data->phase !== 'UNKNOWN') {
             $dataArray['phase'] = $data->phase;
         }
         if (array_key_exists('phaseLastUpdatedAt', get_object_vars($data)) && null !== ($data->phaseLastUpdatedAt ?? null)) {

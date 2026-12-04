@@ -105,7 +105,7 @@ class NetworksCreatePostBodyNormalizer implements DenormalizerInterface, Normali
         if (array_key_exists('checkDuplicate', get_object_vars($data)) && null !== ($data->checkDuplicate ?? null)) {
             $dataArray['CheckDuplicate'] = $data->checkDuplicate;
         }
-        if (array_key_exists('driver', get_object_vars($data)) && null !== ($data->driver ?? null)) {
+        if (array_key_exists('driver', get_object_vars($data)) && null !== ($data->driver ?? null) && $data->driver !== 'bridge') {
             $dataArray['Driver'] = $data->driver;
         }
         if (array_key_exists('internal', get_object_vars($data)) && null !== ($data->internal ?? null)) {

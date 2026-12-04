@@ -51,7 +51,7 @@ class ProfileUplinkRateLimitingNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('uplinkRateLimitingEnabled', get_object_vars($data)) && null !== ($data->uplinkRateLimitingEnabled ?? null)) {
+        if (array_key_exists('uplinkRateLimitingEnabled', get_object_vars($data)) && null !== ($data->uplinkRateLimitingEnabled ?? null) && $data->uplinkRateLimitingEnabled !== false) {
             $dataArray['uplinkRateLimitingEnabled'] = $data->uplinkRateLimitingEnabled;
         }
         if (array_key_exists('uplinkRateLimitingBps', get_object_vars($data)) && null !== ($data->uplinkRateLimitingBps ?? null)) {

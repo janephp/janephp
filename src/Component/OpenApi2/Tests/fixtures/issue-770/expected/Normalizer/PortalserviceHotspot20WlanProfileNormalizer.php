@@ -165,7 +165,7 @@ class PortalserviceHotspot20WlanProfileNormalizer implements DenormalizerInterfa
             }
             $dataArray['customConnectionCapabilities'] = $values_2;
         }
-        if (array_key_exists('singleSsidEnabled', get_object_vars($data)) && null !== ($data->singleSsidEnabled ?? null)) {
+        if (array_key_exists('singleSsidEnabled', get_object_vars($data)) && null !== ($data->singleSsidEnabled ?? null) && $data->singleSsidEnabled !== false) {
             $dataArray['singleSsidEnabled'] = $data->singleSsidEnabled;
         }
         return $dataArray;

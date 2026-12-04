@@ -105,7 +105,7 @@ class ApiDeploymentNormalizer implements DenormalizerInterface, NormalizerInterf
         if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
             $dataArray['name'] = $data->name;
         }
-        if (array_key_exists('status', get_object_vars($data)) && null !== ($data->status ?? null)) {
+        if (array_key_exists('status', get_object_vars($data)) && null !== ($data->status ?? null) && $data->status !== 'STATUS_UNKNOWN') {
             $dataArray['status'] = $data->status;
         }
         if (array_key_exists('updatedAt', get_object_vars($data)) && null !== ($data->updatedAt ?? null)) {
@@ -117,7 +117,7 @@ class ApiDeploymentNormalizer implements DenormalizerInterface, NormalizerInterf
         if (array_key_exists('uuid', get_object_vars($data)) && null !== ($data->uuid ?? null)) {
             $dataArray['uuid'] = $data->uuid;
         }
-        if (array_key_exists('visibility', get_object_vars($data)) && null !== ($data->visibility ?? null)) {
+        if (array_key_exists('visibility', get_object_vars($data)) && null !== ($data->visibility ?? null) && $data->visibility !== 'VISIBILITY_UNKNOWN') {
             $dataArray['visibility'] = $data->visibility;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {

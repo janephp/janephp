@@ -293,13 +293,13 @@ class ClusterReadNormalizer implements DenormalizerInterface, NormalizerInterfac
             $normalized = $this->normalizer->normalize($data->maintenancePolicy, 'json', $context);
             $dataArray['maintenance_policy'] = \is_iterable($normalized) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized) : $normalized;
         }
-        if (array_key_exists('autoUpgrade', get_object_vars($data)) && null !== ($data->autoUpgrade ?? null)) {
+        if (array_key_exists('autoUpgrade', get_object_vars($data)) && null !== ($data->autoUpgrade ?? null) && $data->autoUpgrade !== false) {
             $dataArray['auto_upgrade'] = $data->autoUpgrade;
         }
-        if (array_key_exists('surgeUpgrade', get_object_vars($data)) && null !== ($data->surgeUpgrade ?? null)) {
+        if (array_key_exists('surgeUpgrade', get_object_vars($data)) && null !== ($data->surgeUpgrade ?? null) && $data->surgeUpgrade !== false) {
             $dataArray['surge_upgrade'] = $data->surgeUpgrade;
         }
-        if (array_key_exists('ha', get_object_vars($data)) && null !== ($data->ha ?? null)) {
+        if (array_key_exists('ha', get_object_vars($data)) && null !== ($data->ha ?? null) && $data->ha !== false) {
             $dataArray['ha'] = $data->ha;
         }
         if (array_key_exists('registries', get_object_vars($data)) && null !== ($data->registries ?? null)) {

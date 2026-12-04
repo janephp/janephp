@@ -1,0 +1,71 @@
+{
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "description": "Defaults that do not fit the PHP type of their property",
+    "type": "object",
+    "required": ["requiredWithDefault"],
+    "properties": {
+        "dateTime": {
+            "type": "string",
+            "format": "date-time",
+            "default": "2020-01-01T00:00:00+00:00"
+        },
+        "date": {
+            "type": "string",
+            "format": "date",
+            "default": "2020-01-01"
+        },
+        "status": {
+            "$ref": "#/definitions/Status"
+        },
+        "statusWithDefault": {
+            "type": "string",
+            "enum": ["active", "inactive"],
+            "default": "inactive"
+        },
+        "statusWithUnknownDefault": {
+            "type": "string",
+            "enum": ["active", "inactive"],
+            "default": "archived"
+        },
+        "priority": {
+            "type": "integer",
+            "enum": [1, 2, 3],
+            "default": 2
+        },
+        "integerWithString": {
+            "type": "integer",
+            "default": "abc"
+        },
+        "integerWithNumericString": {
+            "type": "integer",
+            "default": "42"
+        },
+        "booleanWithString": {
+            "type": "boolean",
+            "default": "nope"
+        },
+        "booleanWithStringFalse": {
+            "type": "boolean",
+            "default": "false"
+        },
+        "numberWithInteger": {
+            "type": "number",
+            "default": 1
+        },
+        "stringWithBoolean": {
+            "type": "string",
+            "default": true
+        },
+        "requiredWithDefault": {
+            "type": "string",
+            "default": "always sent"
+        }
+    },
+    "definitions": {
+        "Status": {
+            "type": "string",
+            "enum": ["active", "inactive"],
+            "default": "active"
+        }
+    }
+}

@@ -74,7 +74,7 @@ class SourceDatabaseNormalizer implements DenormalizerInterface, NormalizerInter
         if (array_key_exists('disableSsl', get_object_vars($data)) && null !== ($data->disableSsl ?? null)) {
             $dataArray['disable_ssl'] = $data->disableSsl;
         }
-        if (array_key_exists('ignoreDbs', get_object_vars($data)) && null !== ($data->ignoreDbs ?? null)) {
+        if (array_key_exists('ignoreDbs', get_object_vars($data)) && null !== ($data->ignoreDbs ?? null) && $data->ignoreDbs !== array()) {
             $values = [];
             foreach ($data->ignoreDbs as $value) {
                 $values[] = $value;

@@ -73,19 +73,19 @@ class AppAlertSpecNormalizer implements DenormalizerInterface, NormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('rule', get_object_vars($data)) && null !== ($data->rule ?? null)) {
+        if (array_key_exists('rule', get_object_vars($data)) && null !== ($data->rule ?? null) && $data->rule !== 'UNSPECIFIED_RULE') {
             $dataArray['rule'] = $data->rule;
         }
         if (array_key_exists('disabled', get_object_vars($data)) && null !== ($data->disabled ?? null)) {
             $dataArray['disabled'] = $data->disabled;
         }
-        if (array_key_exists('operator', get_object_vars($data)) && null !== ($data->operator ?? null)) {
+        if (array_key_exists('operator', get_object_vars($data)) && null !== ($data->operator ?? null) && $data->operator !== 'UNSPECIFIED_OPERATOR') {
             $dataArray['operator'] = $data->operator;
         }
         if (array_key_exists('value', get_object_vars($data)) && null !== ($data->value ?? null)) {
             $dataArray['value'] = $data->value;
         }
-        if (array_key_exists('window', get_object_vars($data)) && null !== ($data->window ?? null)) {
+        if (array_key_exists('window', get_object_vars($data)) && null !== ($data->window ?? null) && $data->window !== 'UNSPECIFIED_WINDOW') {
             $dataArray['window'] = $data->window;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {

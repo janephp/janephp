@@ -103,7 +103,7 @@ class ApiEvaluationMetricNormalizer implements DenormalizerInterface, Normalizer
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('category', get_object_vars($data)) && null !== ($data->category ?? null)) {
+        if (array_key_exists('category', get_object_vars($data)) && null !== ($data->category ?? null) && $data->category !== 'METRIC_CATEGORY_UNSPECIFIED') {
             $dataArray['category'] = $data->category;
         }
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
@@ -121,13 +121,13 @@ class ApiEvaluationMetricNormalizer implements DenormalizerInterface, Normalizer
         if (array_key_exists('metricRank', get_object_vars($data)) && null !== ($data->metricRank ?? null)) {
             $dataArray['metric_rank'] = $data->metricRank;
         }
-        if (array_key_exists('metricType', get_object_vars($data)) && null !== ($data->metricType ?? null)) {
+        if (array_key_exists('metricType', get_object_vars($data)) && null !== ($data->metricType ?? null) && $data->metricType !== 'METRIC_TYPE_UNSPECIFIED') {
             $dataArray['metric_type'] = $data->metricType;
         }
         if (array_key_exists('metricUuid', get_object_vars($data)) && null !== ($data->metricUuid ?? null)) {
             $dataArray['metric_uuid'] = $data->metricUuid;
         }
-        if (array_key_exists('metricValueType', get_object_vars($data)) && null !== ($data->metricValueType ?? null)) {
+        if (array_key_exists('metricValueType', get_object_vars($data)) && null !== ($data->metricValueType ?? null) && $data->metricValueType !== 'METRIC_VALUE_TYPE_UNSPECIFIED') {
             $dataArray['metric_value_type'] = $data->metricValueType;
         }
         if (array_key_exists('rangeMax', get_object_vars($data)) && null !== ($data->rangeMax ?? null)) {

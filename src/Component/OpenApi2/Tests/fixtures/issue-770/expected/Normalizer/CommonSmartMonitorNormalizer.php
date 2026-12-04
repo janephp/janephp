@@ -48,10 +48,10 @@ class CommonSmartMonitorNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('intervalInSec', get_object_vars($data)) && null !== ($data->intervalInSec ?? null)) {
+        if (array_key_exists('intervalInSec', get_object_vars($data)) && null !== ($data->intervalInSec ?? null) && $data->intervalInSec !== 10) {
             $dataArray['intervalInSec'] = $data->intervalInSec;
         }
-        if (array_key_exists('retryThreshold', get_object_vars($data)) && null !== ($data->retryThreshold ?? null)) {
+        if (array_key_exists('retryThreshold', get_object_vars($data)) && null !== ($data->retryThreshold ?? null) && $data->retryThreshold !== 3) {
             $dataArray['retryThreshold'] = $data->retryThreshold;
         }
         return $dataArray;

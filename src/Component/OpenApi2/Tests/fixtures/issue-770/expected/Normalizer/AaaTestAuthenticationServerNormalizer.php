@@ -77,7 +77,7 @@ class AaaTestAuthenticationServerNormalizer implements DenormalizerInterface, No
         if (array_key_exists('password', get_object_vars($data)) && null !== ($data->password ?? null)) {
             $dataArray['password'] = $data->password;
         }
-        if (array_key_exists('authProtocol', get_object_vars($data)) && null !== ($data->authProtocol ?? null)) {
+        if (array_key_exists('authProtocol', get_object_vars($data)) && null !== ($data->authProtocol ?? null) && $data->authProtocol !== 'PAP') {
             $dataArray['authProtocol'] = $data->authProtocol;
         }
         return $dataArray;

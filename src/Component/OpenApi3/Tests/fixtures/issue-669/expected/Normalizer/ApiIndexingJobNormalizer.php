@@ -196,13 +196,13 @@ class ApiIndexingJobNormalizer implements DenormalizerInterface, NormalizerInter
         if (array_key_exists('knowledgeBaseUuid', get_object_vars($data)) && null !== ($data->knowledgeBaseUuid ?? null)) {
             $dataArray['knowledge_base_uuid'] = $data->knowledgeBaseUuid;
         }
-        if (array_key_exists('phase', get_object_vars($data)) && null !== ($data->phase ?? null)) {
+        if (array_key_exists('phase', get_object_vars($data)) && null !== ($data->phase ?? null) && $data->phase !== 'BATCH_JOB_PHASE_UNKNOWN') {
             $dataArray['phase'] = $data->phase;
         }
         if (array_key_exists('startedAt', get_object_vars($data)) && null !== ($data->startedAt ?? null)) {
             $dataArray['started_at'] = $data->startedAt->format('000000' === $data->startedAt->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
-        if (array_key_exists('status', get_object_vars($data)) && null !== ($data->status ?? null)) {
+        if (array_key_exists('status', get_object_vars($data)) && null !== ($data->status ?? null) && $data->status !== 'INDEX_JOB_STATUS_UNKNOWN') {
             $dataArray['status'] = $data->status;
         }
         if (array_key_exists('tokens', get_object_vars($data)) && null !== ($data->tokens ?? null)) {

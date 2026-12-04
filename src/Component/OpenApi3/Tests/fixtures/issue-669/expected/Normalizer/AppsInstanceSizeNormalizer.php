@@ -115,7 +115,7 @@ class AppsInstanceSizeNormalizer implements DenormalizerInterface, NormalizerInt
         if (array_key_exists('bandwidthAllowanceGib', get_object_vars($data)) && null !== ($data->bandwidthAllowanceGib ?? null)) {
             $dataArray['bandwidth_allowance_gib'] = $data->bandwidthAllowanceGib;
         }
-        if (array_key_exists('cpuType', get_object_vars($data)) && null !== ($data->cpuType ?? null)) {
+        if (array_key_exists('cpuType', get_object_vars($data)) && null !== ($data->cpuType ?? null) && $data->cpuType !== 'UNSPECIFIED') {
             $dataArray['cpu_type'] = $data->cpuType;
         }
         if (array_key_exists('cpus', get_object_vars($data)) && null !== ($data->cpus ?? null)) {

@@ -68,7 +68,7 @@ class VolumesCreatePostBodyNormalizer implements DenormalizerInterface, Normaliz
         if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
             $dataArray['Name'] = $data->name;
         }
-        if (array_key_exists('driver', get_object_vars($data)) && null !== ($data->driver ?? null)) {
+        if (array_key_exists('driver', get_object_vars($data)) && null !== ($data->driver ?? null) && $data->driver !== 'local') {
             $dataArray['Driver'] = $data->driver;
         }
         if (array_key_exists('driverOpts', get_object_vars($data)) && null !== ($data->driverOpts ?? null)) {

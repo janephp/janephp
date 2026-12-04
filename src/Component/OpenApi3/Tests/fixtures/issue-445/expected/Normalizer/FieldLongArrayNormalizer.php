@@ -256,7 +256,7 @@ class FieldLongArrayNormalizer implements DenormalizerInterface, NormalizerInter
         if (array_key_exists('maximum', get_object_vars($data)) && null !== ($data->maximum ?? null)) {
             $dataArray['maximum'] = $data->maximum;
         }
-        if (array_key_exists('boost', get_object_vars($data)) && null !== ($data->boost ?? null)) {
+        if (array_key_exists('boost', get_object_vars($data)) && null !== ($data->boost ?? null) && $data->boost !== 1.0) {
             $dataArray['boost'] = $data->boost;
         }
         if (array_key_exists('maximumItems', get_object_vars($data)) && null !== ($data->maximumItems ?? null)) {

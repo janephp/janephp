@@ -124,20 +124,20 @@ class NorthboundDataStreamingCreateNorthboundDataStreamingProfileNormalizer impl
             }
             $dataArray['dataTypes'] = $values;
         }
-        if (array_key_exists('northboundDataStreamingEnabled', get_object_vars($data)) && null !== ($data->northboundDataStreamingEnabled ?? null)) {
+        if (array_key_exists('northboundDataStreamingEnabled', get_object_vars($data)) && null !== ($data->northboundDataStreamingEnabled ?? null) && $data->northboundDataStreamingEnabled !== false) {
             $dataArray['northboundDataStreamingEnabled'] = $data->northboundDataStreamingEnabled;
         }
-        if (array_key_exists('streamingByDomainZoneEnabled', get_object_vars($data)) && null !== ($data->streamingByDomainZoneEnabled ?? null)) {
+        if (array_key_exists('streamingByDomainZoneEnabled', get_object_vars($data)) && null !== ($data->streamingByDomainZoneEnabled ?? null) && $data->streamingByDomainZoneEnabled !== false) {
             $dataArray['streamingByDomainZoneEnabled'] = $data->streamingByDomainZoneEnabled;
         }
-        if (array_key_exists('streamingDomainIds', get_object_vars($data)) && null !== ($data->streamingDomainIds ?? null)) {
+        if (array_key_exists('streamingDomainIds', get_object_vars($data)) && null !== ($data->streamingDomainIds ?? null) && $data->streamingDomainIds !== array()) {
             $values_1 = [];
             foreach ($data->streamingDomainIds as $value_1) {
                 $values_1[] = $value_1;
             }
             $dataArray['streamingDomainIds'] = $values_1;
         }
-        if (array_key_exists('streamingZoneIds', get_object_vars($data)) && null !== ($data->streamingZoneIds ?? null)) {
+        if (array_key_exists('streamingZoneIds', get_object_vars($data)) && null !== ($data->streamingZoneIds ?? null) && $data->streamingZoneIds !== array()) {
             $values_2 = [];
             foreach ($data->streamingZoneIds as $value_2) {
                 $values_2[] = $value_2;

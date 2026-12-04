@@ -432,7 +432,7 @@ class ApiAgentNormalizer implements DenormalizerInterface, NormalizerInterface, 
         if (array_key_exists('region', get_object_vars($data)) && null !== ($data->region ?? null)) {
             $dataArray['region'] = $data->region;
         }
-        if (array_key_exists('retrievalMethod', get_object_vars($data)) && null !== ($data->retrievalMethod ?? null)) {
+        if (array_key_exists('retrievalMethod', get_object_vars($data)) && null !== ($data->retrievalMethod ?? null) && $data->retrievalMethod !== 'RETRIEVAL_METHOD_UNKNOWN') {
             $dataArray['retrieval_method'] = $data->retrievalMethod;
         }
         if (array_key_exists('routeCreatedAt', get_object_vars($data)) && null !== ($data->routeCreatedAt ?? null)) {

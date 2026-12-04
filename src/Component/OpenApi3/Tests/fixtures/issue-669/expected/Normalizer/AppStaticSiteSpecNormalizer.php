@@ -189,10 +189,10 @@ class AppStaticSiteSpecNormalizer implements DenormalizerInterface, NormalizerIn
             }
             $dataArray['log_destinations'] = $values_1;
         }
-        if (array_key_exists('indexDocument', get_object_vars($data)) && null !== ($data->indexDocument ?? null)) {
+        if (array_key_exists('indexDocument', get_object_vars($data)) && null !== ($data->indexDocument ?? null) && $data->indexDocument !== 'index.html') {
             $dataArray['index_document'] = $data->indexDocument;
         }
-        if (array_key_exists('errorDocument', get_object_vars($data)) && null !== ($data->errorDocument ?? null)) {
+        if (array_key_exists('errorDocument', get_object_vars($data)) && null !== ($data->errorDocument ?? null) && $data->errorDocument !== '404.html') {
             $dataArray['error_document'] = $data->errorDocument;
         }
         if (array_key_exists('catchallDocument', get_object_vars($data)) && null !== ($data->catchallDocument ?? null)) {

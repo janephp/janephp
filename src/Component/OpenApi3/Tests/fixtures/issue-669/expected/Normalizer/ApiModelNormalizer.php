@@ -195,7 +195,7 @@ class ApiModelNormalizer implements DenormalizerInterface, NormalizerInterface, 
         if (array_key_exists('parentUuid', get_object_vars($data)) && null !== ($data->parentUuid ?? null)) {
             $dataArray['parent_uuid'] = $data->parentUuid;
         }
-        if (array_key_exists('provider', get_object_vars($data)) && null !== ($data->provider ?? null)) {
+        if (array_key_exists('provider', get_object_vars($data)) && null !== ($data->provider ?? null) && $data->provider !== 'MODEL_PROVIDER_DIGITALOCEAN') {
             $dataArray['provider'] = $data->provider;
         }
         if (array_key_exists('updatedAt', get_object_vars($data)) && null !== ($data->updatedAt ?? null)) {

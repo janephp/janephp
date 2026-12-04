@@ -44,19 +44,11 @@ class EnumGenerator implements GeneratorInterface
     protected function createEnum(EnumGuess $enumGuess): Stmt\Enum_
     {
         $cases = [];
-        // case names are case-sensitive; duplicates are numbered: AB, AB2, AB3
-        $caseNames = new UniqueNameRegistry([], true);
-
-        $varNames = $enumGuess->getVarNames();
+        $caseNames = $enumGuess->getCaseNames();
 
         foreach (array_values($enumGuess->getValues()) as $index => $value) {
-            $caseName = $caseNames->reserve(
-                $this->buildCaseNameFromVarName($varNames[$index] ?? null) ?? $this->buildCaseName($value, $enumGuess->getBackingType()),
-                (string) $index
-            );
-
             $cases[] = new Stmt\EnumCase(
-                $caseName,
+                $caseNames[$index],
                 'string' === $enumGuess->getBackingType()
                     ? new Scalar\String_((string) $value)
                     : new Scalar\Int_((int) $value)
@@ -82,37 +74,5 @@ EOD
             ],
             $attributes
         );
-    }
-
-    /**
-     * Get the "x-enum-varnames" entry as a case name, or null when there is none, or it is not a valid PHP identifier or is `class`.
-     */
-    private function buildCaseNameFromVarName(?string $varName): ?string
-    {
-        // Matches a valid PHP identifier (a letter, `_` or byte \x80-\xff, then also digits); such a name is kept as written.
-        if (null === $varName || 1 !== preg_match('/^[a-zA-Z_\x80-\xff][a-zA-Z0-9_\x80-\xff]*$/D', $varName)) {
-            return null;
-        }
-
-        // "class" is reserved for Enum::class
-        return 'class' === strtolower($varName) ? null : $varName;
-    }
-
-    private function buildCaseName(string|int $value, string $backingType): string
-    {
-        $name = 'int' === $backingType ? 'Value' . $value : (string) $value;
-
-        // Replace non-alphanumeric characters by spaces to detect word boundaries
-        $name = preg_replace('/[^a-zA-Z0-9]/', ' ', $name);
-        // Then convert the result to PascalCase
-        $name = str_replace(' ', '', ucwords(strtolower(trim((string) $name))));
-
-        // PHP identifiers cannot start with a number, fallback on a Value prefix
-        // and "class" is reserved for Enum::class
-        if ('' === $name || is_numeric(substr($name, 0, 1)) || 'class' === strtolower($name)) {
-            $name = 'Value' . $name;
-        }
-
-        return $name;
     }
 }

@@ -91,7 +91,7 @@ class CdnEndpointNormalizer implements DenormalizerInterface, NormalizerInterfac
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\CdnEndpoint::class, 'origin');
         }
         $dataArray['origin'] = $data->origin;
-        if (array_key_exists('ttl', get_object_vars($data)) && null !== ($data->ttl ?? null)) {
+        if (array_key_exists('ttl', get_object_vars($data)) && null !== ($data->ttl ?? null) && $data->ttl !== 3600) {
             $dataArray['ttl'] = $data->ttl;
         }
         if (array_key_exists('certificateId', get_object_vars($data)) && null !== ($data->certificateId ?? null)) {

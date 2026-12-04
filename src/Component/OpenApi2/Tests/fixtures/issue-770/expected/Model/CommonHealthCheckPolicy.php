@@ -27,5 +27,5 @@ class CommonHealthCheckPolicy
      *
      * @var bool
      */
-    public bool $responseFail = true;
+    public bool $responseFail = false;
 }

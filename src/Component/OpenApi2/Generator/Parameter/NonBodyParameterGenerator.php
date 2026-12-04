@@ -30,7 +30,9 @@ class NonBodyParameterGenerator extends ParameterGenerator
         $name = $variableName ?? $this->normalizePathVariableName($parameter->name ?? null);
         $methodParameter = new Node\Param(new Expr\Variable($name));
 
-        if (!$parameter->required || null !== ($parameter->default ?? null)) {
+        if ($this->defaultsToNull($parameter)) {
+            $methodParameter->default = new Expr\ConstFetch(new Node\Name('null'));
+        } elseif (null !== ($parameter->default ?? null)) {
             $methodParameter->default = $this->getDefaultAsExpr($parameter);
         }
 
@@ -38,6 +40,11 @@ class NonBodyParameterGenerator extends ParameterGenerator
 
         if (\count($types) === 1) {
             $methodParameter->type = new Node\Name($types[0]);
+
+            // An optional parameter without a default defaults to null: its type must say so, PHP 8.4 deprecates an implicitly nullable one.
+            if ($this->defaultsToNull($parameter)) {
+                $methodParameter->type = new Node\NullableType($methodParameter->type);
+            }
         }
 
         return $methodParameter;
@@ -83,7 +90,8 @@ class NonBodyParameterGenerator extends ParameterGenerator
                 ]));
             }
 
-            if (!$parameter->required && null !== ($parameter->default ?? null)) {
+            // A required parameter with a default is not required from the caller (see setRequired above): the default fills it in.
+            if (null !== ($parameter->default ?? null)) {
                 $defaults[] = new Expr\ArrayItem($this->getDefaultAsExpr($parameter), new Scalar\String_($parameterName));
             }
 
@@ -113,6 +121,9 @@ class NonBodyParameterGenerator extends ParameterGenerator
     public function generateMethodDocParameter($parameter, Context $context, string $reference, ?string $variableName = null): string
     {
         $type = implode('|', $this->convertParameterType($parameter));
+        if ($this->defaultsToNull($parameter)) {
+            $type .= '|null';
+        }
         $description = array_map(rtrim(...), explode("\n", ($parameter->description ?? null) ?: ''));
 
         $description = array_map(fn (string $line): string => str_replace('*/', '*\\/', $line), $description);
@@ -141,6 +152,14 @@ class NonBodyParameterGenerator extends ParameterGenerator
     public function isOptionRequired(PathParameterSubSchema|HeaderParameterSubSchema|FormDataParameterSubSchema|QueryParameterSubSchema $parameter): bool
     {
         return $parameter->required && null === ($parameter->default ?? null);
+    }
+
+    /**
+     * Tell whether the method argument of an optional parameter defaults to null: it has no default of its own.
+     */
+    private function defaultsToNull(PathParameterSubSchema|HeaderParameterSubSchema|FormDataParameterSubSchema|QueryParameterSubSchema $parameter): bool
+    {
+        return !$parameter->required && null === ($parameter->default ?? null);
     }
 
     /**

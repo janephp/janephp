@@ -127,7 +127,7 @@ class ContainersIdExecPostBodyNormalizer implements DenormalizerInterface, Norma
             }
             $dataArray['Cmd'] = $values_1;
         }
-        if (array_key_exists('privileged', get_object_vars($data)) && null !== ($data->privileged ?? null)) {
+        if (array_key_exists('privileged', get_object_vars($data)) && null !== ($data->privileged ?? null) && $data->privileged !== false) {
             $dataArray['Privileged'] = $data->privileged;
         }
         if (array_key_exists('user', get_object_vars($data)) && null !== ($data->user ?? null)) {

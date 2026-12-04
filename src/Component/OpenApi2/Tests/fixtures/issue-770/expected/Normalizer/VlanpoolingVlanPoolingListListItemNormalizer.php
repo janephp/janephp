@@ -69,7 +69,7 @@ class VlanpoolingVlanPoolingListListItemNormalizer implements DenormalizerInterf
         if (array_key_exists('pool', get_object_vars($data)) && null !== ($data->pool ?? null)) {
             $dataArray['pool'] = $data->pool;
         }
-        if (array_key_exists('algo', get_object_vars($data)) && null !== ($data->algo ?? null)) {
+        if (array_key_exists('algo', get_object_vars($data)) && null !== ($data->algo ?? null) && $data->algo !== 'MAC_HASH') {
             $dataArray['algo'] = $data->algo;
         }
         if (array_key_exists('domainId', get_object_vars($data)) && null !== ($data->domainId ?? null)) {

@@ -27,7 +27,7 @@ class CommonPortalCustomization
      *
      * @var bool
      */
-    public bool $termsAndConditionsRequired = true;
+    public bool $termsAndConditionsRequired = false;
     /**
      * Terms and conditions text
      *

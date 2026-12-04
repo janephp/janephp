@@ -114,7 +114,7 @@ class ResponseReservedIpv6ActionActionNormalizer implements DenormalizerInterfac
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['id'] = $data->id;
         }
-        if (array_key_exists('status', get_object_vars($data)) && null !== ($data->status ?? null)) {
+        if (array_key_exists('status', get_object_vars($data)) && null !== ($data->status ?? null) && $data->status !== 'in-progress') {
             $dataArray['status'] = $data->status;
         }
         if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null)) {

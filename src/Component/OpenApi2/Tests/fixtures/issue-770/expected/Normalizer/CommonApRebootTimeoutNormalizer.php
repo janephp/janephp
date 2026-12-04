@@ -48,10 +48,10 @@ class CommonApRebootTimeoutNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('gatewayLossTimeoutInSec', get_object_vars($data)) && null !== ($data->gatewayLossTimeoutInSec ?? null)) {
+        if (array_key_exists('gatewayLossTimeoutInSec', get_object_vars($data)) && null !== ($data->gatewayLossTimeoutInSec ?? null) && $data->gatewayLossTimeoutInSec !== 1800) {
             $dataArray['gatewayLossTimeoutInSec'] = $data->gatewayLossTimeoutInSec;
         }
-        if (array_key_exists('serverLossTimeoutInSec', get_object_vars($data)) && null !== ($data->serverLossTimeoutInSec ?? null)) {
+        if (array_key_exists('serverLossTimeoutInSec', get_object_vars($data)) && null !== ($data->serverLossTimeoutInSec ?? null) && $data->serverLossTimeoutInSec !== 7200) {
             $dataArray['serverLossTimeoutInSec'] = $data->serverLossTimeoutInSec;
         }
         return $dataArray;

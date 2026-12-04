@@ -142,7 +142,7 @@ class ApiModelProviderKeyInfoNormalizer implements DenormalizerInterface, Normal
         if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
             $dataArray['name'] = $data->name;
         }
-        if (array_key_exists('provider', get_object_vars($data)) && null !== ($data->provider ?? null)) {
+        if (array_key_exists('provider', get_object_vars($data)) && null !== ($data->provider ?? null) && $data->provider !== 'MODEL_PROVIDER_DIGITALOCEAN') {
             $dataArray['provider'] = $data->provider;
         }
         if (array_key_exists('updatedAt', get_object_vars($data)) && null !== ($data->updatedAt ?? null)) {

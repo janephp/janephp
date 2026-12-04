@@ -51,7 +51,7 @@ class AppsGetLogs extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoi
         $optionsResolver = parent::getQueryOptionsResolver();
         $optionsResolver->setDefined(['follow', 'type', 'pod_connection_timeout']);
         $optionsResolver->setRequired([]);
-        $optionsResolver->setDefaults([]);
+        $optionsResolver->setDefaults(['type' => 'UNSPECIFIED']);
         $optionsResolver->addAllowedTypes('follow', ['bool']);
         $optionsResolver->addAllowedTypes('type', ['string']);
         $optionsResolver->addAllowedTypes('pod_connection_timeout', ['string']);

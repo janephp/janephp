@@ -3,6 +3,7 @@
 namespace Jane\Component\JsonSchema\Generator\Normalizer;
 
 use Jane\Component\JsonSchema\Generator\Context\Context;
+use Jane\Component\JsonSchema\Generator\Model\DefaultValue;
 use Jane\Component\JsonSchema\Generator\Naming;
 use Jane\Component\JsonSchema\Guesser\Guess\ClassGuess;
 use Jane\Component\JsonSchema\Guesser\Guess\MultipleType;
@@ -39,6 +40,11 @@ trait NormalizerGenerator
         ]);
     }
 
+    private function getModelNamespace(ClassGuess $classGuess, Context $context): string
+    {
+        return $this->getNaming()->getModelNamespace($context->getCurrentSchema()->getNamespace(), $classGuess->getSubNamespace());
+    }
+
     /**
      * Tell whether the model declares the property with a native type, the same way as
      * PropertyGenerator. PHP initializes a property without a native type to null, so
@@ -46,9 +52,24 @@ trait NormalizerGenerator
      */
     private function hasNativeType(Property $property, ClassGuess $classGuess, Context $context): bool
     {
-        $modelNamespace = $this->getNaming()->getModelNamespace($context->getCurrentSchema()->getNamespace(), $classGuess->getSubNamespace());
+        return null !== $property->getType()->getNativeTypeHint($this->getModelNamespace($classGuess, $context), $property->acceptsNull($context->isStrict()));
+    }
 
-        return null !== $property->getType()->getNativeTypeHint($modelNamespace, $property->acceptsNull($context->isStrict()));
+    /**
+     * Build the condition "the property no longer holds the default the model declares it with", or null when the
+     * model declares no default. The server assumes the default of a property left out, so a non-required property
+     * still holding it is not sent: a declared default always makes the property initialized, so the presence check
+     * alone cannot tell it was never set.
+     */
+    private function createDiffersFromDefaultCondition(Expr\Variable $objectVariable, Property $property, ClassGuess $classGuess, Context $context): ?Expr
+    {
+        $default = DefaultValue::createExpr($property, $this->getModelNamespace($classGuess, $context), $context->isStrict());
+
+        if (null === $default) {
+            return null;
+        }
+
+        return new Expr\BinaryOp\NotIdentical(new Expr\PropertyFetch($objectVariable, $property->getPhpName()), $default);
     }
 
     /**
@@ -210,7 +231,7 @@ trait NormalizerGenerator
                 continue;
             }
 
-            $statements = array_merge($statements, $this->createRegularPropertyStatement($objectVariable, $property, $guardedPropertyVar, $normalizationStatements, $context, $skipNullValues, $dataVariable));
+            $statements = array_merge($statements, $this->createRegularPropertyStatement($objectVariable, $property, $guardedPropertyVar, $normalizationStatements, $context, $skipNullValues, $dataVariable, $classGuess));
         }
 
         return $statements;
@@ -230,6 +251,11 @@ trait NormalizerGenerator
                 );
             }
 
+            $differsFromDefault = $this->createDiffersFromDefaultCondition($objectVariable, $property, $classGuess, $context);
+            if (null !== $differsFromDefault) {
+                $condition = new Expr\BinaryOp\BooleanAnd($condition, $differsFromDefault);
+            }
+
             return new Stmt\If_($condition, ['stmts' => $normalizationStatements]);
         }
 
@@ -239,16 +265,30 @@ trait NormalizerGenerator
         );
     }
 
-    private function createRegularPropertyStatement(Expr\Variable $objectVariable, Property $property, Expr $guardedPropertyVar, array $normalizationStatements, Context $context, bool $skipNullValues, Expr\Variable $dataVariable): array
+    private function createRegularPropertyStatement(Expr\Variable $objectVariable, Property $property, Expr $guardedPropertyVar, array $normalizationStatements, Context $context, bool $skipNullValues, Expr\Variable $dataVariable, ClassGuess $classGuess): array
     {
+        $sendsNull = ($property->acceptsNull($context->isStrict())
+                || ($property->getType() instanceof MultipleType && \count(array_intersect([Type::TYPE_NULL], $property->getType()->getTypes())) === 1)
+                || ($property->getType()->getName() === Type::TYPE_NULL)) && !$skipNullValues;
+
         if (!$property->isRequired()) {
-            $statement = new Stmt\If_(
-                new Expr\BinaryOp\BooleanAnd(
-                    $this->isPropertyInitialized($objectVariable, $property),
-                    new Expr\BinaryOp\NotIdentical(new Expr\ConstFetch(new Name('null')), $guardedPropertyVar)
-                ),
-                ['stmts' => $normalizationStatements]
+            $condition = new Expr\BinaryOp\BooleanAnd(
+                $this->isPropertyInitialized($objectVariable, $property),
+                new Expr\BinaryOp\NotIdentical(new Expr\ConstFetch(new Name('null')), $guardedPropertyVar)
             );
+
+            $differsFromDefault = $this->createDiffersFromDefaultCondition($objectVariable, $property, $classGuess, $context);
+            if (null !== $differsFromDefault) {
+                // With an "else" sending null, the default check is nested so a property holding its default is
+                // left out instead of being sent as null.
+                if ($sendsNull) {
+                    $normalizationStatements = [new Stmt\If_($differsFromDefault, ['stmts' => $normalizationStatements])];
+                } else {
+                    $condition = new Expr\BinaryOp\BooleanAnd($condition, $differsFromDefault);
+                }
+            }
+
+            $statement = new Stmt\If_($condition, ['stmts' => $normalizationStatements]);
         } else {
             $statement = new Stmt\If_(
                 new Expr\BinaryOp\NotIdentical(new Expr\ConstFetch(new Name('null')), $guardedPropertyVar),
@@ -258,9 +298,7 @@ trait NormalizerGenerator
 
         $statements = [$statement];
 
-        if (($property->acceptsNull($context->isStrict())
-                || ($property->getType() instanceof MultipleType && \count(array_intersect([Type::TYPE_NULL], $property->getType()->getTypes())) === 1)
-                || ($property->getType()->getName() === Type::TYPE_NULL)) && !$skipNullValues) {
+        if ($sendsNull) {
             $statements[] = new Stmt\Else_(
                 [new Stmt\Expression(new Expr\Assign(new Expr\ArrayDimFetch($dataVariable, new Scalar\String_($property->getName())), new Expr\ConstFetch(new Name('null'))))]
             );

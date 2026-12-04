@@ -110,7 +110,7 @@ class PortalserviceCreateHotspotInternalNormalizer implements DenormalizerInterf
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateHotspotInternal::class, 'macAddressFormat');
         }
         $dataArray['macAddressFormat'] = $data->macAddressFormat;
-        if (array_key_exists('httpsRedirect', get_object_vars($data)) && null !== ($data->httpsRedirect ?? null)) {
+        if (array_key_exists('httpsRedirect', get_object_vars($data)) && null !== ($data->httpsRedirect ?? null) && $data->httpsRedirect !== true) {
             $dataArray['httpsRedirect'] = $data->httpsRedirect;
         }
         return $dataArray;

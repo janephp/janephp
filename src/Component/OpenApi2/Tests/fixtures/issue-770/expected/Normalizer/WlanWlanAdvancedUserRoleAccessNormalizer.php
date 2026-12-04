@@ -52,7 +52,7 @@ class WlanWlanAdvancedUserRoleAccessNormalizer implements DenormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('allowedRoleOption', get_object_vars($data)) && null !== ($data->allowedRoleOption ?? null)) {
+        if (array_key_exists('allowedRoleOption', get_object_vars($data)) && null !== ($data->allowedRoleOption ?? null) && $data->allowedRoleOption !== 'ALL') {
             $dataArray['allowedRoleOption'] = $data->allowedRoleOption;
         }
         if (array_key_exists('allowedSpecificRoles', get_object_vars($data)) && null !== ($data->allowedSpecificRoles ?? null)) {

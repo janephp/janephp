@@ -80,7 +80,7 @@ class ApiEvaluationMetricResultNormalizer implements DenormalizerInterface, Norm
         if (array_key_exists('metricName', get_object_vars($data)) && null !== ($data->metricName ?? null)) {
             $dataArray['metric_name'] = $data->metricName;
         }
-        if (array_key_exists('metricValueType', get_object_vars($data)) && null !== ($data->metricValueType ?? null)) {
+        if (array_key_exists('metricValueType', get_object_vars($data)) && null !== ($data->metricValueType ?? null) && $data->metricValueType !== 'METRIC_VALUE_TYPE_UNSPECIFIED') {
             $dataArray['metric_value_type'] = $data->metricValueType;
         }
         if (array_key_exists('numberValue', get_object_vars($data)) && null !== ($data->numberValue ?? null)) {

@@ -101,7 +101,7 @@ class ApiKBDataSourceNormalizer implements DenormalizerInterface, NormalizerInte
         if (array_key_exists('bucketRegion', get_object_vars($data)) && null !== ($data->bucketRegion ?? null)) {
             $dataArray['bucket_region'] = $data->bucketRegion;
         }
-        if (array_key_exists('chunkingAlgorithm', get_object_vars($data)) && null !== ($data->chunkingAlgorithm ?? null)) {
+        if (array_key_exists('chunkingAlgorithm', get_object_vars($data)) && null !== ($data->chunkingAlgorithm ?? null) && $data->chunkingAlgorithm !== 'CHUNKING_ALGORITHM_SECTION_BASED') {
             $dataArray['chunking_algorithm'] = $data->chunkingAlgorithm;
         }
         if (array_key_exists('chunkingOptions', get_object_vars($data)) && null !== ($data->chunkingOptions ?? null)) {

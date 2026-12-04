@@ -306,7 +306,7 @@ class KafkaAdvancedConfigNormalizer implements DenormalizerInterface, Normalizer
         if (array_key_exists('logSegmentDeleteDelayMs', get_object_vars($data)) && null !== ($data->logSegmentDeleteDelayMs ?? null)) {
             $dataArray['log_segment_delete_delay_ms'] = $data->logSegmentDeleteDelayMs;
         }
-        if (array_key_exists('autoCreateTopicsEnable', get_object_vars($data)) && null !== ($data->autoCreateTopicsEnable ?? null)) {
+        if (array_key_exists('autoCreateTopicsEnable', get_object_vars($data)) && null !== ($data->autoCreateTopicsEnable ?? null) && $data->autoCreateTopicsEnable !== false) {
             $dataArray['auto_create_topics_enable'] = $data->autoCreateTopicsEnable;
         }
         if (array_key_exists('minInsyncReplicas', get_object_vars($data)) && null !== ($data->minInsyncReplicas ?? null)) {
@@ -339,7 +339,7 @@ class KafkaAdvancedConfigNormalizer implements DenormalizerInterface, Normalizer
         if (array_key_exists('transactionRemoveExpiredTransactionCleanupIntervalMs', get_object_vars($data)) && null !== ($data->transactionRemoveExpiredTransactionCleanupIntervalMs ?? null)) {
             $dataArray['transaction_remove_expired_transaction_cleanup_interval_ms'] = $data->transactionRemoveExpiredTransactionCleanupIntervalMs;
         }
-        if (array_key_exists('schemaRegistry', get_object_vars($data)) && null !== ($data->schemaRegistry ?? null)) {
+        if (array_key_exists('schemaRegistry', get_object_vars($data)) && null !== ($data->schemaRegistry ?? null) && $data->schemaRegistry !== false) {
             $dataArray['schema_registry'] = $data->schemaRegistry;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
