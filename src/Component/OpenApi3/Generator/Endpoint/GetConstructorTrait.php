@@ -42,7 +42,7 @@ trait GetConstructorTrait
                 $parameter = $guessClass->resolveParameter($parameter);
             }
 
-            if (!$parameter instanceof \stdClass && $parameter->schema instanceof Reference) {
+            if ($parameter instanceof Parameter && $parameter->schema instanceof Reference) {
                 [, $schema] = $guessClass->resolve($parameter->schema, Schema::class);
                 $parameter->schema = $schema;
             }

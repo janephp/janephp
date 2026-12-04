@@ -1,0 +1,18 @@
+openapi: 3.0.3
+info:
+  title: Path item given as a reference
+  version: 1.0.0
+paths:
+  /pets:
+    $ref: 'pets.yaml'
+  /pets/{id}:
+    $ref: 'pets.yaml#/~1pets~1{id}'
+components:
+  schemas:
+    Pet:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string

@@ -1,0 +1,34 @@
+openapi: 3.0.3
+info:
+  title: Recursive any JSON value
+  version: 1.0.0
+paths:
+  /documents:
+    get:
+      operationId: getDocument
+      responses:
+        '200':
+          description: A document
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+components:
+  schemas:
+    Document:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/JsonValue'
+    JsonValue:
+      oneOf:
+        - type: string
+        - type: number
+        - type: boolean
+        - type: array
+          items:
+            $ref: '#/components/schemas/JsonValue'
+        - type: object
+          additionalProperties:
+            $ref: '#/components/schemas/JsonValue'
+      nullable: true

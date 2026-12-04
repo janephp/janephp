@@ -1,0 +1,9 @@
+get:
+  operationId: listOwners
+  responses:
+    '200':
+      description: The owners
+      schema:
+        type: array
+        items:
+          $ref: 'swagger.yaml#/definitions/Owner'

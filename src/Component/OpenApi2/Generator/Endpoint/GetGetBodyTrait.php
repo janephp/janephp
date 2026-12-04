@@ -3,6 +3,7 @@
 namespace Jane\Component\OpenApi2\Generator\Endpoint;
 
 use Jane\Component\JsonSchema\Generator\Context\Context;
+use Jane\Component\JsonSchemaRuntime\Reference;
 use Jane\Component\OpenApi2\JsonSchema\Model\BodyParameter;
 use Jane\Component\OpenApi2\JsonSchema\Model\FormDataParameterSubSchema;
 use Jane\Component\OpenApiCommon\Guesser\Guess\OperationGuess;
@@ -23,12 +24,18 @@ trait GetGetBodyTrait
         $consumes = \is_array($operation->getOperation()->consumes ?? null) ? $operation->getOperation()->consumes ?? null : [$operation->getOperation()->consumes ?? null];
 
         foreach ($operation->getParameters() as $key => $parameter) {
+            $parameterReference = $operation->getReference() . '/parameters/' . $key;
+
+            if ($parameter instanceof Reference) {
+                [$parameterReference, $parameter] = $this->guessClass->resolveParameterWithReference($parameter);
+            }
+
             if ($parameter instanceof BodyParameter && ($parameter->schema ?? null) !== null) {
                 $hasBody = true;
 
                 $schema = ($parameter->schema ?? null);
                 $array = false;
-                $classGuess = $this->guessClass->guessClass($schema, $operation->getReference() . '/parameters/' . $key, $context->getRegistry(), $array);
+                $classGuess = $this->guessClass->guessClass($schema, $parameterReference, $context->getRegistry(), $array);
 
                 if (\in_array('application/json', $consumes, true)) {
                     $isSerializableBody = true;

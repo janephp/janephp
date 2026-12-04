@@ -1,0 +1,33 @@
+swagger: '2.0'
+info:
+  title: Definition names needing an escaped JSON pointer
+  version: 1.0.0
+produces:
+  - application/json
+paths:
+  /things:
+    get:
+      operationId: getThing
+      responses:
+        '200':
+          description: A thing
+          schema:
+            $ref: '#/definitions/Thing'
+definitions:
+  Thing:
+    type: object
+    properties:
+      slashed:
+        $ref: '#/definitions/a~1b'
+      tilded:
+        $ref: '#/definitions/c~0d'
+  a/b:
+    type: object
+    properties:
+      foo:
+        type: string
+  c~d:
+    type: object
+    properties:
+      bar:
+        type: string

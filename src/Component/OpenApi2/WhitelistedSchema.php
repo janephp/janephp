@@ -3,13 +3,13 @@
 namespace Jane\Component\OpenApi2;
 
 use Jane\Component\JsonSchemaRuntime\Reference;
+use Jane\Component\OpenApi2\Guesser\GuessClass;
 use Jane\Component\OpenApi2\JsonSchema\Model\BodyParameter;
 use Jane\Component\OpenApi2\JsonSchema\Model\Operation;
 use Jane\Component\OpenApi2\JsonSchema\Model\Response;
 use Jane\Component\OpenApi2\JsonSchema\Model\Schema as SchemaModel;
 use Jane\Component\OpenApiCommon\Contracts\WhitelistFetchInterface;
 use Jane\Component\OpenApiCommon\Guesser\Guess\OperationGuess;
-use Jane\Component\OpenApiCommon\Guesser\GuessClass;
 use Jane\Component\OpenApiCommon\Naming\OperationNamingFactory;
 use Jane\Component\OpenApiCommon\Naming\OperationNamingInterface;
 use Jane\Component\OpenApiCommon\Registry\Registry;
@@ -58,15 +58,19 @@ class WhitelistedSchema implements WhitelistFetchInterface
             }
         }
 
-        if (($operation->parameters ?? null) !== null && \count($operation->parameters ?? null) > 0) {
-            foreach (($operation->parameters ?? null) as $key => $parameter) {
-                if ($parameter instanceof BodyParameter && null !== ($parameter->schema ?? null)) {
-                    $reference = $operationGuess->getReference() . '/parameters/' . $key;
-                    $schema = ($parameter->schema ?? null);
-                    $classGuess = $this->guessClass->guessClass($schema, $reference, $registry);
-                    if (null !== $classGuess) {
-                        $this->schema->addOperationRelation($baseOperation, $classGuess->getName());
-                    }
+        // the keys the guesser registers the body models with: the parameters merged with the ones of the path item
+        foreach ($operationGuess->getParameters() as $key => $parameter) {
+            $reference = $operationGuess->getReference() . '/parameters/' . $key;
+
+            if ($parameter instanceof Reference) {
+                [$reference, $parameter] = $this->guessClass->resolveParameterWithReference($parameter);
+            }
+
+            if ($parameter instanceof BodyParameter && null !== ($parameter->schema ?? null)) {
+                $schema = ($parameter->schema ?? null);
+                $classGuess = $this->guessClass->guessClass($schema, $reference, $registry);
+                if (null !== $classGuess) {
+                    $this->schema->addOperationRelation($baseOperation, $classGuess->getName());
                 }
             }
         }

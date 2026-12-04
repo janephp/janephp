@@ -1,0 +1,37 @@
+get:
+  operationId: listPets
+  responses:
+    '200':
+      description: The pets
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: 'openapi.yaml#/components/schemas/Pet'
+post:
+  operationId: createPet
+  requestBody:
+    content:
+      application/json:
+        schema:
+          $ref: 'openapi.yaml#/components/schemas/Pet'
+  responses:
+    '201':
+      description: Created
+/pets/{id}:
+  get:
+    operationId: getPet
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    responses:
+      '200':
+        description: The pet
+        content:
+          application/json:
+            schema:
+              $ref: 'openapi.yaml#/components/schemas/Pet'

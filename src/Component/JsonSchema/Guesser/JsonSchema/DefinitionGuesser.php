@@ -8,6 +8,7 @@ use Jane\Component\JsonSchema\Guesser\ClassGuesserInterface;
 use Jane\Component\JsonSchema\Guesser\GuesserInterface;
 use Jane\Component\JsonSchema\JsonSchema\Model\JsonSchema;
 use Jane\Component\JsonSchema\Registry\Registry;
+use Jane\Component\JsonSchema\Tools\JsonPointer;
 
 class DefinitionGuesser implements ChainGuesserAwareInterface, GuesserInterface, ClassGuesserInterface
 {
@@ -23,14 +24,14 @@ class DefinitionGuesser implements ChainGuesserAwareInterface, GuesserInterface,
          * @var JsonSchema $definition
          */
         foreach (($object->definitions ?? null) ?? [] as $key => $definition) {
-            $this->chainGuesser->guessClass($definition, $key, $reference . '/definitions/' . $key, $registry);
+            $this->chainGuesser->guessClass($definition, $key, $reference . '/definitions/' . JsonPointer::escapeToken($key), $registry);
         }
         /**
          * @var string     $key
          * @var JsonSchema $definition
          */
         foreach (($object->dollarDefs ?? null) ?? [] as $key => $definition) {
-            $this->chainGuesser->guessClass($definition, $key, $reference . '/$defs/' . $key, $registry);
+            $this->chainGuesser->guessClass($definition, $key, $reference . '/$defs/' . JsonPointer::escapeToken($key), $registry);
         }
     }
 

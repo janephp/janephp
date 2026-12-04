@@ -1,0 +1,17 @@
+openapi: 3.0.3
+info:
+  title: Security scheme given as a reference
+  version: 1.0.0
+security:
+  - ApiKeyAuth: []
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      responses:
+        '200':
+          description: The pets
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      $ref: 'security.yaml#/ApiKey'

@@ -1,0 +1,48 @@
+openapi: 3.0.3
+info:
+  title: Parameter and schema reference chains
+  version: 1.0.0
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      parameters:
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: The pets
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Animal'
+    post:
+      operationId: createPet
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Creature'
+      responses:
+        '201':
+          description: Created
+components:
+  parameters:
+    Limit:
+      $ref: '#/components/parameters/PageLimit'
+    PageLimit:
+      name: limit
+      in: query
+      schema:
+        type: integer
+  schemas:
+    Creature:
+      $ref: '#/components/schemas/Animal'
+    Animal:
+      $ref: '#/components/schemas/Pet'
+    Pet:
+      type: object
+      properties:
+        name:
+          type: string
+        friend:
+          $ref: '#/components/schemas/Animal'

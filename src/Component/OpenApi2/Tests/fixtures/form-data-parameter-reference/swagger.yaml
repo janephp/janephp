@@ -1,0 +1,38 @@
+swagger: '2.0'
+info:
+  title: Form data parameter given as a reference
+  version: 1.0.0
+paths:
+  /pets:
+    post:
+      operationId: createPet
+      consumes:
+        - application/x-www-form-urlencoded
+      parameters:
+        - $ref: '#/parameters/Name'
+        - name: age
+          in: formData
+          type: integer
+      responses:
+        '201':
+          description: Created
+  /pets/photo:
+    post:
+      operationId: uploadPhoto
+      consumes:
+        - multipart/form-data
+      parameters:
+        - $ref: '#/parameters/Photo'
+      responses:
+        '201':
+          description: Uploaded
+parameters:
+  Name:
+    name: name
+    in: formData
+    required: true
+    type: string
+  Photo:
+    name: photo
+    in: formData
+    type: file

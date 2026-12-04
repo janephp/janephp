@@ -1,0 +1,37 @@
+swagger: '2.0'
+info:
+  title: Inline body next to the parameters of the path item
+  version: 1.0.0
+consumes:
+  - application/json
+produces:
+  - application/json
+paths:
+  /owners/{ownerId}/pets:
+    parameters:
+      - name: ownerId
+        in: path
+        required: true
+        type: integer
+    post:
+      operationId: createPet
+      parameters:
+        - name: pet
+          in: body
+          required: true
+          schema:
+            type: object
+            properties:
+              name:
+                type: string
+      responses:
+        '201':
+          description: Created
+  /owners:
+    $ref: 'owners.yaml'
+definitions:
+  Owner:
+    type: object
+    properties:
+      email:
+        type: string

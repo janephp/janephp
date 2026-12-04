@@ -16,6 +16,7 @@ class JsonSchemaGuesserFactory
     {
         $options = Options::fromArray($options);
         $chainGuesser = ChainGuesserFactory::create($denormalizer);
+        $chainGuesser->addGuesser(new DollarRefGuesser($denormalizer));
         $naming = new Naming();
         $merger = new JsonSchemaMerger();
         $dateFormat = $options->fullDateFormat;

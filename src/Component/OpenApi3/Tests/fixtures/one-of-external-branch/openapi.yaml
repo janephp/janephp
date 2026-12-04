@@ -1,0 +1,24 @@
+openapi: 3.0.3
+info:
+  title: oneOf with branches in another file
+  version: 1.0.0
+paths:
+  /pets:
+    get:
+      operationId: getPet
+      responses:
+        '200':
+          description: A pet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pet'
+components:
+  schemas:
+    Pet:
+      type: object
+      properties:
+        animal:
+          oneOf:
+            - $ref: 'animals.yaml#/Cat'
+            - $ref: 'animals.yaml#/Dog'

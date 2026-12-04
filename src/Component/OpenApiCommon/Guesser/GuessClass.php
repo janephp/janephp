@@ -161,7 +161,8 @@ class GuessClass
         $result = $reference;
 
         do {
-            $refString = (string) $reference->getMergedUri();
+            // the last hop of a chain of references holds the class
+            $refString = (string) $result->getMergedUri();
             $result = $result->resolve(function ($data) use ($result, $class) {
                 return $this->denormalizer->denormalize($data, $class, 'json', [
                     'document-origin' => (string) $result->getMergedUri()->withFragment(''),

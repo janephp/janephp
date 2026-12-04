@@ -22,12 +22,15 @@ class OneOfGuesser implements ChainGuesserAwareInterface, ClassGuesserInterface,
      */
     public function guessClass($object, string $name, string $reference, Registry $registry): void
     {
-        if (!$this->guessesBranchClasses()) {
-            return;
-        }
-
         foreach (($object->oneOf ?? null ?? []) as $oneOfKey => $oneOf) {
-            if ($oneOf instanceof Reference || 'object' !== ($oneOf->type ?? null)) {
+            // A branch in another document is only walked from here
+            if ($oneOf instanceof Reference) {
+                $this->chainGuesser->guessClass($oneOf, $name . 'OneOf' . $oneOfKey, $reference . '/oneOf/' . $oneOfKey, $registry);
+
+                continue;
+            }
+
+            if (!$this->guessesBranchClasses() || 'object' !== ($oneOf->type ?? null)) {
                 continue;
             }
 

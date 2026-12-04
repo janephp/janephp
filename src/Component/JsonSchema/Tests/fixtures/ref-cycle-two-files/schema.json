@@ -1,0 +1,21 @@
+{
+    "type": "object",
+    "properties": {
+        "parent": {
+            "$ref": "#/definitions/Parent"
+        }
+    },
+    "definitions": {
+        "Parent": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "child": {
+                    "$ref": "child.json#/definitions/Child"
+                }
+            }
+        }
+    }
+}

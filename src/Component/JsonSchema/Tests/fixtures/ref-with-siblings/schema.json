@@ -1,0 +1,24 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+        "pet": {
+            "$ref": "#/$defs/Pet",
+            "description": "The pet, with a sibling description"
+        },
+        "nullablePet": {
+            "$ref": "#/$defs/Pet",
+            "type": ["object", "null"]
+        }
+    },
+    "$defs": {
+        "Pet": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

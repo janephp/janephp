@@ -7,11 +7,15 @@ use Jane\Component\JsonSchema\Guesser\ChainGuesserAwareTrait;
 use Jane\Component\JsonSchema\Guesser\ClassGuesserInterface;
 use Jane\Component\JsonSchema\Guesser\GuesserInterface;
 use Jane\Component\JsonSchema\Registry\Registry;
+use Jane\Component\JsonSchema\Tools\JsonPointer;
+use Jane\Component\JsonSchemaRuntime\Reference;
+use Jane\Component\OpenApi2\Guesser\GuessClass;
 use Jane\Component\OpenApi2\JsonSchema\Model\BodyParameter;
 use Jane\Component\OpenApi2\JsonSchema\Model\OpenApi;
 use Jane\Component\OpenApi2\JsonSchema\Model\Operation;
 use Jane\Component\OpenApi2\JsonSchema\Model\PathItem;
 use Jane\Component\OpenApi2\JsonSchema\Model\Response;
+use Jane\Component\OpenApi2\JsonSchema\Model\Schema as SchemaModel;
 use Jane\Component\OpenApiCommon\Guesser\Guess\OperationGuess;
 use Jane\Component\OpenApiCommon\Guesser\SecurityRequirementsTrait;
 use Jane\Component\OpenApiCommon\Naming\FetchModeResolver;
@@ -20,6 +24,7 @@ use Jane\Component\OpenApiCommon\Naming\OperationNamingInterface;
 use Jane\Component\OpenApiCommon\Naming\XNamespaceResolver;
 use Jane\Component\OpenApiCommon\Registry\Registry as OpenApiRegistry;
 use Jane\Component\OpenApiCommon\Registry\Schema;
+use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 
 class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGuesserAwareInterface
 {
@@ -29,10 +34,13 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
     private OperationNamingInterface $naming;
     private XNamespaceResolver $xNamespaceResolver;
     private FetchModeResolver $fetchModeResolver;
+    private ?GuessClass $guessClass;
 
-    public function __construct(?OperationNamingInterface $naming = null, ?string $defaultFetchMode = null)
+    public function __construct(?OperationNamingInterface $naming = null, ?string $defaultFetchMode = null, ?DenormalizerInterface $denormalizer = null)
     {
         $this->naming = $naming ?? OperationNamingFactory::create();
+        // resolves the path items and the parameters given as references
+        $this->guessClass = null !== $denormalizer ? new GuessClass(SchemaModel::class, $denormalizer) : null;
         $this->xNamespaceResolver = new XNamespaceResolver();
         $this->fetchModeResolver = new FetchModeResolver($defaultFetchMode);
     }
@@ -50,20 +58,20 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
     {
         if (null !== ($object->definitions ?? null)) {
             foreach (($object->definitions ?? null ?? []) as $key => $definition) {
-                $definitionReference = $reference . '/definitions/' . $key;
+                $definitionReference = $reference . '/definitions/' . JsonPointer::escapeToken($key);
                 $this->chainGuesser->guessClass($definition, $key, $definitionReference, $registry);
                 $this->xNamespaceResolver->stampClassGuess($registry, $definitionReference, $definition);
             }
         }
         if (null !== ($object->securityDefinitions ?? null) && is_iterable($object->securityDefinitions ?? null)) {
             foreach (($object->securityDefinitions ?? null ?? []) as $key => $definition) {
-                $this->chainGuesser->guessClass($definition, $key, $reference . '/securityDefinitions/' . $key, $registry);
+                $this->chainGuesser->guessClass($definition, $key, $reference . '/securityDefinitions/' . JsonPointer::escapeToken($key), $registry);
             }
         }
 
         if ($object->responses ?? null) {
             foreach (($object->responses ?? null ?? []) as $responseName => $response) {
-                $this->chainGuesser->guessClass($response->schema ?? null, 'Response' . ucfirst($responseName), $reference . '/responses/' . $responseName, $registry);
+                $this->chainGuesser->guessClass($response->schema ?? null, 'Response' . ucfirst($responseName), $reference . '/responses/' . JsonPointer::escapeToken($responseName), $registry);
             }
         }
 
@@ -76,6 +84,10 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
             foreach (($object->paths ?? null ?? []) as $pathName => $path) {
                 if ($checkWhitelistedPaths && null === ($allowedMethods = $this->isWhitelisted($pathName, $whitelistedPaths))) {
                     continue;
+                }
+
+                if ($path instanceof Reference && null !== $this->guessClass) {
+                    [, $path] = $this->guessClass->resolve($path, PathItem::class);
                 }
 
                 if ($path instanceof PathItem) {
@@ -125,7 +137,7 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
         if ($object->parameters ?? null) {
             foreach (($object->parameters ?? null ?? []) as $parameterName => $parameter) {
                 if ($parameter instanceof BodyParameter) {
-                    $this->chainGuesser->guessClass($parameter->schema ?? null, $parameterName, $reference . '/parameters/' . $parameterName, $registry);
+                    $this->chainGuesser->guessClass($parameter->schema ?? null, $parameterName, $reference . '/parameters/' . JsonPointer::escapeToken($parameterName), $registry);
                 }
             }
         }
@@ -191,17 +203,25 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
             $operationGuess->setFetchMode($this->fetchModeResolver->resolveFromObject($operation));
         }
 
-        if ($operation->parameters ?? null) {
-            foreach (($operation->parameters ?? null ?? []) as $key => $parameter) {
-                if ($parameter instanceof BodyParameter) {
-                    $subReference = $reference . '/parameters/' . $key;
-                    $this->chainGuesser->guessClass($parameter->schema ?? null, $name . 'Body', $subReference, $registry);
-                    if (null !== ($parameter->schema ?? null)) {
-                        $this->xNamespaceResolver->stampClassGuess($registry, $subReference, $parameter->schema ?? null);
-                    }
-                    if (null !== ($guessClass = $schema->getClass($subReference))) {
-                        $schema->addOperationRelation($operationName, $guessClass->getName());
-                    }
+        // The keys of the parameters merged with the ones of the path item: the generators look the body model up with them
+        foreach ($operationGuess->getParameters() as $key => $parameter) {
+            $subReference = $reference . '/parameters/' . $key;
+            $bodyName = $name . 'Body';
+
+            if ($parameter instanceof Reference && null !== $this->guessClass) {
+                // the model of a parameter given as a reference is registered under the referenced parameter
+                [$subReference, $parameter] = $this->guessClass->resolveParameterWithReference($parameter);
+                $fragment = explode('/', (string) parse_url($subReference, \PHP_URL_FRAGMENT));
+                $bodyName = str_replace(['~1', '~0'], ['/', '~'], (string) end($fragment));
+            }
+
+            if ($parameter instanceof BodyParameter) {
+                $this->chainGuesser->guessClass($parameter->schema ?? null, $bodyName, $subReference, $registry);
+                if (null !== ($parameter->schema ?? null)) {
+                    $this->xNamespaceResolver->stampClassGuess($registry, $subReference, $parameter->schema ?? null);
+                }
+                if (null !== ($guessClass = $schema->getClass($subReference))) {
+                    $schema->addOperationRelation($operationName, $guessClass->getName());
                 }
             }
         }

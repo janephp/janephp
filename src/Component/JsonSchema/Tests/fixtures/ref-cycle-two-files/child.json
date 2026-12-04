@@ -1,0 +1,15 @@
+{
+    "definitions": {
+        "Child": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "parent": {
+                    "$ref": "schema.json#/definitions/Parent"
+                }
+            }
+        }
+    }
+}

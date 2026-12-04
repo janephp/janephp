@@ -1,0 +1,18 @@
+<?php
+
+// A $ref into another mapped document, at a location its root walk does not
+// reach (#/myDefs/Bar): the target still gets its model.
+return [
+    'mapping' => [
+        __DIR__ . '/a.json' => [
+            'root-class' => 'A',
+            'namespace' => 'Jane\Component\JsonSchema\Tests\Expected\MappingRefUnwalkedLocation\A',
+            'directory' => __DIR__ . '/generated/A',
+        ],
+        __DIR__ . '/b.json' => [
+            'root-class' => 'B',
+            'namespace' => 'Jane\Component\JsonSchema\Tests\Expected\MappingRefUnwalkedLocation\B',
+            'directory' => __DIR__ . '/generated/B',
+        ],
+    ],
+];

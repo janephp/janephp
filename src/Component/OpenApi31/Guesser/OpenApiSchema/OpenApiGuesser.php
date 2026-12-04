@@ -8,6 +8,7 @@ use Jane\Component\JsonSchema\Guesser\ClassGuesserInterface;
 use Jane\Component\JsonSchema\Guesser\GuesserInterface;
 use Jane\Component\JsonSchema\Guesser\GuesserResolverTrait;
 use Jane\Component\JsonSchema\Registry\Registry;
+use Jane\Component\JsonSchema\Tools\JsonPointer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use Jane\Component\OpenApi31\JsonSchema\Model\Components;
 use Jane\Component\OpenApi31\JsonSchema\Model\OpenApi;
@@ -19,6 +20,7 @@ use Jane\Component\OpenApi31\JsonSchema\Model\Response;
 use Jane\Component\OpenApi31\JsonSchema\Model\Schema;
 use Jane\Component\OpenApi31\JsonSchema\Normalizer\PathItemNormalizer;
 use Jane\Component\OpenApi31\JsonSchema\Normalizer\ResponseNormalizer;
+use Jane\Component\OpenApi31\Normalizer\EnrichedSecurityScheme;
 use Jane\Component\OpenApiCommon\Guesser\Guess\OperationGuess;
 use Jane\Component\OpenApiCommon\Guesser\SecurityRequirementsTrait;
 use Jane\Component\OpenApiCommon\Naming\FetchModeResolver;
@@ -65,21 +67,26 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
     {
         if (($object->components ?? null) instanceof Components && is_iterable(($object->components ?? null)->schemas ?? null)) {
             foreach (($object->components ?? null)->schemas as $key => $definition) {
-                $definitionReference = $reference . '/components/schemas/' . $key;
+                $definitionReference = $reference . '/components/schemas/' . JsonPointer::escapeToken($key);
                 $this->chainGuesser->guessClass($definition, $key, $definitionReference, $registry);
                 $this->xNamespaceResolver->stampClassGuess($registry, $definitionReference, $definition);
             }
         }
         if (($object->components ?? null) instanceof Components && is_iterable(($object->components ?? null)->securitySchemes ?? null)) {
             foreach (($object->components ?? null)->securitySchemes as $key => $definition) {
-                $this->chainGuesser->guessClass($definition, $key, $reference . '/components/securitySchemes/' . $key, $registry);
+                // A scheme given as a reference keeps the name of the entry referencing it
+                if (\is_array($definition) && \is_string($definition['$ref'] ?? null)) {
+                    $definition = $this->resolveSecurityScheme(new Reference($definition['$ref'], strstr($reference, '#', true) ?: $reference));
+                }
+
+                $this->chainGuesser->guessClass($definition, $key, $reference . '/components/securitySchemes/' . JsonPointer::escapeToken($key), $registry);
             }
         }
 
         if (($object->components ?? null) instanceof Components && is_iterable(($object->components ?? null)->responses ?? null)) {
             foreach (($object->components ?? null)->responses as $responseName => $response) {
                 if (\is_array($response)) {
-                    $response = $this->denormalizeResponseData($response, $reference . '/components/responses/' . $responseName);
+                    $response = $this->denormalizeResponseData($response, $reference . '/components/responses/' . JsonPointer::escapeToken($responseName));
                 }
 
                 if ($response instanceof Response && is_iterable($response->content ?? null)) {
@@ -88,7 +95,7 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
                             $content->schema = $this->getApplicationProblemJsonDefaultSchema();
                         }
 
-                        $this->chainGuesser->guessClass($content->schema ?? null, 'Response' . ucfirst($responseName), $reference . '/components/responses/' . $responseName . '/content/' . $contentType . '/schema', $registry);
+                        $this->chainGuesser->guessClass($content->schema ?? null, 'Response' . ucfirst($responseName), $reference . '/components/responses/' . JsonPointer::escapeToken($responseName) . '/content/' . $contentType . '/schema', $registry);
                     }
                 }
             }
@@ -120,6 +127,11 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
         foreach (($object->paths ?? null ?? []) as $pathName => $path) {
             if ($checkWhitelistedPaths && null === ($allowedMethods = $this->isWhitelisted($pathName, $whitelistedPaths))) {
                 continue;
+            }
+
+            // A path item given as a reference, to another file or to components.pathItems
+            if ($path instanceof Reference) {
+                $path = $this->resolve($path, PathItem::class);
             }
 
             if ($path instanceof PathItem) {
@@ -197,6 +209,19 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
             $this->guessClassFromOperation($pathItem, $pathItem->post ?? null, $webhookPath, OperationGuess::POST, $reference, $globalSecurityRequirements, $registry);
             $this->guessClassFromOperation($pathItem, $pathItem->put ?? null, $webhookPath, OperationGuess::PUT, $reference, $globalSecurityRequirements, $registry);
         }
+    }
+
+    private function resolveSecurityScheme(Reference $reference): mixed
+    {
+        [$reference, $data] = $this->resolveRawData($reference);
+
+        if (!\is_array($data)) {
+            return $data;
+        }
+
+        return $this->denormalizer->denormalize($data, EnrichedSecurityScheme::class, 'json', [
+            'document-origin' => (string) $reference->getMergedUri()->withFragment(''),
+        ]);
     }
 
     private function isWhitelisted(string $path, array $whitelistedPaths): ?array

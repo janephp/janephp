@@ -1,0 +1,43 @@
+openapi: 3.1.0
+info:
+  title: Path items and security schemes given as references
+  version: 1.0.0
+security:
+  - ApiKeyAuth: []
+paths:
+  /pets:
+    $ref: '#/components/pathItems/Pets'
+  /owners:
+    $ref: 'owners.yaml'
+components:
+  pathItems:
+    Pets:
+      get:
+        operationId: listPets
+        responses:
+          '200':
+            description: The pets
+            content:
+              application/json:
+                schema:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Pet'
+  securitySchemes:
+    ApiKeyAuth:
+      $ref: '#/components/securitySchemes/HeaderKey'
+    HeaderKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
+  schemas:
+    Pet:
+      type: object
+      properties:
+        name:
+          type: string
+    Owner:
+      type: object
+      properties:
+        email:
+          type: string

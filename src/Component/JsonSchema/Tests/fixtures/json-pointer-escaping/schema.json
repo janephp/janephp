@@ -1,0 +1,29 @@
+{
+    "type": "object",
+    "properties": {
+        "slashed": {
+            "$ref": "#/definitions/a~1b"
+        },
+        "tilded": {
+            "$ref": "#/definitions/c~0d"
+        }
+    },
+    "definitions": {
+        "a/b": {
+            "type": "object",
+            "properties": {
+                "foo": {
+                    "type": "string"
+                }
+            }
+        },
+        "c~d": {
+            "type": "object",
+            "properties": {
+                "bar": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}
