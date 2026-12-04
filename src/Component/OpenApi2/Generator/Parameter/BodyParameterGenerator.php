@@ -46,7 +46,25 @@ class BodyParameterGenerator extends ParameterGenerator
             }
         }
 
+        // A body parameter is optional unless the document says `required: true`: it can be left out, and null sends no body.
+        if (!$this->isRequired($parameter)) {
+            return new Node\Param(
+                new Node\Expr\Variable($name),
+                new Node\Expr\ConstFetch(new Node\Name('null')),
+                match ($paramType) {
+                    null => null,
+                    'mixed' => new Node\Name('mixed'),
+                    default => new Node\NullableType(new Node\Name($paramType)),
+                }
+            );
+        }
+
         return new Node\Param(new Node\Expr\Variable($name), null, null === $paramType ? $paramType : new Node\Name($paramType));
+    }
+
+    private function isRequired(BodyParameter $parameter): bool
+    {
+        return true === ($parameter->required ?? false);
     }
 
     /**
@@ -59,6 +77,10 @@ class BodyParameterGenerator extends ParameterGenerator
             $class = ['mixed'];
         } else {
             [$class] = $guessedType;
+        }
+
+        if (!$this->isRequired($parameter) && !\in_array('mixed', $class, true)) {
+            $class[] = 'null';
         }
 
         return rtrim(\sprintf(' * @param %s $%s %s', implode('|', $class), str_replace('*/', '*\\/', $variableName ?? $this->normalizePathVariableName($parameter->name ?? '')), str_replace('*/', '*\\/', ($parameter->description ?? null) ?: '')));
@@ -77,7 +99,7 @@ class BodyParameterGenerator extends ParameterGenerator
             list($jsonReference, $resolvedSchema) = $this->guessClass->resolve($schema, Schema::class);
         }
 
-        if ($schema instanceof Schema && 'array' === $schema->type && $schema->items instanceof Reference) {
+        if ($schema instanceof Schema && 'array' === ($schema->type ?? null) && ($schema->items ?? null) instanceof Reference) {
             list($jsonReference, $resolvedSchema) = $this->guessClass->resolve($schema->items, Schema::class);
             $array = true;
         }
@@ -89,7 +111,7 @@ class BodyParameterGenerator extends ParameterGenerator
                 return [['\\' . $this->getModelNamespace($context, $reference, $classGuess) . $classGuess->getName()], false];
             }
 
-            return [$this->convertParameterType($schema->type, $schema->format ?? null), false];
+            return [$this->convertParameterType($schema->type ?? null, $schema->format ?? null), false];
         }
 
         $class = $context->getRegistry()->getClass($jsonReference);
@@ -100,7 +122,7 @@ class BodyParameterGenerator extends ParameterGenerator
                 return false;
             }
 
-            return [$this->convertParameterType($resolvedSchema->type, $resolvedSchema->format ?? null), false];
+            return [$this->convertParameterType($resolvedSchema->type ?? null, $resolvedSchema->format ?? null), false];
         }
 
         $class = '\\' . $this->getModelNamespace($context, $jsonReference, $class) . $class->getName();
@@ -123,8 +145,13 @@ class BodyParameterGenerator extends ParameterGenerator
         return $context->getRegistry()->getSchema($reference)->getNamespace() . $suffix;
     }
 
-    private function convertParameterType(string $type, ?string $format = null): array
+    private function convertParameterType(?string $type, ?string $format = null): array
     {
+        // A schema without a type (`schema: {}`) accepts any value.
+        if (null === $type) {
+            return ['mixed'];
+        }
+
         if (null === $format) {
             $format = 'default';
         }

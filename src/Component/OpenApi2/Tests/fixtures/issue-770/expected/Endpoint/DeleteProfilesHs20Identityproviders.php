@@ -28,10 +28,6 @@ class DeleteProfilesHs20Identityproviders extends \Jane\Component\OpenApi3\Tests
     {
         return $this->getSerializedObjectBody($serializer);
     }
-    public function getExtraHeaders(): array
-    {
-        return ['Accept' => ['application/json']];
-    }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
         $optionsResolver = parent::getQueryOptionsResolver();

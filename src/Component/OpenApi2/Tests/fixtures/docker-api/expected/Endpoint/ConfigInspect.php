@@ -19,7 +19,7 @@ class ConfigInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
     }
     public function getUri(): string
     {
-        return str_replace(['{id}'], [rawurlencode($this->id)], '/configs/{id}');
+        return str_replace(['{id}'], [rawurlencode($this->id)], '/v1.41/configs/{id}');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

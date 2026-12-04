@@ -23,7 +23,7 @@ class ServiceInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implements 
     }
     public function getUri(): string
     {
-        return str_replace(['{id}'], [rawurlencode($this->id)], '/services/{id}');
+        return str_replace(['{id}'], [rawurlencode($this->id)], '/v1.41/services/{id}');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -31,7 +31,7 @@ class ServiceInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implements 
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
@@ -60,13 +60,22 @@ class ServiceInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implements 
             return $serializer->deserialize($body, 'Docker\Api\Model\Service', 'json');
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\ServiceInspectNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\ServiceInspectNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ServiceInspectNotFoundException(null, $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\ServiceInspectInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\ServiceInspectInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ServiceInspectInternalServerErrorException(null, $response);
         }
         if (503 === $status) {
-            throw new \Docker\Api\Exception\ServiceInspectServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\ServiceInspectServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ServiceInspectServiceUnavailableException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

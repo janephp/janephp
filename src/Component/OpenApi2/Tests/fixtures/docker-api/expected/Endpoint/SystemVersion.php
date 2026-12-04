@@ -11,7 +11,7 @@ class SystemVersion extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
     }
     public function getUri(): string
     {
-        return '/version';
+        return '/v1.41/version';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

@@ -16,7 +16,34 @@ class SchemaParser extends CommonSchemaParser
 
     protected function validSchema($openApiSpecData): bool
     {
-        return \is_array($openApiSpecData) && \array_key_exists('swagger', $openApiSpecData) && version_compare($openApiSpecData['swagger'], '2.0', '>=') && version_compare($openApiSpecData['swagger'], '3.0', '<');
+        if (!\is_array($openApiSpecData) || !\array_key_exists('swagger', $openApiSpecData)) {
+            return false;
+        }
+
+        $version = self::versionString($openApiSpecData['swagger']);
+
+        return null !== $version && version_compare($version, '2.0', '>=') && version_compare($version, '3.0', '<');
+    }
+
+    /**
+     * An unquoted `swagger: 2.0` in YAML is read as the float 2.0, which PHP turns into "2": read it as "2.0".
+     */
+    protected function denormalize($openApiSpecData, $openApiSpecPath)
+    {
+        if (\is_array($openApiSpecData) && (\is_float($openApiSpecData['swagger'] ?? null) || \is_int($openApiSpecData['swagger'] ?? null))) {
+            $openApiSpecData['swagger'] = self::versionString($openApiSpecData['swagger']);
+        }
+
+        return parent::denormalize($openApiSpecData, $openApiSpecPath);
+    }
+
+    private static function versionString(mixed $version): ?string
+    {
+        return match (true) {
+            \is_float($version), \is_int($version) => \sprintf('%.1f', $version),
+            \is_string($version) => $version,
+            default => null,
+        };
     }
 
     /**

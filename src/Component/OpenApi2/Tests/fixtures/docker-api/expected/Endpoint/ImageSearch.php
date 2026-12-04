@@ -27,7 +27,7 @@ class ImageSearch extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Do
     }
     public function getUri(): string
     {
-        return '/images/search';
+        return '/v1.41/images/search';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

@@ -25,7 +25,7 @@ class ContainerDelete extends \Docker\Api\Runtime\Client\BaseEndpoint implements
     }
     public function getUri(): string
     {
-        return str_replace(['{id}'], [rawurlencode($this->id)], '/containers/{id}');
+        return str_replace(['{id}'], [rawurlencode($this->id)], '/v1.41/containers/{id}');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -33,7 +33,7 @@ class ContainerDelete extends \Docker\Api\Runtime\Client\BaseEndpoint implements
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
@@ -65,16 +65,28 @@ class ContainerDelete extends \Docker\Api\Runtime\Client\BaseEndpoint implements
             return null;
         }
         if (400 === $status) {
-            throw new \Docker\Api\Exception\ContainerDeleteBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\ContainerDeleteBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ContainerDeleteBadRequestException(null, $response);
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\ContainerDeleteNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\ContainerDeleteNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ContainerDeleteNotFoundException(null, $response);
         }
         if (409 === $status) {
-            throw new \Docker\Api\Exception\ContainerDeleteConflictException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\ContainerDeleteConflictException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ContainerDeleteConflictException(null, $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\ContainerDeleteInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\ContainerDeleteInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ContainerDeleteInternalServerErrorException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

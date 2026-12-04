@@ -25,7 +25,7 @@ class PluginEnable extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
     }
     public function getUri(): string
     {
-        return str_replace(['{name}'], [rawurlencode($this->name)], '/plugins/{name}/enable');
+        return str_replace(['{name}'], [rawurlencode($this->name)], '/v1.41/plugins/{name}/enable');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -33,7 +33,7 @@ class PluginEnable extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
@@ -61,10 +61,16 @@ class PluginEnable extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
             return null;
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\PluginEnableNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\PluginEnableNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\PluginEnableNotFoundException(null, $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\PluginEnableInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\PluginEnableInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\PluginEnableInternalServerErrorException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

@@ -13,7 +13,7 @@ class ImageBuild extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
      *
      * The build is canceled if the client drops the connection by quitting or being killed.
      *
-     * @param string|resource $inputStream A tar archive compressed with one of the following algorithms: identity (no compression), gzip, bzip2, xz.
+     * @param string|resource|null $inputStream A tar archive compressed with one of the following algorithms: identity (no compression), gzip, bzip2, xz.
      * @param array{
      *    "dockerfile"?: string, //Path within the build context to the `Dockerfile`. This is ignored if `remote` is specified and points to an external `Dockerfile`.
      *    "t"?: string, //A name and optional tag to apply to the image in the `name:tag` format. If you omit the tag the default `latest` value is assumed. You can provide several `t` parameters.
@@ -69,7 +69,7 @@ class ImageBuild extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
      *                                  //Only the registry domain name (and port if not the default 443) are required. However, for legacy reasons, the Docker Hub registry must be specified with both a `https://` prefix and a `/v1/` suffix even though Docker will prefer to use the v2 registry API.
      * } $headerParameters
      */
-    public function __construct($inputStream, array $queryParameters = [], array $headerParameters = [])
+    public function __construct($inputStream = null, array $queryParameters = [], array $headerParameters = [])
     {
         $this->body = $inputStream;
         $this->queryParameters = $queryParameters;
@@ -82,11 +82,11 @@ class ImageBuild extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
     }
     public function getUri(): string
     {
-        return '/build';
+        return '/v1.41/build';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        return [[], $this->body];
+        return $this->getRawBody('application/octet-stream');
     }
     public function getExtraHeaders(): array
     {

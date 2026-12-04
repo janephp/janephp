@@ -19,7 +19,7 @@ class SecretDelete extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
     }
     public function getUri(): string
     {
-        return str_replace(['{id}'], [rawurlencode($this->id)], '/secrets/{id}');
+        return str_replace(['{id}'], [rawurlencode($this->id)], '/v1.41/secrets/{id}');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

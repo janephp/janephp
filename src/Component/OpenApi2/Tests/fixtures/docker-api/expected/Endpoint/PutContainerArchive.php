@@ -33,15 +33,15 @@ class PutContainerArchive extends \Docker\Api\Runtime\Client\BaseEndpoint implem
     }
     public function getUri(): string
     {
-        return str_replace(['{id}'], [rawurlencode($this->id)], '/containers/{id}/archive');
+        return str_replace(['{id}'], [rawurlencode($this->id)], '/v1.41/containers/{id}/archive');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        return [[], $this->body];
+        return $this->getRawBody('application/x-tar');
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
@@ -73,16 +73,28 @@ class PutContainerArchive extends \Docker\Api\Runtime\Client\BaseEndpoint implem
             return null;
         }
         if (400 === $status) {
-            throw new \Docker\Api\Exception\PutContainerArchiveBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\PutContainerArchiveBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\PutContainerArchiveBadRequestException(null, $response);
         }
         if (403 === $status) {
-            throw new \Docker\Api\Exception\PutContainerArchiveForbiddenException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\PutContainerArchiveForbiddenException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\PutContainerArchiveForbiddenException(null, $response);
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\PutContainerArchiveNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\PutContainerArchiveNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\PutContainerArchiveNotFoundException(null, $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\PutContainerArchiveInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\PutContainerArchiveInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\PutContainerArchiveInternalServerErrorException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

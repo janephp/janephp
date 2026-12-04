@@ -41,7 +41,7 @@ class NetworkList extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Do
     }
     public function getUri(): string
     {
-        return '/networks';
+        return '/v1.41/networks';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

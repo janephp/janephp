@@ -35,7 +35,10 @@ class PathParameterSubSchema implements AdditionalPropertiesInterface
     public ?string $type;
     public ?string $format;
     public ?PrimitivesItems $items;
-    public ?string $collectionFormat = 'csv';
+    /**
+     * Unset when the document does not declare it: only an explicit format changes how an array is sent.
+     */
+    public ?string $collectionFormat;
     /**
      * @var mixed|null
      */

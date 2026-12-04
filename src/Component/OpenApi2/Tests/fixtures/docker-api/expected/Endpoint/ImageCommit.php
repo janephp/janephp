@@ -5,7 +5,7 @@ namespace Docker\Api\Endpoint;
 class ImageCommit extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
-     * @param \Docker\Api\Model\ContainerConfig $containerConfig The container configuration
+     * @param \Docker\Api\Model\ContainerConfig|null $containerConfig The container configuration
      * @param array{
      *    "container"?: string, //The ID or name of the container to commit
      *    "repo"?: string, //Repository name for the created image
@@ -16,7 +16,7 @@ class ImageCommit extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Do
      *    "changes"?: string, //`Dockerfile` instructions to apply while committing
      * } $queryParameters
      */
-    public function __construct(\Docker\Api\Model\ContainerConfig $containerConfig, array $queryParameters = [])
+    public function __construct(?\Docker\Api\Model\ContainerConfig $containerConfig = null, array $queryParameters = [])
     {
         $this->body = $containerConfig;
         $this->queryParameters = $queryParameters;
@@ -28,7 +28,7 @@ class ImageCommit extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Do
     }
     public function getUri(): string
     {
-        return '/commit';
+        return '/v1.41/commit';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

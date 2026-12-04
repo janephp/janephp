@@ -19,7 +19,7 @@ class VolumeInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
     }
     public function getUri(): string
     {
-        return str_replace(['{name}'], [rawurlencode($this->name)], '/volumes/{name}');
+        return str_replace(['{name}'], [rawurlencode($this->name)], '/v1.41/volumes/{name}');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

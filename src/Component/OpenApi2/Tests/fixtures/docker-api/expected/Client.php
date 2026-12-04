@@ -650,7 +650,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
      *
      * The build is canceled if the client drops the connection by quitting or being killed.
      *
-     * @param string|resource $inputStream A tar archive compressed with one of the following algorithms: identity (no compression), gzip, bzip2, xz.
+     * @param string|resource|null $inputStream A tar archive compressed with one of the following algorithms: identity (no compression), gzip, bzip2, xz.
      * @param array{
      *    "dockerfile"?: string, //Path within the build context to the `Dockerfile`. This is ignored if `remote` is specified and points to an external `Dockerfile`.
      *    "t"?: string, //A name and optional tag to apply to the image in the `name:tag` format. If you omit the tag the default `latest` value is assumed. You can provide several `t` parameters.
@@ -711,7 +711,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
      *
      * @return null
      */
-    public function imageBuild($inputStream, array $queryParameters = [], array $headerParameters = [])
+    public function imageBuild($inputStream = null, array $queryParameters = [], array $headerParameters = [])
     {
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ImageBuild($inputStream, $queryParameters, $headerParameters));
     }
@@ -744,7 +744,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
     }
     /**
      * Create an image by either pulling it from a registry or importing it.
-     * @param string $inputImage Image content if the value `-` has been specified in fromSrc query parameter
+     * @param string|null $inputImage Image content if the value `-` has been specified in fromSrc query parameter
      * @param array{
      *    "fromImage"?: string, //Name of the image to pull. The name may include a tag or digest. This parameter may only be used when pulling an image. The pull is cancelled if the HTTP connection is closed.
      *    "fromSrc"?: string, //Source to import. The value may be a URL from which the image can be retrieved or `-` to read the image from the request body. This parameter may only be used when importing an image.
@@ -771,7 +771,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
      *
      * @return null
      */
-    public function imageCreate(string $inputImage, array $queryParameters = [], array $headerParameters = [])
+    public function imageCreate(?string $inputImage = null, array $queryParameters = [], array $headerParameters = [])
     {
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ImageCreate($inputImage, $queryParameters, $headerParameters));
     }
@@ -915,13 +915,13 @@ class Client extends \Docker\Api\Runtime\Client\Client
      * Validate credentials for a registry and, if available, get an identity
      * token for accessing the registry without password.
      *
-     * @param \Docker\Api\Model\AuthConfig $authConfig Authentication to check
+     * @param \Docker\Api\Model\AuthConfig|null $authConfig Authentication to check
      * @throws \Docker\Api\Exception\SystemAuthInternalServerErrorException
      * @throws \Docker\Api\Exception\BadResponseException
      *
      * @return \Docker\Api\Model\AuthPostResponse200|null
      */
-    public function systemAuth(\Docker\Api\Model\AuthConfig $authConfig)
+    public function systemAuth(?\Docker\Api\Model\AuthConfig $authConfig = null)
     {
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SystemAuth($authConfig));
     }
@@ -966,7 +966,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SystemPingHead());
     }
     /**
-     * @param \Docker\Api\Model\ContainerConfig $containerConfig The container configuration
+     * @param \Docker\Api\Model\ContainerConfig|null $containerConfig The container configuration
      * @param array{
      *    "container"?: string, //The ID or name of the container to commit
      *    "repo"?: string, //Repository name for the created image
@@ -982,7 +982,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
      *
      * @return \Docker\Api\Model\IdResponse
      */
-    public function imageCommit(\Docker\Api\Model\ContainerConfig $containerConfig, array $queryParameters = [])
+    public function imageCommit(?\Docker\Api\Model\ContainerConfig $containerConfig = null, array $queryParameters = [])
     {
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ImageCommit($containerConfig, $queryParameters));
     }
@@ -1115,7 +1115,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
      *
      * For details on the format, see the [export image endpoint](#operation/ImageGet).
      *
-     * @param string|resource $imagesTarball Tar archive containing images
+     * @param string|resource|null $imagesTarball Tar archive containing images
      * @param array{
      *    "quiet"?: bool, //Suppress progress details during load.
      * } $queryParameters
@@ -1124,7 +1124,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
      *
      * @return null
      */
-    public function imageLoad($imagesTarball, array $queryParameters = [])
+    public function imageLoad($imagesTarball = null, array $queryParameters = [])
     {
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ImageLoad($imagesTarball, $queryParameters));
     }
@@ -1149,14 +1149,14 @@ class Client extends \Docker\Api\Runtime\Client\Client
      * interactive session with the command.
      *
      * @param string $id Exec instance ID
-     * @param \Docker\Api\Model\ExecIdStartPostBody $execStartConfig
+     * @param \Docker\Api\Model\ExecIdStartPostBody|null $execStartConfig
      * @throws \Docker\Api\Exception\ExecStartNotFoundException
      * @throws \Docker\Api\Exception\ExecStartConflictException
      * @throws \Docker\Api\Exception\BadResponseException
      *
      * @return null
      */
-    public function execStart(string $id, \Docker\Api\Model\ExecIdStartPostBody $execStartConfig)
+    public function execStart(string $id, ?\Docker\Api\Model\ExecIdStartPostBody $execStartConfig = null)
     {
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ExecStart($id, $execStartConfig));
     }
@@ -1431,7 +1431,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
      * Pulls and installs a plugin. After the plugin is installed, it can be
      * enabled using the [`POST /plugins/{name}/enable` endpoint](#operation/PostPluginsEnable).
      *
-     * @param \Docker\Api\Model\PluginPrivilege[] $body
+     * @param \Docker\Api\Model\PluginPrivilege[]|null $body
      * @param array{
      *    "remote": string, //Remote reference for plugin to install.
      *                      //
@@ -1452,7 +1452,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
      *
      * @return null
      */
-    public function pluginPull(array $body, array $queryParameters, array $headerParameters = [])
+    public function pluginPull(?array $body, array $queryParameters, array $headerParameters = [])
     {
         return $this->executeEndpoint(new \Docker\Api\Endpoint\PluginPull($body, $queryParameters, $headerParameters));
     }
@@ -1523,7 +1523,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
      * @param string $name The name of the plugin. The `:latest` tag is optional, and is the
      * default if omitted.
      * 
-     * @param \Docker\Api\Model\PluginPrivilege[] $body
+     * @param \Docker\Api\Model\PluginPrivilege[]|null $body
      * @param array{
      *    "remote": string, //Remote reference to upgrade to.
      *                      //
@@ -1542,12 +1542,12 @@ class Client extends \Docker\Api\Runtime\Client\Client
      *
      * @return null
      */
-    public function pluginUpgrade(string $name, array $body, array $queryParameters, array $headerParameters = [])
+    public function pluginUpgrade(string $name, ?array $body, array $queryParameters, array $headerParameters = [])
     {
         return $this->executeEndpoint(new \Docker\Api\Endpoint\PluginUpgrade($name, $body, $queryParameters, $headerParameters));
     }
     /**
-     * @param string|resource $tarContext Path to tar containing plugin rootfs and manifest
+     * @param string|resource|null $tarContext Path to tar containing plugin rootfs and manifest
      * @param array{
      *    "name": string, //The name of the plugin. The `:latest` tag is optional, and is the
      *                    //default if omitted.
@@ -1581,14 +1581,14 @@ class Client extends \Docker\Api\Runtime\Client\Client
      * @param string $name The name of the plugin. The `:latest` tag is optional, and is the
      * default if omitted.
      * 
-     * @param array $body
+     * @param array|null $body
      * @throws \Docker\Api\Exception\PluginSetNotFoundException
      * @throws \Docker\Api\Exception\PluginSetInternalServerErrorException
      * @throws \Docker\Api\Exception\BadResponseException
      *
      * @return null
      */
-    public function pluginSet(string $name, array $body)
+    public function pluginSet(string $name, ?array $body = null)
     {
         return $this->executeEndpoint(new \Docker\Api\Endpoint\PluginSet($name, $body));
     }
@@ -1645,7 +1645,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
     }
     /**
      * @param string $id The ID of the node
-     * @param \Docker\Api\Model\NodeSpec $body
+     * @param \Docker\Api\Model\NodeSpec|null $body
      * @param array{
      *    "version": int, //The version number of the node object being updated. This is required
      *                    //to avoid conflicting writes.
@@ -1658,7 +1658,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
      *
      * @return null
      */
-    public function nodeUpdate(string $id, \Docker\Api\Model\NodeSpec $body, array $queryParameters)
+    public function nodeUpdate(string $id, ?\Docker\Api\Model\NodeSpec $body, array $queryParameters)
     {
         return $this->executeEndpoint(new \Docker\Api\Endpoint\NodeUpdate($id, $body, $queryParameters));
     }
@@ -1984,7 +1984,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SecretList($queryParameters));
     }
     /**
-     * @param \Docker\Api\Model\SecretsCreatePostBody $body
+     * @param \Docker\Api\Model\SecretsCreatePostBody|null $body
      * @throws \Docker\Api\Exception\SecretCreateConflictException
      * @throws \Docker\Api\Exception\SecretCreateInternalServerErrorException
      * @throws \Docker\Api\Exception\SecretCreateServiceUnavailableException
@@ -1992,7 +1992,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
      *
      * @return \Docker\Api\Model\IdResponse
      */
-    public function secretCreate(\Docker\Api\Model\SecretsCreatePostBody $body)
+    public function secretCreate(?\Docker\Api\Model\SecretsCreatePostBody $body = null)
     {
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SecretCreate($body));
     }
@@ -2024,7 +2024,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
     }
     /**
     * @param string $id The ID or name of the secret
-    * @param \Docker\Api\Model\SecretSpec $body The spec of the secret to update. Currently, only the Labels field
+    * @param \Docker\Api\Model\SecretSpec|null $body The spec of the secret to update. Currently, only the Labels field
     can be updated. All other fields must remain unchanged from the
     [SecretInspect endpoint](#operation/SecretInspect) response values.
     * @param array{
@@ -2040,7 +2040,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
     *
     * @return null
     */
-    public function secretUpdate(string $id, \Docker\Api\Model\SecretSpec $body, array $queryParameters)
+    public function secretUpdate(string $id, ?\Docker\Api\Model\SecretSpec $body, array $queryParameters)
     {
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SecretUpdate($id, $body, $queryParameters));
     }
@@ -2067,7 +2067,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ConfigList($queryParameters));
     }
     /**
-     * @param \Docker\Api\Model\ConfigsCreatePostBody $body
+     * @param \Docker\Api\Model\ConfigsCreatePostBody|null $body
      * @throws \Docker\Api\Exception\ConfigCreateConflictException
      * @throws \Docker\Api\Exception\ConfigCreateInternalServerErrorException
      * @throws \Docker\Api\Exception\ConfigCreateServiceUnavailableException
@@ -2075,7 +2075,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
      *
      * @return \Docker\Api\Model\IdResponse
      */
-    public function configCreate(\Docker\Api\Model\ConfigsCreatePostBody $body)
+    public function configCreate(?\Docker\Api\Model\ConfigsCreatePostBody $body = null)
     {
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ConfigCreate($body));
     }
@@ -2107,7 +2107,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
     }
     /**
     * @param string $id The ID or name of the config
-    * @param \Docker\Api\Model\ConfigSpec $body The spec of the config to update. Currently, only the Labels field
+    * @param \Docker\Api\Model\ConfigSpec|null $body The spec of the config to update. Currently, only the Labels field
     can be updated. All other fields must remain unchanged from the
     [ConfigInspect endpoint](#operation/ConfigInspect) response values.
     * @param array{
@@ -2123,7 +2123,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
     *
     * @return null
     */
-    public function configUpdate(string $id, \Docker\Api\Model\ConfigSpec $body, array $queryParameters)
+    public function configUpdate(string $id, ?\Docker\Api\Model\ConfigSpec $body, array $queryParameters)
     {
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ConfigUpdate($id, $body, $queryParameters));
     }

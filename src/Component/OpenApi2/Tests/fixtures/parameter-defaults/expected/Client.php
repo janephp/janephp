@@ -6,7 +6,7 @@ class Client extends \Jane\Component\OpenApi2\Tests\Expected\ParameterDefaults\R
 {
     /**
      * @param string $id
-     * @param \Jane\Component\OpenApi2\Tests\Expected\ParameterDefaults\Model\Item $item
+     * @param \Jane\Component\OpenApi2\Tests\Expected\ParameterDefaults\Model\Item|null $item
      * @param array{
      *    "limit"?: int,
      *    "sort"?: string,
@@ -18,7 +18,7 @@ class Client extends \Jane\Component\OpenApi2\Tests\Expected\ParameterDefaults\R
      *
      * @return null
      */
-    public function putItem(string $id, \Jane\Component\OpenApi2\Tests\Expected\ParameterDefaults\Model\Item $item, array $queryParameters = [], array $headerParameters = [])
+    public function putItem(string $id, ?\Jane\Component\OpenApi2\Tests\Expected\ParameterDefaults\Model\Item $item = null, array $queryParameters = [], array $headerParameters = [])
     {
         return $this->executeEndpoint(new \Jane\Component\OpenApi2\Tests\Expected\ParameterDefaults\Endpoint\PutItem($id, $item, $queryParameters, $headerParameters));
     }

@@ -8,7 +8,7 @@ class PluginPull extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
      * Pulls and installs a plugin. After the plugin is installed, it can be
      * enabled using the [`POST /plugins/{name}/enable` endpoint](#operation/PostPluginsEnable).
      *
-     * @param \Docker\Api\Model\PluginPrivilege[] $body
+     * @param \Docker\Api\Model\PluginPrivilege[]|null $body
      * @param array{
      *    "remote": string, //Remote reference for plugin to install.
      *                      //
@@ -25,7 +25,7 @@ class PluginPull extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
      *                                //details.
      * } $headerParameters
      */
-    public function __construct(array $body, array $queryParameters, array $headerParameters = [])
+    public function __construct(?array $body, array $queryParameters, array $headerParameters = [])
     {
         $this->body = $body;
         $this->queryParameters = $queryParameters;
@@ -38,7 +38,7 @@ class PluginPull extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
     }
     public function getUri(): string
     {
-        return '/plugins/pull';
+        return '/v1.41/plugins/pull';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

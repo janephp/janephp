@@ -32,10 +32,6 @@ class DeleteRkszonesApgroupsRadioConfigRadio5gById extends \Jane\Component\OpenA
     {
         return [[], null];
     }
-    public function getExtraHeaders(): array
-    {
-        return ['Accept' => ['application/json']];
-    }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
         $optionsResolver = parent::getQueryOptionsResolver();

@@ -12,36 +12,33 @@ use PhpParser\Node\Stmt;
 
 trait GetGetExtraHeadersTrait
 {
+    use MediaTypesTrait;
+
+    /**
+     * It's a server side specification: what the operation produces is what the client accepts. The
+     * operation's `produces` overrides the global one, and every media type but text/html is accepted.
+     */
     public function getExtraHeadersMethod(OpenApi $openApi, OperationGuess $operation): ?Stmt\ClassMethod
     {
-        $headers = [];
-        $produces = array_merge(
-            $openApi->produces ?? [],
-            $operation->getOperation()->produces ?? null ?? []
-        );
+        $items = [];
+        foreach ($this->effectiveProduces($openApi, $operation) as $mediaType) {
+            if ('text/html' === $mediaType) {
+                continue;
+            }
 
-        // It's a server side specification, what it produces is what we potentially can accept
-        if (\in_array('application/json', $produces, true)) {
-            $headers[] = new Expr\ArrayItem(
-                new Expr\Array_(
-                    [
-                        new Expr\ArrayItem(
-                            new Scalar\String_('application/json')
-                        ),
-                    ]
-                ),
-                new Scalar\String_('Accept')
-            );
+            $items[] = new Expr\ArrayItem(new Scalar\String_($mediaType));
         }
 
-        if (\count($headers) === 0) {
+        if ([] === $items) {
             return null;
         }
 
         return new Stmt\ClassMethod('getExtraHeaders', [
             'flags' => Modifiers::PUBLIC,
             'stmts' => [
-                new Stmt\Return_(new Expr\Array_($headers)),
+                new Stmt\Return_(new Expr\Array_([
+                    new Expr\ArrayItem(new Expr\Array_($items), new Scalar\String_('Accept')),
+                ])),
             ],
             'returnType' => new Name('array'),
         ]);

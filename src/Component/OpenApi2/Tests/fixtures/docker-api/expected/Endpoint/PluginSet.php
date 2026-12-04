@@ -9,9 +9,9 @@ class PluginSet extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Dock
      * @param string $name The name of the plugin. The `:latest` tag is optional, and is the
      * default if omitted.
      * 
-     * @param array $body
+     * @param array|null $body
      */
-    public function __construct(string $name, array $body)
+    public function __construct(string $name, ?array $body = null)
     {
         $this->name = $name;
         $this->body = $body;
@@ -23,7 +23,7 @@ class PluginSet extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Dock
     }
     public function getUri(): string
     {
-        return str_replace(['{name}'], [rawurlencode($this->name)], '/plugins/{name}/set');
+        return str_replace(['{name}'], [rawurlencode($this->name)], '/v1.41/plugins/{name}/set');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -31,7 +31,7 @@ class PluginSet extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Dock
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     /**
      * {@inheritdoc}
@@ -50,10 +50,16 @@ class PluginSet extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Dock
             return null;
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\PluginSetNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\PluginSetNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\PluginSetNotFoundException(null, $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\PluginSetInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\PluginSetInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\PluginSetInternalServerErrorException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

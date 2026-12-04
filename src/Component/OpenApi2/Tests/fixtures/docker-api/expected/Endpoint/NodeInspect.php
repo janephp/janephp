@@ -19,7 +19,7 @@ class NodeInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Do
     }
     public function getUri(): string
     {
-        return str_replace(['{id}'], [rawurlencode($this->id)], '/nodes/{id}');
+        return str_replace(['{id}'], [rawurlencode($this->id)], '/v1.41/nodes/{id}');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -27,7 +27,7 @@ class NodeInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Do
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     /**
      * {@inheritdoc}
@@ -47,13 +47,22 @@ class NodeInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Do
             return $serializer->deserialize($body, 'Docker\Api\Model\Node', 'json');
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\NodeInspectNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\NodeInspectNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\NodeInspectNotFoundException(null, $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\NodeInspectInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\NodeInspectInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\NodeInspectInternalServerErrorException(null, $response);
         }
         if (503 === $status) {
-            throw new \Docker\Api\Exception\NodeInspectServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\NodeInspectServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\NodeInspectServiceUnavailableException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

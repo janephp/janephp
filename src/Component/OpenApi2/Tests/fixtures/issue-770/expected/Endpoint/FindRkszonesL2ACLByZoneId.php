@@ -31,10 +31,6 @@ class FindRkszonesL2ACLByZoneId extends \Jane\Component\OpenApi3\Tests\Expected\
     {
         return [[], null];
     }
-    public function getExtraHeaders(): array
-    {
-        return ['Accept' => ['application/json']];
-    }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
         $optionsResolver = parent::getQueryOptionsResolver();

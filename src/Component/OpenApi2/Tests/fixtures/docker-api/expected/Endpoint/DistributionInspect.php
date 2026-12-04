@@ -21,7 +21,7 @@ class DistributionInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implem
     }
     public function getUri(): string
     {
-        return str_replace(['{name}'], [rawurlencode($this->name)], '/distribution/{name}/json');
+        return str_replace(['{name}'], [rawurlencode($this->name)], '/v1.41/distribution/{name}/json');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

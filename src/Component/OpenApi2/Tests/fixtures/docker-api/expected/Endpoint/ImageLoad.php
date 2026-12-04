@@ -9,12 +9,12 @@ class ImageLoad extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Dock
      *
      * For details on the format, see the [export image endpoint](#operation/ImageGet).
      *
-     * @param string|resource $imagesTarball Tar archive containing images
+     * @param string|resource|null $imagesTarball Tar archive containing images
      * @param array{
      *    "quiet"?: bool, //Suppress progress details during load.
      * } $queryParameters
      */
-    public function __construct($imagesTarball, array $queryParameters = [])
+    public function __construct($imagesTarball = null, array $queryParameters = [])
     {
         $this->body = $imagesTarball;
         $this->queryParameters = $queryParameters;
@@ -26,11 +26,11 @@ class ImageLoad extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Dock
     }
     public function getUri(): string
     {
-        return '/images/load';
+        return '/v1.41/images/load';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        return [[], $this->body];
+        return $this->getRawBody('application/x-tar');
     }
     public function getExtraHeaders(): array
     {

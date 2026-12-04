@@ -21,7 +21,7 @@ class GetPluginPrivileges extends \Docker\Api\Runtime\Client\BaseEndpoint implem
     }
     public function getUri(): string
     {
-        return '/plugins/privileges';
+        return '/v1.41/plugins/privileges';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -29,7 +29,7 @@ class GetPluginPrivileges extends \Docker\Api\Runtime\Client\BaseEndpoint implem
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
@@ -56,7 +56,10 @@ class GetPluginPrivileges extends \Docker\Api\Runtime\Client\BaseEndpoint implem
             return $this->deserializeListResponse($serializer, $body, 'Docker\Api\Model\PluginPrivilege[]', 'json');
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\GetPluginPrivilegesInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\GetPluginPrivilegesInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\GetPluginPrivilegesInternalServerErrorException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

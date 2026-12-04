@@ -34,10 +34,6 @@ class AddRkszonesWlangroupsMembersById extends \Jane\Component\OpenApi3\Tests\Ex
     {
         return $this->getSerializedObjectBody($serializer);
     }
-    public function getExtraHeaders(): array
-    {
-        return ['Accept' => ['application/json']];
-    }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
         $optionsResolver = parent::getQueryOptionsResolver();

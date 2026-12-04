@@ -1,0 +1,10 @@
+<?php
+
+return [
+    'openapi-file' => __DIR__ . '/swagger.yaml',
+    'namespace' => 'Jane\Component\OpenApi2\Tests\Expected\CustomStringFormatMapping',
+    'directory' => __DIR__ . '/generated',
+    'custom-string-format-mapping' => [
+        'uuid' => \Symfony\Component\Uid\UuidV4::class,
+    ],
+];

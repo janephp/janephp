@@ -32,10 +32,6 @@ class DeleteRkszonesWlansQosMapsById extends \Jane\Component\OpenApi3\Tests\Expe
     {
         return [[], null];
     }
-    public function getExtraHeaders(): array
-    {
-        return ['Accept' => ['application/json']];
-    }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
         $optionsResolver = parent::getQueryOptionsResolver();

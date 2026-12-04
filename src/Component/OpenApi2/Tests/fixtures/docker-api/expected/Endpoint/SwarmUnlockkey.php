@@ -11,7 +11,7 @@ class SwarmUnlockkey extends \Docker\Api\Runtime\Client\BaseEndpoint implements 
     }
     public function getUri(): string
     {
-        return '/swarm/unlockkey';
+        return '/v1.41/swarm/unlockkey';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -19,7 +19,7 @@ class SwarmUnlockkey extends \Docker\Api\Runtime\Client\BaseEndpoint implements 
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     /**
      * {@inheritdoc}
@@ -38,10 +38,16 @@ class SwarmUnlockkey extends \Docker\Api\Runtime\Client\BaseEndpoint implements 
             return $serializer->deserialize($body, 'Docker\Api\Model\SwarmUnlockkeyGetResponse200', 'json');
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\SwarmUnlockkeyInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\SwarmUnlockkeyInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\SwarmUnlockkeyInternalServerErrorException(null, $response);
         }
         if (503 === $status) {
-            throw new \Docker\Api\Exception\SwarmUnlockkeyServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\SwarmUnlockkeyServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\SwarmUnlockkeyServiceUnavailableException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

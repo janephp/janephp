@@ -7,7 +7,7 @@ class SecretUpdate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
     protected $id;
     /**
     * @param string $id The ID or name of the secret
-    * @param \Docker\Api\Model\SecretSpec $body The spec of the secret to update. Currently, only the Labels field
+    * @param \Docker\Api\Model\SecretSpec|null $body The spec of the secret to update. Currently, only the Labels field
     can be updated. All other fields must remain unchanged from the
     [SecretInspect endpoint](#operation/SecretInspect) response values.
     * @param array{
@@ -15,7 +15,7 @@ class SecretUpdate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
     *                    //required to avoid conflicting writes.
     * } $queryParameters
     */
-    public function __construct(string $id, \Docker\Api\Model\SecretSpec $body, array $queryParameters)
+    public function __construct(string $id, ?\Docker\Api\Model\SecretSpec $body, array $queryParameters)
     {
         $this->id = $id;
         $this->body = $body;
@@ -28,7 +28,7 @@ class SecretUpdate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
     }
     public function getUri(): string
     {
-        return str_replace(['{id}'], [rawurlencode($this->id)], '/secrets/{id}/update');
+        return str_replace(['{id}'], [rawurlencode($this->id)], '/v1.41/secrets/{id}/update');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -36,7 +36,7 @@ class SecretUpdate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
@@ -66,16 +66,28 @@ class SecretUpdate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
             return null;
         }
         if (400 === $status) {
-            throw new \Docker\Api\Exception\SecretUpdateBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\SecretUpdateBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\SecretUpdateBadRequestException(null, $response);
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\SecretUpdateNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\SecretUpdateNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\SecretUpdateNotFoundException(null, $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\SecretUpdateInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\SecretUpdateInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\SecretUpdateInternalServerErrorException(null, $response);
         }
         if (503 === $status) {
-            throw new \Docker\Api\Exception\SecretUpdateServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\SecretUpdateServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\SecretUpdateServiceUnavailableException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

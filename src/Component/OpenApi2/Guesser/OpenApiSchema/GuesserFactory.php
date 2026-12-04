@@ -11,6 +11,7 @@ use Jane\Component\OpenApiCommon\Guesser\OpenApiSchema\AdditionalPropertiesGuess
 use Jane\Component\OpenApiCommon\Guesser\OpenApiSchema\AllOfGuesser;
 use Jane\Component\OpenApiCommon\Guesser\OpenApiSchema\ArrayGuesser;
 use Jane\Component\OpenApiCommon\Guesser\OpenApiSchema\BinaryStringFormatGuesser;
+use Jane\Component\OpenApiCommon\Guesser\OpenApiSchema\CustomStringFormatGuesser;
 use Jane\Component\OpenApiCommon\Guesser\OpenApiSchema\DateGuesser;
 use Jane\Component\OpenApiCommon\Guesser\OpenApiSchema\DateTimeGuesser;
 use Jane\Component\OpenApiCommon\Guesser\OpenApiSchema\EnumGuesser;
@@ -40,6 +41,7 @@ class GuesserFactory
             $chainGuesser->addGuesser(new EnumGuesser(Schema::class, $naming, $options->enumsUnknownValue));
         }
         $chainGuesser->addGuesser(new SecurityGuesser());
+        $chainGuesser->addGuesser(new CustomStringFormatGuesser(Schema::class, $options->customStringFormatMapping));
         $chainGuesser->addGuesser(new DateGuesser(Schema::class, $dateFormat, $datePreferInterface));
         $chainGuesser->addGuesser(new DateTimeGuesser(Schema::class, $outputDateTimeFormat, $inputDateTimeFormat, $datePreferInterface));
         $chainGuesser->addGuesser(new BinaryStringFormatGuesser(Schema::class));

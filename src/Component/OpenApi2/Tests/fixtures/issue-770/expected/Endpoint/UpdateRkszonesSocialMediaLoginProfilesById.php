@@ -34,10 +34,6 @@ class UpdateRkszonesSocialMediaLoginProfilesById extends \Jane\Component\OpenApi
     {
         return $this->getSerializedObjectBody($serializer);
     }
-    public function getExtraHeaders(): array
-    {
-        return ['Accept' => ['application/json']];
-    }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
         $optionsResolver = parent::getQueryOptionsResolver();

@@ -7,7 +7,7 @@ class PutItem extends \Jane\Component\OpenApi2\Tests\Expected\ParameterDefaults\
     protected $id;
     /**
      * @param string $id
-     * @param \Jane\Component\OpenApi2\Tests\Expected\ParameterDefaults\Model\Item $item
+     * @param \Jane\Component\OpenApi2\Tests\Expected\ParameterDefaults\Model\Item|null $item
      * @param array{
      *    "limit"?: int,
      *    "sort"?: string,
@@ -16,7 +16,7 @@ class PutItem extends \Jane\Component\OpenApi2\Tests\Expected\ParameterDefaults\
      *    "X-Api-Version"?: string,
      * } $headerParameters
      */
-    public function __construct(string $id, \Jane\Component\OpenApi2\Tests\Expected\ParameterDefaults\Model\Item $item, array $queryParameters = [], array $headerParameters = [])
+    public function __construct(string $id, ?\Jane\Component\OpenApi2\Tests\Expected\ParameterDefaults\Model\Item $item = null, array $queryParameters = [], array $headerParameters = [])
     {
         $this->id = $id;
         $this->body = $item;

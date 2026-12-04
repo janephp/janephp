@@ -51,7 +51,7 @@ class ContainerList extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
     }
     public function getUri(): string
     {
-        return '/containers/json';
+        return '/v1.41/containers/json';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

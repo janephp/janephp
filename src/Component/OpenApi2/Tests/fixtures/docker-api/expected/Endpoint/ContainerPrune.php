@@ -24,7 +24,7 @@ class ContainerPrune extends \Docker\Api\Runtime\Client\BaseEndpoint implements 
     }
     public function getUri(): string
     {
-        return '/containers/prune';
+        return '/v1.41/containers/prune';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

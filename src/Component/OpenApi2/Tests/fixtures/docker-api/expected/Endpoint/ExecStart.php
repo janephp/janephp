@@ -11,9 +11,9 @@ class ExecStart extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Dock
      * interactive session with the command.
      *
      * @param string $id Exec instance ID
-     * @param \Docker\Api\Model\ExecIdStartPostBody $execStartConfig
+     * @param \Docker\Api\Model\ExecIdStartPostBody|null $execStartConfig
      */
-    public function __construct(string $id, \Docker\Api\Model\ExecIdStartPostBody $execStartConfig)
+    public function __construct(string $id, ?\Docker\Api\Model\ExecIdStartPostBody $execStartConfig = null)
     {
         $this->id = $id;
         $this->body = $execStartConfig;
@@ -25,7 +25,7 @@ class ExecStart extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Dock
     }
     public function getUri(): string
     {
-        return str_replace(['{id}'], [rawurlencode($this->id)], '/exec/{id}/start');
+        return str_replace(['{id}'], [rawurlencode($this->id)], '/v1.41/exec/{id}/start');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -33,7 +33,7 @@ class ExecStart extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Dock
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/vnd.docker.raw-stream']];
     }
     /**
      * {@inheritdoc}
@@ -52,10 +52,16 @@ class ExecStart extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Dock
             return null;
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\ExecStartNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'json') !== false) {
+                throw new \Docker\Api\Exception\ExecStartNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ExecStartNotFoundException(null, $response);
         }
         if (409 === $status) {
-            throw new \Docker\Api\Exception\ExecStartConflictException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'json') !== false) {
+                throw new \Docker\Api\Exception\ExecStartConflictException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ExecStartConflictException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

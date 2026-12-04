@@ -23,7 +23,7 @@ class ContainerCreate extends \Docker\Api\Runtime\Client\BaseEndpoint implements
     }
     public function getUri(): string
     {
-        return '/containers/create';
+        return '/v1.41/containers/create';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

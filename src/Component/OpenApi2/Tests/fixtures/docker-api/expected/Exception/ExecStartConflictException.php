@@ -6,9 +6,9 @@ class ExecStartConflictException extends ConflictException
 {
     public function __construct(
         /**
-         * @var \Docker\Api\Model\ErrorResponse
+         * @var \Docker\Api\Model\ErrorResponse|null
          */
-        private readonly \Docker\Api\Model\ErrorResponse $errorResponse,
+        private readonly ?\Docker\Api\Model\ErrorResponse $errorResponse,
         /**
          * @var \Symfony\Contracts\HttpClient\ResponseInterface
          */
@@ -17,7 +17,7 @@ class ExecStartConflictException extends ConflictException
     {
         parent::__construct('Container is stopped or paused');
     }
-    public function getErrorResponse(): \Docker\Api\Model\ErrorResponse
+    public function getErrorResponse(): ?\Docker\Api\Model\ErrorResponse
     {
         return $this->errorResponse;
     }
