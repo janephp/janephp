@@ -44,17 +44,16 @@ class EnumGenerator implements GeneratorInterface
     protected function createEnum(EnumGuess $enumGuess): Stmt\Enum_
     {
         $cases = [];
-        $usedCaseNames = [];
+        // case names are case-sensitive; duplicates are numbered: AB, AB2, AB3
+        $caseNames = new UniqueNameRegistry([], true);
 
         $varNames = $enumGuess->getVarNames();
 
         foreach (array_values($enumGuess->getValues()) as $index => $value) {
-            $caseName = $this->buildCaseNameFromVarName($varNames[$index] ?? null)
-                ?? $this->buildCaseName($value, $enumGuess->getBackingType());
-            while (\array_key_exists($caseName, $usedCaseNames)) {
-                $caseName .= '2';
-            }
-            $usedCaseNames[$caseName] = true;
+            $caseName = $caseNames->reserve(
+                $this->buildCaseNameFromVarName($varNames[$index] ?? null) ?? $this->buildCaseName($value, $enumGuess->getBackingType()),
+                (string) $index
+            );
 
             $cases[] = new Stmt\EnumCase(
                 $caseName,
@@ -109,7 +108,8 @@ EOD
         $name = str_replace(' ', '', ucwords(strtolower(trim((string) $name))));
 
         // PHP identifiers cannot start with a number, fallback on a Value prefix
-        if ('' === $name || is_numeric(substr($name, 0, 1))) {
+        // and "class" is reserved for Enum::class
+        if ('' === $name || is_numeric(substr($name, 0, 1)) || 'class' === strtolower($name)) {
             $name = 'Value' . $name;
         }
 

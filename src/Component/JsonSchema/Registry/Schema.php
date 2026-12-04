@@ -3,6 +3,7 @@
 namespace Jane\Component\JsonSchema\Registry;
 
 use Jane\Component\JsonSchema\Generator\File;
+use Jane\Component\JsonSchema\Generator\UniqueNameRegistry;
 use Jane\Component\JsonSchema\Guesser\Guess\ArrayType;
 use Jane\Component\JsonSchema\Guesser\Guess\ClassGuess;
 use Jane\Component\JsonSchema\Guesser\Guess\MultipleType;
@@ -108,6 +109,70 @@ class Schema implements SchemaInterface
         }
 
         return null;
+    }
+
+    /**
+     * Gives every class of this schema a name of its own within its namespace.
+     *
+     * Distinct schemas can clean to the same class name (Foo-Bar, Foo_Bar and
+     * foo.bar all give FooBar; a "nest.inner" property and a "nestInner" one
+     * give the same nested class name), and the file of one would silently
+     * overwrite the other. The root class keeps its name, then the classes in
+     * the order they were guessed (document order): a later class taking a
+     * name already used gets a numeric suffix (FooBar2). Names are compared
+     * case-insensitively, as PHP class names and some filesystems do.
+     *
+     * Classes describing the same model (the same schema reached through two
+     * paths) keep sharing one name, as $fingerprint tells: they generate the
+     * same class.
+     *
+     * Must run once every class is guessed (and stamped with its
+     * sub-namespace), before any type refers to a class name.
+     *
+     * @param (\Closure(ClassGuess): string)|null $fingerprint equal for two classes describing the same model; without it, no two classes share a name
+     */
+    public function deduplicateClassNames(?\Closure $fingerprint = null): void
+    {
+        $classes = $this->classes;
+        $rootReference = $this->origin . '#';
+        if (\array_key_exists($rootReference, $classes)) {
+            $classes = [$rootReference => $classes[$rootReference]] + $classes;
+        }
+
+        /** @var array<string, UniqueNameRegistry> $namesPerNamespace */
+        $namesPerNamespace = [];
+        /** @var array<string, list<ClassGuess>> $classesPerGuessedName classes already named, indexed by namespace and lowercased guessed name */
+        $classesPerGuessedName = [];
+        /** @var array<int, string> $fingerprints */
+        $fingerprints = [];
+        $fingerprintOf = static function (ClassGuess $class) use ($fingerprint, &$fingerprints): string {
+            return $fingerprints[spl_object_id($class)] ??= $fingerprint($class);
+        };
+
+        foreach ($classes as $class) {
+            $namespace = implode('\\', $class->getSubNamespace());
+            $names = $namesPerNamespace[$namespace] ??= new UniqueNameRegistry();
+            $guessedName = $class->getName();
+            $key = $namespace . '\\' . mb_strtolower($guessedName);
+            $owner = (string) spl_object_id($class);
+
+            if (null !== $fingerprint && !$names->isAvailable($guessedName, $owner)) {
+                foreach ($classesPerGuessedName[$key] ?? [] as $namedClass) {
+                    if ($fingerprintOf($namedClass) === $fingerprintOf($class)) {
+                        $class->setName($namedClass->getName());
+
+                        continue 2;
+                    }
+                }
+            }
+
+            $name = $names->reserve($guessedName, $owner);
+            $classesPerGuessedName[$key][] = $class;
+
+            if ($name !== $guessedName) {
+                $class->setName($name);
+            }
+        }
     }
 
     /**

@@ -108,6 +108,36 @@ final class UniqueOperationNamingTest extends TestCase
         self::assertSame('_List2', $naming->getEndpointName($second));
     }
 
+    public function testOperationNamedLikeAClientMethodOnlyRenamesTheMethod(): void
+    {
+        $naming = new UniqueOperationNaming($this->createDecoratedNaming([
+            'file:///spec.yaml#/paths/~1create/post' => ['create', 'Create'],
+            'file:///spec.yaml#/paths/~1execute/post' => ['executeEndpoint', 'ExecuteEndpoint'],
+            'file:///spec.yaml#/paths/~1raw/post' => ['ExecuteRawEndpoint', 'ExecuteRawEndpoint'],
+            'file:///spec.yaml#/paths/~1stream/get' => ['stream', 'Stream'],
+            'file:///spec.yaml#/paths/~1create2/post' => ['create', 'Create'],
+        ]));
+
+        $create = $this->createOperationGuess('file:///spec.yaml#/paths/~1create/post');
+        $execute = $this->createOperationGuess('file:///spec.yaml#/paths/~1execute/post');
+        $raw = $this->createOperationGuess('file:///spec.yaml#/paths/~1raw/post');
+        $stream = $this->createOperationGuess('file:///spec.yaml#/paths/~1stream/get');
+        $secondCreate = $this->createOperationGuess('file:///spec.yaml#/paths/~1create2/post');
+
+        // the generated create() factory and the runtime Client methods keep their names
+        self::assertSame('create2', $naming->getFunctionName($create));
+        self::assertSame('Create', $naming->getEndpointName($create));
+        self::assertSame('executeEndpoint2', $naming->getFunctionName($execute));
+        self::assertSame('ExecuteEndpoint', $naming->getEndpointName($execute));
+        self::assertSame('ExecuteRawEndpoint2', $naming->getFunctionName($raw));
+        self::assertSame('stream2', $naming->getFunctionName($stream));
+        self::assertSame('Stream', $naming->getEndpointName($stream));
+
+        // a second operation of the same name collides with the first one too
+        self::assertSame('create3', $naming->getFunctionName($secondCreate));
+        self::assertSame('Create3', $naming->getEndpointName($secondCreate));
+    }
+
     /**
      * @param array<string, array{string, string}> $namesByReference
      */

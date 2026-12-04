@@ -64,12 +64,13 @@ class XNamespaceResolver
 
         $segments = [];
         foreach ($parts as $part) {
-            $segment = $this->naming->getClassName(trim($part));
-            if ('' === $segment) {
+            $part = trim($part);
+            // a segment with nothing usable is dropped, not given the generic fallback class name
+            if (!$this->naming->hasUsableClassName($part)) {
                 continue;
             }
 
-            $segments[] = $segment;
+            $segments[] = $this->naming->getClassName($part);
         }
 
         return $segments;

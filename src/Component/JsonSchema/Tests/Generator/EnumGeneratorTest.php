@@ -47,5 +47,11 @@ class EnumGeneratorTest extends TestCase
         yield 'an invalid entry only affects its own value' => ['int', [1, 2, 3], ['Low', '2XL', 'High'], ['Low', 'Value2', 'High']];
         yield 'a missing entry only affects its own value' => ['int', [1, 2], [null, 'High'], ['Value1', 'High']];
         yield 'colliding names' => ['string', ['a', 'b'], ['Same', 'Same'], ['Same', 'Same2']];
+        // "class" is reserved for Enum::class
+        yield 'class value' => ['string', ['class', 'CLASS', 'Class_'], [], ['ValueClass', 'ValueClass2', 'ValueClass3']];
+        yield 'values containing class' => ['string', ['classic', 'sub-class'], [], ['Classic', 'SubClass']];
+        // numbered from the base name, not stacked (AB22)
+        yield 'colliding values' => ['string', ['a-b', 'a_b', 'a.b', 'a b'], [], ['AB', 'AB2', 'AB3', 'AB4']];
+        yield 'a suffixed name taken by a value' => ['string', ['ab', 'ab2', 'AB'], [], ['Ab', 'Ab2', 'Ab3']];
     }
 }

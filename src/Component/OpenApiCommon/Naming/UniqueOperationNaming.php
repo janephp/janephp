@@ -20,6 +20,14 @@ use Jane\Component\OpenApiCommon\Guesser\Guess\OperationGuess;
 class UniqueOperationNaming implements OperationNamingInterface
 {
     /**
+     * Lowercased names of the methods every generated client already has: the
+     * public methods of the runtime Client and the generated static create()
+     * factory. An operation method of the same name would redeclare or
+     * override them, so it gets a suffix (create2).
+     */
+    private const CLIENT_METHODS = ['__construct', 'create', 'executeendpoint', 'executerawendpoint', 'stream'];
+
+    /**
      * @var array<string, array<string, true>> used client method names, indexed by specification origin then lowercased name
      */
     private array $usedFunctionNames = [];
@@ -82,7 +90,7 @@ class UniqueOperationNaming implements OperationNamingInterface
             $suffix = 2;
 
             while (
-                isset($this->usedFunctionNames[$schemaKey][mb_strtolower($functionName . $suffix)])
+                $this->isFunctionNameTaken($schemaKey, $functionName . $suffix)
                 || isset($this->usedEndpointNames[$schemaKey][mb_strtolower($endpointName . $suffix)])
             ) {
                 ++$suffix;
@@ -90,11 +98,28 @@ class UniqueOperationNaming implements OperationNamingInterface
 
             $functionName .= $suffix;
             $endpointName .= $suffix;
+        } elseif ($this->isFunctionNameTaken($schemaKey, $functionName)) {
+            // Only the client method clashes, with a method of the client
+            // itself: the endpoint class keeps its name.
+            $suffix = 2;
+
+            while ($this->isFunctionNameTaken($schemaKey, $functionName . $suffix)) {
+                ++$suffix;
+            }
+
+            $functionName .= $suffix;
         }
 
         $this->usedFunctionNames[$schemaKey][mb_strtolower($functionName)] = true;
         $this->usedEndpointNames[$schemaKey][mb_strtolower($endpointName)] = true;
 
         return $this->resolvedNames[$cacheKey] = [$functionName, $endpointName];
+    }
+
+    private function isFunctionNameTaken(string $schemaKey, string $functionName): bool
+    {
+        $functionKey = mb_strtolower($functionName);
+
+        return isset($this->usedFunctionNames[$schemaKey][$functionKey]) || \in_array($functionKey, self::CLIENT_METHODS, true);
     }
 }

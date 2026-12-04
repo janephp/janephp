@@ -1,0 +1,20 @@
+<?php
+
+namespace Jane\Component\OpenApi2\Tests\Expected\NamingCollisions\Authentication;
+
+class ApiKeyAuthentication2 implements \Jane\Component\OpenApiRuntime\Client\AuthenticationPlugin
+{
+    private $apiKey;
+    public function __construct(string $apiKey)
+    {
+        $this->{'apiKey'} = $apiKey;
+    }
+    public function decorate(string $method, string $url, array &$options): void
+    {
+        $options['query']['api_key'] = $this->{'apiKey'};
+    }
+    public function getScope(): string
+    {
+        return 'api_key';
+    }
+}

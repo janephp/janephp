@@ -97,7 +97,7 @@ class EndpointGenerator implements EndpointGeneratorInterface
             'stmts' => array_merge($pathProperties, $constructorMethod === null ? [] : [$constructorMethod], [
                 new Stmt\Use_([new Stmt\UseUse(new Name\FullyQualified($naming->getRuntimeClassFQCN($schema->getNamespace(), ['Client'], 'EndpointTrait')))]),
                 $this->getGetMethod($operation),
-                $this->getGetUri($operation, $this->guessClass),
+                $this->getGetUri($operation, $this->guessClass, $context),
                 $this->getGetBody($operation, $context, $this->guessClass, $this->requestBodyGenerator),
             ]),
         ]);

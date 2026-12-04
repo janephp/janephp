@@ -1,0 +1,55 @@
+{
+    "type": "object",
+    "properties": {
+        "nest.inner": {
+            "type": "object",
+            "properties": {"x": {"type": "string"}}
+        },
+        "nestInner": {
+            "type": "object",
+            "properties": {"y": {"type": "integer"}}
+        },
+        "fooBar": {"$ref": "#/definitions/Foo_Bar"},
+        "test": {"$ref": "#/definitions/test"},
+        "Ελληνικά": {
+            "type": "object",
+            "properties": {
+                "όνομα": {"type": "string"},
+                "名前": {"type": "string"},
+                "name": {"type": "string"}
+            }
+        },
+        "keyword": {"$ref": "#/definitions/Keyword"},
+        "stacked": {"$ref": "#/definitions/Stacked"}
+    },
+    "definitions": {
+        "Foo-Bar": {
+            "type": "object",
+            "properties": {"a": {"type": "string"}}
+        },
+        "Foo_Bar": {
+            "type": "object",
+            "properties": {"b": {"type": "integer"}}
+        },
+        "foo.bar": {
+            "type": "object",
+            "properties": {"c": {"type": "boolean"}}
+        },
+        "test": {
+            "type": "object",
+            "properties": {"d": {"type": "string"}}
+        },
+        "Ελληνικά": {
+            "type": "object",
+            "properties": {"name": {"type": "string"}}
+        },
+        "Keyword": {
+            "type": "string",
+            "enum": ["class", "CLASS", "static"]
+        },
+        "Stacked": {
+            "type": "string",
+            "enum": ["a-b", "a_b", "a.b", "a b"]
+        }
+    }
+}

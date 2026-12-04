@@ -30,9 +30,9 @@ class BodyParameterGenerator extends ParameterGenerator
     /**
      * @param BodyParameter $parameter
      */
-    public function generateMethodParameter($parameter, Context $context, string $reference): ?Node\Param
+    public function generateMethodParameter($parameter, Context $context, string $reference, ?string $variableName = null): ?Node\Param
     {
-        $name = $this->normalizePathVariableName($parameter->name ?? '');
+        $name = $variableName ?? $this->normalizePathVariableName($parameter->name ?? '');
 
         $guessedType = $this->getClass($parameter, $context, $reference);
         if (false === $guessedType) {
@@ -52,7 +52,7 @@ class BodyParameterGenerator extends ParameterGenerator
     /**
      * @param BodyParameter $parameter
      */
-    public function generateMethodDocParameter($parameter, Context $context, string $reference): string
+    public function generateMethodDocParameter($parameter, Context $context, string $reference, ?string $variableName = null): string
     {
         $guessedType = $this->getClass($parameter, $context, $reference);
         if (false === $guessedType) {
@@ -61,7 +61,7 @@ class BodyParameterGenerator extends ParameterGenerator
             [$class] = $guessedType;
         }
 
-        return rtrim(\sprintf(' * @param %s $%s %s', implode('|', $class), str_replace('*/', '*\\/', $this->normalizePathVariableName($parameter->name ?? '')), str_replace('*/', '*\\/', ($parameter->description ?? null) ?: '')));
+        return rtrim(\sprintf(' * @param %s $%s %s', implode('|', $class), str_replace('*/', '*\\/', $variableName ?? $this->normalizePathVariableName($parameter->name ?? '')), str_replace('*/', '*\\/', ($parameter->description ?? null) ?: '')));
     }
 
     /**

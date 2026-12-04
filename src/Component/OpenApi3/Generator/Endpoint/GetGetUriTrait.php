@@ -2,6 +2,7 @@
 
 namespace Jane\Component\OpenApi3\Generator\Endpoint;
 
+use Jane\Component\JsonSchema\Generator\Context\Context;
 use Jane\Component\JsonSchema\Tools\InflectorTrait;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use Jane\Component\OpenApi3\Generator\EndpointGenerator;
@@ -23,9 +24,9 @@ trait GetGetUriTrait
     use InflectorTrait;
     use PathParameterNameTrait;
 
-    public function getGetUri(OperationGuess $operation, GuessClass $guessClass): Stmt\ClassMethod
+    public function getGetUri(OperationGuess $operation, GuessClass $guessClass, ?Context $context = null): Stmt\ClassMethod
     {
-        $placeholders = $propertyNames = $types = $styledParameterNames = [];
+        $placeholders = $types = $styledParameterNames = [];
 
         foreach ($operation->getParameters() as $parameter) {
             if ($parameter instanceof Reference) {
@@ -43,7 +44,6 @@ trait GetGetUriTrait
 
             $index = \count($placeholders);
             $placeholders[] = ($parameter->name ?? null);
-            $propertyNames[] = $this->normalizePathPropertyName($parameter->name ?? null);
             $types[] = $this->getPathSchemaType($schema, $guessClass);
 
             // Parameters declaring a non-default style are serialized by the
@@ -54,6 +54,10 @@ trait GetGetUriTrait
                 $styledParameterNames[$index] = ($parameter->name ?? null);
             }
         }
+
+        // the "accept" property of an endpoint with several response content types is taken
+        $hasAccept = null !== $context && method_exists($this, 'getContentTypes') && \count($this->getContentTypes($operation, $guessClass, $context)) > 1;
+        $propertyNames = $this->resolvePathPropertyNames($placeholders, $hasAccept);
 
         if (\count($placeholders) === 0) {
             return new Stmt\ClassMethod('getUri', [

@@ -69,4 +69,13 @@ class ParentClass extends ClassGuess
 
         return $this->childEntries[$key][0];
     }
+
+    public function getChildEntryReferenceByKey(string $key): ?string
+    {
+        if (!\array_key_exists($key, $this->childEntries)) {
+            return null;
+        }
+
+        return $this->childEntries[$key][1];
+    }
 }

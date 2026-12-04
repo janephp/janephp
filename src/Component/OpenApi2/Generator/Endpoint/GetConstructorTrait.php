@@ -33,20 +33,23 @@ trait GetConstructorTrait
         $bodyParam = $bodyDoc = $bodyAssign = null;
         $queryParamsRequired = $formParamsRequired = $headerParamsRequired = false;
 
+        $parameters = [];
         foreach ($operation->getParameters() as $key => $parameter) {
-            if ($parameter instanceof Reference) {
-                $parameter = $guessClass->resolveParameter($parameter);
-            }
+            $parameters[$key] = $parameter instanceof Reference ? $guessClass->resolveParameter($parameter) : $parameter;
+        }
 
+        [$pathPropertyNames, $pathVariableNames, $bodyVariableName] = $this->resolveConstructorParameterNames($parameters);
+
+        foreach ($parameters as $key => $parameter) {
             if ($parameter instanceof PathParameterSubSchema) {
-                $pathPropertyName = $this->normalizePathPropertyName($parameter->name);
-                $pathVariableName = $this->normalizePathVariableName($parameter->name);
+                $pathPropertyName = $pathPropertyNames[$key];
+                $pathVariableName = $pathVariableNames[$key];
                 if (null === ($parameter->default ?? null)) {
-                    $pathParams[] = $nonBodyParameterGenerator->generateMethodParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key);
-                    $pathParamsDoc[] = $nonBodyParameterGenerator->generateMethodDocParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key);
+                    $pathParams[] = $nonBodyParameterGenerator->generateMethodParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key, $pathVariableName);
+                    $pathParamsDoc[] = $nonBodyParameterGenerator->generateMethodDocParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key, $pathVariableName);
                 } else {
-                    $pathParamsWithDefaultValue[] = $nonBodyParameterGenerator->generateMethodParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key);
-                    $pathParamsWithDefaultValueDoc[] = $nonBodyParameterGenerator->generateMethodDocParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key);
+                    $pathParamsWithDefaultValue[] = $nonBodyParameterGenerator->generateMethodParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key, $pathVariableName);
+                    $pathParamsWithDefaultValueDoc[] = $nonBodyParameterGenerator->generateMethodDocParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key, $pathVariableName);
                 }
 
                 $methodStatements[] = new Stmt\Expression(new Expr\Assign(new Expr\PropertyFetch(new Expr\Variable('this'), $pathPropertyName), new Expr\Variable($pathVariableName)));
@@ -56,9 +59,9 @@ trait GetConstructorTrait
             }
 
             if ($parameter instanceof BodyParameter) {
-                $bodyParam = $bodyParameterGenerator->generateMethodParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key);
-                $bodyDoc = $bodyParameterGenerator->generateMethodDocParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key);
-                $bodyAssign = new Stmt\Expression(new Expr\Assign(new Expr\PropertyFetch(new Expr\Variable('this'), 'body'), new Expr\Variable($this->normalizePathVariableName($parameter->name ?? ''))));
+                $bodyParam = $bodyParameterGenerator->generateMethodParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key, $bodyVariableName);
+                $bodyDoc = $bodyParameterGenerator->generateMethodDocParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key, $bodyVariableName);
+                $bodyAssign = new Stmt\Expression(new Expr\Assign(new Expr\PropertyFetch(new Expr\Variable('this'), 'body'), new Expr\Variable($bodyVariableName)));
             }
 
             if ($parameter instanceof QueryParameterSubSchema) {
@@ -126,5 +129,42 @@ trait GetConstructorTrait
         ], [
             'comments' => [new Doc($methodParamsDoc),
             ], ]), $methodParams, $methodParamsDoc, $pathProperties, $queryParamsInfo];
+    }
+
+    /**
+     * The path parameters keep their names first; the body comes after them,
+     * so a body named like a path parameter (or like "$queryParameters") is the
+     * one that gets a suffix.
+     *
+     * @param array<int|string, mixed> $parameters resolved parameters, indexed by their key in the operation
+     *
+     * @return array{0: array<int|string, string>, 1: array<int|string, string>, 2: string} path property names and path variable names indexed by parameter key, then the body variable name
+     */
+    private function resolveConstructorParameterNames(array $parameters): array
+    {
+        $pathKeys = $names = [];
+        $bodyName = '';
+        $reservedVariables = [];
+
+        foreach ($parameters as $key => $parameter) {
+            if ($parameter instanceof PathParameterSubSchema) {
+                $pathKeys[] = $key;
+                $names[] = $parameter->name;
+            } elseif ($parameter instanceof BodyParameter) {
+                $bodyName = $parameter->name ?? '';
+            } elseif ($parameter instanceof QueryParameterSubSchema) {
+                $reservedVariables[] = 'queryParameters';
+            } elseif ($parameter instanceof FormDataParameterSubSchema) {
+                $reservedVariables[] = 'formParameters';
+            } elseif ($parameter instanceof HeaderParameterSubSchema) {
+                $reservedVariables[] = 'headerParameters';
+            }
+        }
+
+        $propertyNames = $this->resolvePathPropertyNames($names);
+        $variableNames = $this->resolveParameterVariableNames(array_merge($names, [$bodyName]), array_values(array_unique($reservedVariables)));
+        $bodyVariableName = array_pop($variableNames);
+
+        return [array_combine($pathKeys, $propertyNames), array_combine($pathKeys, $variableNames), $bodyVariableName];
     }
 }

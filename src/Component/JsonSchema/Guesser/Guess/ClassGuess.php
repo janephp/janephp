@@ -23,7 +23,7 @@ class ClassGuess
     public function __construct(
         private readonly object $object,
         private readonly string $reference,
-        private readonly string $name,
+        private string $name,
         private readonly array $extensionsObject = [],
         private readonly bool $deprecated = false,
     ) {
@@ -37,6 +37,14 @@ class ClassGuess
     public function getName(): string
     {
         return $this->name;
+    }
+
+    /**
+     * Renames the class, when its guessed name is taken by another class of the same namespace.
+     */
+    public function setName(string $name): void
+    {
+        $this->name = $name;
     }
 
     public function getReference(): string

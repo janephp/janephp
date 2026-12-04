@@ -1,0 +1,15 @@
+{
+    "definitions": {
+        "Foo": {
+            "type": "object",
+            "properties": {
+                "foo": {
+                    "type": "string"
+                },
+                "bar": {
+                    "$ref": "schema3.json#/definitions/Bar"
+                }
+            }
+        }
+    }
+}

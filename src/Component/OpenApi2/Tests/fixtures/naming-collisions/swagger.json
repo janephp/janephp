@@ -1,0 +1,154 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "title": "Invalid and colliding names",
+        "version": "1.0.0"
+    },
+    "consumes": ["application/json"],
+    "produces": ["application/json"],
+    "paths": {
+        "/this/{this}": {
+            "get": {
+                "operationId": "getThis",
+                "parameters": [
+                    {"name": "this", "in": "path", "required": true, "type": "string"}
+                ],
+                "responses": {"204": {"description": "No content"}}
+            }
+        },
+        "/first/{1st}": {
+            "get": {
+                "operationId": "getFirst",
+                "parameters": [
+                    {"name": "1st", "in": "path", "required": true, "type": "integer"}
+                ],
+                "responses": {"204": {"description": "No content"}}
+            }
+        },
+        "/reserved/{queryParameters}/{formParameters}/{headerParameters}/{body}": {
+            "get": {
+                "operationId": "getReserved",
+                "parameters": [
+                    {"name": "queryParameters", "in": "path", "required": true, "type": "string"},
+                    {"name": "formParameters", "in": "path", "required": true, "type": "string"},
+                    {"name": "headerParameters", "in": "path", "required": true, "type": "string"},
+                    {"name": "body", "in": "path", "required": true, "type": "string"},
+                    {"name": "limit", "in": "query", "type": "integer"},
+                    {"name": "X-Trace", "in": "header", "type": "string"}
+                ],
+                "responses": {"204": {"description": "No content"}}
+            }
+        },
+        "/users/{user_id}/{userId}": {
+            "get": {
+                "operationId": "getUser",
+                "parameters": [
+                    {"name": "user_id", "in": "path", "required": true, "type": "integer"},
+                    {"name": "userId", "in": "path", "required": true, "type": "integer"}
+                ],
+                "responses": {"204": {"description": "No content"}}
+            }
+        },
+        "/items/{item-id}": {
+            "get": {
+                "parameters": [
+                    {"name": "item-id", "in": "path", "required": true, "type": "string"}
+                ],
+                "responses": {"204": {"description": "No content"}}
+            }
+        },
+        "/bodies/query": {
+            "post": {
+                "operationId": "postBodyNamedQueryParameters",
+                "parameters": [
+                    {"name": "queryParameters", "in": "body", "required": true, "schema": {"$ref": "#/definitions/Foo-Bar"}},
+                    {"name": "limit", "in": "query", "type": "integer"}
+                ],
+                "responses": {"204": {"description": "No content"}}
+            }
+        },
+        "/bodies/{id}": {
+            "post": {
+                "operationId": "postBodyNamedLikePath",
+                "parameters": [
+                    {"name": "id", "in": "path", "required": true, "type": "string"},
+                    {"name": "id", "in": "body", "required": true, "schema": {"$ref": "#/definitions/Foo-Bar"}}
+                ],
+                "responses": {"204": {"description": "No content"}}
+            }
+        },
+        "/numbers": {
+            "get": {
+                "operationId": "123start",
+                "responses": {"204": {"description": "No content"}}
+            }
+        },
+        "/create": {
+            "post": {
+                "operationId": "create",
+                "responses": {"204": {"description": "No content"}}
+            }
+        },
+        "/execute": {
+            "post": {
+                "operationId": "executeEndpoint",
+                "responses": {"204": {"description": "No content"}}
+            }
+        },
+        "/stream": {
+            "get": {
+                "operationId": "stream",
+                "responses": {"204": {"description": "No content"}}
+            }
+        }
+    },
+    "securityDefinitions": {
+        "api-key": {"type": "apiKey", "in": "header", "name": "X-Api-Key"},
+        "api_key": {"type": "apiKey", "in": "query", "name": "api_key"}
+    },
+    "security": [
+        {"api-key": []},
+        {"api_key": []}
+    ],
+    "definitions": {
+        "Foo-Bar": {
+            "type": "object",
+            "properties": {"a": {"type": "string"}}
+        },
+        "Foo_Bar": {
+            "type": "object",
+            "properties": {"b": {"type": "integer"}}
+        },
+        "foo.bar": {
+            "type": "object",
+            "properties": {"c": {"type": "boolean"}}
+        },
+        "Ελληνικά": {
+            "type": "object",
+            "properties": {"name": {"type": "string"}}
+        },
+        "Holder": {
+            "type": "object",
+            "properties": {
+                "nest.inner": {
+                    "type": "object",
+                    "properties": {"x": {"type": "string"}}
+                },
+                "nestInner": {
+                    "type": "object",
+                    "properties": {"y": {"type": "integer"}}
+                },
+                "fooBar": {"$ref": "#/definitions/Foo_Bar"},
+                "greek": {"$ref": "#/definitions/Ελληνικά"},
+                "Ελληνικά": {
+                    "type": "object",
+                    "properties": {
+                        "όνομα": {"type": "string"},
+                        "名前": {"type": "string"},
+                        "name": {"type": "string"}
+                    }
+                }
+            }
+        }
+    }
+}

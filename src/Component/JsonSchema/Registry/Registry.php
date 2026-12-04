@@ -13,6 +13,9 @@ class Registry implements RegistryInterface
     /** @var array<Schema> */
     protected array $schemas = [];
 
+    /** @var list<array{0: object, 1: string, 2: string}>|null class guesses set aside while guessing the mapped schemas, null when not deferring */
+    private ?array $deferredReferences = null;
+
     public function addOutputDirectory(string $outputDirectory): void
     {
         $this->outputDirectories[] = $outputDirectory;
@@ -44,6 +47,60 @@ class Registry implements RegistryInterface
         }
 
         return null;
+    }
+
+    /**
+     * Starts setting aside the class guesses reached through a $ref into another mapped schema of this registry.
+     *
+     * Such a schema is guessed on its own, its classes then get their names
+     * from their own document. Guessed through the $ref first, they would get
+     * the name of the referring property, depending on the order of the
+     * "mapping" entries.
+     */
+    public function startDeferringMappedReferences(): void
+    {
+        $this->deferredReferences = [];
+    }
+
+    /**
+     * Sets the class guess of a $ref aside when it points into another mapped schema and deferring is on.
+     *
+     * @param object $object    the $ref to guess
+     * @param string $reference the reference of the $ref, as given to guessClass()
+     * @param string $target    the URI the $ref points to
+     */
+    public function deferMappedReference(object $object, string $name, string $reference, string $target): bool
+    {
+        if (null === $this->deferredReferences) {
+            return false;
+        }
+
+        $target = $this->fixPath($target);
+        $uri = method_exists(Http::class, 'new') ? Http::new($target) : Http::createFromString($target);
+        $schemaUri = (string) $uri->withFragment('');
+
+        foreach ($this->schemas as $schema) {
+            if ($schema->getOrigin() === $schemaUri) {
+                $this->deferredReferences[] = [$object, $name, $reference];
+
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Stops deferring and returns the class guesses set aside, in the order they were met.
+     *
+     * @return list<array{0: object, 1: string, 2: string}> the $ref, the name and the reference to guess the class with
+     */
+    public function stopDeferringMappedReferences(): array
+    {
+        $deferredReferences = $this->deferredReferences ?? [];
+        $this->deferredReferences = null;
+
+        return $deferredReferences;
     }
 
     public function getFirstSchema(): Schema
