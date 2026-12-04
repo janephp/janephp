@@ -82,7 +82,7 @@ class GenaiGetEvaluationRunResults extends \Jane\Generated\DigitalOcean\Runtime\
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearer_auth'];
+        return [['bearer_auth']];
     }
     public function getFetchMode(): string
     {

@@ -67,7 +67,7 @@ class MetadataGetStatus extends \PicturePark\API\Runtime\Client\BaseEndpoint imp
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

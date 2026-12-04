@@ -102,7 +102,7 @@ class PortfolioUserPermissions extends \CreditSafe\API\Runtime\Client\BaseEndpoi
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
     }
     public function getFetchMode(): string
     {

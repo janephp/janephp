@@ -81,7 +81,7 @@ class SchemaPermissionSetGetPermissions extends \PicturePark\API\Runtime\Client\
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

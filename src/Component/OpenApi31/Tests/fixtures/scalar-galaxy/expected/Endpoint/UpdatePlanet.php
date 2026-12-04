@@ -79,7 +79,7 @@ class UpdatePlanet extends \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth', 'basicAuth', 'apiKeyQuery', 'apiKeyHeader', 'apiKeyCookie', 'oAuth2', 'openIdConnect'];
+        return [['bearerAuth'], ['basicAuth'], ['apiKeyQuery'], ['apiKeyHeader'], ['apiKeyCookie'], ['oAuth2'], ['openIdConnect']];
     }
     public function getFetchMode(): string
     {

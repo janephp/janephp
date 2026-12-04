@@ -105,7 +105,7 @@ class DeleteMonitoringPortfoliosByPortfolioIdCompanyById extends \CreditSafe\API
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
     }
     public function getFetchMode(): string
     {

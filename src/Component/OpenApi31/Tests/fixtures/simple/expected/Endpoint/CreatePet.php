@@ -49,7 +49,7 @@ class CreatePet extends \Jane\Component\OpenApi31\Tests\Expected\Simple\Runtime\
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
     }
     public function getFetchMode(): string
     {

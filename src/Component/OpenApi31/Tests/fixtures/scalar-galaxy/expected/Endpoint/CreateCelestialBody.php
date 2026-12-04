@@ -74,7 +74,7 @@ class CreateCelestialBody extends \Jane\Component\OpenApi31\Tests\Expected\Scala
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth', 'basicAuth', 'apiKeyQuery', 'apiKeyHeader', 'apiKeyCookie', 'oAuth2', 'openIdConnect'];
+        return [['bearerAuth'], ['basicAuth'], ['apiKeyQuery'], ['apiKeyHeader'], ['apiKeyCookie'], ['oAuth2'], ['openIdConnect']];
     }
     public function getFetchMode(): string
     {

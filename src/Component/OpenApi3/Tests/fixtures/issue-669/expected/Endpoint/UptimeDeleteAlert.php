@@ -71,7 +71,7 @@ class UptimeDeleteAlert extends \Jane\Generated\DigitalOcean\Runtime\Client\Base
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearer_auth'];
+        return [['bearer_auth']];
     }
     public function getFetchMode(): string
     {

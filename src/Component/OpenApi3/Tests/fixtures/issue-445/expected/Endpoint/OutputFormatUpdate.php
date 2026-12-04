@@ -81,7 +81,7 @@ class OutputFormatUpdate extends \PicturePark\API\Runtime\Client\BaseEndpoint im
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

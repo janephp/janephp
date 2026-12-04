@@ -88,7 +88,7 @@ class CompanyImage extends \CreditSafe\API\Runtime\Client\BaseEndpoint implement
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
     }
     public function getFetchMode(): string
     {

@@ -47,7 +47,7 @@ class ShowPetById extends \Jane\Component\OpenApi31\Tests\Expected\Simple\Runtim
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
     }
     public function getFetchMode(): string
     {

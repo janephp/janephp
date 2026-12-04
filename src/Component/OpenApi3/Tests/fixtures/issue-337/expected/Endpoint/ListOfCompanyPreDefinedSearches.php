@@ -85,7 +85,7 @@ class ListOfCompanyPreDefinedSearches extends \CreditSafe\API\Runtime\Client\Bas
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
     }
     public function getFetchMode(): string
     {

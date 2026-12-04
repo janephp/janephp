@@ -77,7 +77,7 @@ class MonitoringGetLbFrontendNetworkThroughputHttp extends \Jane\Generated\Digit
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearer_auth'];
+        return [['bearer_auth']];
     }
     public function getFetchMode(): string
     {

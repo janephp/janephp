@@ -75,7 +75,7 @@ class UserGet extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \P
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

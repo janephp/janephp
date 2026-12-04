@@ -14,6 +14,9 @@ abstract class BaseEndpoint implements Endpoint
 
     abstract public function getMethod(): string;
 
+    /**
+     * File or binary content must be given as a resource (fopen(...)) or as the content string, never as a file path.
+     */
     abstract public function getBody(SerializerInterface $serializer): array;
 
     abstract public function getUri(): string;

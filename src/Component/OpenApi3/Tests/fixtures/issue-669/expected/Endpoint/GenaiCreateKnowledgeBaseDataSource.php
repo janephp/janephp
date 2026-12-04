@@ -72,7 +72,7 @@ class GenaiCreateKnowledgeBaseDataSource extends \Jane\Generated\DigitalOcean\Ru
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearer_auth'];
+        return [['bearer_auth']];
     }
     public function getFetchMode(): string
     {

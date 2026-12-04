@@ -77,7 +77,7 @@ class MonitoringGetLbDropletsHealthChecks extends \Jane\Generated\DigitalOcean\R
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearer_auth'];
+        return [['bearer_auth']];
     }
     public function getFetchMode(): string
     {

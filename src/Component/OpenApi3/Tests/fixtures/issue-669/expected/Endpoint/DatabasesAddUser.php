@@ -83,7 +83,7 @@ class DatabasesAddUser extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseE
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearer_auth'];
+        return [['bearer_auth']];
     }
     public function getFetchMode(): string
     {

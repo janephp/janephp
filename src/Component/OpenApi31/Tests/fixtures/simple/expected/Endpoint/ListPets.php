@@ -57,7 +57,7 @@ class ListPets extends \Jane\Component\OpenApi31\Tests\Expected\Simple\Runtime\C
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
     }
     public function getFetchMode(): string
     {

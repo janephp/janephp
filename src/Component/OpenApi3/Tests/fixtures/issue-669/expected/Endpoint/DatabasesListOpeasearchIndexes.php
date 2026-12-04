@@ -69,7 +69,7 @@ class DatabasesListOpeasearchIndexes extends \Jane\Generated\DigitalOcean\Runtim
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearer_auth'];
+        return [['bearer_auth']];
     }
     public function getFetchMode(): string
     {

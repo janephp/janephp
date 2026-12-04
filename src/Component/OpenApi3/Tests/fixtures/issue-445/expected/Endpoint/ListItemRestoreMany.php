@@ -79,7 +79,7 @@ class ListItemRestoreMany extends \PicturePark\API\Runtime\Client\BaseEndpoint i
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

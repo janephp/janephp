@@ -80,7 +80,7 @@ class GetToken extends \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Run
     }
     public function getAuthenticationScopes(): array
     {
-        return [];
+        return [[]];
     }
     public function getFetchMode(): string
     {

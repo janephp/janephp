@@ -63,7 +63,7 @@ class ListProjects extends \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Runtim
     }
     public function getAuthenticationScopes(): array
     {
-        return ['BearerAuth', 'AccountAuth'];
+        return [['BearerAuth', 'AccountAuth']];
     }
     public function getFetchMode(): string
     {

@@ -90,7 +90,7 @@ class UserGetMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implement
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

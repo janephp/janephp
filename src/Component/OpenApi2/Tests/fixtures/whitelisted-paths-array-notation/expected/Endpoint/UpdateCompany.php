@@ -42,7 +42,7 @@ class UpdateCompany extends \Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayN
     }
     public function getAuthenticationScopes(): array
     {
-        return ['BearerAuth', 'AccountAuth'];
+        return [['BearerAuth', 'AccountAuth']];
     }
     public function getFetchMode(): string
     {

@@ -96,7 +96,7 @@ class SchemaUpdate extends \PicturePark\API\Runtime\Client\BaseEndpoint implemen
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

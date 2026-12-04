@@ -62,7 +62,7 @@ class GetSpecialEvent extends \Jane\Component\OpenApi31\Tests\Expected\Museum\Ru
     }
     public function getAuthenticationScopes(): array
     {
-        return ['MuseumPlaceholderAuth'];
+        return [['MuseumPlaceholderAuth']];
     }
     public function getFetchMode(): string
     {

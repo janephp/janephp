@@ -67,7 +67,7 @@ class BusinessRuleGetConfiguration extends \PicturePark\API\Runtime\Client\BaseE
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

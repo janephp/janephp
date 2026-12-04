@@ -76,7 +76,7 @@ class ContentPermissionSetGet extends \PicturePark\API\Runtime\Client\BaseEndpoi
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

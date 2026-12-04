@@ -115,7 +115,7 @@ class CustomReportParameters extends \CreditSafe\API\Runtime\Client\BaseEndpoint
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
     }
     public function getFetchMode(): string
     {

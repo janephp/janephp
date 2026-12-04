@@ -78,7 +78,7 @@ class SchemaPermissionSetTransferOwnershipMany extends \PicturePark\API\Runtime\
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

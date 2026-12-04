@@ -80,7 +80,7 @@ class ListItemBatchUpdateFieldsByIds extends \PicturePark\API\Runtime\Client\Bas
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

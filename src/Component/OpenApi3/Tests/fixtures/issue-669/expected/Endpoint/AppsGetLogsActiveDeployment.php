@@ -91,7 +91,7 @@ class AppsGetLogsActiveDeployment extends \Jane\Generated\DigitalOcean\Runtime\C
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearer_auth'];
+        return [['bearer_auth']];
     }
     public function getFetchMode(): string
     {

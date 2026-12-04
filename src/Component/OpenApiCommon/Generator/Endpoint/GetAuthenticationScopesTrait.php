@@ -11,17 +11,26 @@ use PhpParser\Node\Stmt;
 
 trait GetAuthenticationScopesTrait
 {
+    /**
+     * Generates getAuthenticationScopes(), returning one list of scheme names per
+     * alternative security requirement: the runtime applies a single alternative.
+     */
     public function getAuthenticationScopesMethod(OperationGuess $operation): Stmt\ClassMethod
     {
-        $securityScopes = [];
-        foreach ($operation->getSecurityScopes() as $scope) {
-            $securityScopes[] = new Expr\ArrayItem(new Scalar\String_($scope));
+        $requirements = [];
+        foreach ($operation->getSecurityRequirements() as $requirement) {
+            $schemes = [];
+            foreach ($requirement as $scheme) {
+                $schemes[] = new Expr\ArrayItem(new Scalar\String_($scheme));
+            }
+
+            $requirements[] = new Expr\ArrayItem(new Expr\Array_($schemes));
         }
 
         return new Stmt\ClassMethod('getAuthenticationScopes', [
             'flags' => Modifiers::PUBLIC,
             'returnType' => new Name('array'),
-            'stmts' => [new Stmt\Return_(new Expr\Array_($securityScopes))],
+            'stmts' => [new Stmt\Return_(new Expr\Array_($requirements))],
         ]);
     }
 }

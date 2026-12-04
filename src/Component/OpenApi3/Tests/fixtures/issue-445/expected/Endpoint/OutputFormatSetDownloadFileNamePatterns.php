@@ -81,7 +81,7 @@ class OutputFormatSetDownloadFileNamePatterns extends \PicturePark\API\Runtime\C
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

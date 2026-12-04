@@ -90,7 +90,7 @@ class ContentPermissionSetGetPermissionsMany extends \PicturePark\API\Runtime\Cl
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

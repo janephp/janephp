@@ -67,7 +67,7 @@ class AppsGetHealth extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndp
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearer_auth'];
+        return [['bearer_auth']];
     }
     public function getFetchMode(): string
     {

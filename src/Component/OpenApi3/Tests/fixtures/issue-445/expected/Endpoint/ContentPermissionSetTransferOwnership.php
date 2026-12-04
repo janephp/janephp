@@ -81,7 +81,7 @@ class ContentPermissionSetTransferOwnership extends \PicturePark\API\Runtime\Cli
     }
     public function getAuthenticationScopes(): array
     {
-        return ['Bearer'];
+        return [['Bearer']];
     }
     public function getFetchMode(): string
     {

@@ -45,7 +45,7 @@ class CreatePet extends \Jane\Component\OpenApi3\Tests\FetchModeDefault\Runtime\
     }
     public function getAuthenticationScopes(): array
     {
-        return ['apiKey'];
+        return [['apiKey']];
     }
     public function getFetchMode(): string
     {
