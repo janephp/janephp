@@ -29,6 +29,9 @@ class OrderProductNormalizer implements DenormalizerInterface, NormalizerInterfa
     {
         $object = new \Jane\Component\OpenApi31\Tests\Expected\Issue966\Model\OrderProduct();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue966\Validator\OrderProductConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue966\Validator\OrderProductConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {

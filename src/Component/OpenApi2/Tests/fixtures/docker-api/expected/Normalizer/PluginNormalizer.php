@@ -29,6 +29,9 @@ class PluginNormalizer implements DenormalizerInterface, NormalizerInterface, De
     {
         $object = new \Docker\Api\Model\Plugin();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginConstraint::class, static fn() => new \Docker\Api\Validator\PluginConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,12 +40,13 @@ class PluginNormalizer implements DenormalizerInterface, NormalizerInterface, De
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (\array_key_exists('Enabled', $data) && \is_int($data['Enabled'])) {
-            $data['Enabled'] = (bool) $data['Enabled'];
-        }
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginConstraint::class, static fn() => new \Docker\Api\Validator\PluginConstraint()));
         }
+        if (\array_key_exists('Enabled', $data) && \is_int($data['Enabled'])) {
+            $data['Enabled'] = (bool) $data['Enabled'];
+        }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Id', $data)) {
             $object->id = $data['Id'];
         }
@@ -53,19 +57,20 @@ class PluginNormalizer implements DenormalizerInterface, NormalizerInterface, De
             $object->enabled = $data['Enabled'];
         }
         if (\array_key_exists('Settings', $data)) {
-            $object->settings = $this->denormalizer->denormalize($data['Settings'], \Docker\Api\Model\PluginSettings::class, 'json', $context);
+            $object->settings = $this->denormalizer->denormalize($data['Settings'], \Docker\Api\Model\PluginSettings::class, 'json', $nestedContext);
         }
         if (\array_key_exists('PluginReference', $data)) {
             $object->pluginReference = $data['PluginReference'];
         }
         if (\array_key_exists('Config', $data)) {
-            $object->config = $this->denormalizer->denormalize($data['Config'], \Docker\Api\Model\PluginConfig::class, 'json', $context);
+            $object->config = $this->denormalizer->denormalize($data['Config'], \Docker\Api\Model\PluginConfig::class, 'json', $nestedContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['Id'] = $data->id;
         }
@@ -80,7 +85,7 @@ class PluginNormalizer implements DenormalizerInterface, NormalizerInterface, De
         if (!array_key_exists('settings', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\Plugin::class, 'settings');
         }
-        $normalized = $data->settings === null ? null : $this->normalizer->normalize($data->settings, 'json', $context);
+        $normalized = $data->settings === null ? null : $this->normalizer->normalize($data->settings, 'json', $nestedContext);
         $dataArray['Settings'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         if (array_key_exists('pluginReference', get_object_vars($data)) && null !== ($data->pluginReference ?? null)) {
             $dataArray['PluginReference'] = $data->pluginReference;
@@ -88,7 +93,7 @@ class PluginNormalizer implements DenormalizerInterface, NormalizerInterface, De
         if (!array_key_exists('config', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\Plugin::class, 'config');
         }
-        $normalized_1 = $data->config === null ? null : $this->normalizer->normalize($data->config, 'json', $context);
+        $normalized_1 = $data->config === null ? null : $this->normalizer->normalize($data->config, 'json', $nestedContext);
         $dataArray['Config'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\PluginConstraint::class, static fn() => new \Docker\Api\Validator\PluginConstraint()));

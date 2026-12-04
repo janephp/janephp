@@ -61,8 +61,15 @@ trait DenormalizerGenerator
             new Expr\New_(new Name\FullyQualified($modelFqdn)),
         ));
 
+        $validates = false !== $this->validation && $this->validation->validatesDenormalization();
+
+        // A payload that is not an object is validated too: null or a scalar where a model is expected
+        // is reported, instead of silently becoming an empty model.
         $statements[] = new Stmt\If_(new Expr\BinaryOp\BooleanOr(new Expr\BinaryOp\Identical(new Expr\ConstFetch(new Name('null')), $dataVariable), new Expr\BinaryOp\Identical(new Expr\ConstFetch(new Name('false')), new Expr\FuncCall(new Name('\is_array'), [new Arg($dataVariable)]))), [
-            'stmts' => [new Stmt\Return_($objectVariable)],
+            'stmts' => [
+                ...($validates ? [$this->createValidationStatement($context, $classGuess, $dataVariable)] : []),
+                new Stmt\Return_($objectVariable),
+            ],
         ]);
 
         if ($this->useReference) {
@@ -74,6 +81,11 @@ trait DenormalizerGenerator
             array_push($statements, ...$denormalizeMethodStatements);
         }
 
+        // Before the casts: an integer sent for a boolean must be refused, not cast to true.
+        if ($validates) {
+            $statements[] = $this->createValidationStatement($context, $classGuess, $dataVariable);
+        }
+
         foreach ([
             Type::TYPE_FLOAT => static fn (Expr $element): Stmt\Expression => new Stmt\Expression(new Expr\Assign($element, new Expr\Cast\Double($element, ['kind' => Expr\Cast\Double::KIND_FLOAT]))),
             Type::TYPE_BOOLEAN => static fn (Expr $element): Stmt\Expression => new Stmt\Expression(new Expr\Assign($element, new Expr\Cast\Bool_($element))),
@@ -81,12 +93,16 @@ trait DenormalizerGenerator
             $statements = array_merge($statements, $this->createScalarCastStatements($classGuess, $dataVariable, $typeName, $cast));
         }
 
-        if (false !== $this->validation && $this->validation->validatesDenormalization()) {
-            $statements[] = $this->createValidationStatement($context, $classGuess, $dataVariable);
+        $propertyStatements = array_merge(
+            $this->createPropertyDenormalizationStatements($classGuess, $context, $objectVariable, $dataVariable, $validates),
+            $this->createPatternPropertiesDenormalizationStatements($classGuess, $context, $objectVariable, $dataVariable, $validates),
+        );
+
+        if ($validates && NestedValidation::usesContext($propertyStatements)) {
+            $statements[] = NestedValidation::createContextStatement();
         }
 
-        $statements = array_merge($statements, $this->createPropertyDenormalizationStatements($classGuess, $context, $objectVariable, $dataVariable));
-        $statements = array_merge($statements, $this->createPatternPropertiesDenormalizationStatements($classGuess, $context, $objectVariable, $dataVariable));
+        $statements = array_merge($statements, $propertyStatements);
         $statements[] = new Stmt\Return_($objectVariable);
 
         return new Stmt\ClassMethod('denormalize', [
@@ -219,14 +235,19 @@ trait DenormalizerGenerator
      *
      * @return Stmt[]
      */
-    private function createPropertyDenormalizationStatements(ClassGuess $classGuess, Context $context, Expr\Variable $objectVariable, Expr\Variable $dataVariable): array
+    private function createPropertyDenormalizationStatements(ClassGuess $classGuess, Context $context, Expr\Variable $objectVariable, Expr\Variable $dataVariable, bool $validates = false): array
     {
         $statements = [];
         $unset = \count($classGuess->getExtensionsType()) > 0;
+        $covered = $validates ? NestedValidation::getCoveredProperties($classGuess, $context->getRegistry()) : [];
 
         foreach ($classGuess->getProperties() as $property) {
             $propertyVar = new Expr\ArrayDimFetch($dataVariable, new Scalar\String_($property->getName()));
             list($denormalizationStatements, $outputVar) = $property->getType()->createDenormalizationStatement($context, $propertyVar);
+
+            if (isset($covered[$property->getName()])) {
+                [$denormalizationStatements, $outputVar] = NestedValidation::useContext($denormalizationStatements, $outputVar);
+            }
 
             $baseCondition = new Expr\FuncCall(new Name('\array_key_exists'), [
                 new Arg(new Scalar\String_($property->getName())),
@@ -280,7 +301,7 @@ trait DenormalizerGenerator
      *
      * @return Stmt[]
      */
-    private function createPatternPropertiesDenormalizationStatements(ClassGuess $classGuess, Context $context, Expr\Variable $objectVariable, Expr\Variable $dataVariable): array
+    private function createPatternPropertiesDenormalizationStatements(ClassGuess $classGuess, Context $context, Expr\Variable $objectVariable, Expr\Variable $dataVariable, bool $validates = false): array
     {
         $patternCondition = [];
         $loopKeyVar = new Expr\Variable($context->getUniqueVariableName('key'));
@@ -288,6 +309,10 @@ trait DenormalizerGenerator
 
         foreach ($classGuess->getExtensionsType() as $pattern => $type) {
             list($denormalizationStatements, $outputVar) = $type->createDenormalizationStatement($context, $loopValueVar);
+
+            if ($validates && NestedValidation::isExtensionCovered($classGuess, $context->getRegistry(), (string) $pattern)) {
+                [$denormalizationStatements, $outputVar] = NestedValidation::useContext($denormalizationStatements, $outputVar);
+            }
 
             $patternCondition[] = new Stmt\If_(
                 new Expr\FuncCall(new Name('preg_match'), [

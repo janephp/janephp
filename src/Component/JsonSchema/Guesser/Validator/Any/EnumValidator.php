@@ -16,7 +16,8 @@ class EnumValidator implements ValidatorInterface
 
     public function supports($object): bool
     {
-        return $this->checkObject($object) && ((\is_array($object->type ?? null) ? \in_array('string', $object->type ?? null) : 'string' === ($object->type ?? null)) || null === ($object->type ?? null)) && null !== ($object->enum ?? null);
+        // Whatever the type: an enum of integers, booleans or objects restricts the value as much as one of strings.
+        return $this->checkObject($object) && null !== ($object->enum ?? null);
     }
 
     /**

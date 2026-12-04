@@ -285,6 +285,160 @@
                     }
                 }
             }
+        },
+        "Node": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "next": {
+                    "$ref": "#/definitions/Node"
+                }
+            }
+        },
+        "Catalog": {
+            "type": "object",
+            "properties": {
+                "shops": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/Shop"
+                    }
+                }
+            }
+        },
+        "NumberObject": {
+            "type": "object",
+            "properties": {
+                "numberArray": {
+                    "type": "array",
+                    "items": {
+                        "type": "number"
+                    }
+                },
+                "numberOrString": {
+                    "type": [
+                        "number",
+                        "string"
+                    ]
+                },
+                "halfStep": {
+                    "type": "number",
+                    "multipleOf": 0.5
+                }
+            }
+        },
+        "ReadWriteObject": {
+            "type": "object",
+            "required": [
+                "id",
+                "password",
+                "name"
+            ],
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "readOnly": true
+                },
+                "password": {
+                    "type": "string",
+                    "writeOnly": true
+                },
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "PatternObject": {
+            "type": "object",
+            "properties": {
+                "hashPattern": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                },
+                "unicodePattern": {
+                    "type": "string",
+                    "pattern": "^.{2}$"
+                },
+                "emptyAllowedPattern": {
+                    "type": "string",
+                    "pattern": "^a*$"
+                }
+            }
+        },
+        "ConstEnumObject": {
+            "type": "object",
+            "properties": {
+                "enumInteger": {
+                    "type": "integer",
+                    "enum": [
+                        1,
+                        2
+                    ]
+                },
+                "constInteger": {
+                    "type": "integer",
+                    "const": 5
+                },
+                "constNumber": {
+                    "type": "number",
+                    "const": 1
+                },
+                "constBoolean": {
+                    "type": "boolean",
+                    "const": true
+                },
+                "constObject": {
+                    "type": "object",
+                    "const": {
+                        "a": 1,
+                        "b": "c"
+                    }
+                }
+            }
+        },
+        "PatternPropertiesObject": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                }
+            },
+            "patternProperties": {
+                "^x-": {
+                    "type": "string"
+                }
+            },
+            "additionalProperties": false
+        },
+        "MapObject": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+            }
+        },
+        "MixedFormatObject": {
+            "type": "object",
+            "properties": {
+                "emailOrInteger": {
+                    "type": [
+                        "string",
+                        "integer"
+                    ],
+                    "format": "email"
+                },
+                "patternOrInteger": {
+                    "type": [
+                        "string",
+                        "integer"
+                    ],
+                    "pattern": "^[a-z]+$"
+                }
+            }
         }
     }
 }

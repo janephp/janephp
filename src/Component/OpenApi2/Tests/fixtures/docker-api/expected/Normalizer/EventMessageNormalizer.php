@@ -29,6 +29,9 @@ class EventMessageNormalizer implements DenormalizerInterface, NormalizerInterfa
     {
         $object = new \Docker\Api\Model\EventMessage();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\EventMessageConstraint::class, static fn() => new \Docker\Api\Validator\EventMessageConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,6 +43,7 @@ class EventMessageNormalizer implements DenormalizerInterface, NormalizerInterfa
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\EventMessageConstraint::class, static fn() => new \Docker\Api\Validator\EventMessageConstraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Type', $data)) {
             $object->type = $data['Type'];
         }
@@ -47,7 +51,7 @@ class EventMessageNormalizer implements DenormalizerInterface, NormalizerInterfa
             $object->action = $data['Action'];
         }
         if (\array_key_exists('Actor', $data)) {
-            $object->actor = $this->denormalizer->denormalize($data['Actor'], \Docker\Api\Model\EventActor::class, 'json', $context);
+            $object->actor = $this->denormalizer->denormalize($data['Actor'], \Docker\Api\Model\EventActor::class, 'json', $nestedContext);
         }
         if (\array_key_exists('scope', $data)) {
             $object->scope = $data['scope'];
@@ -63,6 +67,7 @@ class EventMessageNormalizer implements DenormalizerInterface, NormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null)) {
             $dataArray['Type'] = $data->type;
         }
@@ -70,7 +75,7 @@ class EventMessageNormalizer implements DenormalizerInterface, NormalizerInterfa
             $dataArray['Action'] = $data->action;
         }
         if (array_key_exists('actor', get_object_vars($data)) && null !== ($data->actor ?? null)) {
-            $normalized = $this->normalizer->normalize($data->actor, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->actor, 'json', $nestedContext);
             $dataArray['Actor'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('scope', get_object_vars($data)) && null !== ($data->scope ?? null)) {

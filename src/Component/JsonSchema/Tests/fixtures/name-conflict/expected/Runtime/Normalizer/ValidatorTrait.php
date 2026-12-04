@@ -15,7 +15,7 @@ trait ValidatorTrait
     {
         return $this->validationConstraints[$constraintClass] ??= $factory();
     }
-    protected function validate(array $data, Constraint $constraint): void
+    protected function validate(mixed $data, Constraint $constraint): void
     {
         $violations = ValidatorRegistry::get()->validate($data, $constraint);
         if ($violations->count() > 0) {

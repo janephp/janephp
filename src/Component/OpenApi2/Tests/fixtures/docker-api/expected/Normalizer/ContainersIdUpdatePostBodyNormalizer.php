@@ -29,6 +29,9 @@ class ContainersIdUpdatePostBodyNormalizer implements DenormalizerInterface, Nor
     {
         $object = new \Docker\Api\Model\ContainersIdUpdatePostBody();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainersIdUpdatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\ContainersIdUpdatePostBodyConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,15 +40,16 @@ class ContainersIdUpdatePostBodyNormalizer implements DenormalizerInterface, Nor
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
+        if (!($context['skip_validation'] ?? false)) {
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainersIdUpdatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\ContainersIdUpdatePostBodyConstraint()));
+        }
         if (\array_key_exists('OomKillDisable', $data) && \is_int($data['OomKillDisable'])) {
             $data['OomKillDisable'] = (bool) $data['OomKillDisable'];
         }
         if (\array_key_exists('Init', $data) && \is_int($data['Init'])) {
             $data['Init'] = (bool) $data['Init'];
         }
-        if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainersIdUpdatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\ContainersIdUpdatePostBodyConstraint()));
-        }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('CpuShares', $data)) {
             $object->cpuShares = $data['CpuShares'];
         }
@@ -68,28 +72,28 @@ class ContainersIdUpdatePostBodyNormalizer implements DenormalizerInterface, Nor
         if (\array_key_exists('BlkioDeviceReadBps', $data)) {
             $values_1 = [];
             foreach ($data['BlkioDeviceReadBps'] as $value_1) {
-                $values_1[] = $this->denormalizer->denormalize($value_1, \Docker\Api\Model\ThrottleDevice::class, 'json', $context);
+                $values_1[] = $this->denormalizer->denormalize($value_1, \Docker\Api\Model\ThrottleDevice::class, 'json', $nestedContext);
             }
             $object->blkioDeviceReadBps = $values_1;
         }
         if (\array_key_exists('BlkioDeviceWriteBps', $data)) {
             $values_2 = [];
             foreach ($data['BlkioDeviceWriteBps'] as $value_2) {
-                $values_2[] = $this->denormalizer->denormalize($value_2, \Docker\Api\Model\ThrottleDevice::class, 'json', $context);
+                $values_2[] = $this->denormalizer->denormalize($value_2, \Docker\Api\Model\ThrottleDevice::class, 'json', $nestedContext);
             }
             $object->blkioDeviceWriteBps = $values_2;
         }
         if (\array_key_exists('BlkioDeviceReadIOps', $data)) {
             $values_3 = [];
             foreach ($data['BlkioDeviceReadIOps'] as $value_3) {
-                $values_3[] = $this->denormalizer->denormalize($value_3, \Docker\Api\Model\ThrottleDevice::class, 'json', $context);
+                $values_3[] = $this->denormalizer->denormalize($value_3, \Docker\Api\Model\ThrottleDevice::class, 'json', $nestedContext);
             }
             $object->blkioDeviceReadIOps = $values_3;
         }
         if (\array_key_exists('BlkioDeviceWriteIOps', $data)) {
             $values_4 = [];
             foreach ($data['BlkioDeviceWriteIOps'] as $value_4) {
-                $values_4[] = $this->denormalizer->denormalize($value_4, \Docker\Api\Model\ThrottleDevice::class, 'json', $context);
+                $values_4[] = $this->denormalizer->denormalize($value_4, \Docker\Api\Model\ThrottleDevice::class, 'json', $nestedContext);
             }
             $object->blkioDeviceWriteIOps = $values_4;
         }
@@ -114,7 +118,7 @@ class ContainersIdUpdatePostBodyNormalizer implements DenormalizerInterface, Nor
         if (\array_key_exists('Devices', $data)) {
             $values_5 = [];
             foreach ($data['Devices'] as $value_5) {
-                $values_5[] = $this->denormalizer->denormalize($value_5, \Docker\Api\Model\DeviceMapping::class, 'json', $context);
+                $values_5[] = $this->denormalizer->denormalize($value_5, \Docker\Api\Model\DeviceMapping::class, 'json', $nestedContext);
             }
             $object->devices = $values_5;
         }
@@ -128,7 +132,7 @@ class ContainersIdUpdatePostBodyNormalizer implements DenormalizerInterface, Nor
         if (\array_key_exists('DeviceRequests', $data)) {
             $values_7 = [];
             foreach ($data['DeviceRequests'] as $value_7) {
-                $values_7[] = $this->denormalizer->denormalize($value_7, \Docker\Api\Model\DeviceRequest::class, 'json', $context);
+                $values_7[] = $this->denormalizer->denormalize($value_7, \Docker\Api\Model\DeviceRequest::class, 'json', $nestedContext);
             }
             $object->deviceRequests = $values_7;
         }
@@ -192,6 +196,7 @@ class ContainersIdUpdatePostBodyNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('cpuShares', get_object_vars($data)) && null !== ($data->cpuShares ?? null)) {
             $dataArray['CpuShares'] = $data->cpuShares;
         }
@@ -215,7 +220,7 @@ class ContainersIdUpdatePostBodyNormalizer implements DenormalizerInterface, Nor
         if (array_key_exists('blkioDeviceReadBps', get_object_vars($data)) && null !== ($data->blkioDeviceReadBps ?? null)) {
             $values_1 = [];
             foreach ($data->blkioDeviceReadBps as $value_1) {
-                $normalized_1 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $normalized_1 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $nestedContext);
                 $values_1[] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['BlkioDeviceReadBps'] = $values_1;
@@ -223,7 +228,7 @@ class ContainersIdUpdatePostBodyNormalizer implements DenormalizerInterface, Nor
         if (array_key_exists('blkioDeviceWriteBps', get_object_vars($data)) && null !== ($data->blkioDeviceWriteBps ?? null)) {
             $values_2 = [];
             foreach ($data->blkioDeviceWriteBps as $value_2) {
-                $normalized_2 = $value_2 === null ? null : $this->normalizer->normalize($value_2, 'json', $context);
+                $normalized_2 = $value_2 === null ? null : $this->normalizer->normalize($value_2, 'json', $nestedContext);
                 $values_2[] = \is_iterable($normalized_2) ? new \Docker\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
             }
             $dataArray['BlkioDeviceWriteBps'] = $values_2;
@@ -231,7 +236,7 @@ class ContainersIdUpdatePostBodyNormalizer implements DenormalizerInterface, Nor
         if (array_key_exists('blkioDeviceReadIOps', get_object_vars($data)) && null !== ($data->blkioDeviceReadIOps ?? null)) {
             $values_3 = [];
             foreach ($data->blkioDeviceReadIOps as $value_3) {
-                $normalized_3 = $value_3 === null ? null : $this->normalizer->normalize($value_3, 'json', $context);
+                $normalized_3 = $value_3 === null ? null : $this->normalizer->normalize($value_3, 'json', $nestedContext);
                 $values_3[] = \is_iterable($normalized_3) ? new \Docker\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
             }
             $dataArray['BlkioDeviceReadIOps'] = $values_3;
@@ -239,7 +244,7 @@ class ContainersIdUpdatePostBodyNormalizer implements DenormalizerInterface, Nor
         if (array_key_exists('blkioDeviceWriteIOps', get_object_vars($data)) && null !== ($data->blkioDeviceWriteIOps ?? null)) {
             $values_4 = [];
             foreach ($data->blkioDeviceWriteIOps as $value_4) {
-                $normalized_4 = $value_4 === null ? null : $this->normalizer->normalize($value_4, 'json', $context);
+                $normalized_4 = $value_4 === null ? null : $this->normalizer->normalize($value_4, 'json', $nestedContext);
                 $values_4[] = \is_iterable($normalized_4) ? new \Docker\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
             }
             $dataArray['BlkioDeviceWriteIOps'] = $values_4;
@@ -265,7 +270,7 @@ class ContainersIdUpdatePostBodyNormalizer implements DenormalizerInterface, Nor
         if (array_key_exists('devices', get_object_vars($data)) && null !== ($data->devices ?? null)) {
             $values_5 = [];
             foreach ($data->devices as $value_5) {
-                $normalized_5 = $value_5 === null ? null : $this->normalizer->normalize($value_5, 'json', $context);
+                $normalized_5 = $value_5 === null ? null : $this->normalizer->normalize($value_5, 'json', $nestedContext);
                 $values_5[] = \is_iterable($normalized_5) ? new \Docker\Api\Runtime\JsonObject($normalized_5) : $normalized_5;
             }
             $dataArray['Devices'] = $values_5;
@@ -280,7 +285,7 @@ class ContainersIdUpdatePostBodyNormalizer implements DenormalizerInterface, Nor
         if (array_key_exists('deviceRequests', get_object_vars($data)) && null !== ($data->deviceRequests ?? null)) {
             $values_7 = [];
             foreach ($data->deviceRequests as $value_7) {
-                $normalized_6 = $value_7 === null ? null : $this->normalizer->normalize($value_7, 'json', $context);
+                $normalized_6 = $value_7 === null ? null : $this->normalizer->normalize($value_7, 'json', $nestedContext);
                 $values_7[] = \is_iterable($normalized_6) ? new \Docker\Api\Runtime\JsonObject($normalized_6) : $normalized_6;
             }
             $dataArray['DeviceRequests'] = $values_7;

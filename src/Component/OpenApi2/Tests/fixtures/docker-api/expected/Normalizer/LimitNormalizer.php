@@ -29,6 +29,9 @@ class LimitNormalizer implements DenormalizerInterface, NormalizerInterface, Den
     {
         $object = new \Docker\Api\Model\Limit();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\LimitConstraint::class, static fn() => new \Docker\Api\Validator\LimitConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {

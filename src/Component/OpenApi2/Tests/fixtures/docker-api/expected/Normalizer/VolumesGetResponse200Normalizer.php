@@ -29,6 +29,9 @@ class VolumesGetResponse200Normalizer implements DenormalizerInterface, Normaliz
     {
         $object = new \Docker\Api\Model\VolumesGetResponse200();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\VolumesGetResponse200Constraint::class, static fn() => new \Docker\Api\Validator\VolumesGetResponse200Constraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,10 +43,11 @@ class VolumesGetResponse200Normalizer implements DenormalizerInterface, Normaliz
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\VolumesGetResponse200Constraint::class, static fn() => new \Docker\Api\Validator\VolumesGetResponse200Constraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Volumes', $data)) {
             $values = [];
             foreach ($data['Volumes'] as $value) {
-                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\Volume::class, 'json', $context);
+                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\Volume::class, 'json', $nestedContext);
             }
             $object->volumes = $values;
         }
@@ -59,6 +63,7 @@ class VolumesGetResponse200Normalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (!array_key_exists('volumes', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\VolumesGetResponse200::class, 'volumes');
         }
@@ -66,7 +71,7 @@ class VolumesGetResponse200Normalizer implements DenormalizerInterface, Normaliz
         if (null !== $data->volumes) {
             $values = [];
             foreach ($data->volumes as $value) {
-                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $nestedContext);
                 $values[] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
             }
         }

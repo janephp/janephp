@@ -29,6 +29,9 @@ class BuildInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
     {
         $object = new \Docker\Api\Model\BuildInfo();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\BuildInfoConstraint::class, static fn() => new \Docker\Api\Validator\BuildInfoConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,6 +43,7 @@ class BuildInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\BuildInfoConstraint::class, static fn() => new \Docker\Api\Validator\BuildInfoConstraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('id', $data)) {
             $object->id = $data['id'];
         }
@@ -50,7 +54,7 @@ class BuildInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
             $object->error = $data['error'];
         }
         if (\array_key_exists('errorDetail', $data)) {
-            $object->errorDetail = $this->denormalizer->denormalize($data['errorDetail'], \Docker\Api\Model\ErrorDetail::class, 'json', $context);
+            $object->errorDetail = $this->denormalizer->denormalize($data['errorDetail'], \Docker\Api\Model\ErrorDetail::class, 'json', $nestedContext);
         }
         if (\array_key_exists('status', $data)) {
             $object->status = $data['status'];
@@ -59,16 +63,17 @@ class BuildInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
             $object->progress = $data['progress'];
         }
         if (\array_key_exists('progressDetail', $data)) {
-            $object->progressDetail = $this->denormalizer->denormalize($data['progressDetail'], \Docker\Api\Model\ProgressDetail::class, 'json', $context);
+            $object->progressDetail = $this->denormalizer->denormalize($data['progressDetail'], \Docker\Api\Model\ProgressDetail::class, 'json', $nestedContext);
         }
         if (\array_key_exists('aux', $data)) {
-            $object->aux = $this->denormalizer->denormalize($data['aux'], \Docker\Api\Model\ImageID::class, 'json', $context);
+            $object->aux = $this->denormalizer->denormalize($data['aux'], \Docker\Api\Model\ImageID::class, 'json', $nestedContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['id'] = $data->id;
         }
@@ -79,7 +84,7 @@ class BuildInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
             $dataArray['error'] = $data->error;
         }
         if (array_key_exists('errorDetail', get_object_vars($data)) && null !== ($data->errorDetail ?? null)) {
-            $normalized = $this->normalizer->normalize($data->errorDetail, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->errorDetail, 'json', $nestedContext);
             $dataArray['errorDetail'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('status', get_object_vars($data)) && null !== ($data->status ?? null)) {
@@ -89,11 +94,11 @@ class BuildInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
             $dataArray['progress'] = $data->progress;
         }
         if (array_key_exists('progressDetail', get_object_vars($data)) && null !== ($data->progressDetail ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->progressDetail, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->progressDetail, 'json', $nestedContext);
             $dataArray['progressDetail'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('aux', get_object_vars($data)) && null !== ($data->aux ?? null)) {
-            $normalized_2 = $this->normalizer->normalize($data->aux, 'json', $context);
+            $normalized_2 = $this->normalizer->normalize($data->aux, 'json', $nestedContext);
             $dataArray['aux'] = \is_iterable($normalized_2) ? new \Docker\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         if (!($context['skip_validation'] ?? false)) {

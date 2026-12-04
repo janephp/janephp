@@ -29,6 +29,9 @@ class PluginConfigNormalizer implements DenormalizerInterface, NormalizerInterfa
     {
         $object = new \Docker\Api\Model\PluginConfig();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginConfigConstraint::class, static fn() => new \Docker\Api\Validator\PluginConfigConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,15 +40,16 @@ class PluginConfigNormalizer implements DenormalizerInterface, NormalizerInterfa
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
+        if (!($context['skip_validation'] ?? false)) {
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginConfigConstraint::class, static fn() => new \Docker\Api\Validator\PluginConfigConstraint()));
+        }
         if (\array_key_exists('IpcHost', $data) && \is_int($data['IpcHost'])) {
             $data['IpcHost'] = (bool) $data['IpcHost'];
         }
         if (\array_key_exists('PidHost', $data) && \is_int($data['PidHost'])) {
             $data['PidHost'] = (bool) $data['PidHost'];
         }
-        if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginConfigConstraint::class, static fn() => new \Docker\Api\Validator\PluginConfigConstraint()));
-        }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('DockerVersion', $data)) {
             $object->dockerVersion = $data['DockerVersion'];
         }
@@ -89,14 +93,14 @@ class PluginConfigNormalizer implements DenormalizerInterface, NormalizerInterfa
         if (\array_key_exists('Mounts', $data)) {
             $values_1 = [];
             foreach ($data['Mounts'] as $value_1) {
-                $values_1[] = $this->denormalizer->denormalize($value_1, \Docker\Api\Model\PluginMount::class, 'json', $context);
+                $values_1[] = $this->denormalizer->denormalize($value_1, \Docker\Api\Model\PluginMount::class, 'json', $nestedContext);
             }
             $object->mounts = $values_1;
         }
         if (\array_key_exists('Env', $data)) {
             $values_2 = [];
             foreach ($data['Env'] as $value_2) {
-                $values_2[] = $this->denormalizer->denormalize($value_2, \Docker\Api\Model\PluginEnv::class, 'json', $context);
+                $values_2[] = $this->denormalizer->denormalize($value_2, \Docker\Api\Model\PluginEnv::class, 'json', $nestedContext);
             }
             $object->env = $values_2;
         }
@@ -111,6 +115,7 @@ class PluginConfigNormalizer implements DenormalizerInterface, NormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('dockerVersion', get_object_vars($data)) && null !== ($data->dockerVersion ?? null)) {
             $dataArray['DockerVersion'] = $data->dockerVersion;
         }
@@ -175,7 +180,7 @@ class PluginConfigNormalizer implements DenormalizerInterface, NormalizerInterfa
         if (null !== $data->mounts) {
             $values_1 = [];
             foreach ($data->mounts as $value_1) {
-                $normalized_4 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $normalized_4 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $nestedContext);
                 $values_1[] = \is_iterable($normalized_4) ? new \Docker\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
             }
         }
@@ -187,7 +192,7 @@ class PluginConfigNormalizer implements DenormalizerInterface, NormalizerInterfa
         if (null !== $data->env) {
             $values_2 = [];
             foreach ($data->env as $value_2) {
-                $normalized_5 = $value_2 === null ? null : $this->normalizer->normalize($value_2, 'json', $context);
+                $normalized_5 = $value_2 === null ? null : $this->normalizer->normalize($value_2, 'json', $nestedContext);
                 $values_2[] = \is_iterable($normalized_5) ? new \Docker\Api\Runtime\JsonObject($normalized_5) : $normalized_5;
             }
         }

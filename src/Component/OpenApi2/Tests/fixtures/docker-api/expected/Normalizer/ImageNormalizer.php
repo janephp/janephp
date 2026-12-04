@@ -29,6 +29,9 @@ class ImageNormalizer implements DenormalizerInterface, NormalizerInterface, Den
     {
         $object = new \Docker\Api\Model\Image();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ImageConstraint::class, static fn() => new \Docker\Api\Validator\ImageConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,6 +43,7 @@ class ImageNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ImageConstraint::class, static fn() => new \Docker\Api\Validator\ImageConstraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Id', $data)) {
             $object->id = $data['Id'];
         }
@@ -70,7 +74,7 @@ class ImageNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             $object->container = $data['Container'];
         }
         if (\array_key_exists('ContainerConfig', $data)) {
-            $object->containerConfig = $this->denormalizer->denormalize($data['ContainerConfig'], \Docker\Api\Model\ContainerConfig::class, 'json', $context);
+            $object->containerConfig = $this->denormalizer->denormalize($data['ContainerConfig'], \Docker\Api\Model\ContainerConfig::class, 'json', $nestedContext);
         }
         if (\array_key_exists('DockerVersion', $data)) {
             $object->dockerVersion = $data['DockerVersion'];
@@ -79,7 +83,7 @@ class ImageNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             $object->author = $data['Author'];
         }
         if (\array_key_exists('Config', $data)) {
-            $object->config = $this->denormalizer->denormalize($data['Config'], \Docker\Api\Model\ContainerConfig::class, 'json', $context);
+            $object->config = $this->denormalizer->denormalize($data['Config'], \Docker\Api\Model\ContainerConfig::class, 'json', $nestedContext);
         }
         if (\array_key_exists('Architecture', $data)) {
             $object->architecture = $data['Architecture'];
@@ -97,19 +101,20 @@ class ImageNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             $object->virtualSize = $data['VirtualSize'];
         }
         if (\array_key_exists('GraphDriver', $data)) {
-            $object->graphDriver = $this->denormalizer->denormalize($data['GraphDriver'], \Docker\Api\Model\GraphDriverData::class, 'json', $context);
+            $object->graphDriver = $this->denormalizer->denormalize($data['GraphDriver'], \Docker\Api\Model\GraphDriverData::class, 'json', $nestedContext);
         }
         if (\array_key_exists('RootFS', $data)) {
-            $object->rootFS = $this->denormalizer->denormalize($data['RootFS'], \Docker\Api\Model\ImageRootFS::class, 'json', $context);
+            $object->rootFS = $this->denormalizer->denormalize($data['RootFS'], \Docker\Api\Model\ImageRootFS::class, 'json', $nestedContext);
         }
         if (\array_key_exists('Metadata', $data)) {
-            $object->metadata = $this->denormalizer->denormalize($data['Metadata'], \Docker\Api\Model\ImageMetadata::class, 'json', $context);
+            $object->metadata = $this->denormalizer->denormalize($data['Metadata'], \Docker\Api\Model\ImageMetadata::class, 'json', $nestedContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (!array_key_exists('id', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\Image::class, 'id');
         }
@@ -145,7 +150,7 @@ class ImageNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         }
         $dataArray['Container'] = $data->container;
         if (array_key_exists('containerConfig', get_object_vars($data)) && null !== ($data->containerConfig ?? null)) {
-            $normalized = $this->normalizer->normalize($data->containerConfig, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->containerConfig, 'json', $nestedContext);
             $dataArray['ContainerConfig'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!array_key_exists('dockerVersion', get_object_vars($data))) {
@@ -157,7 +162,7 @@ class ImageNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         }
         $dataArray['Author'] = $data->author;
         if (array_key_exists('config', get_object_vars($data)) && null !== ($data->config ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->config, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->config, 'json', $nestedContext);
             $dataArray['Config'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (!array_key_exists('architecture', get_object_vars($data))) {
@@ -182,15 +187,15 @@ class ImageNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         if (!array_key_exists('graphDriver', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\Image::class, 'graphDriver');
         }
-        $normalized_2 = $data->graphDriver === null ? null : $this->normalizer->normalize($data->graphDriver, 'json', $context);
+        $normalized_2 = $data->graphDriver === null ? null : $this->normalizer->normalize($data->graphDriver, 'json', $nestedContext);
         $dataArray['GraphDriver'] = \is_iterable($normalized_2) ? new \Docker\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         if (!array_key_exists('rootFS', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\Image::class, 'rootFS');
         }
-        $normalized_3 = $data->rootFS === null ? null : $this->normalizer->normalize($data->rootFS, 'json', $context);
+        $normalized_3 = $data->rootFS === null ? null : $this->normalizer->normalize($data->rootFS, 'json', $nestedContext);
         $dataArray['RootFS'] = \is_iterable($normalized_3) ? new \Docker\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         if (array_key_exists('metadata', get_object_vars($data)) && null !== ($data->metadata ?? null)) {
-            $normalized_4 = $this->normalizer->normalize($data->metadata, 'json', $context);
+            $normalized_4 = $this->normalizer->normalize($data->metadata, 'json', $nestedContext);
             $dataArray['Metadata'] = \is_iterable($normalized_4) ? new \Docker\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
         if (!($context['skip_validation'] ?? false)) {

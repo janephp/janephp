@@ -5,6 +5,7 @@ namespace Jane\Component\JsonSchema\Guesser\Validator\Format;
 use Jane\Component\JsonSchema\Guesser\Guess\ClassGuess;
 use Jane\Component\JsonSchema\Guesser\Guess\Property;
 use Jane\Component\JsonSchema\Guesser\Validator\ObjectCheckTrait;
+use Jane\Component\JsonSchema\Guesser\Validator\RuntimeConstraintGuess;
 use Jane\Component\JsonSchema\Guesser\Validator\ValidatorGuess;
 use Jane\Component\JsonSchema\Guesser\Validator\ValidatorInterface;
 use Jane\Component\JsonSchema\JsonSchema\Model\JsonSchema;
@@ -25,6 +26,10 @@ class EmailValidator implements ValidatorInterface
      */
     public function guess($object, string $name, $guess): void
     {
-        $guess->addValidatorGuess(new ValidatorGuess(Email::class, ['mode' => 'html5']));
+        $guesses = [new ValidatorGuess(Email::class, ['mode' => 'html5'])];
+
+        foreach (RuntimeConstraintGuess::forStrings($object, $guesses, true) as $validatorGuess) {
+            $guess->addValidatorGuess($validatorGuess);
+        }
     }
 }

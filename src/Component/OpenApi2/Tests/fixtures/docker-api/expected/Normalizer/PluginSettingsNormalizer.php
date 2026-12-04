@@ -29,6 +29,9 @@ class PluginSettingsNormalizer implements DenormalizerInterface, NormalizerInter
     {
         $object = new \Docker\Api\Model\PluginSettings();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginSettingsConstraint::class, static fn() => new \Docker\Api\Validator\PluginSettingsConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,10 +43,11 @@ class PluginSettingsNormalizer implements DenormalizerInterface, NormalizerInter
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginSettingsConstraint::class, static fn() => new \Docker\Api\Validator\PluginSettingsConstraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Mounts', $data)) {
             $values = [];
             foreach ($data['Mounts'] as $value) {
-                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\PluginMount::class, 'json', $context);
+                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\PluginMount::class, 'json', $nestedContext);
             }
             $object->mounts = $values;
         }
@@ -64,7 +68,7 @@ class PluginSettingsNormalizer implements DenormalizerInterface, NormalizerInter
         if (\array_key_exists('Devices', $data)) {
             $values_3 = [];
             foreach ($data['Devices'] as $value_3) {
-                $values_3[] = $this->denormalizer->denormalize($value_3, \Docker\Api\Model\PluginDevice::class, 'json', $context);
+                $values_3[] = $this->denormalizer->denormalize($value_3, \Docker\Api\Model\PluginDevice::class, 'json', $nestedContext);
             }
             $object->devices = $values_3;
         }
@@ -73,6 +77,7 @@ class PluginSettingsNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (!array_key_exists('mounts', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginSettings::class, 'mounts');
         }
@@ -80,7 +85,7 @@ class PluginSettingsNormalizer implements DenormalizerInterface, NormalizerInter
         if (null !== $data->mounts) {
             $values = [];
             foreach ($data->mounts as $value) {
-                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $nestedContext);
                 $values[] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
             }
         }
@@ -114,7 +119,7 @@ class PluginSettingsNormalizer implements DenormalizerInterface, NormalizerInter
         if (null !== $data->devices) {
             $values_3 = [];
             foreach ($data->devices as $value_3) {
-                $normalized_1 = $value_3 === null ? null : $this->normalizer->normalize($value_3, 'json', $context);
+                $normalized_1 = $value_3 === null ? null : $this->normalizer->normalize($value_3, 'json', $nestedContext);
                 $values_3[] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
         }

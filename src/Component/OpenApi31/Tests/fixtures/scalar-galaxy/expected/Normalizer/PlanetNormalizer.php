@@ -29,6 +29,9 @@ class PlanetNormalizer implements DenormalizerInterface, NormalizerInterface, De
     {
         $object = new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Planet();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,12 +40,13 @@ class PlanetNormalizer implements DenormalizerInterface, NormalizerInterface, De
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (\array_key_exists('habitabilityIndex', $data) && \is_int($data['habitabilityIndex'])) {
-            $data['habitabilityIndex'] = (float) $data['habitabilityIndex'];
-        }
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetConstraint()));
         }
+        if (\array_key_exists('habitabilityIndex', $data) && \is_int($data['habitabilityIndex'])) {
+            $data['habitabilityIndex'] = (float) $data['habitabilityIndex'];
+        }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('id', $data)) {
             $object->id = $data['id'];
         }
@@ -68,7 +72,7 @@ class PlanetNormalizer implements DenormalizerInterface, NormalizerInterface, De
             $object->habitabilityIndex = $data['habitabilityIndex'];
         }
         if (\array_key_exists('physicalProperties', $data)) {
-            $object->physicalProperties = $this->denormalizer->denormalize($data['physicalProperties'], \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\PlanetPhysicalProperties::class, 'json', $context);
+            $object->physicalProperties = $this->denormalizer->denormalize($data['physicalProperties'], \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\PlanetPhysicalProperties::class, 'json', $nestedContext);
         }
         if (\array_key_exists('atmosphere', $data)) {
             $values = [];
@@ -107,12 +111,12 @@ class PlanetNormalizer implements DenormalizerInterface, NormalizerInterface, De
         if (\array_key_exists('satellites', $data)) {
             $values_1 = [];
             foreach ($data['satellites'] as $value_3) {
-                $values_1[] = $this->denormalizer->denormalize($value_3, \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Satellite::class, 'json', $context);
+                $values_1[] = $this->denormalizer->denormalize($value_3, \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Satellite::class, 'json', $nestedContext);
             }
             $object->satellites = $values_1;
         }
         if (\array_key_exists('creator', $data)) {
-            $object->creator = $this->denormalizer->denormalize($data['creator'], \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\User::class, 'json', $context);
+            $object->creator = $this->denormalizer->denormalize($data['creator'], \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\User::class, 'json', $nestedContext);
         }
         if (\array_key_exists('tags', $data)) {
             $values_2 = [];
@@ -147,6 +151,7 @@ class PlanetNormalizer implements DenormalizerInterface, NormalizerInterface, De
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (!array_key_exists('name', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Planet::class, 'name');
         }
@@ -167,7 +172,7 @@ class PlanetNormalizer implements DenormalizerInterface, NormalizerInterface, De
             $dataArray['habitabilityIndex'] = $data->habitabilityIndex;
         }
         if (array_key_exists('physicalProperties', get_object_vars($data)) && null !== ($data->physicalProperties ?? null)) {
-            $normalized = $this->normalizer->normalize($data->physicalProperties, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->physicalProperties, 'json', $nestedContext);
             $dataArray['physicalProperties'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('atmosphere', get_object_vars($data)) && null !== ($data->atmosphere ?? null)) {
@@ -193,13 +198,13 @@ class PlanetNormalizer implements DenormalizerInterface, NormalizerInterface, De
         if (array_key_exists('satellites', get_object_vars($data)) && null !== ($data->satellites ?? null)) {
             $values_1 = [];
             foreach ($data->satellites as $value_3) {
-                $normalized_2 = $value_3 === null ? null : $this->normalizer->normalize($value_3, 'json', $context);
+                $normalized_2 = $value_3 === null ? null : $this->normalizer->normalize($value_3, 'json', $nestedContext);
                 $values_1[] = \is_iterable($normalized_2) ? new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Runtime\JsonObject($normalized_2) : $normalized_2;
             }
             $dataArray['satellites'] = $values_1;
         }
         if (array_key_exists('creator', get_object_vars($data)) && null !== ($data->creator ?? null)) {
-            $normalized_3 = $this->normalizer->normalize($data->creator, 'json', $context);
+            $normalized_3 = $this->normalizer->normalize($data->creator, 'json', $nestedContext);
             $dataArray['creator'] = \is_iterable($normalized_3) ? new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
         if (array_key_exists('tags', get_object_vars($data)) && null !== ($data->tags ?? null)) {

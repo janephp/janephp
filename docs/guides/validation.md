@@ -6,15 +6,58 @@ The goal of this feature is to allow your data to be validated based on
 your schema (either JSON Schema or OpenAPI) and in both ways (if you
 send data or if you receive data).
 
-At the moment Jane supports most of the specification except for
-`minContains` and `maxContains` for the Array constraints. And for
-`dependentRequired` in the Object constraints.
+## What is validated
 
-Properties declared with `type: string` and a `format: date` or
-`format: date-time` also get their format validated (with the Symfony
-`Date` / `DateTime` constraints). The expected format mirrors the
-`full-date-format`, `date-format` and `date-input-format`
-configuration options.
+- **Any type**: `type` (a `number` accepts an integer as well as a
+  float), `enum` and `const`, whatever their type. A numeric `const`
+  accepts the same number written as an integer or a float (`1` and
+  `1.0`), never a string.
+- **Numbers**: `minimum`, `maximum`, `exclusiveMinimum`,
+  `exclusiveMaximum` (in OpenAPI 2.0 and 3.0, the boolean form makes
+  `minimum` / `maximum` exclusive) and `multipleOf`.
+- **Strings**: `minLength`, `maxLength` and `pattern`. The pattern
+  matches characters, not bytes, and refuses `""` unless it matches it.
+- **Formats**: `date`, `date-time`, `email`, `hostname` (no top-level
+  domain needed, so `localhost` is valid), `ipv4`, `ipv6` and `uuid`
+  (any version, the nil UUID included). A format or a string keyword
+  only applies to strings: with `type: [string, integer]`, an integer
+  is not checked against `format: email`.
+- **Arrays**: `minItems`, `maxItems`, `uniqueItems` and `items` when it
+  is a single schema, models referenced with `$ref` included.
+- **Objects**: `required`, `properties`, `minProperties`,
+  `maxProperties`, `patternProperties` (their values), and
+  `additionalProperties`, both `false` (refuses the keys that are
+  neither declared nor matched by a pattern) and a schema (validates
+  their values). A payload that is not an object, `null` or a scalar,
+  is refused where a model is expected.
+- **Models**: a property, an array item or an additional property that
+  holds another model is validated by the constraint of that model,
+  with the full path of the violation (`[items][0][name]`). A model
+  may reference itself.
+
+The `date` and `date-time` formats mirror the `full-date-format`,
+`date-format` and `date-input-format` configuration options. One
+constraint validates both directions: when `date-input-format` differs
+from `date-format`, a `date-time` value may be in either format. A value
+in the output format sent to the denormalizer is then reported by the
+generated `InvalidDateException` instead of a violation.
+
+For the same reason, a required `readOnly` property (never sent by the
+normalizer) or `writeOnly` property (never received) is not required
+in either direction.
+
+### Not validated
+
+- applicators: `allOf`, `anyOf`, `oneOf`, `not`, `if` / `then` / `else`,
+  `contains`, `propertyNames`, `dependentSchemas`;
+- tuples (`prefixItems`, or `items` as an array of schemas), `minContains`,
+  `maxContains` and `dependentRequired`;
+- `const: null`, which the specification models cannot tell from a missing
+  `const`;
+- in a JSON Schema document, the draft 4 boolean form of
+  `exclusiveMinimum` / `exclusiveMaximum`: the JSON Schema model reads
+  `true` as the bound `1`. Use the numeric form of later drafts. OpenAPI
+  2.0 and 3.0 documents support the boolean form.
 
 ## Usage
 

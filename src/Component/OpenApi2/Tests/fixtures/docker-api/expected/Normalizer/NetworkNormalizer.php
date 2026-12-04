@@ -29,6 +29,9 @@ class NetworkNormalizer implements DenormalizerInterface, NormalizerInterface, D
     {
         $object = new \Docker\Api\Model\Network();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NetworkConstraint::class, static fn() => new \Docker\Api\Validator\NetworkConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -36,6 +39,9 @@ class NetworkNormalizer implements DenormalizerInterface, NormalizerInterface, D
         }
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (!($context['skip_validation'] ?? false)) {
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NetworkConstraint::class, static fn() => new \Docker\Api\Validator\NetworkConstraint()));
         }
         if (\array_key_exists('EnableIPv6', $data) && \is_int($data['EnableIPv6'])) {
             $data['EnableIPv6'] = (bool) $data['EnableIPv6'];
@@ -49,9 +55,7 @@ class NetworkNormalizer implements DenormalizerInterface, NormalizerInterface, D
         if (\array_key_exists('Ingress', $data) && \is_int($data['Ingress'])) {
             $data['Ingress'] = (bool) $data['Ingress'];
         }
-        if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NetworkConstraint::class, static fn() => new \Docker\Api\Validator\NetworkConstraint()));
-        }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
         }
@@ -71,7 +75,7 @@ class NetworkNormalizer implements DenormalizerInterface, NormalizerInterface, D
             $object->enableIPv6 = $data['EnableIPv6'];
         }
         if (\array_key_exists('IPAM', $data)) {
-            $object->iPAM = $this->denormalizer->denormalize($data['IPAM'], \Docker\Api\Model\IPAM::class, 'json', $context);
+            $object->iPAM = $this->denormalizer->denormalize($data['IPAM'], \Docker\Api\Model\IPAM::class, 'json', $nestedContext);
         }
         if (\array_key_exists('Internal', $data)) {
             $object->internal = $data['Internal'];
@@ -108,6 +112,7 @@ class NetworkNormalizer implements DenormalizerInterface, NormalizerInterface, D
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
             $dataArray['Name'] = $data->name;
         }
@@ -127,7 +132,7 @@ class NetworkNormalizer implements DenormalizerInterface, NormalizerInterface, D
             $dataArray['EnableIPv6'] = $data->enableIPv6;
         }
         if (array_key_exists('iPAM', get_object_vars($data)) && null !== ($data->iPAM ?? null)) {
-            $normalized = $this->normalizer->normalize($data->iPAM, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->iPAM, 'json', $nestedContext);
             $dataArray['IPAM'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('internal', get_object_vars($data)) && null !== ($data->internal ?? null)) {

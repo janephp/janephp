@@ -29,6 +29,9 @@ class UserNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
     {
         $object = new \Jane\Component\OpenApi31\Tests\Expected\Issue939\Model\User();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue939\Validator\UserConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue939\Validator\UserConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {

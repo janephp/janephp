@@ -6,6 +6,6 @@ class NetworksIdConnectPostBodyConstraint extends \Symfony\Component\Validator\C
 {
     protected function getConstraints($options): array
     {
-        return [new \Symfony\Component\Validator\Constraints\Collection(fields: ['Container' => new \Symfony\Component\Validator\Constraints\Optional([new \Symfony\Component\Validator\Constraints\Type(type: ['string'])]), 'EndpointConfig' => new \Symfony\Component\Validator\Constraints\Optional([new \Docker\Api\Validator\EndpointSettingsConstraint()])], allowExtraFields: true)];
+        return [new \Symfony\Component\Validator\Constraints\Type(type: ['array', 'ArrayAccess'], message: 'This value should be of type object.'), new \Docker\Api\Runtime\Normalizer\OnlyForType(types: ['array', 'ArrayAccess'], constraints: [new \Symfony\Component\Validator\Constraints\Collection(fields: ['Container' => new \Symfony\Component\Validator\Constraints\Optional([new \Symfony\Component\Validator\Constraints\Type(type: ['string'])]), 'EndpointConfig' => new \Symfony\Component\Validator\Constraints\Optional([new \Docker\Api\Runtime\Normalizer\ReferenceConstraint(class: \Docker\Api\Validator\EndpointSettingsConstraint::class)])], allowExtraFields: true)])];
     }
 }

@@ -29,6 +29,9 @@ class ContainerSummaryNormalizer implements DenormalizerInterface, NormalizerInt
     {
         $object = new \Docker\Api\Model\ContainerSummary();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainerSummaryConstraint::class, static fn() => new \Docker\Api\Validator\ContainerSummaryConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,6 +43,7 @@ class ContainerSummaryNormalizer implements DenormalizerInterface, NormalizerInt
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainerSummaryConstraint::class, static fn() => new \Docker\Api\Validator\ContainerSummaryConstraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Id', $data)) {
             $object->id = $data['Id'];
         }
@@ -65,7 +69,7 @@ class ContainerSummaryNormalizer implements DenormalizerInterface, NormalizerInt
         if (\array_key_exists('Ports', $data)) {
             $values_1 = [];
             foreach ($data['Ports'] as $value_1) {
-                $values_1[] = $this->denormalizer->denormalize($value_1, \Docker\Api\Model\Port::class, 'json', $context);
+                $values_1[] = $this->denormalizer->denormalize($value_1, \Docker\Api\Model\Port::class, 'json', $nestedContext);
             }
             $object->ports = $values_1;
         }
@@ -89,15 +93,15 @@ class ContainerSummaryNormalizer implements DenormalizerInterface, NormalizerInt
             $object->status = $data['Status'];
         }
         if (\array_key_exists('HostConfig', $data)) {
-            $object->hostConfig = $this->denormalizer->denormalize($data['HostConfig'], \Docker\Api\Model\ContainerSummaryHostConfig::class, 'json', $context);
+            $object->hostConfig = $this->denormalizer->denormalize($data['HostConfig'], \Docker\Api\Model\ContainerSummaryHostConfig::class, 'json', $nestedContext);
         }
         if (\array_key_exists('NetworkSettings', $data)) {
-            $object->networkSettings = $this->denormalizer->denormalize($data['NetworkSettings'], \Docker\Api\Model\ContainerSummaryNetworkSettings::class, 'json', $context);
+            $object->networkSettings = $this->denormalizer->denormalize($data['NetworkSettings'], \Docker\Api\Model\ContainerSummaryNetworkSettings::class, 'json', $nestedContext);
         }
         if (\array_key_exists('Mounts', $data)) {
             $values_3 = [];
             foreach ($data['Mounts'] as $value_3) {
-                $values_3[] = $this->denormalizer->denormalize($value_3, \Docker\Api\Model\Mount::class, 'json', $context);
+                $values_3[] = $this->denormalizer->denormalize($value_3, \Docker\Api\Model\Mount::class, 'json', $nestedContext);
             }
             $object->mounts = $values_3;
         }
@@ -106,6 +110,7 @@ class ContainerSummaryNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['Id'] = $data->id;
         }
@@ -131,7 +136,7 @@ class ContainerSummaryNormalizer implements DenormalizerInterface, NormalizerInt
         if (array_key_exists('ports', get_object_vars($data)) && null !== ($data->ports ?? null)) {
             $values_1 = [];
             foreach ($data->ports as $value_1) {
-                $normalized = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $normalized = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $nestedContext);
                 $values_1[] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['Ports'] = $values_1;
@@ -156,17 +161,17 @@ class ContainerSummaryNormalizer implements DenormalizerInterface, NormalizerInt
             $dataArray['Status'] = $data->status;
         }
         if (array_key_exists('hostConfig', get_object_vars($data)) && null !== ($data->hostConfig ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->hostConfig, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->hostConfig, 'json', $nestedContext);
             $dataArray['HostConfig'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('networkSettings', get_object_vars($data)) && null !== ($data->networkSettings ?? null)) {
-            $normalized_2 = $this->normalizer->normalize($data->networkSettings, 'json', $context);
+            $normalized_2 = $this->normalizer->normalize($data->networkSettings, 'json', $nestedContext);
             $dataArray['NetworkSettings'] = \is_iterable($normalized_2) ? new \Docker\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         if (array_key_exists('mounts', get_object_vars($data)) && null !== ($data->mounts ?? null)) {
             $values_3 = [];
             foreach ($data->mounts as $value_3) {
-                $normalized_3 = $value_3 === null ? null : $this->normalizer->normalize($value_3, 'json', $context);
+                $normalized_3 = $value_3 === null ? null : $this->normalizer->normalize($value_3, 'json', $nestedContext);
                 $values_3[] = \is_iterable($normalized_3) ? new \Docker\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
             }
             $dataArray['Mounts'] = $values_3;

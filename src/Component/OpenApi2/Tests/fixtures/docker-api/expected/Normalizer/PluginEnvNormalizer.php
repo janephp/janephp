@@ -29,6 +29,9 @@ class PluginEnvNormalizer implements DenormalizerInterface, NormalizerInterface,
     {
         $object = new \Docker\Api\Model\PluginEnv();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PluginEnvConstraint::class, static fn() => new \Docker\Api\Validator\PluginEnvConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {

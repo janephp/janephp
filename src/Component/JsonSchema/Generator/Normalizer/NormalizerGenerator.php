@@ -145,10 +145,19 @@ trait NormalizerGenerator
         $objectVariable = new Expr\Variable('data');
         $statements = $this->normalizeMethodStatements($dataVariable, $classGuess, $context);
 
-        $statements = array_merge($statements, $this->createPropertyNormalizationStatements($modelFqdn, $classGuess, $context, $objectVariable, $dataVariable, $skipNullValues, $skipRequiredFields, $includeNullValue));
-        $statements = array_merge($statements, $this->createPatternPropertiesNormalizationStatements($classGuess, $context, $dataVariable, $objectVariable));
+        $validates = false !== $this->validation && $this->validation->validatesNormalization();
+        $propertyStatements = array_merge(
+            $this->createPropertyNormalizationStatements($modelFqdn, $classGuess, $context, $objectVariable, $dataVariable, $skipNullValues, $skipRequiredFields, $includeNullValue, $validates),
+            $this->createPatternPropertiesNormalizationStatements($classGuess, $context, $dataVariable, $objectVariable, $validates),
+        );
 
-        if (false !== $this->validation && $this->validation->validatesNormalization()) {
+        if ($validates && NestedValidation::usesContext($propertyStatements)) {
+            $statements[] = NestedValidation::createContextStatement();
+        }
+
+        $statements = array_merge($statements, $propertyStatements);
+
+        if ($validates) {
             $statements[] = $this->createValidationStatement($context, $classGuess, $dataVariable);
         }
 
@@ -174,9 +183,10 @@ trait NormalizerGenerator
      *
      * @return Stmt[]
      */
-    private function createPropertyNormalizationStatements(string $modelFqdn, ClassGuess $classGuess, Context $context, Expr\Variable $objectVariable, Expr\Variable $dataVariable, bool $skipNullValues, bool $skipRequiredFields, bool $includeNullValue): array
+    private function createPropertyNormalizationStatements(string $modelFqdn, ClassGuess $classGuess, Context $context, Expr\Variable $objectVariable, Expr\Variable $dataVariable, bool $skipNullValues, bool $skipRequiredFields, bool $includeNullValue, bool $validates = false): array
     {
         $statements = [];
+        $covered = $validates ? NestedValidation::getCoveredProperties($classGuess, $context->getRegistry()) : [];
 
         /** @var Property $property */
         foreach ($classGuess->getProperties() as $property) {
@@ -204,6 +214,10 @@ trait NormalizerGenerator
             }
 
             list($normalizationStatements, $outputVar) = $property->getType()->createNormalizationStatement($context, $propertyVar, true, $inputMayBeNull);
+
+            if (isset($covered[$property->getName()])) {
+                [$normalizationStatements, $outputVar] = NestedValidation::useContext($normalizationStatements, $outputVar);
+            }
 
             $normalizationStatements[] = new Stmt\Expression(new Expr\Assign(new Expr\ArrayDimFetch($dataVariable, new Scalar\String_($property->getName())), $outputVar));
 
@@ -313,7 +327,7 @@ trait NormalizerGenerator
      *
      * @return Stmt[]
      */
-    private function createPatternPropertiesNormalizationStatements(ClassGuess $classGuess, Context $context, Expr\Variable $dataVariable, Expr\Variable $objectVariable): array
+    private function createPatternPropertiesNormalizationStatements(ClassGuess $classGuess, Context $context, Expr\Variable $dataVariable, Expr\Variable $objectVariable, bool $validates = false): array
     {
         $patternCondition = [];
         $loopKeyVar = new Expr\Variable($context->getUniqueVariableName('key'));
@@ -321,6 +335,10 @@ trait NormalizerGenerator
 
         foreach ($classGuess->getExtensionsType() as $pattern => $type) {
             list($normalizationStatements, $outputVar) = $type->createNormalizationStatement($context, $loopValueVar);
+
+            if ($validates && NestedValidation::isExtensionCovered($classGuess, $context->getRegistry(), (string) $pattern)) {
+                [$normalizationStatements, $outputVar] = NestedValidation::useContext($normalizationStatements, $outputVar);
+            }
 
             $patternCondition[] = new Stmt\If_(
                 new Expr\FuncCall(new Name('preg_match'), [
