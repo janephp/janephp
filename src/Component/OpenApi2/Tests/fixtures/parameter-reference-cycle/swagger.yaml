@@ -1,0 +1,21 @@
+swagger: '2.0'
+info:
+  title: Parameter reference cycle
+  version: 1.0.0
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      parameters:
+        - $ref: '#/parameters/A'
+        - name: page
+          in: query
+          type: integer
+      responses:
+        '204':
+          description: No content
+parameters:
+  A:
+    $ref: '#/parameters/B'
+  B:
+    $ref: '#/parameters/A'

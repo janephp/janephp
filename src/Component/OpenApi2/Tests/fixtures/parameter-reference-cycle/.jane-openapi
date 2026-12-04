@@ -1,0 +1,9 @@
+<?php
+
+// Parameter references that point at each other (an invalid specification):
+// generation ends, and the parameter is left out.
+return [
+    'openapi-file' => __DIR__ . '/swagger.yaml',
+    'namespace' => 'Jane\Component\OpenApi2\Tests\Expected\ParameterReferenceCycle',
+    'directory' => __DIR__ . '/generated',
+];

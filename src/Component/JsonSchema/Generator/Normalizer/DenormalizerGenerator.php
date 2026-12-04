@@ -113,7 +113,18 @@ trait DenormalizerGenerator
      */
     private function createReferenceReturnStatements(Expr\Variable $dataVariable): array
     {
-        $refIssetCondition = new Expr\Isset_([new Expr\ArrayDimFetch($dataVariable, new Scalar\String_('$ref'))]);
+        // Only a document carries references, denormalized with its origin: a "$ref" key in
+        // runtime data (a MongoDB DBRef, …) is data
+        $documentOriginCondition = new Expr\Isset_([new Expr\ArrayDimFetch(new Expr\Variable('context'), new Scalar\String_('document-origin'))]);
+        $referenceCondition = static fn (string $keyword): Expr => new Expr\BinaryOp\BooleanAnd(
+            new Expr\BinaryOp\BooleanAnd(
+                new Expr\Isset_([new Expr\ArrayDimFetch($dataVariable, new Scalar\String_($keyword))]),
+                new Expr\FuncCall(new Name\FullyQualified('is_string'), [new Arg(new Expr\ArrayDimFetch($dataVariable, new Scalar\String_($keyword)))])
+            ),
+            $documentOriginCondition
+        );
+        $refIssetCondition = $referenceCondition('$ref');
+        $recursiveRefIssetCondition = $referenceCondition('$recursiveRef');
         $noTypeCondition = new Expr\BooleanNot(new Expr\Isset_([new Expr\ArrayDimFetch($dataVariable, new Scalar\String_('type'))]));
         $noPropertiesCondition = new Expr\BooleanNot(new Expr\Isset_([new Expr\ArrayDimFetch($dataVariable, new Scalar\String_('properties'))]));
         $noAllOfCondition = new Expr\BooleanNot(new Expr\Isset_([new Expr\ArrayDimFetch($dataVariable, new Scalar\String_('allOf'))]));
@@ -137,7 +148,7 @@ trait DenormalizerGenerator
                 ]
             ),
             new Stmt\If_(
-                new Expr\Isset_([new Expr\ArrayDimFetch($dataVariable, new Scalar\String_('$recursiveRef'))]),
+                $recursiveRefIssetCondition,
                 [
                     'stmts' => [
                         new Stmt\Return_(new Expr\New_(new Name('Reference'), [

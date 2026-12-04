@@ -1,0 +1,30 @@
+{
+    "type": "object",
+    "properties": {
+        "direct": {
+            "$ref": "#/definitions/Pet"
+        },
+        "alias": {
+            "$ref": "#/definitions/Animal"
+        },
+        "chain": {
+            "$ref": "#/definitions/Creature"
+        }
+    },
+    "definitions": {
+        "Creature": {
+            "$ref": "#/definitions/Animal"
+        },
+        "Animal": {
+            "$ref": "#/definitions/Pet"
+        },
+        "Pet": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

@@ -16,6 +16,9 @@ class Registry implements RegistryInterface
     /** @var list<array{0: object, 1: string, 2: string}>|null class guesses set aside while guessing the mapped schemas, null when not deferring */
     private ?array $deferredReferences = null;
 
+    /** @var array<string, true> References whose target the class guessing already walked */
+    private array $guessedReferences = [];
+
     public function addOutputDirectory(string $outputDirectory): void
     {
         $this->outputDirectories[] = $outputDirectory;
@@ -101,6 +104,42 @@ class Registry implements RegistryInterface
         $this->deferredReferences = null;
 
         return $deferredReferences;
+    }
+
+    /**
+     * Mark the target of a reference as walked by the class guessing.
+     *
+     * Returns false when it was already marked: two documents referencing
+     * each other would otherwise be walked forever.
+     */
+    public function markReferenceGuessed(string $reference): bool
+    {
+        $reference = urldecode($this->fixPath($reference));
+
+        if (isset($this->guessedReferences[$reference])) {
+            return false;
+        }
+
+        $this->guessedReferences[$reference] = true;
+
+        return true;
+    }
+
+    /**
+     * Whether a document is the origin of a registered schema: the class
+     * guessing walks the whole of such a document from its root.
+     */
+    public function isRootDocument(string $document): bool
+    {
+        $document = $this->fixPath($document);
+
+        foreach ($this->schemas as $schema) {
+            if ($schema->getOrigin() === $document) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public function getFirstSchema(): Schema

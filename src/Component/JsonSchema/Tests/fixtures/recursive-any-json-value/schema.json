@@ -1,0 +1,20 @@
+{
+    "type": "object",
+    "properties": {
+        "value": {
+            "$ref": "#/definitions/JsonValue"
+        }
+    },
+    "definitions": {
+        "JsonValue": {
+            "oneOf": [
+                {"type": "string"},
+                {"type": "number"},
+                {"type": "boolean"},
+                {"type": "null"},
+                {"type": "array", "items": {"$ref": "#/definitions/JsonValue"}},
+                {"type": "object", "additionalProperties": {"$ref": "#/definitions/JsonValue"}}
+            ]
+        }
+    }
+}

@@ -1,0 +1,15 @@
+openapi: 3.0.3
+info:
+  title: Reference inside an external file
+  version: 1.0.0
+paths:
+  /foos:
+    get:
+      operationId: getFoo
+      responses:
+        '200':
+          description: A foo
+          content:
+            application/json:
+              schema:
+                $ref: 'external.yaml#/components/schemas/Foo'

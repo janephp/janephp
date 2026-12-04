@@ -1,0 +1,23 @@
+openapi: 3.0.3
+info:
+  title: Parameter reference cycle
+  version: 1.0.0
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      parameters:
+        - $ref: '#/components/parameters/A'
+        - name: page
+          in: query
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: No content
+components:
+  parameters:
+    A:
+      $ref: '#/components/parameters/B'
+    B:
+      $ref: '#/components/parameters/A'

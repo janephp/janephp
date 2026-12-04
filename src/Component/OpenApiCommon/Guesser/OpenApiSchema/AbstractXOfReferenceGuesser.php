@@ -67,14 +67,15 @@ abstract class AbstractXOfReferenceGuesser implements ChainGuesserAwareInterface
         $unionName = $this->getUnionName();
         foreach ($union as $key => $element) {
             // A guesser that guesses no element classes still gives inline
-            // object branches their own model.
-            if (!$this->guessesElementClasses() && !$this->isInlineObjectBranch($element)) {
+            // object branches their own model, and walks the branches given
+            // as references (one in another document gets its model there).
+            if (!$this->guessesElementClasses() && !$element instanceof Reference && !$this->isInlineObjectBranch($element)) {
                 continue;
             }
 
             // Each inline branch gets its own model, named by position: sharing
             // one name would merge the branches into a single generated class.
-            $branchName = $element instanceof Reference
+            $branchName = $element instanceof Reference && $this->guessesElementClasses()
                 ? $name . 'AnyOf'
                 : $name . ucfirst($unionName) . $key;
             $this->chainGuesser->guessClass($element, $branchName, $reference . '/' . $unionName . '/' . $key, $registry);

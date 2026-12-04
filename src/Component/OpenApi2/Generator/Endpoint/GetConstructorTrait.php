@@ -33,9 +33,16 @@ trait GetConstructorTrait
         $bodyParam = $bodyDoc = $bodyAssign = null;
         $queryParamsRequired = $formParamsRequired = $headerParamsRequired = false;
 
-        $parameters = [];
+        $parameters = $references = [];
         foreach ($operation->getParameters() as $key => $parameter) {
-            $parameters[$key] = $parameter instanceof Reference ? $guessClass->resolveParameter($parameter) : $parameter;
+            $references[$key] = $operation->getReference() . '/parameters/' . $key;
+
+            if ($parameter instanceof Reference) {
+                // the model of a body parameter given as a reference is registered under the referenced parameter
+                [$references[$key], $parameter] = $guessClass->resolveParameterWithReference($parameter);
+            }
+
+            $parameters[$key] = $parameter;
         }
 
         [$pathPropertyNames, $pathVariableNames, $bodyVariableName] = $this->resolveConstructorParameterNames($parameters);
@@ -59,8 +66,8 @@ trait GetConstructorTrait
             }
 
             if ($parameter instanceof BodyParameter) {
-                $bodyParam = $bodyParameterGenerator->generateMethodParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key, $bodyVariableName);
-                $bodyDoc = $bodyParameterGenerator->generateMethodDocParameter($parameter, $context, $operation->getReference() . '/parameters/' . $key, $bodyVariableName);
+                $bodyParam = $bodyParameterGenerator->generateMethodParameter($parameter, $context, $references[$key], $bodyVariableName);
+                $bodyDoc = $bodyParameterGenerator->generateMethodDocParameter($parameter, $context, $references[$key], $bodyVariableName);
                 $bodyAssign = new Stmt\Expression(new Expr\Assign(new Expr\PropertyFetch(new Expr\Variable('this'), 'body'), new Expr\Variable($bodyVariableName)));
             }
 

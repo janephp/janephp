@@ -1,0 +1,11 @@
+get:
+  operationId: listOwners
+  responses:
+    '200':
+      description: The owners
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: 'openapi.yaml#/components/schemas/Owner'

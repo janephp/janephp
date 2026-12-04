@@ -1,0 +1,49 @@
+swagger: '2.0'
+info:
+  title: Body parameter given as a reference
+  version: 1.0.0
+consumes:
+  - application/json
+produces:
+  - application/json
+paths:
+  /pets:
+    post:
+      operationId: createPet
+      parameters:
+        - $ref: '#/parameters/PetBody'
+      responses:
+        '201':
+          description: Created
+    put:
+      operationId: replacePets
+      parameters:
+        - $ref: '#/parameters/PetsBody'
+      responses:
+        '204':
+          description: Replaced
+parameters:
+  PetBody:
+    name: pet
+    in: body
+    required: true
+    schema:
+      $ref: '#/definitions/Pet'
+  PetsBody:
+    $ref: '#/parameters/InlinePetsBody'
+  InlinePetsBody:
+    name: pets
+    in: body
+    schema:
+      type: object
+      properties:
+        names:
+          type: array
+          items:
+            type: string
+definitions:
+  Pet:
+    type: object
+    properties:
+      name:
+        type: string

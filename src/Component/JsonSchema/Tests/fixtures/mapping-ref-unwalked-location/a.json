@@ -1,0 +1,8 @@
+{
+    "type": "object",
+    "properties": {
+        "bar": {
+            "$ref": "b.json#/myDefs/Bar"
+        }
+    }
+}

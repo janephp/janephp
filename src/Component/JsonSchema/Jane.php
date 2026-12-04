@@ -20,6 +20,7 @@ use Jane\Component\JsonSchema\Guesser\Validator\ChainValidatorFactory;
 use Jane\Component\JsonSchema\JsonSchema\Normalizer\JaneObjectNormalizer;
 use Jane\Component\JsonSchema\Registry\Registry;
 use Jane\Component\JsonSchema\Registry\Schema;
+use Jane\Component\JsonSchemaRuntime\Reference;
 use Jane\Component\JsonSchemaRuntime\ReferenceResolver;
 use PhpParser\ParserFactory;
 use Symfony\Component\EventDispatcher\EventDispatcher;
@@ -55,9 +56,23 @@ class Jane extends ChainGenerator
 
         /** @var Schema $schema */
         foreach ($schemas as $schema) {
-            $jsonSchema = $this->serializer->deserialize(file_get_contents($schema->getOrigin()), 'Jane\Component\JsonSchema\JsonSchema\Model\JsonSchema', 'json', [
+            $contents = file_get_contents($schema->getOrigin());
+            $jsonSchema = $this->serializer->deserialize($contents, 'Jane\Component\JsonSchema\JsonSchema\Model\JsonSchema', 'json', [
                 'document-origin' => $schema->getOrigin(),
             ]);
+
+            if ($jsonSchema instanceof Reference) {
+                // A root "$ref" makes the document a Reference, which hides its definitions: guess the
+                // reference (its target in another document gets the root class), then the document
+                // without its "$ref"
+                $this->chainGuesser->guessClass($jsonSchema, $schema->getRootName(), $schema->getOrigin() . '#', $registry);
+
+                $data = json_decode($contents, true, 512, \JSON_THROW_ON_ERROR);
+                unset($data['$ref']);
+                $jsonSchema = $this->serializer->deserialize(json_encode($data, \JSON_THROW_ON_ERROR), 'Jane\Component\JsonSchema\JsonSchema\Model\JsonSchema', 'json', [
+                    'document-origin' => $schema->getOrigin(),
+                ]);
+            }
 
             $this->chainGuesser->guessClass($jsonSchema, $schema->getRootName(), $schema->getOrigin() . '#', $registry);
         }
