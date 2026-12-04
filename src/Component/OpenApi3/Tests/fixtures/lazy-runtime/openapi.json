@@ -1,0 +1,341 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Lazy runtime and serializer",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/extras": {
+            "get": {
+                "operationId": "getExtras",
+                "responses": {
+                    "200": {
+                        "description": "A model with additional properties",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Extras"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/pets/{id}": {
+            "get": {
+                "operationId": "getPet",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "A pet, one of its subclasses",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Pet"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/shapes": {
+            "get": {
+                "operationId": "getShape",
+                "responses": {
+                    "200": {
+                        "description": "One of two shapes",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "oneOf": [
+                                        {
+                                            "$ref": "#/components/schemas/Circle"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/Square"
+                                        }
+                                    ],
+                                    "discriminator": {
+                                        "propertyName": "kind",
+                                        "mapping": {
+                                            "circle": "#/components/schemas/Circle"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/cached": {
+            "get": {
+                "operationId": "getCached",
+                "responses": {
+                    "200": {
+                        "description": "A model",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Extras"
+                                }
+                            }
+                        }
+                    },
+                    "304": {
+                        "description": "Not modified"
+                    },
+                    "404": {
+                        "description": "Not found, without a schema"
+                    }
+                }
+            }
+        },
+        "/status": {
+            "get": {
+                "operationId": "getStatus",
+                "responses": {
+                    "200": {
+                        "description": "A top-level enum",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Status"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "operationId": "putStatus",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Status"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "The status",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Status"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/free-form": {
+            "post": {
+                "operationId": "postFreeForm",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "Sent"
+                    }
+                }
+            }
+        },
+        "/alias": {
+            "post": {
+                "operationId": "postAlias",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/FreeForm"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "Sent"
+                    }
+                }
+            }
+        },
+        "/map": {
+            "post": {
+                "operationId": "postMap",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "Sent"
+                    }
+                }
+            }
+        },
+        "/events": {
+            "post": {
+                "operationId": "postEvent",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Event"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "The event",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Event"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Extras": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    }
+                },
+                "additionalProperties": true
+            },
+            "Pet": {
+                "type": "object",
+                "discriminator": {
+                    "propertyName": "petType",
+                    "mapping": {
+                        "dog": "#/components/schemas/Dog"
+                    }
+                },
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "petType": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "name",
+                    "petType"
+                ]
+            },
+            "Dog": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/Pet"
+                    },
+                    {
+                        "type": "object",
+                        "properties": {
+                            "packSize": {
+                                "type": "integer"
+                            }
+                        }
+                    }
+                ]
+            },
+            "Circle": {
+                "type": "object",
+                "properties": {
+                    "kind": {
+                        "type": "string"
+                    },
+                    "radius": {
+                        "type": "number"
+                    }
+                },
+                "required": [
+                    "radius"
+                ]
+            },
+            "Square": {
+                "type": "object",
+                "properties": {
+                    "kind": {
+                        "type": "string"
+                    },
+                    "side": {
+                        "type": "number"
+                    }
+                },
+                "required": [
+                    "side"
+                ]
+            },
+            "Status": {
+                "type": "string",
+                "enum": [
+                    "active",
+                    "inactive"
+                ]
+            },
+            "FreeForm": {
+                "type": "object"
+            },
+            "Event": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "name",
+                    "at"
+                ]
+            }
+        }
+    }
+}

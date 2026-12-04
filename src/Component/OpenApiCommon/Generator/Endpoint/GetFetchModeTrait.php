@@ -40,12 +40,15 @@ trait GetFetchModeTrait
      * null when the response denormalizes to anything else (arrays, scalars,
      * several distinct models across statuses, no model at all).
      *
-     * @param string[] $outputTypes the docblock return types of the endpoint's
-     *                              transformResponseBody() (e.g. '\Ns\Model\Foo', 'null', 'string')
+     * @param string[] $outputTypes        the docblock return types of the endpoint's
+     *                                     transformResponseBody() (e.g. '\Ns\Model\Foo', 'null', 'string')
+     * @param bool     $ghostableResponses false when a success response parses to something
+     *                                     else than an object of exactly its model class (an
+     *                                     enum case, a subclass, a union branch)
      */
-    public function getTargetClassMethod(OperationGuess $operation, array $outputTypes): Stmt\ClassMethod
+    public function getTargetClassMethod(OperationGuess $operation, array $outputTypes, bool $ghostableResponses = true): Stmt\ClassMethod
     {
-        $targetClass = $this->resolveTargetClass($operation, $outputTypes);
+        $targetClass = $ghostableResponses ? $this->resolveTargetClass($operation, $outputTypes) : null;
 
         $return = null !== $targetClass
             ? new Stmt\Return_(new Expr\ClassConstFetch(
@@ -74,6 +77,10 @@ EOD,
      * The single success model class of an operation, or null: deferred fetch
      * modes are only usable on GET/HEAD, and the runtime Client guards ghost
      * support on the running PHP version.
+     *
+     * A response that can parse to null (a 304, a status without a schema, an
+     * undeclared status with throw-unexpected-status-code disabled) is not
+     * ghostable either: a proxy object can never be null.
      */
     private function resolveTargetClass(OperationGuess $operation, array $outputTypes): ?string
     {
@@ -87,7 +94,7 @@ EOD,
 
         foreach ($outputTypes as $type) {
             if ('null' === $type) {
-                continue;
+                return null;
             }
 
             // Scalars ('string', 'int', ...), keys 'myscalar' or explicit

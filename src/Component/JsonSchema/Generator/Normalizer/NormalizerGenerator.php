@@ -8,6 +8,7 @@ use Jane\Component\JsonSchema\Guesser\Guess\ClassGuess;
 use Jane\Component\JsonSchema\Guesser\Guess\MultipleType;
 use Jane\Component\JsonSchema\Guesser\Guess\Property;
 use Jane\Component\JsonSchema\Guesser\Guess\Type;
+use Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException;
 use PhpParser\Modifiers;
 use PhpParser\Node\Arg;
 use PhpParser\Node\Expr;
@@ -123,7 +124,7 @@ trait NormalizerGenerator
         $objectVariable = new Expr\Variable('data');
         $statements = $this->normalizeMethodStatements($dataVariable, $classGuess, $context);
 
-        $statements = array_merge($statements, $this->createPropertyNormalizationStatements($classGuess, $context, $objectVariable, $dataVariable, $skipNullValues, $skipRequiredFields, $includeNullValue));
+        $statements = array_merge($statements, $this->createPropertyNormalizationStatements($modelFqdn, $classGuess, $context, $objectVariable, $dataVariable, $skipNullValues, $skipRequiredFields, $includeNullValue));
         $statements = array_merge($statements, $this->createPatternPropertiesNormalizationStatements($classGuess, $context, $dataVariable, $objectVariable));
 
         if (false !== $this->validation && $this->validation->validatesNormalization()) {
@@ -152,7 +153,7 @@ trait NormalizerGenerator
      *
      * @return Stmt[]
      */
-    private function createPropertyNormalizationStatements(ClassGuess $classGuess, Context $context, Expr\Variable $objectVariable, Expr\Variable $dataVariable, bool $skipNullValues, bool $skipRequiredFields, bool $includeNullValue): array
+    private function createPropertyNormalizationStatements(string $modelFqdn, ClassGuess $classGuess, Context $context, Expr\Variable $objectVariable, Expr\Variable $dataVariable, bool $skipNullValues, bool $skipRequiredFields, bool $includeNullValue): array
     {
         $statements = [];
 
@@ -186,6 +187,18 @@ trait NormalizerGenerator
             $normalizationStatements[] = new Stmt\Expression(new Expr\Assign(new Expr\ArrayDimFetch($dataVariable, new Scalar\String_($property->getName())), $outputVar));
 
             if (!$skipRequiredFields && $property->isRequired()) {
+                // A required property with a native type that was never set cannot be read:
+                // throw a Jane exception instead of PHP's "must not be accessed before
+                // initialization" Error. Without a native type, PHP initializes it to null.
+                if ($this->hasNativeType($property, $classGuess, $context)) {
+                    $statements[] = new Stmt\If_(new Expr\BooleanNot($this->isPropertyInitialized($objectVariable, $property)), [
+                        'stmts' => [new Stmt\Expression(new Expr\Throw_(new Expr\New_(new Name\FullyQualified(UninitializedPropertyException::class), [
+                            new Arg(new Expr\ClassConstFetch(new Name\FullyQualified(ltrim($modelFqdn, '\\')), new Identifier('class'))),
+                            new Arg(new Scalar\String_($property->getPhpName())),
+                        ])))],
+                    ]);
+                }
+
                 $statements = array_merge($statements, $normalizationStatements);
 
                 continue;

@@ -58,7 +58,9 @@ class JsonBodyContentGenerator extends AbstractBodyContentGenerator
 
         // A named-object payload normalized to an empty PHP array must be sent as a JSON object ('{}'),
         // not as an empty JSON array ('[]') (@see https://github.com/janephp/janephp/issues/680).
-        if (null !== $classGuess && !$array) {
+        // So must a free-form object (`type: object` without a model, a `$ref` to one, a map): the
+        // body is a \stdClass.
+        if (!$array && (null !== $classGuess || 'object' === $this->schemaTypeAndFormat($schema)[0])) {
             $serializeExpr = new Expr\StaticCall(
                 new Name\FullyQualified(\sprintf('%s\\Runtime\\Client\\JsonPayload', $context->getCurrentSchema()->getNamespace())),
                 'encode',

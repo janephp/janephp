@@ -66,7 +66,7 @@ class EndpointGenerator implements EndpointGeneratorInterface
         $schema->addRequiredRuntimeFile($naming->getRuntimeClassFQCN($schema->getNamespace(), ['Client'], 'EndpointTrait'));
 
         [$constructorMethod, $methodParams, $methodParamsDoc, $pathProperties, $queryParamsInfo] = $this->getConstructor($operation, $context, $this->guessClass, $this->bodyParameterGenerator, $this->nonBodyParameterGenerator);
-        [$transformBodyMethod, $outputTypes, $throwTypes] = $this->getTransformResponseBody($operation, $endpointName, $this->guessClass, $this->exceptionGenerator, $context);
+        [$transformBodyMethod, $outputTypes, $throwTypes, $ghostableResponses] = $this->getTransformResponseBody($operation, $endpointName, $this->guessClass, $this->exceptionGenerator, $context);
         $class = new Stmt\Class_($endpointName, [
             'extends' => new Name\FullyQualified($naming->getRuntimeClassFQCN($schema->getNamespace(), ['Client'], 'BaseEndpoint')),
             'implements' => [new Name\FullyQualified($naming->getRuntimeClassFQCN($schema->getNamespace(), ['Client'], 'Endpoint'))],
@@ -107,7 +107,7 @@ class EndpointGenerator implements EndpointGeneratorInterface
         $class->stmts[] = $transformBodyMethod;
         $class->stmts[] = $this->getAuthenticationScopesMethod($operation);
         $class->stmts[] = $this->getFetchModeMethod($operation);
-        $class->stmts[] = $this->getTargetClassMethod($operation, $outputTypes);
+        $class->stmts[] = $this->getTargetClassMethod($operation, $outputTypes, $ghostableResponses);
 
         $subNamespace = $operation->getSubNamespace();
         $endpointPath = $naming->getArtifactPath($schema->getDirectory(), 'Endpoint', $subNamespace);

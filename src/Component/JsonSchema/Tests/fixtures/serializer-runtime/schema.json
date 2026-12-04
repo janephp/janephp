@@ -1,0 +1,31 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "description": "An event with a required date and a nested model",
+    "type": "object",
+    "properties": {
+        "name": {
+            "type": "string"
+        },
+        "at": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "location": {
+            "$ref": "#/definitions/Location"
+        }
+    },
+    "required": [
+        "name",
+        "at"
+    ],
+    "definitions": {
+        "Location": {
+            "type": "object",
+            "properties": {
+                "city": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

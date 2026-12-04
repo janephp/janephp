@@ -98,7 +98,7 @@ abstract class AbstractBodyContentGenerator implements RequestBodyContentGenerat
      *
      * @return array{0: ?string, 1: ?string}
      */
-    private function schemaTypeAndFormat($schema): array
+    protected function schemaTypeAndFormat($schema): array
     {
         if (!$schema instanceof $this->schemaClass) {
             return [null, null];

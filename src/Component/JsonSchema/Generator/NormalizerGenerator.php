@@ -184,6 +184,7 @@ class NormalizerGenerator implements GeneratorInterface
 
         $methods = [];
         $methods[] = new Stmt\Property(Modifiers::PROTECTED, $properties);
+        array_push($methods, ...$this->createBaseNormalizerAwareSetters());
         $methods[] = $this->createBaseNormalizerSupportsDenormalizationMethod();
         $methods[] = $this->createBaseNormalizerSupportsNormalizationMethod();
         $methods[] = $this->createBaseNormalizerNormalizeMethod();

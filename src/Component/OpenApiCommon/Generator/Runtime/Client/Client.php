@@ -50,9 +50,11 @@ abstract class Client
 
     private function executeDeferredEndpoint(Endpoint $endpoint): mixed
     {
-        $targetClass = GhostFactory::canCreate() ? $endpoint->getTargetClass() : null;
+        $targetClass = $endpoint->getTargetClass();
 
-        if (null === $targetClass) {
+        // An enum, an abstract class or a missing class cannot be ghosted, and
+        // neither can anything before PHP 8.4: run eagerly.
+        if (null === $targetClass || !GhostFactory::supports($targetClass)) {
             return $endpoint->parseResponse($this->processEndpoint($endpoint), $this->serializer);
         }
 

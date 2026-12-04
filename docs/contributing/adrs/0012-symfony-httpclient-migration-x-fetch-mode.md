@@ -75,7 +75,16 @@ extension, silently or otherwise (ADR 0002: clean, complete pre-generation error
    preserving per-status model/exception mapping) and a documented 4xx/5xx
    throws on first access; non-ghostable responses (arrays, maps, scalars,
    no-content, several models / content types) degrade deferred modes to
-   eager. `Jane\Component\OpenApiRuntime\Client\GhostFactory` centralizes
+   eager. So do responses a proxy of the model class cannot hold:
+   a response that can be `null` (a status without a schema such as a 304, an
+   undeclared status with `throw-unexpected-status-code: false`), an enum, a
+   discriminator parent whose denormalizer can give a subclass, and a union
+   response that picks its branch. The ghost initializer copies every
+   initialized property of the parsed model, private ones included (additional
+   properties live in a private property), and throws a
+   `LazyResponseMismatchException` holding the parsed value when it is not an
+   object of exactly the proxied class: the safety net of clients generated
+   before. `Jane\Component\OpenApiRuntime\Client\GhostFactory` centralizes
    availability check, creation and forced initialization; state
    introspection uses the PHP reflection API
    (`ReflectionClass::isUninitializedLazyObject()` /

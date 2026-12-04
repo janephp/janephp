@@ -6,6 +6,7 @@ use Jane\Component\JsonSchema\Generator\Context\Context;
 use Jane\Component\JsonSchema\Generator\Naming;
 use Jane\Component\JsonSchema\Registry\Schema;
 use Jane\Component\JsonSchema\Registry\Schema as BaseSchema;
+use Jane\Component\JsonSchemaRuntime\Normalizer\StdClassNormalizer;
 use PhpParser\Comment\Doc;
 use PhpParser\Modifiers;
 use PhpParser\Node;
@@ -16,6 +17,7 @@ use PhpParser\Node\Stmt;
 use Symfony\Component\Serializer\Encoder\JsonDecode;
 use Symfony\Component\Serializer\Encoder\JsonEncode;
 use Symfony\Component\Serializer\Encoder\JsonEncoder;
+use Symfony\Component\Serializer\Normalizer\BackedEnumNormalizer;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 use Symfony\Component\Serializer\Serializer;
@@ -94,6 +96,10 @@ trait ClientGenerator
             new Expr\Array_([
                 new Expr\ArrayItem(new Expr\New_(new Name('\\Symfony\\Component\\Serializer\\Normalizer\\ArrayDenormalizer'))),
                 new Expr\ArrayItem(new Expr\New_(new Name('\\' . $context->getCurrentSchema()->getNamespace() . '\\Normalizer\\JaneObjectNormalizer'))),
+                // An enum body or response that is not a property of a model.
+                new Expr\ArrayItem(new Expr\New_(new Name\FullyQualified(BackedEnumNormalizer::class))),
+                // A free-form object body: `type: object` without a model, a `$ref` to one, a map.
+                new Expr\ArrayItem(new Expr\New_(new Name\FullyQualified(StdClassNormalizer::class))),
             ])
         ));
     }
