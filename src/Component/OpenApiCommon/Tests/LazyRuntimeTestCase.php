@@ -105,7 +105,9 @@ abstract class LazyRuntimeTestCase extends TestCase
 
         $extras = self::client(200, '{"name":"Rex"}')->getCached();
         self::assertInstanceOf(self::model('Extras'), $extras);
-        self::assertFalse((new \ReflectionClass($extras))->isUninitializedLazyObject($extras));
+        if (GhostFactory::canCreate()) {
+            self::assertFalse((new \ReflectionClass($extras))->isUninitializedLazyObject($extras));
+        }
         self::assertSame('Rex', $extras->name);
     }
 
