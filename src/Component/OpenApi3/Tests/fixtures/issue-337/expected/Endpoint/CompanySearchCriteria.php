@@ -9,14 +9,10 @@ class CompanySearchCriteria extends \CreditSafe\API\Runtime\Client\BaseEndpoint 
      * @param array{
      *    "countries"?: string, //A comma separated list of ISO/Alpha 2 format country codes, or singular country Code. e.g. US,GB will return the common searchable Company fields in the United States and Great Britain.
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      */
-    public function __construct(array $queryParameters, array $headerParameters)
+    public function __construct(array $queryParameters = [])
     {
         $this->queryParameters = $queryParameters;
-        $this->headerParameters = $headerParameters;
     }
     use \CreditSafe\API\Runtime\Client\EndpointTrait;
     public function getMethod(): string
@@ -42,15 +38,6 @@ class CompanySearchCriteria extends \CreditSafe\API\Runtime\Client\BaseEndpoint 
         $optionsResolver->setRequired([]);
         $optionsResolver->setDefaults([]);
         $optionsResolver->addAllowedTypes('countries', ['string']);
-        return $optionsResolver;
-    }
-    protected function getHeadersOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
-    {
-        $optionsResolver = parent::getHeadersOptionsResolver();
-        $optionsResolver->setDefined(['Authorization']);
-        $optionsResolver->setRequired(['Authorization']);
-        $optionsResolver->setDefaults([]);
-        $optionsResolver->addAllowedTypes('Authorization', ['string']);
         return $optionsResolver;
     }
     /**

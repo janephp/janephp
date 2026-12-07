@@ -9,11 +9,11 @@ class TestGetWithPathParameters extends \Jane\OpenApi3\Tests\Expected\SkipParame
      * @param string $testPath
      * @param array{
      *    "testQuery": string,
-     *    "testQuerySkipped": string,
+     *    "testQuerySkipped"?: mixed,
      * } $queryParameters
      * @param array{
      *    "testHeader": string,
-     *    "testHeaderSkipped": string,
+     *    "testHeaderSkipped"?: mixed,
      * } $headerParameters
      */
     public function __construct(string $testPath, array $queryParameters, array $headerParameters)
@@ -38,7 +38,7 @@ class TestGetWithPathParameters extends \Jane\OpenApi3\Tests\Expected\SkipParame
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
         $optionsResolver = parent::getQueryOptionsResolver();
-        $optionsResolver->setDefined(['testQuery']);
+        $optionsResolver->setDefined(['testQuery', 'testQuerySkipped']);
         $optionsResolver->setRequired(['testQuery']);
         $optionsResolver->setDefaults([]);
         $optionsResolver->addAllowedTypes('testQuery', ['string']);
@@ -47,7 +47,7 @@ class TestGetWithPathParameters extends \Jane\OpenApi3\Tests\Expected\SkipParame
     protected function getHeadersOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
         $optionsResolver = parent::getHeadersOptionsResolver();
-        $optionsResolver->setDefined(['testHeader']);
+        $optionsResolver->setDefined(['testHeader', 'testHeaderSkipped']);
         $optionsResolver->setRequired(['testHeader']);
         $optionsResolver->setDefaults([]);
         $optionsResolver->addAllowedTypes('testHeader', ['string']);

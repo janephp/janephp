@@ -10,9 +10,9 @@ class TestPathParameters extends \Jane\Component\OpenApi2\Tests\Expected\Paramet
     /**
      * @param string $testString
      * @param int $testInteger
-     * @param int $testFloat
+     * @param float $testFloat
      */
-    public function __construct(string $testString, int $testInteger, int $testFloat)
+    public function __construct(string $testString, int $testInteger, float $testFloat)
     {
         $this->testString = $testString;
         $this->testInteger = $testInteger;

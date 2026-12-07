@@ -12,16 +12,12 @@ class ClearCompaniesFromAPortfolio extends \CreditSafe\API\Runtime\Client\BaseEn
      * @param array{
      *    "clearAll"?: bool, //When ClearAll queryparameter is False,Companies List needs to be passed. When ClearAll queryparameter is True, Companies List must be empty. All companies will be deleted
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      */
-    public function __construct(string $portfolioId, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdCompaniesClearPatchBody $requestBody, array $queryParameters, array $headerParameters)
+    public function __construct(string $portfolioId, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdCompaniesClearPatchBody $requestBody = null, array $queryParameters = [])
     {
         $this->portfolioId = $portfolioId;
         $this->body = $requestBody;
         $this->queryParameters = $queryParameters;
-        $this->headerParameters = $headerParameters;
     }
     use \CreditSafe\API\Runtime\Client\EndpointTrait;
     public function getMethod(): string
@@ -50,15 +46,6 @@ class ClearCompaniesFromAPortfolio extends \CreditSafe\API\Runtime\Client\BaseEn
         $optionsResolver->setRequired([]);
         $optionsResolver->setDefaults(['clearAll' => false]);
         $optionsResolver->addAllowedTypes('clearAll', ['bool']);
-        return $optionsResolver;
-    }
-    protected function getHeadersOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
-    {
-        $optionsResolver = parent::getHeadersOptionsResolver();
-        $optionsResolver->setDefined(['Authorization']);
-        $optionsResolver->setRequired(['Authorization']);
-        $optionsResolver->setDefaults([]);
-        $optionsResolver->addAllowedTypes('Authorization', ['string']);
         return $optionsResolver;
     }
     /**

@@ -15,15 +15,11 @@ class ListFilteredCompaniesInAPortfolio extends \CreditSafe\API\Runtime\Client\B
      *    "countryCode"?: string, //Return <<resourcePathName>> that match the given countryCode
      *    "events"?: bool, //If set to true, all events will be returned for each company
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      */
-    public function __construct(string $portfolioId, array $queryParameters, array $headerParameters)
+    public function __construct(string $portfolioId, array $queryParameters = [])
     {
         $this->portfolioId = $portfolioId;
         $this->queryParameters = $queryParameters;
-        $this->headerParameters = $headerParameters;
     }
     use \CreditSafe\API\Runtime\Client\EndpointTrait;
     public function getMethod(): string
@@ -53,15 +49,6 @@ class ListFilteredCompaniesInAPortfolio extends \CreditSafe\API\Runtime\Client\B
         $optionsResolver->addAllowedTypes('page', ['int']);
         $optionsResolver->addAllowedTypes('countryCode', ['string']);
         $optionsResolver->addAllowedTypes('events', ['bool']);
-        return $optionsResolver;
-    }
-    protected function getHeadersOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
-    {
-        $optionsResolver = parent::getHeadersOptionsResolver();
-        $optionsResolver->setDefined(['Authorization']);
-        $optionsResolver->setRequired(['Authorization']);
-        $optionsResolver->setDefaults([]);
-        $optionsResolver->addAllowedTypes('Authorization', ['string']);
         return $optionsResolver;
     }
     /**

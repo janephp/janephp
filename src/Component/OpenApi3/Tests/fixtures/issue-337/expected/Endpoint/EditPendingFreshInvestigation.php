@@ -8,14 +8,10 @@ class EditPendingFreshInvestigation extends \CreditSafe\API\Runtime\Client\BaseE
     /**
      * Currently depreciated as the order may already be in progress with our investigation team. To edit an ongoing Fresh Investigation, please get in touch with us at Group.Help@creditsafe.com quoting the `Transaction Id` against the order in `/freshinvestigations/{orderId}`
      * @param string $orderId
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      */
-    public function __construct(string $orderId, array $headerParameters)
+    public function __construct(string $orderId)
     {
         $this->orderId = $orderId;
-        $this->headerParameters = $headerParameters;
     }
     use \CreditSafe\API\Runtime\Client\EndpointTrait;
     public function getMethod(): string
@@ -33,15 +29,6 @@ class EditPendingFreshInvestigation extends \CreditSafe\API\Runtime\Client\BaseE
     public function getExtraHeaders(): array
     {
         return ['Accept' => ['application/json']];
-    }
-    protected function getHeadersOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
-    {
-        $optionsResolver = parent::getHeadersOptionsResolver();
-        $optionsResolver->setDefined(['Authorization']);
-        $optionsResolver->setRequired(['Authorization']);
-        $optionsResolver->setDefaults([]);
-        $optionsResolver->addAllowedTypes('Authorization', ['string']);
-        return $optionsResolver;
     }
     /**
      * {@inheritdoc}

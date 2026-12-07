@@ -14,15 +14,11 @@ class CompanyCreditReport extends \CreditSafe\API\Runtime\Client\BaseEndpoint im
      *    "customData"?: string, //A Key-Value pair (as a string format key::value) that is required for certain Report requests. I.e. German Report Reason Code. Use /reportcustomdata/{country} endpoint to see the necessary structure/values.
      *    "callRef"?: string, //Call Reference
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      */
-    public function __construct(string $id, array $queryParameters, array $headerParameters)
+    public function __construct(string $id, array $queryParameters = [])
     {
         $this->id = $id;
         $this->queryParameters = $queryParameters;
-        $this->headerParameters = $headerParameters;
     }
     use \CreditSafe\API\Runtime\Client\EndpointTrait;
     public function getMethod(): string
@@ -51,15 +47,6 @@ class CompanyCreditReport extends \CreditSafe\API\Runtime\Client\BaseEndpoint im
         $optionsResolver->addAllowedTypes('template', ['string']);
         $optionsResolver->addAllowedTypes('customData', ['string']);
         $optionsResolver->addAllowedTypes('callRef', ['string']);
-        return $optionsResolver;
-    }
-    protected function getHeadersOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
-    {
-        $optionsResolver = parent::getHeadersOptionsResolver();
-        $optionsResolver->setDefined(['Authorization']);
-        $optionsResolver->setRequired(['Authorization']);
-        $optionsResolver->setDefaults([]);
-        $optionsResolver->addAllowedTypes('Authorization', ['string']);
         return $optionsResolver;
     }
     /**

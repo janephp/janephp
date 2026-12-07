@@ -189,6 +189,8 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
         $name = $path . ucfirst(strtolower($operationType));
         $reference = $reference . '/' . $path . '/' . strtolower($operationType);
         $operationGuess = new OperationGuess($pathItem, $operation, $path, $operationType, $reference, $securityRequirements);
+        // An operation parameter overrides the path item one with the same `name` and `in`.
+        $operationGuess->deduplicateParameters(fn (mixed $parameter): mixed => $parameter instanceof Reference && null !== $this->guessClass ? $this->guessClass->resolveParameter($parameter) : $parameter);
         $operationName = $this->naming->getEndpointName($operationGuess);
 
         /** @var Schema $schema */

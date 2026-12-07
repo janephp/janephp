@@ -9,7 +9,6 @@ use Jane\Component\OpenApi31\Guesser\GuessClass;
 use Jane\Component\OpenApi31\JsonSchema\Model\Parameter;
 use Jane\Component\OpenApiCommon\Generator\Endpoint\PathParameterNameTrait;
 use Jane\Component\OpenApiCommon\Generator\Parameter\ParameterGenerator;
-use Jane\Component\OpenApiCommon\Generator\Traits\OpenApiNumberTypeResolverTrait;
 use Jane\Component\OpenApiCommon\Generator\Traits\OptionResolverNormalizationTrait;
 use PhpParser\Node;
 use PhpParser\Node\Expr;
@@ -20,7 +19,6 @@ use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 
 class NonBodyParameterGenerator extends ParameterGenerator
 {
-    use OpenApiNumberTypeResolverTrait;
     use OptionResolverNormalizationTrait;
     use PathParameterNameTrait;
 
@@ -40,7 +38,7 @@ class NonBodyParameterGenerator extends ParameterGenerator
         $name = $variableName ?? $this->normalizePathVariableName(($parameter->name ?? null) ?? null);
         $methodParameter = new Node\Param(new Expr\Variable($name));
 
-        $schema = ($parameter->schema ?? null);
+        $schema = $this->getParameterSchema($parameter);
         if (!$schema instanceof JsonSchema) {
             return $methodParameter;
         }
@@ -87,11 +85,12 @@ class NonBodyParameterGenerator extends ParameterGenerator
                 $defined[$parameterName] = new Expr\ArrayItem(new Scalar\String_($parameterName));
             }
 
-            $schema = ($parameter->schema ?? null);
-
-            if ($schema instanceof Reference) {
-                [, $schema] = $this->guessClass->resolve($schema, JsonSchema::class);
+            // Validation skipped: the option is accepted whatever its value, without default nor normalizer.
+            if ($this->isValidationSkipped($parameter)) {
+                continue;
             }
+
+            $schema = $this->getParameterSchema($parameter);
 
             if ($parameter->required && (null !== $schema && null === ($schema->default ?? null))) {
                 $required[] = new Expr\ArrayItem(new Scalar\String_($parameterName));
@@ -101,7 +100,7 @@ class NonBodyParameterGenerator extends ParameterGenerator
             if ($schema instanceof JsonSchema && ($schema->type ?? null)) {
                 $types = [];
 
-                foreach ($this->convertParameterType($schema) as $typeString) {
+                foreach ($this->convertParameterType($schema, true) as $typeString) {
                     if (\in_array($typeString, $genericResolverKeys)) {
                         $matchGenericResolver = $typeString;
                     }
@@ -148,7 +147,7 @@ class NonBodyParameterGenerator extends ParameterGenerator
     public function generateMethodDocParameter($parameter, Context $context, string $reference, ?string $variableName = null): string
     {
         $type = 'mixed';
-        $schema = ($parameter->schema ?? null);
+        $schema = $this->getParameterSchema($parameter);
 
         if ($schema instanceof JsonSchema && (null === ($schema->anyOf ?? null) || \count($schema->anyOf ?? null) === 0)) {
             $type = implode('|', $this->convertParameterType($schema));
@@ -164,13 +163,20 @@ class NonBodyParameterGenerator extends ParameterGenerator
     public function generateOptionDocParameter(Parameter $parameter): string
     {
         $type = 'mixed';
-        $schema = ($parameter->schema ?? null);
+        $schema = $this->getParameterSchema($parameter);
 
-        if ($schema instanceof JsonSchema) {
-            $type = implode('|', $this->convertParameterType($schema));
+        // A parameter skipping validation accepts any value.
+        if (!$this->isValidationSkipped($parameter) && $schema instanceof JsonSchema) {
+            $type = implode('|', $this->convertParameterType($schema, true));
         }
 
-        return $this->formatOptionDocEntry($parameter->name ?? '', $this->isOptionRequired($parameter), $type, $parameter->description ?? null);
+        // The option key, like in the options resolver: without the `[]` suffix of the name sent on the wire.
+        $name = $parameter->name ?? '';
+        if (str_ends_with($name, '[]')) {
+            $name = substr($name, 0, -2);
+        }
+
+        return $this->formatOptionDocEntry($name, $this->isOptionRequired($parameter), $type, $parameter->description ?? null);
     }
 
     /**
@@ -179,7 +185,11 @@ class NonBodyParameterGenerator extends ParameterGenerator
      */
     public function isOptionRequired(Parameter $parameter): bool
     {
-        $schema = ($parameter->schema ?? null);
+        if ($this->isValidationSkipped($parameter)) {
+            return false;
+        }
+
+        $schema = $this->getParameterSchema($parameter);
 
         return $parameter->required && $schema instanceof JsonSchema && null === ($schema->default ?? null);
     }
@@ -189,7 +199,7 @@ class NonBodyParameterGenerator extends ParameterGenerator
      */
     private function defaultsToNull(Parameter $parameter): bool
     {
-        $schema = $parameter->schema ?? null;
+        $schema = $this->getParameterSchema($parameter);
 
         return !$parameter->required && $schema instanceof JsonSchema && null === ($schema->default ?? null);
     }
@@ -213,17 +223,44 @@ class NonBodyParameterGenerator extends ParameterGenerator
      */
     public function getOptionAllowedTypes(Parameter $parameter): array
     {
-        $schema = ($parameter->schema ?? null);
+        $schema = $this->getParameterSchema($parameter);
+
+        if ($this->isValidationSkipped($parameter) || !$schema instanceof JsonSchema || !($schema->type ?? null)) {
+            return [];
+        }
+
+        return $this->convertParameterType($schema, true);
+    }
+
+    /**
+     * Tell whether the parameter opts out of the options resolver checks (`x-jane-skip-validation`):
+     * the option stays defined, so any value is accepted.
+     */
+    public function isValidationSkipped(Parameter $parameter): bool
+    {
+        return $parameter->offsetExists('x-jane-skip-validation') && (bool) $parameter->offsetGet('x-jane-skip-validation');
+    }
+
+    /**
+     * The schema of a parameter: its `schema`, or the one of the media type of its `content`.
+     * A reference to a schema is resolved.
+     */
+    public function getParameterSchema(Parameter $parameter): mixed
+    {
+        $schema = $parameter->schema ?? null;
+
+        if (null === $schema && is_iterable($parameter->content ?? null)) {
+            foreach ($parameter->content as $mediaType) {
+                $schema = $mediaType->schema ?? null;
+                break;
+            }
+        }
 
         if ($schema instanceof Reference) {
             [, $schema] = $this->guessClass->resolve($schema, JsonSchema::class);
         }
 
-        if (!$schema instanceof JsonSchema || !($schema->type ?? null)) {
-            return [];
-        }
-
-        return $this->convertParameterType($schema);
+        return $schema;
     }
 
     /**
@@ -233,9 +270,12 @@ class NonBodyParameterGenerator extends ParameterGenerator
      * to be a list: every non-null entry must be kept, so that a union-typed
      * parameter is documented and validated with all of its types (issue #1166).
      *
+     * @param bool $forOptions the types of an options resolver option: a `number` accepts an int and a float,
+     *                         while a method argument typed float accepts an int already
+     *
      * @return list<string>
      */
-    private function convertParameterType(JsonSchema $schema): array
+    private function convertParameterType(JsonSchema $schema, bool $forOptions = false): array
     {
         $type = ($schema->type ?? null);
 
@@ -246,7 +286,7 @@ class NonBodyParameterGenerator extends ParameterGenerator
             // legacy scalar handling (enum fallback, "mixed") for it.
             if ([] !== $types) {
                 $convertedTypes = array_merge(...array_map(
-                    fn ($t) => $this->convertSingleParameterType($schema, \is_string($t) ? $t : null),
+                    fn ($t) => $this->convertSingleParameterType($schema, \is_string($t) ? $t : null, $forOptions),
                     $types
                 ));
 
@@ -256,40 +296,23 @@ class NonBodyParameterGenerator extends ParameterGenerator
             $type = null;
         }
 
-        return $this->convertSingleParameterType($schema, \is_string($type) ? $type : null);
+        return $this->convertSingleParameterType($schema, \is_string($type) ? $type : null, $forOptions);
     }
 
     /**
-     * "number" resolves through the schema level "format"/"default"/"enum"
-     * constraints: ambiguous when the schema declares several types, but
-     * consistent with the single-type behavior.
+     * An object, a map included, is an array: it is serialized with the style of the parameter.
      *
      * @return list<string>
      */
-    private function convertSingleParameterType(JsonSchema $schema, ?string $type): array
+    private function convertSingleParameterType(JsonSchema $schema, ?string $type, bool $forOptions = false): array
     {
-        $additionalProperties = $schema->additionalProperties;
-
         if (null === $type && null !== ($schema->enum ?? null) && \count($schema->enum ?? null) > 0) {
             $type = 'string';
         }
 
-        if ($additionalProperties instanceof JsonSchema
-            && 'object' === $type
-            && 'string' === (\is_array($additionalProperties->type ?? null) ? (($additionalProperties->type ?? null)[0] ?? null) : ($additionalProperties->type ?? null))) {
-            return ['string'];
-        }
-
         $convertArray = [
             'string' => ['string'],
-            'number' => [$this->isNumberFloat(
-                $schema->format ?? null,
-                $schema->default ?? null,
-                $schema->minimum ?? null,
-                $schema->maximum ?? null,
-                $schema->multipleOf ?? null,
-                $schema->enum ?? null
-            ) ? 'float' : 'int'],
+            'number' => $forOptions ? ['int', 'float'] : ['float'],
             'boolean' => ['bool'],
             'integer' => ['int'],
             'array' => ['array'],

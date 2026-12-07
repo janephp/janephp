@@ -308,10 +308,6 @@ class Client extends \Jane\Generated\DigitalOcean\Runtime\Client\Client
     /**
      * Create a new app by submitting an app specification. For documentation on app specifications (`AppSpec` objects), please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/reference/app-spec/).
      * @param \Jane\Generated\DigitalOcean\Model\AppsCreateAppRequest $requestBody
-     * @param array{
-     *    "Accept"?: string, //The content-type that should be used by the response. By default, the response will be `application/json`. `application/yaml` is also supported.
-     *    "Content-Type"?: string, //The content-type used for the request. By default, the requests are assumed to use `application/json`. `application/yaml` is also supported.
-     * } $headerParameters
      * @throws \Jane\Generated\DigitalOcean\Exception\AppsCreateUnauthorizedException
      * @throws \Jane\Generated\DigitalOcean\Exception\AppsCreateTooManyRequestsException
      * @throws \Jane\Generated\DigitalOcean\Exception\AppsCreateInternalServerErrorException
@@ -319,9 +315,9 @@ class Client extends \Jane\Generated\DigitalOcean\Runtime\Client\Client
      *
      * @return \Jane\Generated\DigitalOcean\Model\AppResponse|\Jane\Generated\DigitalOcean\Model\Error
      */
-    public function appsCreate(\Jane\Generated\DigitalOcean\Model\AppsCreateAppRequest $requestBody, array $headerParameters = [])
+    public function appsCreate(\Jane\Generated\DigitalOcean\Model\AppsCreateAppRequest $requestBody)
     {
-        return $this->executeEndpoint(new \Jane\Generated\DigitalOcean\Endpoint\AppsCreate($requestBody, $headerParameters));
+        return $this->executeEndpoint(new \Jane\Generated\DigitalOcean\Endpoint\AppsCreate($requestBody));
     }
     /**
      * Delete an existing app. Once deleted, all active deployments will be permanently shut down and the app deleted. If needed, be sure to back up your app specification so that you may re-create it at a later time.

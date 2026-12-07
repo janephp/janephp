@@ -8,6 +8,7 @@ use Jane\Component\JsonSchema\Generator\File;
 use Jane\Component\JsonSchema\Generator\Naming;
 use Jane\Component\OpenApi3\Generator\Endpoint\GetConstructorTrait;
 use Jane\Component\OpenApi3\Generator\Endpoint\GetGetBodyTrait;
+use Jane\Component\OpenApi3\Generator\Endpoint\GetGetHeaderAndCookieStylesTrait;
 use Jane\Component\OpenApi3\Generator\Endpoint\GetGetOptionsResolverTrait;
 use Jane\Component\OpenApi3\Generator\Endpoint\GetGetPathStylesTrait;
 use Jane\Component\OpenApi3\Generator\Endpoint\GetGetQueryAllowReservedTrait;
@@ -39,6 +40,7 @@ class EndpointGenerator implements EndpointGeneratorInterface
     use GetFetchModeTrait;
     use GetGetBodyTrait;
     use GetGetExtraHeadersTrait;
+    use GetGetHeaderAndCookieStylesTrait;
     use GetGetMethodTrait;
     use GetGetOptionsResolverTrait;
     use GetGetPathStylesTrait;
@@ -51,6 +53,7 @@ class EndpointGenerator implements EndpointGeneratorInterface
     public const IN_PATH = 'path';
     public const IN_QUERY = 'query';
     public const IN_HEADER = 'header';
+    public const IN_COOKIE = 'cookie';
 
     private GuessClass $guessClass;
 
@@ -110,6 +113,9 @@ class EndpointGenerator implements EndpointGeneratorInterface
         $extraHeadersMethod = $this->getExtraHeadersMethod($operation, $this->guessClass, $context);
         $queryResolverMethod = $this->getOptionsResolverMethod($operation, self::IN_QUERY, 'getQueryOptionsResolver', $this->guessClass, $this->nonBodyParameterGenerator, $operationCustomQueryResolver, $genericCustomQueryResolver);
         $headerResolverMethod = $this->getOptionsResolverMethod($operation, self::IN_HEADER, 'getHeadersOptionsResolver', $this->guessClass, $this->nonBodyParameterGenerator);
+        $cookieResolverMethod = $this->getOptionsResolverMethod($operation, self::IN_COOKIE, 'getCookiesOptionsResolver', $this->guessClass, $this->nonBodyParameterGenerator);
+        $headerStylesMethod = $this->getHeaderStylesMethod($operation, $this->guessClass);
+        $cookieStylesMethod = $this->getCookieStylesMethod($operation, $this->guessClass);
         $queryAllowReservedMethod = $this->getQueryAllowReservedMethod($operation, 'getQueryAllowReserved', $this->guessClass);
         $queryStylesMethod = $this->getQueryStylesMethod($operation, 'getQueryStyles', $this->guessClass);
         $pathStylesMethod = $this->getPathStylesMethod($operation, 'getPathStyles', $this->guessClass);
@@ -124,6 +130,18 @@ class EndpointGenerator implements EndpointGeneratorInterface
 
         if ($headerResolverMethod) {
             $class->stmts[] = $headerResolverMethod;
+        }
+
+        if ($cookieResolverMethod) {
+            $class->stmts[] = $cookieResolverMethod;
+        }
+
+        if ($headerStylesMethod) {
+            $class->stmts[] = $headerStylesMethod;
+        }
+
+        if ($cookieStylesMethod) {
+            $class->stmts[] = $cookieStylesMethod;
         }
 
         if ($queryAllowReservedMethod) {

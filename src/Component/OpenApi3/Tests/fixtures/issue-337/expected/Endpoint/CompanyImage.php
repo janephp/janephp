@@ -8,14 +8,10 @@ class CompanyImage extends \CreditSafe\API\Runtime\Client\BaseEndpoint implement
     /**
      * Endpoint to order an Image Document by Image ID.
      * @param string $imageId Image ID retrieved from `images/companies`
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      */
-    public function __construct(string $imageId, array $headerParameters)
+    public function __construct(string $imageId)
     {
         $this->imageId = $imageId;
-        $this->headerParameters = $headerParameters;
     }
     use \CreditSafe\API\Runtime\Client\EndpointTrait;
     public function getMethod(): string
@@ -33,15 +29,6 @@ class CompanyImage extends \CreditSafe\API\Runtime\Client\BaseEndpoint implement
     public function getExtraHeaders(): array
     {
         return ['Accept' => ['application/json']];
-    }
-    protected function getHeadersOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
-    {
-        $optionsResolver = parent::getHeadersOptionsResolver();
-        $optionsResolver->setDefined(['Authorization']);
-        $optionsResolver->setRequired(['Authorization']);
-        $optionsResolver->setDefaults([]);
-        $optionsResolver->addAllowedTypes('Authorization', ['string']);
-        return $optionsResolver;
     }
     /**
      * {@inheritdoc}

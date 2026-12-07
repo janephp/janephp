@@ -22,14 +22,10 @@ class ListSubmittedFreshInvestigations extends \CreditSafe\API\Runtime\Client\Ba
      *    "sortBy"?: string, //Sorts  returned Fresh Investigations by this field
      *    "sortDir"?: string, //Sorts returned Fresh Investigations by this direction
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      */
-    public function __construct(array $queryParameters, array $headerParameters)
+    public function __construct(array $queryParameters = [])
     {
         $this->queryParameters = $queryParameters;
-        $this->headerParameters = $headerParameters;
     }
     use \CreditSafe\API\Runtime\Client\EndpointTrait;
     public function getMethod(): string
@@ -68,15 +64,6 @@ class ListSubmittedFreshInvestigations extends \CreditSafe\API\Runtime\Client\Ba
         $optionsResolver->addAllowedTypes('searchCriteriaName', ['string']);
         $optionsResolver->addAllowedTypes('sortBy', ['string']);
         $optionsResolver->addAllowedTypes('sortDir', ['string']);
-        return $optionsResolver;
-    }
-    protected function getHeadersOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
-    {
-        $optionsResolver = parent::getHeadersOptionsResolver();
-        $optionsResolver->setDefined(['Authorization']);
-        $optionsResolver->setRequired(['Authorization']);
-        $optionsResolver->setDefaults([]);
-        $optionsResolver->addAllowedTypes('Authorization', ['string']);
         return $optionsResolver;
     }
     /**

@@ -15,15 +15,11 @@ class ListNotificationEventsInAPortfolioFiltered extends \CreditSafe\API\Runtime
      *    "page"?: int, //Starting page number (indexed from 0)
      *    "sortBy"?: string, //Sort results by this column. Null values of sort column are listed after non-nulls.
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      */
-    public function __construct(string $portfolioId, array $queryParameters, array $headerParameters)
+    public function __construct(string $portfolioId, array $queryParameters = [])
     {
         $this->portfolioId = $portfolioId;
         $this->queryParameters = $queryParameters;
-        $this->headerParameters = $headerParameters;
     }
     use \CreditSafe\API\Runtime\Client\EndpointTrait;
     public function getMethod(): string
@@ -53,15 +49,6 @@ class ListNotificationEventsInAPortfolioFiltered extends \CreditSafe\API\Runtime
         $optionsResolver->addAllowedTypes('pageSize', ['int']);
         $optionsResolver->addAllowedTypes('page', ['int']);
         $optionsResolver->addAllowedTypes('sortBy', ['string']);
-        return $optionsResolver;
-    }
-    protected function getHeadersOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
-    {
-        $optionsResolver = parent::getHeadersOptionsResolver();
-        $optionsResolver->setDefined(['Authorization']);
-        $optionsResolver->setRequired(['Authorization']);
-        $optionsResolver->setDefaults([]);
-        $optionsResolver->addAllowedTypes('Authorization', ['string']);
         return $optionsResolver;
     }
     /**

@@ -11,14 +11,10 @@ class CompanyImageDocuments extends \CreditSafe\API\Runtime\Client\BaseEndpoint 
      *    "olderThan"?: string, //Returns Images older than this date. Use with newerThan parameter.
      *    "newerThan"?: string, //Returns Images newer than this date. Use with olderThan parameter.
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      */
-    public function __construct(array $queryParameters, array $headerParameters)
+    public function __construct(array $queryParameters = [])
     {
         $this->queryParameters = $queryParameters;
-        $this->headerParameters = $headerParameters;
     }
     use \CreditSafe\API\Runtime\Client\EndpointTrait;
     public function getMethod(): string
@@ -46,15 +42,6 @@ class CompanyImageDocuments extends \CreditSafe\API\Runtime\Client\BaseEndpoint 
         $optionsResolver->addAllowedTypes('Id', ['string']);
         $optionsResolver->addAllowedTypes('olderThan', ['string']);
         $optionsResolver->addAllowedTypes('newerThan', ['string']);
-        return $optionsResolver;
-    }
-    protected function getHeadersOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
-    {
-        $optionsResolver = parent::getHeadersOptionsResolver();
-        $optionsResolver->setDefined(['Authorization']);
-        $optionsResolver->setRequired(['Authorization']);
-        $optionsResolver->setDefaults([]);
-        $optionsResolver->addAllowedTypes('Authorization', ['string']);
         return $optionsResolver;
     }
     /**

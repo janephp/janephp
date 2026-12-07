@@ -10,6 +10,7 @@ use Jane\Component\JsonSchema\Guesser\GuesserResolverTrait;
 use Jane\Component\JsonSchema\Registry\Registry;
 use Jane\Component\JsonSchema\Tools\JsonPointer;
 use Jane\Component\JsonSchemaRuntime\Reference;
+use Jane\Component\OpenApi3\Guesser\GuessClass;
 use Jane\Component\OpenApi3\JsonSchema\Model\APIKeySecurityScheme;
 use Jane\Component\OpenApi3\JsonSchema\Model\Components;
 use Jane\Component\OpenApi3\JsonSchema\Model\HTTPSecurityScheme;
@@ -45,6 +46,7 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
     private OperationNamingInterface $naming;
     private XNamespaceResolver $xNamespaceResolver;
     private FetchModeResolver $fetchModeResolver;
+    private ?GuessClass $parameterGuessClass = null;
 
     public function __construct(DenormalizerInterface $denormalizer, ?OperationNamingInterface $naming = null, ?string $defaultFetchMode = null)
     {
@@ -187,6 +189,22 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
         ]);
     }
 
+    /**
+     * An operation parameter overrides the path item one with the same `name` and `in`, and the
+     * `Accept`, `Content-Type` and `Authorization` header parameters are ignored, as the
+     * specification requires: the response content types, the request body and the security
+     * schemes set those headers.
+     */
+    private function normalizeOperationParameters(OperationGuess $operationGuess): void
+    {
+        $this->parameterGuessClass ??= new GuessClass(Schema::class, $this->denormalizer);
+        $resolve = fn (mixed $parameter): mixed => $parameter instanceof Reference ? $this->parameterGuessClass->resolveParameter($parameter) : $parameter;
+
+        $operationGuess->deduplicateParameters($resolve);
+        $operationGuess->removeParameters($resolve, static fn (object $parameter): bool => 'header' === ($parameter->in ?? null)
+            && \in_array(strtolower((string) ($parameter->name ?? '')), ['accept', 'content-type', 'authorization'], true));
+    }
+
     private function isWhitelisted(string $path, array $whitelistedPaths): ?array
     {
         foreach ($whitelistedPaths as $data) {
@@ -233,6 +251,7 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
         $name = $path . ucfirst(strtolower($operationType));
         $reference = $reference . '/' . $path . '/' . strtolower($operationType);
         $operationGuess = new OperationGuess($pathItem, $operation, $path, $operationType, $reference, $securityRequirements);
+        $this->normalizeOperationParameters($operationGuess);
         $operationName = $this->naming->getEndpointName($operationGuess);
 
         $operationSubNamespace = $this->xNamespaceResolver->resolveFromObject($operation);

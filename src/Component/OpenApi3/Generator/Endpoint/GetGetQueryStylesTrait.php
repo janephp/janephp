@@ -16,6 +16,8 @@ use PhpParser\Node\Stmt;
 
 trait GetGetQueryStylesTrait
 {
+    use ParameterContentTypeTrait;
+
     public function getQueryStylesMethod(OperationGuess $operation, string $methodName, GuessClass $guessClass): ?Stmt\ClassMethod
     {
         $styles = [];
@@ -28,8 +30,19 @@ trait GetGetQueryStylesTrait
                 continue;
             }
 
-            // Content based serialization takes precedence over styles.
-            if (null !== ($parameter->content ?? null)) {
+            // Keep option resolver keys consistent: `[]` suffixes are stripped there too,
+            // the name sent on the wire keeps it.
+            $wireName = ($parameter->name ?? null);
+            $parameterName = str_contains($wireName, '[]') ? substr($wireName, 0, -2) : $wireName;
+            $nameItems = $parameterName !== $wireName ? [new Expr\ArrayItem(new Scalar\String_($wireName), new Scalar\String_('name'))] : [];
+
+            // A parameter with a `content` is encoded with its media type.
+            $contentType = $this->getParameterContentType($parameter);
+            if (null !== $contentType) {
+                $styles[$parameterName] = new Expr\Array_(array_merge([
+                    new Expr\ArrayItem(new Scalar\String_($contentType), new Scalar\String_('contentType')),
+                ], $nameItems));
+
                 continue;
             }
 
@@ -45,21 +58,15 @@ trait GetGetQueryStylesTrait
             $isCollectionType = null !== $guessClass->allowsCollection($schema);
 
             // Only emit a style declaration when it changes the legacy runtime behavior.
-            if (null === ($parameter->style ?? null) && null === ($parameter->explode ?? null) && !$isCollectionType) {
+            if (null === ($parameter->style ?? null) && null === ($parameter->explode ?? null) && !$isCollectionType && [] === $nameItems) {
                 continue;
-            }
-
-            // Keep option resolver keys consistent: `[]` suffixes are stripped there too.
-            $parameterName = ($parameter->name ?? null);
-            if (str_contains($parameterName, '[]')) {
-                $parameterName = substr($parameterName, 0, -2);
             }
 
             $items = [
                 new Expr\ArrayItem(new Scalar\String_($style), new Scalar\String_('style')),
                 new Expr\ArrayItem(new Expr\ConstFetch(new Name($explode ? 'true' : 'false')), new Scalar\String_('explode')),
             ];
-            $styles[$parameterName] = new Expr\Array_($items);
+            $styles[$parameterName] = new Expr\Array_(array_merge($items, $nameItems));
         }
 
         if (\count($styles) === 0) {

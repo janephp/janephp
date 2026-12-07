@@ -66,53 +66,73 @@ class ParameterNormalizer implements DenormalizerInterface, NormalizerInterface,
         }
         if (\array_key_exists('name', $data) && $data['name'] !== null) {
             $object->name = $data['name'];
+            unset($data['name']);
         } elseif (\array_key_exists('name', $data) && $data['name'] === null) {
             $object->name = null;
+            unset($data['name']);
         }
         if (\array_key_exists('in', $data) && $data['in'] !== null) {
             $object->in = $data['in'];
+            unset($data['in']);
         } elseif (\array_key_exists('in', $data) && $data['in'] === null) {
             $object->in = null;
+            unset($data['in']);
         }
         if (\array_key_exists('description', $data) && $data['description'] !== null) {
             $object->description = $data['description'];
+            unset($data['description']);
         } elseif (\array_key_exists('description', $data) && $data['description'] === null) {
             $object->description = null;
+            unset($data['description']);
         }
         if (\array_key_exists('required', $data) && $data['required'] !== null) {
             $object->required = $data['required'];
+            unset($data['required']);
         } elseif (\array_key_exists('required', $data) && $data['required'] === null) {
             $object->required = null;
+            unset($data['required']);
         }
         if (\array_key_exists('deprecated', $data) && $data['deprecated'] !== null) {
             $object->deprecated = $data['deprecated'];
+            unset($data['deprecated']);
         } elseif (\array_key_exists('deprecated', $data) && $data['deprecated'] === null) {
             $object->deprecated = null;
+            unset($data['deprecated']);
         }
         if (\array_key_exists('style', $data) && $data['style'] !== null) {
             $object->style = $data['style'];
+            unset($data['style']);
         } elseif (\array_key_exists('style', $data) && $data['style'] === null) {
             $object->style = null;
+            unset($data['style']);
         }
         if (\array_key_exists('explode', $data) && $data['explode'] !== null) {
             $object->explode = $data['explode'];
+            unset($data['explode']);
         } elseif (\array_key_exists('explode', $data) && $data['explode'] === null) {
             $object->explode = null;
+            unset($data['explode']);
         }
         if (\array_key_exists('allowReserved', $data) && $data['allowReserved'] !== null) {
             $object->allowReserved = $data['allowReserved'];
+            unset($data['allowReserved']);
         } elseif (\array_key_exists('allowReserved', $data) && $data['allowReserved'] === null) {
             $object->allowReserved = null;
+            unset($data['allowReserved']);
         }
         if (\array_key_exists('allowEmptyValue', $data) && $data['allowEmptyValue'] !== null) {
             $object->allowEmptyValue = $data['allowEmptyValue'];
+            unset($data['allowEmptyValue']);
         } elseif (\array_key_exists('allowEmptyValue', $data) && $data['allowEmptyValue'] === null) {
             $object->allowEmptyValue = null;
+            unset($data['allowEmptyValue']);
         }
         if (\array_key_exists('schema', $data) && $data['schema'] !== null) {
             $object->schema = $data['schema'];
+            unset($data['schema']);
         } elseif (\array_key_exists('schema', $data) && $data['schema'] === null) {
             $object->schema = null;
+            unset($data['schema']);
         }
         if (\array_key_exists('content', $data) && $data['content'] !== null) {
             $values = new \Jane\Component\OpenApi31\JsonSchema\Runtime\JsonObject();
@@ -120,8 +140,15 @@ class ParameterNormalizer implements DenormalizerInterface, NormalizerInterface,
                 $values[$key] = $this->denormalizer->denormalize($value, \Jane\Component\OpenApi31\JsonSchema\Model\MediaType::class, 'json', $context);
             }
             $object->content = $values;
+            unset($data['content']);
         } elseif (\array_key_exists('content', $data) && $data['content'] === null) {
             $object->content = null;
+            unset($data['content']);
+        }
+        foreach ($data as $key_1 => $value_1) {
+            if (preg_match('/^x-/', (string) $key_1)) {
+                $object[$key_1] = $value_1;
+            }
         }
 
         return $object;
@@ -162,6 +189,11 @@ class ParameterNormalizer implements DenormalizerInterface, NormalizerInterface,
                 $values[$key] = $value === null ? null : new \Jane\Component\OpenApi31\JsonSchema\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
             }
             $dataArray['content'] = $values;
+        }
+        foreach ($data->additionalPropertyEntries() as $key_1 => $value_1) {
+            if (preg_match('/^x-/', (string) $key_1)) {
+                $dataArray[$key_1] = $value_1;
+            }
         }
 
         return $dataArray;

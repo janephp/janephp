@@ -10,8 +10,12 @@ declare(strict_types=1);
 
 namespace Jane\Component\OpenApi31\JsonSchema\Model;
 
-class Parameter
+use Jane\Component\OpenApi31\JsonSchema\Runtime\AdditionalAndPatternProperties;
+use Jane\Component\OpenApi31\JsonSchema\Runtime\AdditionalPropertiesInterface;
+
+class Parameter implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     public ?string $name;
     /**
      * @var mixed|null
@@ -32,4 +36,9 @@ class Parameter
      * @var array<string, MediaType>|null
      */
     public ?iterable $content;
+
+    public function definedProperties(): array
+    {
+        return ['name' => 'name', 'in' => 'in', 'description' => 'description', 'required' => 'required', 'deprecated' => 'deprecated', 'style' => 'style', 'explode' => 'explode', 'allowReserved' => 'allowReserved', 'allowEmptyValue' => 'allowEmptyValue', 'schema' => 'schema', 'content' => 'content'];
+    }
 }

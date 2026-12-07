@@ -14,16 +14,12 @@ class RunDecisionTree extends \CreditSafe\API\Runtime\Client\BaseEndpoint implem
      *    "originationId"?: string, //the origin id of the company we want a decision on. Only up to 100 characters are allowed, the rest will be truncated.
      *    "callRef"?: string, //Call Reference
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      */
-    public function __construct(string $provenirId, ?\stdClass $requestBody, array $queryParameters, array $headerParameters)
+    public function __construct(string $provenirId, ?\stdClass $requestBody, array $queryParameters)
     {
         $this->provenirId = $provenirId;
         $this->body = $requestBody;
         $this->queryParameters = $queryParameters;
-        $this->headerParameters = $headerParameters;
     }
     use \CreditSafe\API\Runtime\Client\EndpointTrait;
     public function getMethod(): string
@@ -54,15 +50,6 @@ class RunDecisionTree extends \CreditSafe\API\Runtime\Client\BaseEndpoint implem
         $optionsResolver->addAllowedTypes('companyId', ['string']);
         $optionsResolver->addAllowedTypes('originationId', ['string']);
         $optionsResolver->addAllowedTypes('callRef', ['string']);
-        return $optionsResolver;
-    }
-    protected function getHeadersOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
-    {
-        $optionsResolver = parent::getHeadersOptionsResolver();
-        $optionsResolver->setDefined(['Authorization']);
-        $optionsResolver->setRequired(['Authorization']);
-        $optionsResolver->setDefaults([]);
-        $optionsResolver->addAllowedTypes('Authorization', ['string']);
         return $optionsResolver;
     }
     /**
