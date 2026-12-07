@@ -29,6 +29,9 @@ class ClusterInfoNormalizer implements DenormalizerInterface, NormalizerInterfac
     {
         $object = new \Docker\Api\Model\ClusterInfo();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ClusterInfoConstraint::class, static fn() => new \Docker\Api\Validator\ClusterInfoConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,17 +40,18 @@ class ClusterInfoNormalizer implements DenormalizerInterface, NormalizerInterfac
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (\array_key_exists('RootRotationInProgress', $data) && \is_int($data['RootRotationInProgress'])) {
-            $data['RootRotationInProgress'] = (bool) $data['RootRotationInProgress'];
-        }
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ClusterInfoConstraint::class, static fn() => new \Docker\Api\Validator\ClusterInfoConstraint()));
         }
+        if (\array_key_exists('RootRotationInProgress', $data) && \is_int($data['RootRotationInProgress'])) {
+            $data['RootRotationInProgress'] = (bool) $data['RootRotationInProgress'];
+        }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('ID', $data)) {
             $object->iD = $data['ID'];
         }
         if (\array_key_exists('Version', $data)) {
-            $object->version = $this->denormalizer->denormalize($data['Version'], \Docker\Api\Model\ObjectVersion::class, 'json', $context);
+            $object->version = $this->denormalizer->denormalize($data['Version'], \Docker\Api\Model\ObjectVersion::class, 'json', $nestedContext);
         }
         if (\array_key_exists('CreatedAt', $data)) {
             $object->createdAt = $data['CreatedAt'];
@@ -56,10 +60,10 @@ class ClusterInfoNormalizer implements DenormalizerInterface, NormalizerInterfac
             $object->updatedAt = $data['UpdatedAt'];
         }
         if (\array_key_exists('Spec', $data)) {
-            $object->spec = $this->denormalizer->denormalize($data['Spec'], \Docker\Api\Model\SwarmSpec::class, 'json', $context);
+            $object->spec = $this->denormalizer->denormalize($data['Spec'], \Docker\Api\Model\SwarmSpec::class, 'json', $nestedContext);
         }
         if (\array_key_exists('TLSInfo', $data)) {
-            $object->tLSInfo = $this->denormalizer->denormalize($data['TLSInfo'], \Docker\Api\Model\TLSInfo::class, 'json', $context);
+            $object->tLSInfo = $this->denormalizer->denormalize($data['TLSInfo'], \Docker\Api\Model\TLSInfo::class, 'json', $nestedContext);
         }
         if (\array_key_exists('RootRotationInProgress', $data)) {
             $object->rootRotationInProgress = $data['RootRotationInProgress'];
@@ -82,11 +86,12 @@ class ClusterInfoNormalizer implements DenormalizerInterface, NormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('iD', get_object_vars($data)) && null !== ($data->iD ?? null)) {
             $dataArray['ID'] = $data->iD;
         }
         if (array_key_exists('version', get_object_vars($data)) && null !== ($data->version ?? null)) {
-            $normalized = $this->normalizer->normalize($data->version, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->version, 'json', $nestedContext);
             $dataArray['Version'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('createdAt', get_object_vars($data)) && null !== ($data->createdAt ?? null)) {
@@ -96,11 +101,11 @@ class ClusterInfoNormalizer implements DenormalizerInterface, NormalizerInterfac
             $dataArray['UpdatedAt'] = $data->updatedAt;
         }
         if (array_key_exists('spec', get_object_vars($data)) && null !== ($data->spec ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->spec, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->spec, 'json', $nestedContext);
             $dataArray['Spec'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('tLSInfo', get_object_vars($data)) && null !== ($data->tLSInfo ?? null)) {
-            $normalized_2 = $this->normalizer->normalize($data->tLSInfo, 'json', $context);
+            $normalized_2 = $this->normalizer->normalize($data->tLSInfo, 'json', $nestedContext);
             $dataArray['TLSInfo'] = \is_iterable($normalized_2) ? new \Docker\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         if (array_key_exists('rootRotationInProgress', get_object_vars($data)) && null !== ($data->rootRotationInProgress ?? null)) {

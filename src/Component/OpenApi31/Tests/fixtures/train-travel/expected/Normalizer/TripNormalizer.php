@@ -29,6 +29,9 @@ class TripNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
     {
         $object = new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Trip();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -36,6 +39,9 @@ class TripNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
         }
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (!($context['skip_validation'] ?? false)) {
+            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripConstraint()));
         }
         if (\array_key_exists('price', $data) && \is_int($data['price'])) {
             $data['price'] = (float) $data['price'];
@@ -45,9 +51,6 @@ class TripNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
         }
         if (\array_key_exists('dogs_allowed', $data) && \is_int($data['dogs_allowed'])) {
             $data['dogs_allowed'] = (bool) $data['dogs_allowed'];
-        }
-        if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripConstraint()));
         }
         if (\array_key_exists('id', $data)) {
             $object->id = $data['id'];

@@ -29,6 +29,9 @@ class BookingsBookingIdPaymentPostResponse200Normalizer implements DenormalizerI
     {
         $object = new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingsBookingIdPaymentPostResponse200();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\BookingsBookingIdPaymentPostResponse200Constraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\BookingsBookingIdPaymentPostResponse200Constraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,11 +40,11 @@ class BookingsBookingIdPaymentPostResponse200Normalizer implements DenormalizerI
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (\array_key_exists('amount', $data) && \is_int($data['amount'])) {
-            $data['amount'] = (float) $data['amount'];
-        }
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\BookingsBookingIdPaymentPostResponse200Constraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\BookingsBookingIdPaymentPostResponse200Constraint()));
+        }
+        if (\array_key_exists('amount', $data) && \is_int($data['amount'])) {
+            $data['amount'] = (float) $data['amount'];
         }
         if (\array_key_exists('id', $data)) {
             $object->id = $data['id'];

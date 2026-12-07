@@ -29,6 +29,9 @@ class ItemNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
     {
         $object = new \Jane\Component\OpenApi2\Tests\EnumAsObjects\Model\Item();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi2\Tests\EnumAsObjects\Validator\ItemConstraint::class, static fn() => new \Jane\Component\OpenApi2\Tests\EnumAsObjects\Validator\ItemConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {

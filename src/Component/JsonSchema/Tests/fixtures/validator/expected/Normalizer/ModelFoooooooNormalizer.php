@@ -29,6 +29,9 @@ class ModelFoooooooNormalizer implements DenormalizerInterface, NormalizerInterf
     {
         $object = new \Jane\JsonSchema\Tests\Expected\Validator\Model\ModelFooooooo();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Jane\JsonSchema\Tests\Expected\Validator\Validator\ModelFoooooooConstraint::class, static fn() => new \Jane\JsonSchema\Tests\Expected\Validator\Validator\ModelFoooooooConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,6 +43,7 @@ class ModelFoooooooNormalizer implements DenormalizerInterface, NormalizerInterf
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Jane\JsonSchema\Tests\Expected\Validator\Validator\ModelFoooooooConstraint::class, static fn() => new \Jane\JsonSchema\Tests\Expected\Validator\Validator\ModelFoooooooConstraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('enumString', $data)) {
             $object->enumString = $data['enumString'];
         }
@@ -162,7 +166,7 @@ class ModelFoooooooNormalizer implements DenormalizerInterface, NormalizerInterf
             $object->dateTimeFormat = $date_2;
         }
         if (\array_key_exists('foo', $data)) {
-            $object->foo = $this->denormalizer->denormalize($data['foo'], \Jane\JsonSchema\Tests\Expected\Validator\Model\FooFooFoo::class, 'json', $context);
+            $object->foo = $this->denormalizer->denormalize($data['foo'], \Jane\JsonSchema\Tests\Expected\Validator\Model\FooFooFoo::class, 'json', $nestedContext);
         }
         if (\array_key_exists('arrayEmptyItems', $data)) {
             $values_4 = [];
@@ -183,6 +187,7 @@ class ModelFoooooooNormalizer implements DenormalizerInterface, NormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('enumString', get_object_vars($data)) && null !== ($data->enumString ?? null)) {
             $dataArray['enumString'] = $data->enumString;
         }
@@ -284,7 +289,7 @@ class ModelFoooooooNormalizer implements DenormalizerInterface, NormalizerInterf
             $dataArray['dateTimeFormat'] = $data->dateTimeFormat->format('000000' === $data->dateTimeFormat->format('u') ? 'Y-m-d\TH:i:sP' : 'Y-m-d\TH:i:s.uP');
         }
         if (array_key_exists('foo', get_object_vars($data)) && null !== ($data->foo ?? null)) {
-            $normalized = $this->normalizer->normalize($data->foo, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->foo, 'json', $nestedContext);
             $dataArray['foo'] = \is_iterable($normalized) ? new \Jane\JsonSchema\Tests\Expected\Validator\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('arrayEmptyItems', get_object_vars($data)) && null !== ($data->arrayEmptyItems ?? null)) {

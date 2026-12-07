@@ -29,6 +29,9 @@ class ImagesSearchGetResponse200ItemNormalizer implements DenormalizerInterface,
     {
         $object = new \Docker\Api\Model\ImagesSearchGetResponse200Item();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ImagesSearchGetResponse200ItemConstraint::class, static fn() => new \Docker\Api\Validator\ImagesSearchGetResponse200ItemConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,14 +40,14 @@ class ImagesSearchGetResponse200ItemNormalizer implements DenormalizerInterface,
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
+        if (!($context['skip_validation'] ?? false)) {
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ImagesSearchGetResponse200ItemConstraint::class, static fn() => new \Docker\Api\Validator\ImagesSearchGetResponse200ItemConstraint()));
+        }
         if (\array_key_exists('is_official', $data) && \is_int($data['is_official'])) {
             $data['is_official'] = (bool) $data['is_official'];
         }
         if (\array_key_exists('is_automated', $data) && \is_int($data['is_automated'])) {
             $data['is_automated'] = (bool) $data['is_automated'];
-        }
-        if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ImagesSearchGetResponse200ItemConstraint::class, static fn() => new \Docker\Api\Validator\ImagesSearchGetResponse200ItemConstraint()));
         }
         if (\array_key_exists('description', $data)) {
             $object->description = $data['description'];

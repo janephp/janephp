@@ -146,10 +146,11 @@ class Jane extends ChainGenerator
         $self = new self($serializer, $chainGuesser, $naming, $chainValidatorFactory, $dispatcher, $options->strict);
         $self->addGenerator(new ModelGenerator($naming, $parser));
         $self->addGenerator(new NormalizerGenerator($naming, $parser, $options->reference, $options->useCacheableSupportsMethod ?? false, $options->skipNullValues, $options->skipRequiredFields, $options->validation, $options->includeNullValue));
-        $self->addGenerator(new RuntimeGenerator($naming, $parser));
+        // Before the runtime generator: the validators require the runtime constraints they use.
         if (false !== $options->validation) {
             $self->addGenerator(new ValidatorGenerator($naming, $options->defaultAdditionalProperties));
         }
+        $self->addGenerator(new RuntimeGenerator($naming, $parser));
         if ($options->enumsAsObjects) {
             $self->addGenerator(new EnumGenerator());
         }

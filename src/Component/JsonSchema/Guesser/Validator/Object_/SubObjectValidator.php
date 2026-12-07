@@ -7,7 +7,7 @@ use Jane\Component\JsonSchema\Guesser\Guess\ClassGuess;
 use Jane\Component\JsonSchema\Guesser\Guess\Property;
 use Jane\Component\JsonSchema\Guesser\GuesserResolverTrait;
 use Jane\Component\JsonSchema\Guesser\Validator\ObjectCheckTrait;
-use Jane\Component\JsonSchema\Guesser\Validator\ValidatorGuess;
+use Jane\Component\JsonSchema\Guesser\Validator\ReferenceGuess;
 use Jane\Component\JsonSchema\Guesser\Validator\ValidatorInterface;
 use Jane\Component\JsonSchema\JsonSchema\Model\JsonSchema;
 use Jane\Component\JsonSchema\Registry\Registry;
@@ -67,7 +67,7 @@ class SubObjectValidator implements ValidatorInterface
             }
 
             if (null !== $className && (\is_array($propertyObj->type ?? null) ? \in_array('object', $propertyObj->type ?? null) : 'object' === ($propertyObj->type ?? null))) {
-                $guess->addValidatorGuess(new ValidatorGuess($this->naming->getConstraintName($className), [], $localName, $reference));
+                $guess->addValidatorGuess(new ReferenceGuess($this->naming->getConstraintName($className), $reference, $localName));
             }
         }
     }

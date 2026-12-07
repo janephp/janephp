@@ -29,6 +29,9 @@ class HealthNormalizer implements DenormalizerInterface, NormalizerInterface, De
     {
         $object = new \Docker\Api\Model\Health();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\HealthConstraint::class, static fn() => new \Docker\Api\Validator\HealthConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,6 +43,7 @@ class HealthNormalizer implements DenormalizerInterface, NormalizerInterface, De
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\HealthConstraint::class, static fn() => new \Docker\Api\Validator\HealthConstraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Status', $data)) {
             $object->status = $data['Status'];
         }
@@ -49,7 +53,7 @@ class HealthNormalizer implements DenormalizerInterface, NormalizerInterface, De
         if (\array_key_exists('Log', $data)) {
             $values = [];
             foreach ($data['Log'] as $value) {
-                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\HealthcheckResult::class, 'json', $context);
+                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\HealthcheckResult::class, 'json', $nestedContext);
             }
             $object->log = $values;
         }
@@ -58,6 +62,7 @@ class HealthNormalizer implements DenormalizerInterface, NormalizerInterface, De
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('status', get_object_vars($data)) && null !== ($data->status ?? null)) {
             $dataArray['Status'] = $data->status;
         }
@@ -67,7 +72,7 @@ class HealthNormalizer implements DenormalizerInterface, NormalizerInterface, De
         if (array_key_exists('log', get_object_vars($data)) && null !== ($data->log ?? null)) {
             $values = [];
             foreach ($data->log as $value) {
-                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $nestedContext);
                 $values[] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['Log'] = $values;

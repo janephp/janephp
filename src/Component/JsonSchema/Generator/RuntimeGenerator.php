@@ -31,6 +31,13 @@ class RuntimeGenerator implements GeneratorInterface
         'ReferenceNormalizer' => ['class' => 'ReferenceNormalizer', 'namespace' => ['Normalizer'], 'source' => 'Normalizer/ReferenceNormalizer.php', 'file' => 'ReferenceNormalizer.php'],
         'InvalidDateException' => ['class' => 'InvalidDateException', 'namespace' => ['Normalizer'], 'source' => 'Normalizer/InvalidDateException.php', 'file' => 'InvalidDateException.php'],
         'ValidationException' => ['class' => 'ValidationException', 'namespace' => ['Normalizer'], 'source' => 'Normalizer/ValidationException.php', 'file' => 'ValidationException.php'],
+        'ReferenceConstraint' => ['class' => 'ReferenceConstraint', 'namespace' => ['Normalizer'], 'source' => 'Normalizer/ReferenceConstraint.php', 'file' => 'ReferenceConstraint.php', 'requires' => ['ReferenceConstraintValidator']],
+        'ReferenceConstraintValidator' => ['class' => 'ReferenceConstraintValidator', 'namespace' => ['Normalizer'], 'source' => 'Normalizer/ReferenceConstraintValidator.php', 'file' => 'ReferenceConstraintValidator.php'],
+        'PropertiesConstraint' => ['class' => 'PropertiesConstraint', 'namespace' => ['Normalizer'], 'source' => 'Normalizer/PropertiesConstraint.php', 'file' => 'PropertiesConstraint.php', 'requires' => ['PropertiesConstraintValidator']],
+        'PropertiesConstraintValidator' => ['class' => 'PropertiesConstraintValidator', 'namespace' => ['Normalizer'], 'source' => 'Normalizer/PropertiesConstraintValidator.php', 'file' => 'PropertiesConstraintValidator.php'],
+        'OnlyForType' => ['class' => 'OnlyForType', 'namespace' => ['Normalizer'], 'source' => 'Normalizer/OnlyForType.php', 'file' => 'OnlyForType.php', 'requires' => ['OnlyForTypeValidator']],
+        'OnlyForTypeValidator' => ['class' => 'OnlyForTypeValidator', 'namespace' => ['Normalizer'], 'source' => 'Normalizer/OnlyForTypeValidator.php', 'file' => 'OnlyForTypeValidator.php'],
+        'JsonEqualTo' => ['class' => 'JsonEqualTo', 'namespace' => ['Normalizer'], 'source' => 'Normalizer/JsonEqualTo.php', 'file' => 'JsonEqualTo.php'],
     ];
 
     public function __construct(

@@ -29,6 +29,9 @@ class ServiceEndpointNormalizer implements DenormalizerInterface, NormalizerInte
     {
         $object = new \Docker\Api\Model\ServiceEndpoint();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServiceEndpointConstraint::class, static fn() => new \Docker\Api\Validator\ServiceEndpointConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,13 +43,14 @@ class ServiceEndpointNormalizer implements DenormalizerInterface, NormalizerInte
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServiceEndpointConstraint::class, static fn() => new \Docker\Api\Validator\ServiceEndpointConstraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Spec', $data)) {
             $object->spec = $this->denormalizer->denormalize($data['Spec'], \Docker\Api\Model\EndpointSpec::class, 'json', $context);
         }
         if (\array_key_exists('Ports', $data)) {
             $values = [];
             foreach ($data['Ports'] as $value) {
-                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\EndpointPortConfig::class, 'json', $context);
+                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\EndpointPortConfig::class, 'json', $nestedContext);
             }
             $object->ports = $values;
         }
@@ -62,6 +66,7 @@ class ServiceEndpointNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('spec', get_object_vars($data)) && null !== ($data->spec ?? null)) {
             $normalized = $this->normalizer->normalize($data->spec, 'json', $context);
             $dataArray['Spec'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
@@ -69,7 +74,7 @@ class ServiceEndpointNormalizer implements DenormalizerInterface, NormalizerInte
         if (array_key_exists('ports', get_object_vars($data)) && null !== ($data->ports ?? null)) {
             $values = [];
             foreach ($data->ports as $value) {
-                $normalized_1 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $normalized_1 = $value === null ? null : $this->normalizer->normalize($value, 'json', $nestedContext);
                 $values[] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['Ports'] = $values;

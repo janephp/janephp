@@ -29,6 +29,9 @@ class AuthPostResponse200Normalizer implements DenormalizerInterface, Normalizer
     {
         $object = new \Docker\Api\Model\AuthPostResponse200();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\AuthPostResponse200Constraint::class, static fn() => new \Docker\Api\Validator\AuthPostResponse200Constraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {

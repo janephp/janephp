@@ -29,6 +29,9 @@ class WidgetNormalizer implements DenormalizerInterface, NormalizerInterface, De
     {
         $object = new \Jane\Component\OpenApi31\Tests\Issue1006\Model\Widget();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Issue1006\Validator\WidgetConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Issue1006\Validator\WidgetConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,6 +43,7 @@ class WidgetNormalizer implements DenormalizerInterface, NormalizerInterface, De
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Issue1006\Validator\WidgetConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Issue1006\Validator\WidgetConstraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('name', $data)) {
             $object->name = $data['name'];
         }
@@ -47,13 +51,14 @@ class WidgetNormalizer implements DenormalizerInterface, NormalizerInterface, De
             $object->settings = $this->denormalizer->denormalize($data['settings'], \Jane\Component\OpenApi31\Tests\Issue1006\Model\WidgetSettings::class, 'json', $context);
         }
         if (\array_key_exists('plain', $data)) {
-            $object->plain = $this->denormalizer->denormalize($data['plain'], \Jane\Component\OpenApi31\Tests\Issue1006\Model\WidgetSettings::class, 'json', $context);
+            $object->plain = $this->denormalizer->denormalize($data['plain'], \Jane\Component\OpenApi31\Tests\Issue1006\Model\WidgetSettings::class, 'json', $nestedContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
             $dataArray['name'] = $data->name;
         }
@@ -62,7 +67,7 @@ class WidgetNormalizer implements DenormalizerInterface, NormalizerInterface, De
             $dataArray['settings'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi31\Tests\Issue1006\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('plain', get_object_vars($data)) && null !== ($data->plain ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->plain, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->plain, 'json', $nestedContext);
             $dataArray['plain'] = \is_iterable($normalized_1) ? new \Jane\Component\OpenApi31\Tests\Issue1006\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (!($context['skip_validation'] ?? false)) {

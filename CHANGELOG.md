@@ -32,6 +32,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [OpenApi] **Changes generated code.** OpenAPI 2 server URL: a document with a `basePath` and no `host` prefixes the `basePath` to the URI of each endpoint, where it was lost. With several `schemes`, `https` is used when listed and the first scheme otherwise, instead of always `https`. A `host` that holds a scheme (`http://api.example.com`) gives that scheme instead of `https://http://…`. Regenerate clients to benefit
 - [OpenApi] **Changes generated code.** OpenAPI 2: the `custom-string-format-mapping` option is applied, as in OpenAPI 3. Regenerate clients to benefit
 - [OpenApi] An unquoted `swagger: 2.0` in a YAML document, which YAML reads as a number, is accepted instead of being rejected as not being OpenAPI v2, v3 nor v3.1
+- [JsonSchema] [OpenApi] **Changes generated code.** With `validation`, the generated validators follow the specification more closely. The new runtime constraints (`ReferenceConstraint`, `PropertiesConstraint`, `OnlyForType` and their validators, and `JsonEqualTo`) are copied into the generated `Runtime\Normalizer` namespace, so no runtime package needs upgrading: regenerate to benefit. See the "What is validated" section of the validation guide.
+  - **Regenerate only.** These cases crashed, refused valid data or reported confusing violations:
+    - a model that references itself, directly or through other models, no longer runs out of memory on the first `denormalize()`: the constraint of a referenced model is built on first use
+    - a violation inside a referenced model, an array of models or the additional properties keeps the path of its parents (`[shops][1][name]`), on input and on output: the parent validates them, and their own (de)normalizer no longer validates them a second time under its own root. A model with a `discriminator` and the branches of a union keep their own validation
+    - a property holding a model no longer reports each violation of that model twice (`null` gave two identical "This value should not be null." violations)
+    - a `number` accepts an integer in arrays and multi-types
+    - with a `date-input-format` different from `date-format`, a `date-time` value may be in either format, so the normalizer no longer refuses every model it writes
+    - a required `readOnly` or `writeOnly` property is not required in either direction (the normalizer never writes a `readOnly` property)
+    - a `pattern` may hold a `#`, matches characters instead of bytes, and accepts `""` when it matches it
+    - an object `const` or `enum` member keeps its keys
+    - OpenAPI 3.1 and JSON Schema: `additionalProperties: false` no longer refuses the keys matching `patternProperties`
+    - a `hostname` needs no top-level domain (`localhost`), and a `uuid` may be the nil UUID or any version
+    - a `format`, `pattern`, `minLength` or `maxLength` only applies to strings: with `type: [string, integer]`, an integer is no longer checked as an email
+  - **May need user code changes.** These checks are stricter, so data that passed before may now be refused with a `ValidationException`:
+    - an `enum` or a `const` of integers, booleans, objects or arrays is checked; a `const` is compared strictly (`"5"` no longer equals `5`)
+    - `multipleOf` below 1 (`0.5`) is checked
+    - OpenAPI 2.0 and 3.0: the boolean `exclusiveMinimum` / `exclusiveMaximum` make `minimum` / `maximum` exclusive
+    - the values of `patternProperties` and of an `additionalProperties` schema are validated, also on a model that declares no property
+    - a payload that is `null` or a scalar where a model is expected is refused (unless the model accepts `null`), instead of becoming an empty model
+    - the validation runs before the integer casts of the denormalizer: an integer sent for a `boolean` (`5`, `1`) is refused instead of being cast to `true`
+    - an empty string is not a valid `uuid`
 - [JsonSchema] [OpenApi] **Changes generated code.** Names built from the specification no longer produce PHP that does not parse or load, nor two things sharing one name. A name that worked keeps it. When two names collide, the first in document order keeps the name and the later ones get a numeric suffix (`2`, `3`…). Two schemas that describe the same model, such as one schema reached through two paths, still share one class.
   - **Regenerate only.** These cases used to emit invalid code or crash the generation; regenerating is enough:
     - path parameters: `{this}` gives `$this2`, and `{1st}` gives `$_1st`. A path parameter named like a property or variable of the endpoint (`queryParameters`, `formParameters`, `headerParameters`, `body`, `requestBody`, `accept`) gets a suffix where it clashes. Two parameters that clean to the same variable (`{user_id}` and `{userId}`) give `$userId` and `$userId2`

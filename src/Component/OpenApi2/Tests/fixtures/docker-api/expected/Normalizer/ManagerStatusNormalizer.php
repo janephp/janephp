@@ -29,6 +29,9 @@ class ManagerStatusNormalizer implements DenormalizerInterface, NormalizerInterf
     {
         $object = new \Docker\Api\Model\ManagerStatus();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ManagerStatusConstraint::class, static fn() => new \Docker\Api\Validator\ManagerStatusConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,11 +40,11 @@ class ManagerStatusNormalizer implements DenormalizerInterface, NormalizerInterf
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (\array_key_exists('Leader', $data) && \is_int($data['Leader'])) {
-            $data['Leader'] = (bool) $data['Leader'];
-        }
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ManagerStatusConstraint::class, static fn() => new \Docker\Api\Validator\ManagerStatusConstraint()));
+        }
+        if (\array_key_exists('Leader', $data) && \is_int($data['Leader'])) {
+            $data['Leader'] = (bool) $data['Leader'];
         }
         if (\array_key_exists('Leader', $data)) {
             $object->leader = $data['Leader'];

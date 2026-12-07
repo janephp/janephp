@@ -9,6 +9,7 @@ class Property
     /** @var string Used for generate class properties */
     private string $phpName;
     private bool $readOnly;
+    private bool $writeOnly;
     private bool $deprecated = false;
     /** @var string Used for generate getter/setter name */
     private string $accessorName;
@@ -23,8 +24,10 @@ class Property
         private readonly ?string $description = null,
         private readonly mixed $default = null,
         ?bool $readOnly = null,
+        ?bool $writeOnly = null,
     ) {
         $this->readOnly = $readOnly ?? false;
+        $this->writeOnly = $writeOnly ?? false;
     }
 
     public function setPhpName(string $name): void
@@ -103,6 +106,11 @@ class Property
     public function isReadOnly(): bool
     {
         return $this->readOnly;
+    }
+
+    public function isWriteOnly(): bool
+    {
+        return $this->writeOnly;
     }
 
     public function setDeprecated(bool $deprecated): void

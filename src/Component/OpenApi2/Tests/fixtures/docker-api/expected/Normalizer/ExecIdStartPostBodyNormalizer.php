@@ -29,6 +29,9 @@ class ExecIdStartPostBodyNormalizer implements DenormalizerInterface, Normalizer
     {
         $object = new \Docker\Api\Model\ExecIdStartPostBody();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ExecIdStartPostBodyConstraint::class, static fn() => new \Docker\Api\Validator\ExecIdStartPostBodyConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,14 +40,14 @@ class ExecIdStartPostBodyNormalizer implements DenormalizerInterface, Normalizer
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
+        if (!($context['skip_validation'] ?? false)) {
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ExecIdStartPostBodyConstraint::class, static fn() => new \Docker\Api\Validator\ExecIdStartPostBodyConstraint()));
+        }
         if (\array_key_exists('Detach', $data) && \is_int($data['Detach'])) {
             $data['Detach'] = (bool) $data['Detach'];
         }
         if (\array_key_exists('Tty', $data) && \is_int($data['Tty'])) {
             $data['Tty'] = (bool) $data['Tty'];
-        }
-        if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ExecIdStartPostBodyConstraint::class, static fn() => new \Docker\Api\Validator\ExecIdStartPostBodyConstraint()));
         }
         if (\array_key_exists('Detach', $data)) {
             $object->detach = $data['Detach'];

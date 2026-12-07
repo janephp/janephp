@@ -49,9 +49,10 @@ class ChainValidatorFactory
         $chainValidator->addValidator(new Array_\MaxItemsValidator());
         $chainValidator->addValidator(new Array_\MinItemsValidator());
         $chainValidator->addValidator(new Array_\UniqueItemsValidator());
-        $chainValidator->addValidator(new Array_\ItemsValidator($chainValidator));
+        $chainValidator->addValidator(new Array_\ItemsValidator($chainValidator, $denormalizer, $naming, $registry));
         // Object
         $chainValidator->addValidator(new Object_\SubObjectValidator($denormalizer, $naming, $registry));
+        $chainValidator->addValidator(new Object_\PropertiesValidator($chainValidator, $denormalizer, $naming, $registry));
         $chainValidator->addValidator(new Object_\MaxPropertiesValidator());
         $chainValidator->addValidator(new Object_\MinPropertiesValidator());
         // Format

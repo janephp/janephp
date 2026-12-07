@@ -14,10 +14,14 @@ class TypeValidator implements ValidatorInterface
 {
     use ObjectCheckTrait;
 
-    /** @var array<string, string> */
+    /**
+     * A JSON number is an integer or a float: "1" is as valid as "1.0".
+     *
+     * @var array<string, list<string>>
+     */
     private const TYPES_MAPPING = [
-        'boolean' => 'bool',
-        'number' => 'float',
+        'boolean' => ['bool'],
+        'number' => ['int', 'float'],
     ];
 
     public function supports($object): bool
@@ -48,10 +52,12 @@ class TypeValidator implements ValidatorInterface
             return;
         }
 
-        foreach (self::TYPES_MAPPING as $jsonSchemaType => $phpType) {
+        foreach (self::TYPES_MAPPING as $jsonSchemaType => $phpTypes) {
             if (\array_key_exists($jsonSchemaType, $types)) {
                 unset($types[$jsonSchemaType]);
-                $types[$phpType] = 1;
+                foreach ($phpTypes as $phpType) {
+                    $types[$phpType] = 1;
+                }
             }
         }
 

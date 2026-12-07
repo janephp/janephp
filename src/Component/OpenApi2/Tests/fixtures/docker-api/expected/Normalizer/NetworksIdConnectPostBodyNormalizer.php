@@ -29,6 +29,9 @@ class NetworksIdConnectPostBodyNormalizer implements DenormalizerInterface, Norm
     {
         $object = new \Docker\Api\Model\NetworksIdConnectPostBody();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NetworksIdConnectPostBodyConstraint::class, static fn() => new \Docker\Api\Validator\NetworksIdConnectPostBodyConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,22 +43,24 @@ class NetworksIdConnectPostBodyNormalizer implements DenormalizerInterface, Norm
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NetworksIdConnectPostBodyConstraint::class, static fn() => new \Docker\Api\Validator\NetworksIdConnectPostBodyConstraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Container', $data)) {
             $object->container = $data['Container'];
         }
         if (\array_key_exists('EndpointConfig', $data)) {
-            $object->endpointConfig = $this->denormalizer->denormalize($data['EndpointConfig'], \Docker\Api\Model\EndpointSettings::class, 'json', $context);
+            $object->endpointConfig = $this->denormalizer->denormalize($data['EndpointConfig'], \Docker\Api\Model\EndpointSettings::class, 'json', $nestedContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('container', get_object_vars($data)) && null !== ($data->container ?? null)) {
             $dataArray['Container'] = $data->container;
         }
         if (array_key_exists('endpointConfig', get_object_vars($data)) && null !== ($data->endpointConfig ?? null)) {
-            $normalized = $this->normalizer->normalize($data->endpointConfig, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->endpointConfig, 'json', $nestedContext);
             $dataArray['EndpointConfig'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {

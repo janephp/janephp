@@ -29,6 +29,9 @@ class IdResponseNormalizer implements DenormalizerInterface, NormalizerInterface
     {
         $object = new \Docker\Api\Model\IdResponse();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\IdResponseConstraint::class, static fn() => new \Docker\Api\Validator\IdResponseConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {

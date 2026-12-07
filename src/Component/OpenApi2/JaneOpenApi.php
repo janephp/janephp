@@ -48,10 +48,10 @@ class JaneOpenApi extends CommonJaneOpenApi
         yield new AuthenticationGenerator();
         $operationNaming = OperationNamingFactory::create($options->operationNamings);
         yield GeneratorFactory::build($denormalizer, $options->endpointGenerator ?? EndpointGenerator::class, $operationNaming);
-        yield new RuntimeGenerator($naming, $parser);
         if (false !== $options->validation) {
             yield new ValidatorGenerator($naming, $options->defaultAdditionalProperties);
         }
+        yield new RuntimeGenerator($naming, $parser);
         if ($options->enumsAsObjects) {
             yield new EnumGenerator();
         }

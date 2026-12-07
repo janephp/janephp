@@ -5,6 +5,7 @@ namespace Jane\Component\JsonSchema\Guesser\Validator\String_;
 use Jane\Component\JsonSchema\Guesser\Guess\ClassGuess;
 use Jane\Component\JsonSchema\Guesser\Guess\Property;
 use Jane\Component\JsonSchema\Guesser\Validator\ObjectCheckTrait;
+use Jane\Component\JsonSchema\Guesser\Validator\RuntimeConstraintGuess;
 use Jane\Component\JsonSchema\Guesser\Validator\ValidatorGuess;
 use Jane\Component\JsonSchema\Guesser\Validator\ValidatorInterface;
 use Jane\Component\JsonSchema\JsonSchema\Model\JsonSchema;
@@ -26,10 +27,10 @@ class MinLengthValidator implements ValidatorInterface
      */
     public function guess($object, string $name, $guess): void
     {
-        $guess->addValidatorGuess(new ValidatorGuess(Length::class, [
+        $guesses = [new ValidatorGuess(Length::class, [
             'min' => ($object->minLength ?? null),
             'minMessage' => 'This value is too short. It should have {{ limit }} characters or more.',
-        ]));
+        ])];
         if (($object->minLength ?? null) > 0) {
             $nullable = $this->isNullable($object);
 
@@ -39,7 +40,11 @@ class MinLengthValidator implements ValidatorInterface
                 // a real boolean. generateConstraintArgument() supports it.
                 $options = ['allowNull' => true];
             }
-            $guess->addValidatorGuess(new ValidatorGuess(NotBlank::class, $options));
+            $guesses[] = new ValidatorGuess(NotBlank::class, $options);
+        }
+
+        foreach (RuntimeConstraintGuess::forStrings($object, $guesses) as $validatorGuess) {
+            $guess->addValidatorGuess($validatorGuess);
         }
     }
 }

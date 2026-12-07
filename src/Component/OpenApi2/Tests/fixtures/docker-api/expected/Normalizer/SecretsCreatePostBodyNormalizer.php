@@ -29,6 +29,9 @@ class SecretsCreatePostBodyNormalizer implements DenormalizerInterface, Normaliz
     {
         $object = new \Docker\Api\Model\SecretsCreatePostBody();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SecretsCreatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\SecretsCreatePostBodyConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {

@@ -29,6 +29,9 @@ class TaskSpecContainerSpecPrivilegesSELinuxContextNormalizer implements Denorma
     {
         $object = new \Docker\Api\Model\TaskSpecContainerSpecPrivilegesSELinuxContext();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecPrivilegesSELinuxContextConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecPrivilegesSELinuxContextConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,11 +40,11 @@ class TaskSpecContainerSpecPrivilegesSELinuxContextNormalizer implements Denorma
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (\array_key_exists('Disable', $data) && \is_int($data['Disable'])) {
-            $data['Disable'] = (bool) $data['Disable'];
-        }
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecPrivilegesSELinuxContextConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecPrivilegesSELinuxContextConstraint()));
+        }
+        if (\array_key_exists('Disable', $data) && \is_int($data['Disable'])) {
+            $data['Disable'] = (bool) $data['Disable'];
         }
         if (\array_key_exists('Disable', $data)) {
             $object->disable = $data['Disable'];

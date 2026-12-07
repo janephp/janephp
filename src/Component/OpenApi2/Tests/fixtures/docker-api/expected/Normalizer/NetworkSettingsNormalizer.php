@@ -29,6 +29,9 @@ class NetworkSettingsNormalizer implements DenormalizerInterface, NormalizerInte
     {
         $object = new \Docker\Api\Model\NetworkSettings();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NetworkSettingsConstraint::class, static fn() => new \Docker\Api\Validator\NetworkSettingsConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -37,12 +40,13 @@ class NetworkSettingsNormalizer implements DenormalizerInterface, NormalizerInte
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (\array_key_exists('HairpinMode', $data) && \is_int($data['HairpinMode'])) {
-            $data['HairpinMode'] = (bool) $data['HairpinMode'];
-        }
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NetworkSettingsConstraint::class, static fn() => new \Docker\Api\Validator\NetworkSettingsConstraint()));
         }
+        if (\array_key_exists('HairpinMode', $data) && \is_int($data['HairpinMode'])) {
+            $data['HairpinMode'] = (bool) $data['HairpinMode'];
+        }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('Bridge', $data)) {
             $object->bridge = $data['Bridge'];
         }
@@ -75,7 +79,7 @@ class NetworkSettingsNormalizer implements DenormalizerInterface, NormalizerInte
         if (\array_key_exists('SecondaryIPAddresses', $data) && $data['SecondaryIPAddresses'] !== null) {
             $values_2 = [];
             foreach ($data['SecondaryIPAddresses'] as $value_2) {
-                $values_2[] = $this->denormalizer->denormalize($value_2, \Docker\Api\Model\Address::class, 'json', $context);
+                $values_2[] = $this->denormalizer->denormalize($value_2, \Docker\Api\Model\Address::class, 'json', $nestedContext);
             }
             $object->secondaryIPAddresses = $values_2;
         }
@@ -85,7 +89,7 @@ class NetworkSettingsNormalizer implements DenormalizerInterface, NormalizerInte
         if (\array_key_exists('SecondaryIPv6Addresses', $data) && $data['SecondaryIPv6Addresses'] !== null) {
             $values_3 = [];
             foreach ($data['SecondaryIPv6Addresses'] as $value_3) {
-                $values_3[] = $this->denormalizer->denormalize($value_3, \Docker\Api\Model\Address::class, 'json', $context);
+                $values_3[] = $this->denormalizer->denormalize($value_3, \Docker\Api\Model\Address::class, 'json', $nestedContext);
             }
             $object->secondaryIPv6Addresses = $values_3;
         }
@@ -128,6 +132,7 @@ class NetworkSettingsNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('bridge', get_object_vars($data)) && null !== ($data->bridge ?? null)) {
             $dataArray['Bridge'] = $data->bridge;
         }
@@ -164,7 +169,7 @@ class NetworkSettingsNormalizer implements DenormalizerInterface, NormalizerInte
         if (array_key_exists('secondaryIPAddresses', get_object_vars($data)) && null !== ($data->secondaryIPAddresses ?? null)) {
             $values_2 = [];
             foreach ($data->secondaryIPAddresses as $value_2) {
-                $normalized_1 = $value_2 === null ? null : $this->normalizer->normalize($value_2, 'json', $context);
+                $normalized_1 = $value_2 === null ? null : $this->normalizer->normalize($value_2, 'json', $nestedContext);
                 $values_2[] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['SecondaryIPAddresses'] = $values_2;
@@ -172,7 +177,7 @@ class NetworkSettingsNormalizer implements DenormalizerInterface, NormalizerInte
         if (array_key_exists('secondaryIPv6Addresses', get_object_vars($data)) && null !== ($data->secondaryIPv6Addresses ?? null)) {
             $values_3 = [];
             foreach ($data->secondaryIPv6Addresses as $value_3) {
-                $normalized_2 = $value_3 === null ? null : $this->normalizer->normalize($value_3, 'json', $context);
+                $normalized_2 = $value_3 === null ? null : $this->normalizer->normalize($value_3, 'json', $nestedContext);
                 $values_3[] = \is_iterable($normalized_2) ? new \Docker\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
             }
             $dataArray['SecondaryIPv6Addresses'] = $values_3;

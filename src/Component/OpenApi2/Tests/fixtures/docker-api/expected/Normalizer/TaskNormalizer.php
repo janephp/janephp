@@ -29,6 +29,9 @@ class TaskNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
     {
         $object = new \Docker\Api\Model\Task();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskConstraint::class, static fn() => new \Docker\Api\Validator\TaskConstraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -40,11 +43,12 @@ class TaskNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskConstraint::class, static fn() => new \Docker\Api\Validator\TaskConstraint()));
         }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('ID', $data)) {
             $object->iD = $data['ID'];
         }
         if (\array_key_exists('Version', $data)) {
-            $object->version = $this->denormalizer->denormalize($data['Version'], \Docker\Api\Model\ObjectVersion::class, 'json', $context);
+            $object->version = $this->denormalizer->denormalize($data['Version'], \Docker\Api\Model\ObjectVersion::class, 'json', $nestedContext);
         }
         if (\array_key_exists('CreatedAt', $data)) {
             $object->createdAt = $data['CreatedAt'];
@@ -63,7 +67,7 @@ class TaskNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
             $object->labels = $values;
         }
         if (\array_key_exists('Spec', $data)) {
-            $object->spec = $this->denormalizer->denormalize($data['Spec'], \Docker\Api\Model\TaskSpec::class, 'json', $context);
+            $object->spec = $this->denormalizer->denormalize($data['Spec'], \Docker\Api\Model\TaskSpec::class, 'json', $nestedContext);
         }
         if (\array_key_exists('ServiceID', $data)) {
             $object->serviceID = $data['ServiceID'];
@@ -82,24 +86,25 @@ class TaskNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
             $object->assignedGenericResources = $values_1;
         }
         if (\array_key_exists('Status', $data)) {
-            $object->status = $this->denormalizer->denormalize($data['Status'], \Docker\Api\Model\TaskStatus::class, 'json', $context);
+            $object->status = $this->denormalizer->denormalize($data['Status'], \Docker\Api\Model\TaskStatus::class, 'json', $nestedContext);
         }
         if (\array_key_exists('DesiredState', $data)) {
             $object->desiredState = $data['DesiredState'];
         }
         if (\array_key_exists('JobIteration', $data)) {
-            $object->jobIteration = $this->denormalizer->denormalize($data['JobIteration'], \Docker\Api\Model\ObjectVersion::class, 'json', $context);
+            $object->jobIteration = $this->denormalizer->denormalize($data['JobIteration'], \Docker\Api\Model\ObjectVersion::class, 'json', $nestedContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('iD', get_object_vars($data)) && null !== ($data->iD ?? null)) {
             $dataArray['ID'] = $data->iD;
         }
         if (array_key_exists('version', get_object_vars($data)) && null !== ($data->version ?? null)) {
-            $normalized = $this->normalizer->normalize($data->version, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->version, 'json', $nestedContext);
             $dataArray['Version'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('createdAt', get_object_vars($data)) && null !== ($data->createdAt ?? null)) {
@@ -119,7 +124,7 @@ class TaskNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
             $dataArray['Labels'] = $values;
         }
         if (array_key_exists('spec', get_object_vars($data)) && null !== ($data->spec ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->spec, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->spec, 'json', $nestedContext);
             $dataArray['Spec'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('serviceID', get_object_vars($data)) && null !== ($data->serviceID ?? null)) {
@@ -140,14 +145,14 @@ class TaskNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
             $dataArray['AssignedGenericResources'] = $values_1;
         }
         if (array_key_exists('status', get_object_vars($data)) && null !== ($data->status ?? null)) {
-            $normalized_3 = $this->normalizer->normalize($data->status, 'json', $context);
+            $normalized_3 = $this->normalizer->normalize($data->status, 'json', $nestedContext);
             $dataArray['Status'] = \is_iterable($normalized_3) ? new \Docker\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
         if (array_key_exists('desiredState', get_object_vars($data)) && null !== ($data->desiredState ?? null)) {
             $dataArray['DesiredState'] = $data->desiredState;
         }
         if (array_key_exists('jobIteration', get_object_vars($data)) && null !== ($data->jobIteration ?? null)) {
-            $normalized_4 = $this->normalizer->normalize($data->jobIteration, 'json', $context);
+            $normalized_4 = $this->normalizer->normalize($data->jobIteration, 'json', $nestedContext);
             $dataArray['JobIteration'] = \is_iterable($normalized_4) ? new \Docker\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
         }
         if (!($context['skip_validation'] ?? false)) {

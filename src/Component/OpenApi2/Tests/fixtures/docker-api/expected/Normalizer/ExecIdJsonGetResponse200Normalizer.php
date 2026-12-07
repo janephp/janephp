@@ -29,6 +29,9 @@ class ExecIdJsonGetResponse200Normalizer implements DenormalizerInterface, Norma
     {
         $object = new \Docker\Api\Model\ExecIdJsonGetResponse200();
         if (null === $data || false === \is_array($data)) {
+            if (!($context['skip_validation'] ?? false)) {
+                $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ExecIdJsonGetResponse200Constraint::class, static fn() => new \Docker\Api\Validator\ExecIdJsonGetResponse200Constraint()));
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
@@ -36,6 +39,9 @@ class ExecIdJsonGetResponse200Normalizer implements DenormalizerInterface, Norma
         }
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (!($context['skip_validation'] ?? false)) {
+            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ExecIdJsonGetResponse200Constraint::class, static fn() => new \Docker\Api\Validator\ExecIdJsonGetResponse200Constraint()));
         }
         if (\array_key_exists('CanRemove', $data) && \is_int($data['CanRemove'])) {
             $data['CanRemove'] = (bool) $data['CanRemove'];
@@ -52,9 +58,7 @@ class ExecIdJsonGetResponse200Normalizer implements DenormalizerInterface, Norma
         if (\array_key_exists('OpenStdout', $data) && \is_int($data['OpenStdout'])) {
             $data['OpenStdout'] = (bool) $data['OpenStdout'];
         }
-        if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ExecIdJsonGetResponse200Constraint::class, static fn() => new \Docker\Api\Validator\ExecIdJsonGetResponse200Constraint()));
-        }
+        $nestedContext = ['skip_validation' => true] + $context;
         if (\array_key_exists('CanRemove', $data)) {
             $object->canRemove = $data['CanRemove'];
         }
@@ -71,7 +75,7 @@ class ExecIdJsonGetResponse200Normalizer implements DenormalizerInterface, Norma
             $object->exitCode = $data['ExitCode'];
         }
         if (\array_key_exists('ProcessConfig', $data)) {
-            $object->processConfig = $this->denormalizer->denormalize($data['ProcessConfig'], \Docker\Api\Model\ProcessConfig::class, 'json', $context);
+            $object->processConfig = $this->denormalizer->denormalize($data['ProcessConfig'], \Docker\Api\Model\ProcessConfig::class, 'json', $nestedContext);
         }
         if (\array_key_exists('OpenStdin', $data)) {
             $object->openStdin = $data['OpenStdin'];
@@ -93,6 +97,7 @@ class ExecIdJsonGetResponse200Normalizer implements DenormalizerInterface, Norma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $nestedContext = ['skip_validation' => true] + $context;
         if (array_key_exists('canRemove', get_object_vars($data)) && null !== ($data->canRemove ?? null)) {
             $dataArray['CanRemove'] = $data->canRemove;
         }
@@ -109,7 +114,7 @@ class ExecIdJsonGetResponse200Normalizer implements DenormalizerInterface, Norma
             $dataArray['ExitCode'] = $data->exitCode;
         }
         if (array_key_exists('processConfig', get_object_vars($data)) && null !== ($data->processConfig ?? null)) {
-            $normalized = $this->normalizer->normalize($data->processConfig, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->processConfig, 'json', $nestedContext);
             $dataArray['ProcessConfig'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('openStdin', get_object_vars($data)) && null !== ($data->openStdin ?? null)) {
