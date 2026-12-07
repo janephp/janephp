@@ -1,0 +1,33 @@
+swagger: '2.0'
+info:
+  title: Null handling
+  version: 1.0.0
+host: api.example.com
+paths:
+  /things:
+    get:
+      operationId: getThing
+      produces: [application/json]
+      responses:
+        '200':
+          description: A thing
+          schema:
+            $ref: '#/definitions/Thing'
+definitions:
+  Thing:
+    type: object
+    required: [nickname, name]
+    properties:
+      nickname:
+        type: string
+        x-nullable: true
+      name:
+        type: string
+      anything: {}
+      lists:
+        type: array
+        items:
+          type: array
+          x-nullable: true
+          items:
+            type: string

@@ -29,7 +29,10 @@ class DisplayPatternNormalizer implements DenormalizerInterface, NormalizerInter
     {
         $object = new \PicturePark\API\Model\DisplayPattern();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \PicturePark\API\Model\DisplayPattern::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
@@ -53,7 +56,7 @@ class DisplayPatternNormalizer implements DenormalizerInterface, NormalizerInter
         }
         if (\array_key_exists('templates', $data) && $data['templates'] !== null) {
             $value_2 = $data['templates'];
-            if (is_array($data['templates']) && $this->isOnlyNumericKeys($data['templates'])) {
+            if (is_array($data['templates'])) {
                 $values = new \PicturePark\API\Runtime\JsonObject();
                 foreach ($data['templates'] as $key => $value_3) {
                     $values[$key] = $value_3;

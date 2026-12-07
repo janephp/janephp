@@ -29,7 +29,10 @@ class FooBar3Normalizer implements DenormalizerInterface, NormalizerInterface, D
     {
         $object = new \Jane\Component\JsonSchema\Tests\Expected\NamingCollisions\Model\FooBar3();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Jane\Component\JsonSchema\Tests\Expected\NamingCollisions\Model\FooBar3::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);

@@ -32,7 +32,10 @@ class ReactionsNormalizer implements DenormalizerInterface, NormalizerInterface,
             if (!($context['skip_validation'] ?? false)) {
                 $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Validator\ReactionsConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Validator\ReactionsConstraint()));
             }
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Model\Reactions::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
@@ -53,9 +56,13 @@ class ReactionsNormalizer implements DenormalizerInterface, NormalizerInterface,
         }
         if (\array_key_exists('labels', $data) && $data['labels'] !== null) {
             $value = $data['labels'];
-            if (is_null($data['labels'])) {
-                $value = $data['labels'];
-            } else {
+            if (is_array($data['labels'])) {
+                $values = new \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Runtime\JsonObject();
+                foreach ($data['labels'] as $key => $value_1) {
+                    $values[$key] = $value_1;
+                }
+                $value = $values;
+            } elseif (is_null($data['labels'])) {
                 $value = $data['labels'];
             }
             $object->labels = $value;
@@ -65,9 +72,9 @@ class ReactionsNormalizer implements DenormalizerInterface, NormalizerInterface,
             $object->labels = null;
             unset($data['labels']);
         }
-        foreach ($data as $key => $value_1) {
-            if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_1;
+        foreach ($data as $key_1 => $value_2) {
+            if (preg_match('/.*/', (string) $key_1)) {
+                $object[$key_1] = $value_2;
             }
         }
         return $object;
@@ -85,16 +92,20 @@ class ReactionsNormalizer implements DenormalizerInterface, NormalizerInterface,
         $dataArray['-1'] = $data->n12;
         if (array_key_exists('labels', get_object_vars($data)) && null !== ($data->labels ?? null)) {
             $value = $data->labels;
-            if (is_null($data->labels)) {
-                $value = $data->labels;
-            } elseif (!is_null($data->labels)) {
+            if (is_iterable($data->labels)) {
+                $values = new \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Runtime\JsonObject();
+                foreach ($data->labels as $key => $value_1) {
+                    $values[$key] = $value_1;
+                }
+                $value = $values;
+            } elseif (is_null($data->labels)) {
                 $value = $data->labels;
             }
             $dataArray['labels'] = $value;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
-            if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+        foreach ($data->additionalPropertyEntries() as $key_1 => $value_2) {
+            if (preg_match('/.*/', (string) $key_1)) {
+                $dataArray[$key_1] = $value_2;
             }
         }
         if (!($context['skip_validation'] ?? false)) {

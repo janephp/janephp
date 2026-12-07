@@ -239,6 +239,20 @@ trait NormalizerGenerator
                 continue;
             }
 
+            // With skip-required-fields, a required property that the schema allows to be null is sent as null when
+            // set to null, whatever skip-null-values says: leaving it out would drop a required key. A property never
+            // set is still left out, which only a native type can tell.
+            if ($property->isRequired() && $this->schemaAllowsNull($property) && $this->hasNativeType($property, $classGuess, $context)) {
+                $statements[] = new Stmt\If_($this->isPropertyInitialized($objectVariable, $property), ['stmts' => [
+                    new Stmt\If_(new Expr\BinaryOp\NotIdentical(new Expr\ConstFetch(new Name('null')), $propertyVar), [
+                        'stmts' => $normalizationStatements,
+                        'else' => new Stmt\Else_([new Stmt\Expression(new Expr\Assign(new Expr\ArrayDimFetch($dataVariable, new Scalar\String_($property->getName())), new Expr\ConstFetch(new Name('null'))))]),
+                    ]),
+                ]]);
+
+                continue;
+            }
+
             if (!$includeNullValue) {
                 $statements[] = $this->createIncludeNullDisabledStatement($objectVariable, $property, $guardedPropertyVar, $normalizationStatements, $classGuess, $context);
 

@@ -49,10 +49,20 @@ class AdditionalPropertiesGuesserTest extends TestCase
 
     public static function unsupportedProvider(): iterable
     {
-        yield 'null additional properties' => [
+        yield 'unspecified additional properties next to pattern properties' => [
             (function () {
                 $schema = new JsonSchema();
                 $schema->type = 'object';
+                $schema->patternProperties = ['^x-' => new JsonSchema()];
+
+                return $schema;
+            })(),
+        ];
+        yield 'unspecified additional properties next to allOf' => [
+            (function () {
+                $schema = new JsonSchema();
+                $schema->type = 'object';
+                $schema->allOf = [new JsonSchema()];
 
                 return $schema;
             })(),
@@ -77,12 +87,16 @@ class AdditionalPropertiesGuesserTest extends TestCase
         ];
     }
 
-    public function testUnspecifiedDefaultsToComponentDefaultWhenOptionNull(): void
+    public function testUnspecifiedIsAFreeFormObjectWhenOptionNull(): void
     {
-        // JsonSchema model default: additionalProperties null → closed
+        // A bare `type: object` allows any key (JSON Schema default): a free-form map, like OpenAPI 3.0
         $schema = $this->createObjectSchema(null);
 
-        self::assertFalse($this->guesser->supportObject($schema));
+        self::assertTrue($this->guesser->supportObject($schema));
+
+        $type = $this->guesser->guessType($schema, 'test', '#/', new Registry());
+        self::assertInstanceOf(MapType::class, $type);
+        self::assertSame('mixed', $type->getItemType()->getName());
     }
 
     public function testUnspecifiedTreatedOpenWhenOptionTrue(): void

@@ -1,0 +1,52 @@
+<?php
+
+namespace Jane\Component\OpenApi3\Tests\Expected\NullHandling\Endpoint;
+
+class GetNullableThing extends \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Runtime\Client\BaseEndpoint implements \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Runtime\Client\Endpoint
+{
+    use \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Runtime\Client\EndpointTrait;
+    public function getMethod(): string
+    {
+        return 'GET';
+    }
+    public function getUri(): string
+    {
+        return '/nullable-things';
+    }
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
+    {
+        return [[], null];
+    }
+    public function getExtraHeaders(): array
+    {
+        return ['Accept' => ['application/json']];
+    }
+    /**
+     * {@inheritdoc}
+     *
+     * @throws \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Exception\BadResponseException
+     *
+     * @return \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Model\NullableThing
+     */
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    {
+        $status = $response->getStatusCode();
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\NullHandling\Model\NullableThing', 'json');
+        }
+        throw new \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Exception\BadResponseException($status, $body, $response);
+    }
+    public function getAuthenticationScopes(): array
+    {
+        return [];
+    }
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Lazy->value;
+    }
+    public function getTargetClass(): ?string
+    {
+        return null;
+    }
+}

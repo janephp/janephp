@@ -19,6 +19,14 @@ class MapType extends ArrayType
     }
 
     /**
+     * A map is any decoded object, whatever its keys: the numeric-keys check of a list does not apply.
+     */
+    public function createConditionStatement(Expr $input): Expr
+    {
+        return Type::createConditionStatement($input);
+    }
+
+    /**
      * Narrow map-typed values with is_iterable(): the model properties backing a
      * map are typed `?iterable`, which is_object() cannot narrow to an iterable
      * type (it yields a generic object), leaving the emitted foreach loops

@@ -29,7 +29,10 @@ class SchemaNormalizer implements DenormalizerInterface, NormalizerInterface, De
     {
         $object = new \PicturePark\API\Model\Schema();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \PicturePark\API\Model\Schema::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
@@ -61,7 +64,7 @@ class SchemaNormalizer implements DenormalizerInterface, NormalizerInterface, De
         }
         if (\array_key_exists('names', $data) && $data['names'] !== null) {
             $value_1 = $data['names'];
-            if (is_array($data['names']) && $this->isOnlyNumericKeys($data['names'])) {
+            if (is_array($data['names'])) {
                 $values_1 = new \PicturePark\API\Runtime\JsonObject();
                 foreach ($data['names'] as $key => $value_2) {
                     $values_1[$key] = $value_2;
@@ -75,7 +78,7 @@ class SchemaNormalizer implements DenormalizerInterface, NormalizerInterface, De
         }
         if (\array_key_exists('descriptions', $data) && $data['descriptions'] !== null) {
             $value_3 = $data['descriptions'];
-            if (is_array($data['descriptions']) && $this->isOnlyNumericKeys($data['descriptions'])) {
+            if (is_array($data['descriptions'])) {
                 $values_2 = new \PicturePark\API\Runtime\JsonObject();
                 foreach ($data['descriptions'] as $key_1 => $value_4) {
                     $values_2[$key_1] = $value_4;

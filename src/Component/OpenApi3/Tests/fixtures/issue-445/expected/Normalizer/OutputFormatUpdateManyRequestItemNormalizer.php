@@ -69,7 +69,7 @@ class OutputFormatUpdateManyRequestItemNormalizer implements DenormalizerInterfa
         }
         if (\array_key_exists('names', $data)) {
             $value_2 = $data['names'];
-            if (is_array($data['names']) && $this->isOnlyNumericKeys($data['names'])) {
+            if (is_array($data['names'])) {
                 $values = new \PicturePark\API\Runtime\JsonObject();
                 foreach ($data['names'] as $key => $value_3) {
                     $values[$key] = $value_3;
@@ -85,7 +85,7 @@ class OutputFormatUpdateManyRequestItemNormalizer implements DenormalizerInterfa
         }
         if (\array_key_exists('downloadFileNamePatterns', $data) && $data['downloadFileNamePatterns'] !== null) {
             $value_4 = $data['downloadFileNamePatterns'];
-            if (is_array($data['downloadFileNamePatterns']) && $this->isOnlyNumericKeys($data['downloadFileNamePatterns'])) {
+            if (is_array($data['downloadFileNamePatterns'])) {
                 $values_1 = new \PicturePark\API\Runtime\JsonObject();
                 foreach ($data['downloadFileNamePatterns'] as $key_1 => $value_5) {
                     $values_1[$key_1] = $value_5;

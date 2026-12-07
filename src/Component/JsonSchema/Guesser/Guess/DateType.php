@@ -98,7 +98,8 @@ class DateType extends ObjectType
 
     protected function createNormalizationValueStatement(Context $context, Expr $input, bool $normalizerFromObject = true, bool $inputMayBeNull = true): Expr
     {
-        if ($this->isNullable($this->object)) {
+        // Without strict mode, any property may hold null, a required one too.
+        if ($this->isNullable($this->object) || ($inputMayBeNull && !$context->isStrict())) {
             // $object?->format($format);
             return new Expr\NullsafeMethodCall($input, 'format', [
                 new Arg(new Scalar\String_($this->format)),

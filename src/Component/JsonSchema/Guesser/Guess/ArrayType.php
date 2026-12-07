@@ -11,6 +11,8 @@ use PhpParser\Node\Stmt;
 
 class ArrayType extends Type
 {
+    use CheckNullableTrait;
+
     protected Type $itemType;
 
     public function __construct(object $object, Type $itemType, string $type = 'array')
@@ -47,7 +49,10 @@ class ArrayType extends Type
     {
         $docTypeHint = (string) $itemType->getDocTypeHint($namespace);
 
-        return $itemType->canBeNull() ? $docTypeHint . '|null' : $docTypeHint;
+        $nullable = $itemType->canBeNull()
+            || ($this->isNullable($itemType->getObject()) && 'mixed' !== $docTypeHint && !str_ends_with($docTypeHint, '|null'));
+
+        return $nullable ? $docTypeHint . '|null' : $docTypeHint;
     }
 
     public function createDenormalizationStatement(Context $context, Expr $input, bool $normalizerFromObject = true): array
@@ -67,12 +72,38 @@ class ArrayType extends Type
             new Stmt\Expression(new Expr\Assign($this->createLoopOutputAssignement($valuesVar, $loopKeyVar), $outputExpr)),
         ]);
 
+        // A nullable item (a nullable list, date or enum) keeps its null instead of being iterated or parsed:
+        // if (null === $value) { $values[] = null; continue; }
+        if ($this->isNullable($this->itemType->getObject()) && $this->itemDenormalizationNeedsNullGuard($subStatements, $outputExpr, $loopValueVar)) {
+            array_unshift($loopStatements, new Stmt\If_(new Expr\BinaryOp\Identical(new Expr\ConstFetch(new Name('null')), $loopValueVar), [
+                'stmts' => [
+                    new Stmt\Expression(new Expr\Assign($this->createLoopOutputAssignement($valuesVar, $loopKeyVar), new Expr\ConstFetch(new Name('null')))),
+                    new Stmt\Continue_(),
+                ],
+            ]));
+        }
+
         $statements[] = new Stmt\Foreach_($input, $loopValueVar, [
             'keyVar' => $loopKeyVar,
             'stmts' => $loopStatements,
         ]);
 
         return [$statements, $valuesVar];
+    }
+
+    /**
+     * Whether denormalizing an item would fail on null: a union and a model already give null for null, and an item
+     * taken as is keeps it.
+     *
+     * @param Stmt[] $subStatements
+     */
+    private function itemDenormalizationNeedsNullGuard(array $subStatements, Expr $outputExpr, Expr\Variable $loopValueVar): bool
+    {
+        if ($this->itemType instanceof MultipleType || $this->itemType instanceof ObjectType) {
+            return false;
+        }
+
+        return [] !== $subStatements || $outputExpr !== $loopValueVar;
     }
 
     public function createConditionStatement(Expr $input): Expr

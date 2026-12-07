@@ -32,7 +32,10 @@ class TaskSpecContainerSpecConfigsItemFileNormalizer implements DenormalizerInte
             if (!($context['skip_validation'] ?? false)) {
                 $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecConfigsItemFileConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecConfigsItemFileConstraint()));
             }
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Docker\Api\Model\TaskSpecContainerSpecConfigsItemFile::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);

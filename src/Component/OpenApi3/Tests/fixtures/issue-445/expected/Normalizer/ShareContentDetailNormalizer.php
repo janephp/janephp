@@ -29,7 +29,10 @@ class ShareContentDetailNormalizer implements DenormalizerInterface, NormalizerI
     {
         $object = new \PicturePark\API\Model\ShareContentDetail();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \PicturePark\API\Model\ShareContentDetail::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
@@ -86,7 +89,7 @@ class ShareContentDetailNormalizer implements DenormalizerInterface, NormalizerI
         }
         if (\array_key_exists('displayValues', $data)) {
             $value_5 = $data['displayValues'];
-            if (is_array($data['displayValues']) && $this->isOnlyNumericKeys($data['displayValues'])) {
+            if (is_array($data['displayValues'])) {
                 $values_4 = new \PicturePark\API\Runtime\JsonObject();
                 foreach ($data['displayValues'] as $key_2 => $value_6) {
                     $values_4[$key_2] = $value_6;

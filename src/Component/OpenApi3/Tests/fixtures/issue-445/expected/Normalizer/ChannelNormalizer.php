@@ -29,7 +29,10 @@ class ChannelNormalizer implements DenormalizerInterface, NormalizerInterface, D
     {
         $object = new \PicturePark\API\Model\Channel();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \PicturePark\API\Model\Channel::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
@@ -61,7 +64,7 @@ class ChannelNormalizer implements DenormalizerInterface, NormalizerInterface, D
         }
         if (\array_key_exists('names', $data)) {
             $value_1 = $data['names'];
-            if (is_array($data['names']) && $this->isOnlyNumericKeys($data['names'])) {
+            if (is_array($data['names'])) {
                 $values = new \PicturePark\API\Runtime\JsonObject();
                 foreach ($data['names'] as $key => $value_2) {
                     $values[$key] = $value_2;
@@ -107,7 +110,7 @@ class ChannelNormalizer implements DenormalizerInterface, NormalizerInterface, D
         }
         if (\array_key_exists('missingResultsDisplayPatterns', $data)) {
             $value_8 = $data['missingResultsDisplayPatterns'];
-            if (is_array($data['missingResultsDisplayPatterns']) && $this->isOnlyNumericKeys($data['missingResultsDisplayPatterns'])) {
+            if (is_array($data['missingResultsDisplayPatterns'])) {
                 $values_6 = new \PicturePark\API\Runtime\JsonObject();
                 foreach ($data['missingResultsDisplayPatterns'] as $key_1 => $value_9) {
                     $values_6[$key_1] = $value_9;

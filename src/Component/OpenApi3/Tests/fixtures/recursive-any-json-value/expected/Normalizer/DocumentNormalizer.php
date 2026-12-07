@@ -29,7 +29,10 @@ class DocumentNormalizer implements DenormalizerInterface, NormalizerInterface, 
     {
         $object = new \Jane\Component\OpenApi3\Tests\Expected\RecursiveAnyJsonValue\Model\Document();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Jane\Component\OpenApi3\Tests\Expected\RecursiveAnyJsonValue\Model\Document::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
@@ -45,18 +48,18 @@ class DocumentNormalizer implements DenormalizerInterface, NormalizerInterface, 
                     $values[] = $value_1;
                 }
                 $value = $values;
-            } elseif (is_array($data['data']) && $this->isOnlyNumericKeys($data['data'])) {
-                $values_1 = new \Jane\Component\OpenApi3\Tests\Expected\RecursiveAnyJsonValue\Runtime\JsonObject();
-                foreach ($data['data'] as $key => $value_2) {
-                    $values_1[$key] = $value_2;
-                }
-                $value = $values_1;
             } elseif (is_string($data['data'])) {
                 $value = $data['data'];
             } elseif (is_float($data['data'])) {
                 $value = $data['data'];
             } elseif (is_bool($data['data'])) {
                 $value = $data['data'];
+            } elseif (is_array($data['data'])) {
+                $values_1 = new \Jane\Component\OpenApi3\Tests\Expected\RecursiveAnyJsonValue\Runtime\JsonObject();
+                foreach ($data['data'] as $key => $value_2) {
+                    $values_1[$key] = $value_2;
+                }
+                $value = $values_1;
             }
             $object->data = $value;
             unset($data['data']);
@@ -83,18 +86,18 @@ class DocumentNormalizer implements DenormalizerInterface, NormalizerInterface, 
                     $values[] = $value_1;
                 }
                 $value = $values;
-            } elseif (is_iterable($data->data)) {
-                $values_1 = new \Jane\Component\OpenApi3\Tests\Expected\RecursiveAnyJsonValue\Runtime\JsonObject();
-                foreach ($data->data as $key => $value_2) {
-                    $values_1[$key] = $value_2;
-                }
-                $value = $values_1;
             } elseif (is_string($data->data)) {
                 $value = $data->data;
             } elseif (is_float($data->data)) {
                 $value = $data->data;
             } elseif (is_bool($data->data)) {
                 $value = $data->data;
+            } elseif (is_iterable($data->data)) {
+                $values_1 = new \Jane\Component\OpenApi3\Tests\Expected\RecursiveAnyJsonValue\Runtime\JsonObject();
+                foreach ($data->data as $key => $value_2) {
+                    $values_1[$key] = $value_2;
+                }
+                $value = $values_1;
             }
             $dataArray['data'] = $value;
         }

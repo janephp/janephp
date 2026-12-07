@@ -10,15 +10,15 @@ class WrapperCollection implements AdditionalPropertiesInterface
     /**
      * The wrapper for a collection is an array of objects.
      *
-     * @var list<mixed>
+     * @var list<iterable<string, mixed>>
      */
     public array $data;
     /**
      * A set of hypermedia links which serve as controls for the client.
      *
-     * @var mixed
+     * @var iterable<string, mixed>
      */
-    public $links;
+    public iterable $links;
     public function definedProperties(): array
     {
         return ['data' => 'data', 'links' => 'links'];

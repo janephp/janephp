@@ -29,6 +29,9 @@ class SalesRetrieveInvoicesRequestFilterNormalizer implements DenormalizerInterf
     {
         $object = new \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Model\SalesRetrieveInvoicesRequestFilter();
         if (null === $data || false === \is_array($data)) {
+            if (null === $data) {
+                return null;
+            }
             return $object;
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {

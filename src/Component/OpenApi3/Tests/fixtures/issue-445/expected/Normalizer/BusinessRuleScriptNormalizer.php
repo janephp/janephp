@@ -69,7 +69,7 @@ class BusinessRuleScriptNormalizer implements DenormalizerInterface, NormalizerI
         }
         if (\array_key_exists('names', $data) && $data['names'] !== null) {
             $value_1 = $data['names'];
-            if (is_array($data['names']) && $this->isOnlyNumericKeys($data['names'])) {
+            if (is_array($data['names'])) {
                 $values = new \PicturePark\API\Runtime\JsonObject();
                 foreach ($data['names'] as $key => $value_2) {
                     $values[$key] = $value_2;
@@ -85,7 +85,7 @@ class BusinessRuleScriptNormalizer implements DenormalizerInterface, NormalizerI
         }
         if (\array_key_exists('description', $data) && $data['description'] !== null) {
             $value_3 = $data['description'];
-            if (is_array($data['description']) && $this->isOnlyNumericKeys($data['description'])) {
+            if (is_array($data['description'])) {
                 $values_1 = new \PicturePark\API\Runtime\JsonObject();
                 foreach ($data['description'] as $key_1 => $value_4) {
                     $values_1[$key_1] = $value_4;

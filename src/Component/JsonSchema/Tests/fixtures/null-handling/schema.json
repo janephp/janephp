@@ -1,0 +1,23 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": ["when"],
+    "properties": {
+        "when": {"type": "string", "format": "date-time"},
+        "child": {"$ref": "#/$defs/Child"},
+        "oneOfChild": {"oneOf": [{"$ref": "#/$defs/Child"}, {"type": "null"}]},
+        "anything": {},
+        "enumWithNull": {"enum": ["a", "b", null]},
+        "nullableEnum": {"type": ["string", "null"], "enum": ["a", "b", null]},
+        "nullableMap": {"type": ["object", "null"], "additionalProperties": {"type": "integer"}},
+        "bareObject": {"type": "object"},
+        "lists": {"type": "array", "items": {"type": ["array", "null"], "items": {"type": "string"}}}
+    },
+    "$defs": {
+        "Child": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {"name": {"type": "string"}}
+        }
+    }
+}

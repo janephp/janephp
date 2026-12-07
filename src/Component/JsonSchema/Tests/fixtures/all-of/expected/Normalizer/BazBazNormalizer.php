@@ -29,7 +29,10 @@ class BazBazNormalizer implements DenormalizerInterface, NormalizerInterface, De
     {
         $object = new \Jane\Component\JsonSchema\Tests\Expected\AllOf\Model\BazBaz();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Jane\Component\JsonSchema\Tests\Expected\AllOf\Model\BazBaz::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
         if (\array_key_exists('baz', $data)) {
             $object->baz = $data['baz'];

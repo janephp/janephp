@@ -29,7 +29,10 @@ class TestNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
     {
         $object = new \Jane\Component\JsonSchema\Tests\Expected\RecursiveAnyJsonValue\Model\Test();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Jane\Component\JsonSchema\Tests\Expected\RecursiveAnyJsonValue\Model\Test::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
@@ -45,12 +48,6 @@ class TestNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
                     $values[] = $value_1;
                 }
                 $value = $values;
-            } elseif (is_array($data['value']) && $this->isOnlyNumericKeys($data['value'])) {
-                $values_1 = new \Jane\Component\JsonSchema\Tests\Expected\RecursiveAnyJsonValue\Runtime\JsonObject();
-                foreach ($data['value'] as $key => $value_2) {
-                    $values_1[$key] = $value_2;
-                }
-                $value = $values_1;
             } elseif (is_string($data['value'])) {
                 $value = $data['value'];
             } elseif (is_float($data['value'])) {
@@ -59,6 +56,12 @@ class TestNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
                 $value = $data['value'];
             } elseif (is_null($data['value'])) {
                 $value = $data['value'];
+            } elseif (is_array($data['value'])) {
+                $values_1 = new \Jane\Component\JsonSchema\Tests\Expected\RecursiveAnyJsonValue\Runtime\JsonObject();
+                foreach ($data['value'] as $key => $value_2) {
+                    $values_1[$key] = $value_2;
+                }
+                $value = $values_1;
             }
             $object->value = $value;
         }
@@ -78,12 +81,6 @@ class TestNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
                     $values[] = $value_1;
                 }
                 $value = $values;
-            } elseif (is_iterable($data->value)) {
-                $values_1 = new \Jane\Component\JsonSchema\Tests\Expected\RecursiveAnyJsonValue\Runtime\JsonObject();
-                foreach ($data->value as $key => $value_2) {
-                    $values_1[$key] = $value_2;
-                }
-                $value = $values_1;
             } elseif (is_string($data->value)) {
                 $value = $data->value;
             } elseif (is_float($data->value)) {
@@ -92,6 +89,12 @@ class TestNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
                 $value = $data->value;
             } elseif (is_null($data->value)) {
                 $value = $data->value;
+            } elseif (is_iterable($data->value)) {
+                $values_1 = new \Jane\Component\JsonSchema\Tests\Expected\RecursiveAnyJsonValue\Runtime\JsonObject();
+                foreach ($data->value as $key => $value_2) {
+                    $values_1[$key] = $value_2;
+                }
+                $value = $values_1;
             }
             $dataArray['value'] = $value;
         }

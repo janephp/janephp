@@ -8,7 +8,7 @@ class ResponseAllKernels implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var list<Kernel>
+     * @var list<Kernel|null>
      */
     public array $kernels;
     /**

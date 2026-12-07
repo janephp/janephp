@@ -47,6 +47,6 @@ class GetReport extends \Jane\Component\OpenApi31\Tests\Expected\Issue968\Runtim
     }
     public function getTargetClass(): ?string
     {
-        return \Jane\Component\OpenApi31\Tests\Expected\Issue968\Model\Report::class;
+        return null;
     }
 }
