@@ -6,7 +6,7 @@ class Client extends \Jane\OpenApi2\Tests\Expected\SkipParameterCheck\Runtime\Cl
 {
     /**
      * @param string $testPath
-     * @param array $testBody
+     * @param array|null $testBody
      * @param array{
      *    "testQuery": string,
      *    "testQuerySkipped": string,
@@ -19,7 +19,7 @@ class Client extends \Jane\OpenApi2\Tests\Expected\SkipParameterCheck\Runtime\Cl
      *
      * @return null
      */
-    public function testGetWithPathParameters(string $testPath, array $testBody, array $queryParameters, array $headerParameters = [])
+    public function testGetWithPathParameters(string $testPath, ?array $testBody, array $queryParameters, array $headerParameters = [])
     {
         return $this->executeEndpoint(new \Jane\OpenApi2\Tests\Expected\SkipParameterCheck\Endpoint\TestGetWithPathParameters($testPath, $testBody, $queryParameters, $headerParameters));
     }

@@ -26,7 +26,7 @@ class ContainerTop extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
     }
     public function getUri(): string
     {
-        return str_replace(['{id}'], [rawurlencode($this->id)], '/containers/{id}/top');
+        return str_replace(['{id}'], [rawurlencode($this->id)], '/v1.41/containers/{id}/top');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -34,7 +34,7 @@ class ContainerTop extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
@@ -62,10 +62,16 @@ class ContainerTop extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
             return $serializer->deserialize($body, 'Docker\Api\Model\ContainersIdTopGetResponse200', 'json');
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\ContainerTopNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\ContainerTopNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ContainerTopNotFoundException(null, $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\ContainerTopInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\ContainerTopInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ContainerTopInternalServerErrorException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

@@ -6,7 +6,7 @@ class ImageCreate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Do
 {
     /**
      * Create an image by either pulling it from a registry or importing it.
-     * @param string $inputImage Image content if the value `-` has been specified in fromSrc query parameter
+     * @param string|null $inputImage Image content if the value `-` has been specified in fromSrc query parameter
      * @param array{
      *    "fromImage"?: string, //Name of the image to pull. The name may include a tag or digest. This parameter may only be used when pulling an image. The pull is cancelled if the HTTP connection is closed.
      *    "fromSrc"?: string, //Source to import. The value may be a URL from which the image can be retrieved or `-` to read the image from the request body. This parameter may only be used when importing an image.
@@ -28,7 +28,7 @@ class ImageCreate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Do
      *                                //details.
      * } $headerParameters
      */
-    public function __construct(string $inputImage, array $queryParameters = [], array $headerParameters = [])
+    public function __construct(?string $inputImage = null, array $queryParameters = [], array $headerParameters = [])
     {
         $this->body = $inputImage;
         $this->queryParameters = $queryParameters;
@@ -41,11 +41,11 @@ class ImageCreate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Do
     }
     public function getUri(): string
     {
-        return '/images/create';
+        return '/v1.41/images/create';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        return [[], $this->body];
+        return $this->getRawBody('text/plain');
     }
     public function getExtraHeaders(): array
     {

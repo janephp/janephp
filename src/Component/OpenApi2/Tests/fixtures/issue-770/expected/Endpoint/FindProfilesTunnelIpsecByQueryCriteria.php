@@ -28,10 +28,6 @@ class FindProfilesTunnelIpsecByQueryCriteria extends \Jane\Component\OpenApi3\Te
     {
         return $this->getSerializedObjectBody($serializer);
     }
-    public function getExtraHeaders(): array
-    {
-        return ['Accept' => ['application/json']];
-    }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
         $optionsResolver = parent::getQueryOptionsResolver();

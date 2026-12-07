@@ -15,12 +15,12 @@ class Client extends \Jane\Component\OpenApi2\Tests\Expected\BodyParameterRefere
         return $this->executeEndpoint(new \Jane\Component\OpenApi2\Tests\Expected\BodyParameterReference\Endpoint\CreatePet($pet));
     }
     /**
-     * @param \Jane\Component\OpenApi2\Tests\Expected\BodyParameterReference\Model\InlinePetsBody $pets
+     * @param \Jane\Component\OpenApi2\Tests\Expected\BodyParameterReference\Model\InlinePetsBody|null $pets
      * @throws \Jane\Component\OpenApi2\Tests\Expected\BodyParameterReference\Exception\BadResponseException
      *
      * @return null
      */
-    public function replacePets(\Jane\Component\OpenApi2\Tests\Expected\BodyParameterReference\Model\InlinePetsBody $pets)
+    public function replacePets(?\Jane\Component\OpenApi2\Tests\Expected\BodyParameterReference\Model\InlinePetsBody $pets = null)
     {
         return $this->executeEndpoint(new \Jane\Component\OpenApi2\Tests\Expected\BodyParameterReference\Endpoint\ReplacePets($pets));
     }

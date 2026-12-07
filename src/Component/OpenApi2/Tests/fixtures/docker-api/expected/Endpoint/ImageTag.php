@@ -25,7 +25,7 @@ class ImageTag extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docke
     }
     public function getUri(): string
     {
-        return str_replace(['{name}'], [rawurlencode($this->name)], '/images/{name}/tag');
+        return str_replace(['{name}'], [rawurlencode($this->name)], '/v1.41/images/{name}/tag');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -33,7 +33,7 @@ class ImageTag extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docke
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
@@ -64,16 +64,28 @@ class ImageTag extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docke
             return null;
         }
         if (400 === $status) {
-            throw new \Docker\Api\Exception\ImageTagBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\ImageTagBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ImageTagBadRequestException(null, $response);
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\ImageTagNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\ImageTagNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ImageTagNotFoundException(null, $response);
         }
         if (409 === $status) {
-            throw new \Docker\Api\Exception\ImageTagConflictException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\ImageTagConflictException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ImageTagConflictException(null, $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\ImageTagInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\ImageTagInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\ImageTagInternalServerErrorException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

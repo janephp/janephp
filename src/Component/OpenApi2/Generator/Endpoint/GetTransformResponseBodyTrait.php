@@ -7,6 +7,8 @@ use Jane\Component\JsonSchema\Guesser\Guess\EnumGuess;
 use Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use Jane\Component\OpenApi2\Guesser\GuessClass;
+use Jane\Component\OpenApi2\JsonSchema\Model\FileSchema;
+use Jane\Component\OpenApi2\JsonSchema\Model\OpenApi;
 use Jane\Component\OpenApi2\JsonSchema\Model\Response;
 use Jane\Component\OpenApi2\JsonSchema\Model\Schema;
 use Jane\Component\OpenApiCommon\Generator\Endpoint\UnmatchedResponseStatementTrait;
@@ -28,6 +30,7 @@ use Symfony\Component\Serializer\SerializerInterface;
 
 trait GetTransformResponseBodyTrait
 {
+    use MediaTypesTrait;
     use OpenApiNumberTypeResolverTrait;
     use UnmatchedResponseStatementTrait;
 
@@ -56,22 +59,46 @@ trait GetTransformResponseBodyTrait
         $outputTypes = $registry->getThrowUnexpectedStatusCode() ? [] : ['null'];
         $throwTypes = [];
 
+        $openApi = $context->getCurrentSchema()->getParsed();
+        $produces = $this->effectiveProduces($openApi instanceof OpenApi ? $openApi : null, $operation);
+
         if ($operation->getOperation()->responses ?? null) {
+            // Only status codes and `default` are responses (an `x-` key is an extension). The
+            // `default` response matches any other status: it comes last, wherever it is declared.
+            $responses = [];
+            $defaultResponse = null;
             foreach ($operation->getOperation()->responses ?? null as $status => $response) {
+                $status = (string) $status;
+                if ('default' === $status) {
+                    $defaultResponse = $response;
+                } elseif (1 === preg_match('/^\d{3}$/', $status)) {
+                    $responses[$status] = $response;
+                }
+            }
+            if (null !== $defaultResponse) {
+                $responses['default'] = $defaultResponse;
+            }
+
+            foreach ($responses as $status => $response) {
+                $status = (string) $status;
                 $reference = $operation->getReference() . '/responses/' . $status;
 
                 if ($response instanceof Reference) {
                     [$reference, $response] = $guessClass->resolve($response, Response::class);
                 }
 
-                /* @var Response $response */
+                if (!$response instanceof Response) {
+                    continue;
+                }
+
                 [$outputType, $throwType, $ifStatus] = $this->createResponseDenormalizationStatement(
                     $endpointName,
                     $status,
-                    $response->schema,
+                    $response->schema ?? null,
                     $context,
                     $reference,
-                    $response->description
+                    ($response->description ?? null) ?? '',
+                    $produces
                 );
 
                 if (null !== $outputType || null !== $throwType) {
@@ -140,10 +167,25 @@ EOD
             ], ]), $outputTypes, $throwTypes, $this->ghostableResponseBody];
     }
 
-    private function createResponseDenormalizationStatement(string $name, string $status, $schema, Context $context, string $reference, string $description)
+    /**
+     * @param string[] $produces the media types the operation produces
+     */
+    private function createResponseDenormalizationStatement(string $name, string $status, $schema, Context $context, string $reference, string $description, array $produces = [])
     {
         $array = false;
         $classGuess = $this->guessClass->guessClass($schema, $reference, $context->getRegistry(), $array);
+
+        // guessClass() resolved a reference in $schema.
+        $jsonTypes = array_values(array_filter($produces, $this->isJsonMediaType(...)));
+        $hasNonJsonType = \count($jsonTypes) < \count($produces);
+        $isFile = $schema instanceof FileSchema || ($schema instanceof Schema && 'file' === ($schema->type ?? null));
+        $isString = null === $classGuess && $schema instanceof Schema && 'string' === ($schema->type ?? null);
+
+        // A `type: file` response, or a string response of an operation that produces no JSON, is the raw body.
+        if ($isFile || ([] !== $produces && [] === $jsonTypes && $isString)) {
+            return $this->createRawResponseStatement($name, $status, $context, $description);
+        }
+
         $returnType = 'null';
         $throwType = null;
         $serializeStmt = new Expr\ConstFetch(new Name('null'));
@@ -204,6 +246,8 @@ EOD
 
         /** @var Registry $registry */
         $registry = $context->getRegistry();
+        $modelIsOptional = null !== $classGuess && $hasNonJsonType;
+
         if ((int) $status >= 400 && $registry->getGenerateErrorExceptions()) {
             $exceptionName = $this->exceptionGenerator->generate(
                 $name,
@@ -212,7 +256,8 @@ EOD
                 $classGuess,
                 $array,
                 $class,
-                $description
+                $description,
+                $modelIsOptional
             );
 
             $returnType = null;
@@ -220,6 +265,35 @@ EOD
             $returnStmt = [new Stmt\Expression(new Expr\Throw_(new Expr\New_(new Name($throwType), $classGuess ? [
                 new Arg($serializeStmt), new Arg(new Expr\Variable('response')),
             ] : [new Arg(new Expr\Variable('response'))])))];
+
+            // An operation that also produces a media type other than JSON can answer an error with
+            // a body that is not JSON, or with none: the exception then gets no model.
+            if ($modelIsOptional) {
+                $returnStmt = [
+                    new Stmt\If_(
+                        new Expr\BinaryOp\BooleanAnd(
+                            new Expr\BinaryOp\NotIdentical(new Scalar\String_(''), new Expr\Variable('body')),
+                            $this->createJsonContentTypeCondition($jsonTypes)
+                        ),
+                        ['stmts' => $isBareJsonDecode ? [$this->wrapInMalformedJsonHandling($returnStmt)] : $returnStmt]
+                    ),
+                    new Stmt\Expression(new Expr\Throw_(new Expr\New_(new Name($throwType), [
+                        new Arg(new Expr\ConstFetch(new Name('null'))), new Arg(new Expr\Variable('response')),
+                    ]))),
+                ];
+                $isBareJsonDecode = false;
+            }
+        } elseif ($hasNonJsonType && [] !== $jsonTypes && $isString) {
+            // A string response of an operation that produces JSON and another media type: a JSON
+            // body is decoded, any other body is returned as is.
+            $returnStmt = [
+                new Stmt\If_(
+                    $this->createJsonContentTypeCondition($jsonTypes),
+                    ['stmts' => [$this->wrapInMalformedJsonHandling($returnStmt)]]
+                ),
+                new Stmt\Return_(new Expr\Variable('body')),
+            ];
+            $isBareJsonDecode = false;
         }
 
         if ($isBareJsonDecode) {
@@ -239,6 +313,59 @@ EOD
                 'stmts' => $returnStmt,
             ]
         )]];
+    }
+
+    /**
+     * A raw body response: a success returns the body as a string, an error throws its exception
+     * without a model.
+     *
+     * @return array{string|null, string|null, Stmt[]}
+     */
+    private function createRawResponseStatement(string $name, string $status, Context $context, string $description): array
+    {
+        $returnType = 'string';
+        $throwType = null;
+        $returnStmt = [new Stmt\Return_(new Expr\Variable('body'))];
+
+        /** @var Registry $registry */
+        $registry = $context->getRegistry();
+        if ((int) $status >= 400 && $registry->getGenerateErrorExceptions()) {
+            $exceptionName = $this->exceptionGenerator->generate($name, (int) $status, $context, null, false, null, $description);
+            $returnType = null;
+            $throwType = '\\' . $context->getCurrentSchema()->getNamespace() . '\\Exception\\' . $exceptionName;
+            $returnStmt = [new Stmt\Expression(new Expr\Throw_(new Expr\New_(new Name($throwType), [new Arg(new Expr\Variable('response'))])))];
+        }
+
+        if ('default' === $status) {
+            return [$returnType, $throwType, $returnStmt];
+        }
+
+        return [$returnType, $throwType, [new Stmt\If_(
+            new Expr\BinaryOp\Identical(new Scalar\LNumber((int) $status), new Expr\Variable('status')),
+            ['stmts' => $returnStmt]
+        )]];
+    }
+
+    /**
+     * `stripos(strtolower((string) $contentType), 'application/json') !== false || …` for each JSON media type.
+     *
+     * @param string[] $jsonTypes
+     */
+    private function createJsonContentTypeCondition(array $jsonTypes): Expr
+    {
+        $condition = null;
+        foreach ($jsonTypes ?: ['json'] as $jsonType) {
+            $match = new Expr\BinaryOp\NotIdentical(
+                new Expr\FuncCall(new Name('stripos'), [
+                    new Arg(new Expr\FuncCall(new Name('strtolower'), [new Arg(new Expr\Cast\String_(new Expr\Variable('contentType')))])),
+                    new Arg(new Scalar\String_($jsonType)),
+                ]),
+                new Expr\ConstFetch(new Name('false'))
+            );
+            $condition = null === $condition ? $match : new Expr\BinaryOp\BooleanOr($condition, $match);
+        }
+
+        return $condition;
     }
 
     /**

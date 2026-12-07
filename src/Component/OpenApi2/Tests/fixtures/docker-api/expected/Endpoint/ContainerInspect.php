@@ -24,7 +24,7 @@ class ContainerInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implement
     }
     public function getUri(): string
     {
-        return str_replace(['{id}'], [rawurlencode($this->id)], '/containers/{id}/json');
+        return str_replace(['{id}'], [rawurlencode($this->id)], '/v1.41/containers/{id}/json');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

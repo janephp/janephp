@@ -1,0 +1,48 @@
+swagger: '2.0'
+info:
+  title: Swagger parity, responses
+  version: 1.0.0
+host: api.example.com
+schemes: [https]
+produces: [application/json]
+paths:
+  /text:
+    get:
+      operationId: getText
+      produces: [text/plain]
+      responses:
+        '200': { description: Text, schema: { type: string } }
+  /file:
+    get:
+      operationId: getFile
+      produces: [application/octet-stream]
+      responses:
+        '200': { description: File, schema: { type: file } }
+  /mixed-string:
+    get:
+      operationId: getMixedString
+      produces: [application/json, text/plain]
+      responses:
+        '200': { description: A string, schema: { type: string } }
+  /error:
+    get:
+      operationId: getError
+      produces: [application/json, text/plain]
+      responses:
+        '200': { description: Pet, schema: { $ref: '#/definitions/Pet' } }
+        '400': { description: Bad request, schema: { $ref: '#/definitions/Error' } }
+  /default-first:
+    get:
+      operationId: getDefaultFirst
+      responses:
+        default: { description: Error, schema: { $ref: '#/definitions/Error' } }
+        '200': { description: Pet, schema: { $ref: '#/definitions/Pet' } }
+definitions:
+  Pet:
+    type: object
+    properties:
+      name: { type: string }
+  Error:
+    type: object
+    properties:
+      message: { type: string }

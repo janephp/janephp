@@ -11,7 +11,7 @@ class Session extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker
     }
     public function getUri(): string
     {
-        return '/session';
+        return '/v1.41/session';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -19,7 +19,7 @@ class Session extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/vnd.docker.raw-stream']];
     }
     /**
      * {@inheritdoc}
@@ -38,10 +38,16 @@ class Session extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker
             return null;
         }
         if (400 === $status) {
-            throw new \Docker\Api\Exception\SessionBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'json') !== false) {
+                throw new \Docker\Api\Exception\SessionBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\SessionBadRequestException(null, $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\SessionInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'json') !== false) {
+                throw new \Docker\Api\Exception\SessionInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\SessionInternalServerErrorException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

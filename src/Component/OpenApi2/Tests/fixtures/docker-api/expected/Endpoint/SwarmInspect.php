@@ -11,7 +11,7 @@ class SwarmInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
     }
     public function getUri(): string
     {
-        return '/swarm';
+        return '/v1.41/swarm';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -19,7 +19,7 @@ class SwarmInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     /**
      * {@inheritdoc}
@@ -39,13 +39,22 @@ class SwarmInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
             return $serializer->deserialize($body, 'Docker\Api\Model\Swarm', 'json');
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\SwarmInspectNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\SwarmInspectNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\SwarmInspectNotFoundException(null, $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\SwarmInspectInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\SwarmInspectInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\SwarmInspectInternalServerErrorException(null, $response);
         }
         if (503 === $status) {
-            throw new \Docker\Api\Exception\SwarmInspectServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\SwarmInspectServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\SwarmInspectServiceUnavailableException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

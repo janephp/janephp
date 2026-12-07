@@ -5,9 +5,9 @@ namespace Docker\Api\Endpoint;
 class ConfigCreate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
-     * @param \Docker\Api\Model\ConfigsCreatePostBody $body
+     * @param \Docker\Api\Model\ConfigsCreatePostBody|null $body
      */
-    public function __construct(\Docker\Api\Model\ConfigsCreatePostBody $body)
+    public function __construct(?\Docker\Api\Model\ConfigsCreatePostBody $body = null)
     {
         $this->body = $body;
     }
@@ -18,7 +18,7 @@ class ConfigCreate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
     }
     public function getUri(): string
     {
-        return '/configs/create';
+        return '/v1.41/configs/create';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

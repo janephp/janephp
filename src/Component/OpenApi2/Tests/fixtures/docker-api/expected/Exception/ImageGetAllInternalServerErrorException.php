@@ -6,9 +6,9 @@ class ImageGetAllInternalServerErrorException extends InternalServerErrorExcepti
 {
     public function __construct(
         /**
-         * @var \Docker\Api\Model\ErrorResponse
+         * @var \Docker\Api\Model\ErrorResponse|null
          */
-        private readonly \Docker\Api\Model\ErrorResponse $errorResponse,
+        private readonly ?\Docker\Api\Model\ErrorResponse $errorResponse,
         /**
          * @var \Symfony\Contracts\HttpClient\ResponseInterface
          */
@@ -17,7 +17,7 @@ class ImageGetAllInternalServerErrorException extends InternalServerErrorExcepti
     {
         parent::__construct('server error');
     }
-    public function getErrorResponse(): \Docker\Api\Model\ErrorResponse
+    public function getErrorResponse(): ?\Docker\Api\Model\ErrorResponse
     {
         return $this->errorResponse;
     }

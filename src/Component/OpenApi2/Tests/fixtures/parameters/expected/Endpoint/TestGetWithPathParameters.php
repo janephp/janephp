@@ -5,7 +5,7 @@ namespace Jane\Component\OpenApi2\Tests\Expected\Parameters\Endpoint;
 class TestGetWithPathParameters extends \Jane\Component\OpenApi2\Tests\Expected\Parameters\Runtime\Client\BaseEndpoint implements \Jane\Component\OpenApi2\Tests\Expected\Parameters\Runtime\Client\Endpoint
 {
     /**
-     * @param array $testBody
+     * @param array|null $testBody
      * @param array{
      *    "testQuery"?: string,
      * } $queryParameters
@@ -13,7 +13,7 @@ class TestGetWithPathParameters extends \Jane\Component\OpenApi2\Tests\Expected\
      *    "testHeader"?: string,
      * } $headerParameters
      */
-    public function __construct(array $testBody, array $queryParameters = [], array $headerParameters = [])
+    public function __construct(?array $testBody = null, array $queryParameters = [], array $headerParameters = [])
     {
         $this->body = $testBody;
         $this->queryParameters = $queryParameters;

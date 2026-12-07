@@ -15,6 +15,7 @@ use Jane\Component\OpenApi2\Generator\Endpoint\GetTransformResponseBodyTrait;
 use Jane\Component\OpenApi2\Guesser\GuessClass;
 use Jane\Component\OpenApi2\JsonSchema\Model\FormDataParameterSubSchema;
 use Jane\Component\OpenApi2\JsonSchema\Model\HeaderParameterSubSchema;
+use Jane\Component\OpenApi2\JsonSchema\Model\OpenApi;
 use Jane\Component\OpenApi2\JsonSchema\Model\QueryParameterSubSchema;
 use Jane\Component\OpenApi2\JsonSchema\Model\Schema;
 use Jane\Component\OpenApiCommon\Generator\Endpoint\GetAuthenticationScopesTrait;
@@ -73,7 +74,7 @@ class EndpointGenerator implements EndpointGeneratorInterface
             'stmts' => array_merge($pathProperties, $constructorMethod === null ? [] : [$constructorMethod], [
                 new Stmt\Use_([new Stmt\UseUse(new Name\FullyQualified($naming->getRuntimeClassFQCN($schema->getNamespace(), ['Client'], 'EndpointTrait')))]),
                 $this->getGetMethod($operation),
-                $this->getGetUri($operation, $this->guessClass),
+                $this->getGetUri($operation, $this->guessClass, $openApi instanceof OpenApi ? $openApi : null),
                 $this->getGetBody($operation, $context),
             ]),
         ]);
@@ -90,6 +91,10 @@ class EndpointGenerator implements EndpointGeneratorInterface
 
         if ($extraHeadersMethod) {
             $class->stmts[] = $extraHeadersMethod;
+        }
+
+        foreach ($this->getCollectionStylesMethods($operation, $this->guessClass) as $stylesMethod) {
+            $class->stmts[] = $stylesMethod;
         }
 
         if ($queryResolverMethod) {

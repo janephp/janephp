@@ -29,10 +29,6 @@ class DeleteApsRadioConfigRadio5gLowerTxPowerByApMac extends \Jane\Component\Ope
     {
         return [[], null];
     }
-    public function getExtraHeaders(): array
-    {
-        return ['Accept' => ['application/json']];
-    }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
         $optionsResolver = parent::getQueryOptionsResolver();

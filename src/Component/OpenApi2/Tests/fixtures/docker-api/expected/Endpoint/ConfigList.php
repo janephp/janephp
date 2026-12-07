@@ -28,7 +28,7 @@ class ConfigList extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
     }
     public function getUri(): string
     {
-        return '/configs';
+        return '/v1.41/configs';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

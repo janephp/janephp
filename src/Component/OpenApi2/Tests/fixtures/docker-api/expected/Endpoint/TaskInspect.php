@@ -19,7 +19,7 @@ class TaskInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Do
     }
     public function getUri(): string
     {
-        return str_replace(['{id}'], [rawurlencode($this->id)], '/tasks/{id}');
+        return str_replace(['{id}'], [rawurlencode($this->id)], '/v1.41/tasks/{id}');
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

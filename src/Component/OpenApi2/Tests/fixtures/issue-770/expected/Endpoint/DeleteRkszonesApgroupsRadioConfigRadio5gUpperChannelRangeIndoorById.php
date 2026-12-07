@@ -32,10 +32,6 @@ class DeleteRkszonesApgroupsRadioConfigRadio5gUpperChannelRangeIndoorById extend
     {
         return [[], null];
     }
-    public function getExtraHeaders(): array
-    {
-        return ['Accept' => ['application/json']];
-    }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
         $optionsResolver = parent::getQueryOptionsResolver();

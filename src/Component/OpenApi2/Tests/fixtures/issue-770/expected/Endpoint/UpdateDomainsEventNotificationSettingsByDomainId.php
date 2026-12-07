@@ -31,10 +31,6 @@ class UpdateDomainsEventNotificationSettingsByDomainId extends \Jane\Component\O
     {
         return $this->getSerializedBody($serializer);
     }
-    public function getExtraHeaders(): array
-    {
-        return ['Accept' => ['application/json']];
-    }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
         $optionsResolver = parent::getQueryOptionsResolver();

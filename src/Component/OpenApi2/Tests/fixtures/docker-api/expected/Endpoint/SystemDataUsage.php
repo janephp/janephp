@@ -11,7 +11,7 @@ class SystemDataUsage extends \Docker\Api\Runtime\Client\BaseEndpoint implements
     }
     public function getUri(): string
     {
-        return '/system/df';
+        return '/v1.41/system/df';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
@@ -19,7 +19,7 @@ class SystemDataUsage extends \Docker\Api\Runtime\Client\BaseEndpoint implements
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     /**
      * {@inheritdoc}
@@ -37,7 +37,10 @@ class SystemDataUsage extends \Docker\Api\Runtime\Client\BaseEndpoint implements
             return $serializer->deserialize($body, 'Docker\Api\Model\SystemDfGetResponse200', 'json');
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\SystemDataUsageInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\SystemDataUsageInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\SystemDataUsageInternalServerErrorException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

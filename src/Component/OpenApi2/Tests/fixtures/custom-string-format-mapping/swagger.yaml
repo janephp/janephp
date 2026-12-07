@@ -1,0 +1,11 @@
+swagger: '2.0'
+info:
+  title: custom-string-format-mapping
+  version: 1.0.0
+paths: {}
+definitions:
+  Pet:
+    type: object
+    properties:
+      id: { type: string, format: uuid }
+      name: { type: string }

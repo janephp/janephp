@@ -5,7 +5,7 @@ namespace Docker\Api\Endpoint;
 class PluginCreate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
-     * @param string|resource $tarContext Path to tar containing plugin rootfs and manifest
+     * @param string|resource|null $tarContext Path to tar containing plugin rootfs and manifest
      * @param array{
      *    "name": string, //The name of the plugin. The `:latest` tag is optional, and is the
      *                    //default if omitted.
@@ -23,15 +23,15 @@ class PluginCreate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
     }
     public function getUri(): string
     {
-        return '/plugins/create';
+        return '/v1.41/plugins/create';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        return [[], $this->body];
+        return $this->getRawBody('application/x-tar');
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => ['application/json']];
+        return ['Accept' => ['application/json', 'text/plain']];
     }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
@@ -58,7 +58,10 @@ class PluginCreate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
             return null;
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\PluginCreateInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Docker\Api\Exception\PluginCreateInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            }
+            throw new \Docker\Api\Exception\PluginCreateInternalServerErrorException(null, $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

@@ -26,7 +26,7 @@ class ServiceCreate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
     }
     public function getUri(): string
     {
-        return '/services/create';
+        return '/v1.41/services/create';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

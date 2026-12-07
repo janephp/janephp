@@ -26,7 +26,7 @@ class ImagePrune extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
     }
     public function getUri(): string
     {
-        return '/images/prune';
+        return '/v1.41/images/prune';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

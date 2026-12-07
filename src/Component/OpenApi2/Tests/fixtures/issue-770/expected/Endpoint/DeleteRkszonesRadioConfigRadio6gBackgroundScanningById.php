@@ -29,10 +29,6 @@ class DeleteRkszonesRadioConfigRadio6gBackgroundScanningById extends \Jane\Compo
     {
         return [[], null];
     }
-    public function getExtraHeaders(): array
-    {
-        return ['Accept' => ['application/json']];
-    }
     protected function getQueryOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
     {
         $optionsResolver = parent::getQueryOptionsResolver();

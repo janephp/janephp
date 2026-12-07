@@ -8,9 +8,9 @@ class SystemAuth extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
      * Validate credentials for a registry and, if available, get an identity
      * token for accessing the registry without password.
      *
-     * @param \Docker\Api\Model\AuthConfig $authConfig Authentication to check
+     * @param \Docker\Api\Model\AuthConfig|null $authConfig Authentication to check
      */
-    public function __construct(\Docker\Api\Model\AuthConfig $authConfig)
+    public function __construct(?\Docker\Api\Model\AuthConfig $authConfig = null)
     {
         $this->body = $authConfig;
     }
@@ -21,7 +21,7 @@ class SystemAuth extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
     }
     public function getUri(): string
     {
-        return '/auth';
+        return '/v1.41/auth';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {

@@ -34,7 +34,7 @@ class BuildPrune extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
     }
     public function getUri(): string
     {
-        return '/build/prune';
+        return '/v1.41/build/prune';
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
