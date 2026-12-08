@@ -83,7 +83,7 @@ class FieldLongArrayNormalizer implements DenormalizerInterface, NormalizerInter
         }
         if (\array_key_exists('names', $data) && $data['names'] !== null) {
             $value = $data['names'];
-            if (is_array($data['names']) && $this->isOnlyNumericKeys($data['names'])) {
+            if (is_array($data['names'])) {
                 $values = new \PicturePark\API\Runtime\JsonObject();
                 foreach ($data['names'] as $key => $value_1) {
                     $values[$key] = $value_1;
@@ -99,7 +99,7 @@ class FieldLongArrayNormalizer implements DenormalizerInterface, NormalizerInter
         }
         if (\array_key_exists('descriptions', $data) && $data['descriptions'] !== null) {
             $value_2 = $data['descriptions'];
-            if (is_array($data['descriptions']) && $this->isOnlyNumericKeys($data['descriptions'])) {
+            if (is_array($data['descriptions'])) {
                 $values_1 = new \PicturePark\API\Runtime\JsonObject();
                 foreach ($data['descriptions'] as $key_1 => $value_3) {
                     $values_1[$key_1] = $value_3;

@@ -29,7 +29,10 @@ class ChannelCreateRequestNormalizer implements DenormalizerInterface, Normalize
     {
         $object = new \PicturePark\API\Model\ChannelCreateRequest();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \PicturePark\API\Model\ChannelCreateRequest::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
@@ -68,7 +71,7 @@ class ChannelCreateRequestNormalizer implements DenormalizerInterface, Normalize
         }
         if (\array_key_exists('names', $data)) {
             $value_2 = $data['names'];
-            if (is_array($data['names']) && $this->isOnlyNumericKeys($data['names'])) {
+            if (is_array($data['names'])) {
                 $values_2 = new \PicturePark\API\Runtime\JsonObject();
                 foreach ($data['names'] as $key => $value_3) {
                     $values_2[$key] = $value_3;
@@ -125,7 +128,7 @@ class ChannelCreateRequestNormalizer implements DenormalizerInterface, Normalize
         }
         if (\array_key_exists('missingResultsDisplayPatterns', $data) && $data['missingResultsDisplayPatterns'] !== null) {
             $value_8 = $data['missingResultsDisplayPatterns'];
-            if (is_array($data['missingResultsDisplayPatterns']) && $this->isOnlyNumericKeys($data['missingResultsDisplayPatterns'])) {
+            if (is_array($data['missingResultsDisplayPatterns'])) {
                 $values_6 = new \PicturePark\API\Runtime\JsonObject();
                 foreach ($data['missingResultsDisplayPatterns'] as $key_1 => $value_9) {
                     $values_6[$key_1] = $value_9;

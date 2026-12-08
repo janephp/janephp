@@ -32,7 +32,10 @@ class WrapperCollectionNormalizer implements DenormalizerInterface, NormalizerIn
             if (!($context['skip_validation'] ?? false)) {
                 $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\WrapperCollectionConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\WrapperCollectionConstraint()));
             }
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\WrapperCollection::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
@@ -46,18 +49,26 @@ class WrapperCollectionNormalizer implements DenormalizerInterface, NormalizerIn
         if (\array_key_exists('data', $data)) {
             $values = [];
             foreach ($data['data'] as $value) {
-                $values[] = $value;
+                $values_1 = new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtime\JsonObject();
+                foreach ($value as $key => $value_1) {
+                    $values_1[$key] = $value_1;
+                }
+                $values[] = $values_1;
             }
             $object->data = $values;
             unset($data['data']);
         }
         if (\array_key_exists('links', $data)) {
-            $object->links = $data['links'];
+            $values_2 = new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtime\JsonObject();
+            foreach ($data['links'] as $key_1 => $value_2) {
+                $values_2[$key_1] = $value_2;
+            }
+            $object->links = $values_2;
             unset($data['links']);
         }
-        foreach ($data as $key => $value_1) {
-            if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_1;
+        foreach ($data as $key_2 => $value_3) {
+            if (preg_match('/.*/', (string) $key_2)) {
+                $object[$key_2] = $value_3;
             }
         }
         return $object;
@@ -68,13 +79,20 @@ class WrapperCollectionNormalizer implements DenormalizerInterface, NormalizerIn
         if (array_key_exists('data', get_object_vars($data)) && null !== ($data->data ?? null)) {
             $values = [];
             foreach ($data->data as $value) {
-                $values[] = $value;
+                $values_1 = null;
+                if (null !== $value) {
+                    $values_1 = new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtime\JsonObject();
+                    foreach ($value as $key => $value_1) {
+                        $values_1[$key] = $value_1;
+                    }
+                }
+                $values[] = $values_1;
             }
             $dataArray['data'] = $values;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
-            if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+        foreach ($data->additionalPropertyEntries() as $key_1 => $value_2) {
+            if (preg_match('/.*/', (string) $key_1)) {
+                $dataArray[$key_1] = $value_2;
             }
         }
         if (!($context['skip_validation'] ?? false)) {

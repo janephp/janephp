@@ -3,6 +3,7 @@
 namespace Jane\Component\OpenApiCommon\Generator\Endpoint;
 
 use Jane\Component\JsonSchema\Generator\Context\Context;
+use Jane\Component\JsonSchema\Guesser\Guess\CheckNullableTrait;
 use Jane\Component\JsonSchema\Guesser\Guess\ClassGuess;
 use Jane\Component\JsonSchema\Guesser\Guess\EnumGuess;
 use Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException;
@@ -29,6 +30,7 @@ use Symfony\Component\Serializer\SerializerInterface;
 
 trait GetTransformResponseBodyTrait
 {
+    use CheckNullableTrait;
     use OpenApiNumberTypeResolverTrait;
     use StatusCodeRangeTrait;
     use UnmatchedResponseStatementTrait;
@@ -569,6 +571,11 @@ EOD
         // The denormalizer of an enum gives a case, and the one of a discriminator parent
         // may give a subclass: no lazy ghost proxy of that class can hold the result.
         if ($lowerBound < 400 && ($classGuess instanceof EnumGuess || ($classGuess instanceof ParentClass && [] !== $classGuess->getChildEntryKeys()))) {
+            $this->ghostableResponseBody = false;
+        }
+
+        // The denormalizer of a nullable model gives null for a null body: no proxy can be null.
+        if ($lowerBound < 400 && null !== $classGuess && !$array && $this->isNullable($classGuess->getObject())) {
             $this->ghostableResponseBody = false;
         }
 

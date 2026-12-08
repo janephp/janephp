@@ -343,7 +343,7 @@ class HostConfig
      * are added to the mapping table.
      * 
      *
-     * @var iterable<string, list<PortBinding>>
+     * @var iterable<string, list<PortBinding>|null>
      */
     public iterable $portBindings;
     /**

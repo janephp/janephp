@@ -44,7 +44,7 @@ class NetworkSettings
      * are added to the mapping table.
      * 
      *
-     * @var iterable<string, list<PortBinding>>
+     * @var iterable<string, list<PortBinding>|null>
      */
     public iterable $ports;
     /**

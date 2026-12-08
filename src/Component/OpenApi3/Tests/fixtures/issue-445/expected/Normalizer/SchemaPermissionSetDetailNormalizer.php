@@ -46,7 +46,7 @@ class SchemaPermissionSetDetailNormalizer implements DenormalizerInterface, Norm
         }
         if (\array_key_exists('names', $data)) {
             $value = $data['names'];
-            if (is_array($data['names']) && $this->isOnlyNumericKeys($data['names'])) {
+            if (is_array($data['names'])) {
                 $values = new \PicturePark\API\Runtime\JsonObject();
                 foreach ($data['names'] as $key => $value_1) {
                     $values[$key] = $value_1;

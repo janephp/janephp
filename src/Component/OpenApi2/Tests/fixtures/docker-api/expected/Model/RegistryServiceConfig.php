@@ -87,7 +87,7 @@ class RegistryServiceConfig
      */
     public array $insecureRegistryCIDRs;
     /**
-     * @var iterable<string, IndexInfo>
+     * @var iterable<string, IndexInfo|null>
      */
     public iterable $indexConfigs;
     /**

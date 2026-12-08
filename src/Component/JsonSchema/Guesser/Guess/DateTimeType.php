@@ -155,8 +155,10 @@ class DateTimeType extends ObjectType
 
     protected function createNormalizationValueStatement(Context $context, Expr $input, bool $normalizerFromObject = true, bool $inputMayBeNull = true): Expr
     {
-        // $object->format($format), or $object?->format($format) for a nullable date
-        $formatCall = fn (Expr $format): Expr => $this->isNullable($this->object)
+        // $object->format($format), or $object?->format($format) for a nullable date. Without strict mode, any
+        // property may hold null, a required one too.
+        $nullable = $this->isNullable($this->object) || ($inputMayBeNull && !$context->isStrict());
+        $formatCall = fn (Expr $format): Expr => $nullable
             ? new Expr\NullsafeMethodCall($input, 'format', [new Arg($format)])
             : new Expr\MethodCall($input, 'format', [new Arg($format)]);
 

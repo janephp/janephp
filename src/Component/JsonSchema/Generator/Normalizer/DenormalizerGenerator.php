@@ -4,9 +4,11 @@ namespace Jane\Component\JsonSchema\Generator\Normalizer;
 
 use Jane\Component\JsonSchema\Generator\Context\Context;
 use Jane\Component\JsonSchema\Generator\Naming;
+use Jane\Component\JsonSchema\Guesser\Guess\CheckNullableTrait;
 use Jane\Component\JsonSchema\Guesser\Guess\ClassGuess;
 use Jane\Component\JsonSchema\Guesser\Guess\Type;
 use PhpParser\Modifiers;
+use PhpParser\Node;
 use PhpParser\Node\Arg;
 use PhpParser\Node\Expr;
 use PhpParser\Node\Identifier;
@@ -14,9 +16,12 @@ use PhpParser\Node\Name;
 use PhpParser\Node\Param;
 use PhpParser\Node\Scalar;
 use PhpParser\Node\Stmt;
+use Symfony\Component\Serializer\Exception\NotNormalizableValueException;
 
 trait DenormalizerGenerator
 {
+    use CheckNullableTrait;
+
     /**
      * The naming service.
      */
@@ -68,7 +73,7 @@ trait DenormalizerGenerator
         $statements[] = new Stmt\If_(new Expr\BinaryOp\BooleanOr(new Expr\BinaryOp\Identical(new Expr\ConstFetch(new Name('null')), $dataVariable), new Expr\BinaryOp\Identical(new Expr\ConstFetch(new Name('false')), new Expr\FuncCall(new Name('\is_array'), [new Arg($dataVariable)]))), [
             'stmts' => [
                 ...($validates ? [$this->createValidationStatement($context, $classGuess, $dataVariable)] : []),
-                new Stmt\Return_($objectVariable),
+                ...$this->createNonObjectPayloadStatements($modelFqdn, $classGuess, $dataVariable, $objectVariable),
             ],
         ]);
 
@@ -118,6 +123,58 @@ trait DenormalizerGenerator
         ], [
             'comments' => [],
         ]);
+    }
+
+    /**
+     * What a payload that is not an object gives: null for a nullable model (`null` in its type, `nullable: true` or
+     * `x-nullable: true`: a nullable body, array item or property holding null), a NotNormalizableValueException for a
+     * scalar where the schema only accepts an object, and an empty model otherwise.
+     *
+     * @return Stmt[]
+     */
+    private function createNonObjectPayloadStatements(string $modelFqdn, ClassGuess $classGuess, Expr\Variable $dataVariable, Expr\Variable $objectVariable): array
+    {
+        $schema = $classGuess->getObject();
+        // A model that does not accept null still gives an empty model for null: an API sending null for such a
+        // model is lenient, and the validation reports it.
+        // if (null === $data) { return null; } or { return $object; }
+        $nullStatement = new Stmt\If_(new Expr\BinaryOp\Identical(new Expr\ConstFetch(new Name('null')), $dataVariable), [
+            'stmts' => [new Stmt\Return_($this->isNullable($schema) ? new Expr\ConstFetch(new Name('null')) : $objectVariable)],
+        ]);
+
+        if (!self::schemaOnlyAcceptsObjects($schema)) {
+            return $this->isNullable($schema) ? [$nullStatement, new Stmt\Return_($objectVariable)] : [new Stmt\Return_($objectVariable)];
+        }
+
+        // Past null, only a scalar is left
+        return [$nullStatement, new Stmt\Expression(new Expr\Throw_(new Expr\StaticCall(new Name\FullyQualified(NotNormalizableValueException::class), 'createForUnexpectedDataType', [
+            new Arg(new Expr\FuncCall(new Name('\sprintf'), [
+                new Arg(new Scalar\String_('The data should be an object to be denormalized into "%s", "%s" given.')),
+                new Arg(new Expr\ClassConstFetch(new Name\FullyQualified(ltrim($modelFqdn, '\\')), new Identifier('class'))),
+                new Arg(new Expr\FuncCall(new Name('\get_debug_type'), [new Arg($dataVariable)])),
+            ])),
+            new Arg($dataVariable),
+            new Arg(new Expr\Array_([new Node\ArrayItem(new Scalar\String_('array'))], ['kind' => Expr\Array_::KIND_SHORT])),
+            new Arg(new Expr\BinaryOp\Coalesce(new Expr\ArrayDimFetch(new Expr\Variable('context'), new Scalar\String_('deserialization_path')), new Expr\ConstFetch(new Name('null')))),
+        ])))];
+    }
+
+    /**
+     * Whether the schema of a model refuses any scalar: its type is only "object", or "object" and "null".
+     */
+    private static function schemaOnlyAcceptsObjects(?object $schema): bool
+    {
+        if (null === $schema || !property_exists($schema, 'type')) {
+            return false;
+        }
+
+        $type = $schema->type ?? null;
+
+        if (\is_array($type)) {
+            return \in_array('object', $type, true) && [] === array_diff($type, ['object', 'null']);
+        }
+
+        return 'object' === $type;
     }
 
     /**

@@ -42,7 +42,7 @@ class AdditionalPropertiesGuesser implements GuesserInterface, TypeGuesserInterf
             return false;
         }
 
-        $additionalProperties = $this->getEffectiveAdditionalProperties($object);
+        $additionalProperties = $this->getMapAdditionalProperties($object);
 
         if (true !== $additionalProperties && !\is_object($additionalProperties)) {
             return false;
@@ -53,7 +53,7 @@ class AdditionalPropertiesGuesser implements GuesserInterface, TypeGuesserInterf
 
     public function guessType($object, string $name, string $reference, Registry $registry): Type
     {
-        $additionalProperties = $this->getEffectiveAdditionalProperties($object);
+        $additionalProperties = $this->getMapAdditionalProperties($object);
 
         if (!\is_object($additionalProperties)) {
             return new MapType($object, new Type($object, 'mixed'));
@@ -65,5 +65,26 @@ class AdditionalPropertiesGuesser implements GuesserInterface, TypeGuesserInterf
     protected function getSchemaClass(): string
     {
         return JsonSchema::class;
+    }
+
+    /**
+     * The additional properties of the map, `true` for a bare `type: object` of JSON Schema and OpenAPI 3.1: its
+     * unspecified additionalProperties allows any key, so it is a free-form object, like a bare object of OpenAPI 3.0
+     * (whose additionalProperties default to `true`), unless the `default-additional-properties` option closes it.
+     */
+    private function getMapAdditionalProperties(object $object): mixed
+    {
+        $additionalProperties = $this->getEffectiveAdditionalProperties($object);
+
+        if (null === $additionalProperties
+            && is_a($this->getSchemaClass(), JsonSchema::class, true)
+            && null === ($object->properties ?? null)
+            && (!property_exists($object, 'patternProperties') || null === ($object->patternProperties ?? null))
+            && false !== ($object->unevaluatedProperties ?? null)
+            && [] === array_filter([$object->allOf ?? null, $object->anyOf ?? null, $object->oneOf ?? null])) {
+            return true;
+        }
+
+        return $additionalProperties;
     }
 }

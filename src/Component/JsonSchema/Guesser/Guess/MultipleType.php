@@ -80,7 +80,7 @@ class MultipleType extends Type
         $types = $this->getTypes();
         $specificity = static function (Type $type): int {
             /* @var Type $type */
-            if ($type instanceof ArrayType) {
+            if ($type instanceof ArrayType && !$type instanceof MapType) {
                 return 0;
             }
 

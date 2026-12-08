@@ -29,7 +29,10 @@ class ReservedIpNormalizer implements DenormalizerInterface, NormalizerInterface
     {
         $object = new \Jane\Generated\DigitalOcean\Model\ReservedIp();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Jane\Generated\DigitalOcean\Model\ReservedIp::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
@@ -50,7 +53,7 @@ class ReservedIpNormalizer implements DenormalizerInterface, NormalizerInterface
         }
         if (\array_key_exists('droplet', $data)) {
             $value = $data['droplet'];
-            if (is_array($data['droplet']) && $this->isOnlyNumericKeys($data['droplet'])) {
+            if (is_array($data['droplet'])) {
                 $values = new \Jane\Generated\DigitalOcean\Runtime\JsonObject();
                 foreach ($data['droplet'] as $key => $value_1) {
                     $values[$key] = $value_1;

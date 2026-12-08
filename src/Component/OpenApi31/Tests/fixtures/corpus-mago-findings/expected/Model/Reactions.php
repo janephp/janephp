@@ -16,9 +16,9 @@ class Reactions implements AdditionalPropertiesInterface
      */
     public int $n12;
     /**
-     * @var mixed|null
+     * @var iterable<string, mixed>|null
      */
-    public $labels;
+    public ?iterable $labels;
     public function definedProperties(): array
     {
         return ['n1' => '+1', 'n12' => '-1', 'labels' => 'labels'];

@@ -12,6 +12,15 @@ send data or if you receive data).
   float), `enum` and `const`, whatever their type. A numeric `const`
   accepts the same number written as an integer or a float (`1` and
   `1.0`), never a string.
+- **Null**: `null` is refused where the schema refuses it, as described
+  in the [nullable guide](nullable.md). A schema with a `type` accepts
+  `null` only when its type does: `null` in the `type` list (JSON
+  Schema, OpenAPI 3.1), `nullable: true` (OpenAPI 3.0) or
+  `x-nullable: true` (OpenAPI 2.0). A schema without a `type` accepts
+  `null` unless its other keywords refuse it: an `enum` without `null`,
+  a `const` other than `null`, a `oneOf` / `anyOf` whose branches all
+  refuse `null`, or an `allOf` with a member refusing `null`. A `$ref`
+  branch counts as refusing `null`.
 - **Numbers**: `minimum`, `maximum`, `exclusiveMinimum`,
   `exclusiveMaximum` (in OpenAPI 2.0 and 3.0, the boolean form makes
   `minimum` / `maximum` exclusive) and `multipleOf`.

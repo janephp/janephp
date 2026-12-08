@@ -29,7 +29,10 @@ class NullableNormalizer implements DenormalizerInterface, NormalizerInterface, 
     {
         $object = new \Jane\Component\JsonSchema\Tests\Expected\DisabledStrictRequired\Model\Nullable();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Jane\Component\JsonSchema\Tests\Expected\DisabledStrictRequired\Model\Nullable::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
         if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
@@ -93,14 +96,18 @@ class NullableNormalizer implements DenormalizerInterface, NormalizerInterface, 
         if (null !== ($data->required ?? null)) {
             $dataArray['required'] = $data->required;
         }
-        if (null !== ($data->requiredNull ?? null)) {
-            $value_1 = $data->requiredNull;
-            if (is_string($data->requiredNull)) {
+        if (array_key_exists('requiredNull', get_object_vars($data))) {
+            if (null !== $data->requiredNull) {
                 $value_1 = $data->requiredNull;
-            } elseif (is_null($data->requiredNull)) {
-                $value_1 = $data->requiredNull;
+                if (is_string($data->requiredNull)) {
+                    $value_1 = $data->requiredNull;
+                } elseif (is_null($data->requiredNull)) {
+                    $value_1 = $data->requiredNull;
+                }
+                $dataArray['requiredNull'] = $value_1;
+            } else {
+                $dataArray['requiredNull'] = null;
             }
-            $dataArray['requiredNull'] = $value_1;
         }
         return $dataArray;
     }

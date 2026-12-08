@@ -31,11 +31,11 @@ class EnumGuesser implements GuesserInterface, ClassGuesserInterface, TypeGuesse
             return false;
         }
 
-        if (!\is_string($object->type ?? null) || !\in_array($object->type ?? null, ['string', 'integer'], true)) {
+        if (null === $this->getEnumType($object)) {
             return false;
         }
 
-        if (null !== ($object->enum ?? null) && \count($object->enum ?? null) > 0) {
+        if (null !== ($object->enum ?? null) && [] !== $this->getEnumValues($object)) {
             return true;
         }
 
@@ -62,7 +62,7 @@ class EnumGuesser implements GuesserInterface, ClassGuesserInterface, TypeGuesse
             $object,
             $reference,
             $this->naming->getClassName($name),
-            $this->getBackingType($object->type ?? null),
+            $this->getBackingType($this->getEnumType($object)),
             $this->getEnumValues($object),
             property_exists($object, 'deprecated') && (($object->deprecated ?? null) ?? false),
             $this->getVarNames($object)
@@ -75,7 +75,7 @@ class EnumGuesser implements GuesserInterface, ClassGuesserInterface, TypeGuesse
             return new Type($object, 'mixed');
         }
 
-        $backingType = $this->getBackingType($object->type ?? null);
+        $backingType = $this->getBackingType($this->getEnumType($object));
         $schema = $registry->getSchema($reference);
         $classGuess = $registry->getClass($reference);
 
@@ -100,6 +100,22 @@ class EnumGuesser implements GuesserInterface, ClassGuesserInterface, TypeGuesse
     }
 
     /**
+     * The type of the enum values: "string" or "integer", alone or next to "null" in a type list
+     * (`type: [string, "null"]`, a nullable enum in JSON Schema and OpenAPI 3.1).
+     */
+    private function getEnumType(object $object): ?string
+    {
+        $type = $object->type ?? null;
+
+        if (\is_array($type)) {
+            $types = array_values(array_diff($type, ['null']));
+            $type = 1 === \count($types) ? $types[0] : null;
+        }
+
+        return \is_string($type) && \in_array($type, ['string', 'integer'], true) ? $type : null;
+    }
+
+    /**
      * Read the "x-enum-varnames" vendor extension: the case name of each enum value, by position.
      *
      * @return list<string|null> the trimmed names, null for an entry that is not a non-empty string; empty when the extension is absent or not a list
@@ -116,10 +132,18 @@ class EnumGuesser implements GuesserInterface, ClassGuesserInterface, TypeGuesse
             return [];
         }
 
-        return array_map(
+        $varNames = array_map(
             static fn ($varName): ?string => \is_string($varName) && '' !== trim($varName) ? trim($varName) : null,
             $varNames
         );
+
+        // The names follow the values, which leave out null.
+        $enum = $object->enum ?? null;
+        if (\is_array($enum)) {
+            $varNames = array_values(array_diff_key($varNames, array_filter($enum, static fn ($value): bool => null === $value)));
+        }
+
+        return $varNames;
     }
 
     /**
@@ -128,18 +152,19 @@ class EnumGuesser implements GuesserInterface, ClassGuesserInterface, TypeGuesse
      *
      * @param JsonSchema $object
      *
-     * @return array<string|int>|null
+     * @return list<string|int>
      */
     private function getEnumValues($object): ?array
     {
         if (null !== ($object->enum ?? null)) {
-            return $object->enum;
+            // A null value is the null of a nullable enum, not one of its cases.
+            return array_values(array_filter($object->enum, static fn ($value): bool => null !== $value));
         }
 
         return [$object->const];
     }
 
-    private function getBackingType(string $type): string
+    private function getBackingType(?string $type): string
     {
         return 'integer' === $type ? 'int' : 'string';
     }

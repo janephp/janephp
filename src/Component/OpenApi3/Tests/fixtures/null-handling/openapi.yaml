@@ -1,0 +1,61 @@
+openapi: 3.0.3
+info:
+  title: Null handling
+  version: 1.0.0
+paths:
+  /things:
+    get:
+      operationId: getThing
+      responses:
+        '200':
+          description: A thing
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Thing'
+  /nullable-things:
+    get:
+      operationId: getNullableThing
+      responses:
+        '200':
+          description: A thing, or null
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NullableThing'
+components:
+  schemas:
+    NullableThing:
+      type: object
+      nullable: true
+      properties:
+        name:
+          type: string
+    NullableList:
+      type: array
+      nullable: true
+      items:
+        type: string
+    Thing:
+      type: object
+      required: [reqNullable, when]
+      properties:
+        reqNullable:
+          type: string
+          nullable: true
+        when:
+          type: string
+          format: date-time
+        nullableThings:
+          type: array
+          items:
+            $ref: '#/components/schemas/NullableThing'
+        lists:
+          type: array
+          items:
+            $ref: '#/components/schemas/NullableList'
+        listMap:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/NullableList'
+        anything: {}
