@@ -9,15 +9,11 @@ class SharePortfolioId extends \CreditSafe\API\Runtime\Client\BaseEndpoint imple
      * Update/Create user permissions within the customer for portfolio
      * @param string $portfolioId The unique identifier of the portfolio, obtained from `/portfolios`.
      * @param null|\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdSharingPermissionsPatchBody $requestBody
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      */
-    public function __construct(string $portfolioId, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdSharingPermissionsPatchBody $requestBody, array $headerParameters)
+    public function __construct(string $portfolioId, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdSharingPermissionsPatchBody $requestBody = null)
     {
         $this->portfolioId = $portfolioId;
         $this->body = $requestBody;
-        $this->headerParameters = $headerParameters;
     }
     use \CreditSafe\API\Runtime\Client\EndpointTrait;
     public function getMethod(): string
@@ -38,15 +34,6 @@ class SharePortfolioId extends \CreditSafe\API\Runtime\Client\BaseEndpoint imple
     public function getExtraHeaders(): array
     {
         return ['Accept' => ['application/json']];
-    }
-    protected function getHeadersOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
-    {
-        $optionsResolver = parent::getHeadersOptionsResolver();
-        $optionsResolver->setDefined(['Authorization']);
-        $optionsResolver->setRequired(['Authorization']);
-        $optionsResolver->setDefaults([]);
-        $optionsResolver->addAllowedTypes('Authorization', ['string']);
-        return $optionsResolver;
     }
     /**
      * {@inheritdoc}

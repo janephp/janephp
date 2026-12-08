@@ -11,16 +11,12 @@ class UpdateIsProcessedFlagOnAnNotificationEvent extends \CreditSafe\API\Runtime
      * @param string $portfolioId The unique identifier of the portfolio, obtained from `/portfolios`.
      * @param string $notificationEventId A unique notification event ID.
      * @param null|\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdNotificationEventsNotificationEventIdPatchBody $requestBody
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      */
-    public function __construct(string $portfolioId, string $notificationEventId, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdNotificationEventsNotificationEventIdPatchBody $requestBody, array $headerParameters)
+    public function __construct(string $portfolioId, string $notificationEventId, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdNotificationEventsNotificationEventIdPatchBody $requestBody = null)
     {
         $this->portfolioId = $portfolioId;
         $this->notificationEventId = $notificationEventId;
         $this->body = $requestBody;
-        $this->headerParameters = $headerParameters;
     }
     use \CreditSafe\API\Runtime\Client\EndpointTrait;
     public function getMethod(): string
@@ -41,15 +37,6 @@ class UpdateIsProcessedFlagOnAnNotificationEvent extends \CreditSafe\API\Runtime
     public function getExtraHeaders(): array
     {
         return ['Accept' => ['application/json']];
-    }
-    protected function getHeadersOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
-    {
-        $optionsResolver = parent::getHeadersOptionsResolver();
-        $optionsResolver->setDefined(['Authorization']);
-        $optionsResolver->setRequired(['Authorization']);
-        $optionsResolver->setDefaults([]);
-        $optionsResolver->addAllowedTypes('Authorization', ['string']);
-        return $optionsResolver;
     }
     /**
      * {@inheritdoc}

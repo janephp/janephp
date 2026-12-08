@@ -4,16 +4,6 @@ namespace CreditSafe\API\Endpoint;
 
 class ListOfCompanyPreDefinedSearches extends \CreditSafe\API\Runtime\Client\BaseEndpoint implements \CreditSafe\API\Runtime\Client\Endpoint
 {
-    /**
-     * This endpoint returns the list of all available company `predefined Search` types. A `predefined Search` is defined by the compliance watchlist to be be screened, the confidence in matches returned by your search and the entity type (company or person). They are set at 5% increments between 75-100% match confidence. For example - Searching against the `predefined Search` `c-Sanct-95` will look to match your search criteria against the Company Sanctions watchlist and return anything with 95% match confidence.
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
-     */
-    public function __construct(array $headerParameters)
-    {
-        $this->headerParameters = $headerParameters;
-    }
     use \CreditSafe\API\Runtime\Client\EndpointTrait;
     public function getMethod(): string
     {
@@ -30,15 +20,6 @@ class ListOfCompanyPreDefinedSearches extends \CreditSafe\API\Runtime\Client\Bas
     public function getExtraHeaders(): array
     {
         return ['Accept' => ['application/json']];
-    }
-    protected function getHeadersOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
-    {
-        $optionsResolver = parent::getHeadersOptionsResolver();
-        $optionsResolver->setDefined(['Authorization']);
-        $optionsResolver->setRequired(['Authorization']);
-        $optionsResolver->setDefaults([]);
-        $optionsResolver->addAllowedTypes('Authorization', ['string']);
-        return $optionsResolver;
     }
     /**
      * {@inheritdoc}

@@ -7,7 +7,7 @@ class TestFormExplodeQuery extends \Jane\Component\OpenApi3\Tests\Expected\Param
     /**
      * @param array{
      *    "columns"?: array,
-     *    "properties[]"?: array,
+     *    "properties"?: array,
      * } $queryParameters
      */
     public function __construct(array $queryParameters = [])
@@ -39,7 +39,7 @@ class TestFormExplodeQuery extends \Jane\Component\OpenApi3\Tests\Expected\Param
     }
     protected function getQueryStyles(): array
     {
-        return ['columns' => ['style' => 'form', 'explode' => false], 'properties' => ['style' => 'form', 'explode' => true]];
+        return ['columns' => ['style' => 'form', 'explode' => false], 'properties' => ['style' => 'form', 'explode' => true, 'name' => 'properties[]']];
     }
     /**
      * {@inheritdoc}

@@ -44,9 +44,6 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *    "pageSize"?: int, //Number of Companies per page
      *    "callRef"?: string, //Call Reference
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\CompanySearchBadRequestException
      * @throws \CreditSafe\API\Exception\CompanySearchUnauthorizedException
      * @throws \CreditSafe\API\Exception\CompanySearchForbiddenException
@@ -54,9 +51,9 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function companySearch(array $queryParameters, array $headerParameters)
+    public function companySearch(array $queryParameters)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CompanySearch($queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CompanySearch($queryParameters));
     }
     /**
      * Orders a Company's Credit Report by connectId. Set the content-type of the request to `application\pdf` to receive a PDF of the report instead of JSON.
@@ -67,9 +64,6 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *    "customData"?: string, //A Key-Value pair (as a string format key::value) that is required for certain Report requests. I.e. German Report Reason Code. Use /reportcustomdata/{country} endpoint to see the necessary structure/values.
      *    "callRef"?: string, //Call Reference
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\CompanyCreditReportBadRequestException
      * @throws \CreditSafe\API\Exception\CompanyCreditReportUnauthorizedException
      * @throws \CreditSafe\API\Exception\CompanyCreditReportForbiddenException
@@ -77,18 +71,15 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function companyCreditReport(string $id, array $queryParameters, array $headerParameters)
+    public function companyCreditReport(string $id, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CompanyCreditReport($id, $queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CompanyCreditReport($id, $queryParameters));
     }
     /**
      * Returns the set of available Company Search parameters/fields for a provided list of countries.
      * @param array{
      *    "countries"?: string, //A comma separated list of ISO/Alpha 2 format country codes, or singular country Code. e.g. US,GB will return the common searchable Company fields in the United States and Great Britain.
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\CompanySearchCriteriaBadRequestException
      * @throws \CreditSafe\API\Exception\CompanySearchCriteriaUnauthorizedException
      * @throws \CreditSafe\API\Exception\CompanySearchCriteriaForbiddenException
@@ -97,9 +88,9 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function companySearchCriteria(array $queryParameters, array $headerParameters)
+    public function companySearchCriteria(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CompanySearchCriteria($queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CompanySearchCriteria($queryParameters));
     }
     /**
      * Returns the JSON schema of the companies/{connectId} endpoint for implementation in strong-typed languages.
@@ -108,32 +99,25 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *    "section"?: string, //Use CompanyReportResponse for the Company Credit Report JSON schema, DirectorReportResponse for the Director Report JSON schema.
      *    "template"?: string, //For Templated Company Report JSON Schemas
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\CompanyReportJSONSchemaUnauthorizedException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
      * @return null
      */
-    public function companyReportJSONSchema(string $countryCode, array $queryParameters, array $headerParameters)
+    public function companyReportJSONSchema(string $countryCode, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CompanyReportJSONSchema($countryCode, $queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CompanyReportJSONSchema($countryCode, $queryParameters));
     }
     /**
-     * Returns the available countries in your subscription by operation - Company Report, Director Report, Offline Reports and Monitoring.
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\CountriesInSubscriptionBadRequestException
      * @throws \CreditSafe\API\Exception\CountriesInSubscriptionUnauthorizedException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
      * @return \CreditSafe\API\Model\AccessCountriesResponse
      */
-    public function countriesInSubscription(array $headerParameters)
+    public function countriesInSubscription()
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CountriesInSubscription($headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CountriesInSubscription());
     }
     /**
      * Endpoint to find Directors based on search criteria to order a Creditsafe Director Report.
@@ -153,9 +137,6 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *    "pageSize"?: int, //Number of directors per page
      *    "callRef"?: string, //Call Reference
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\PeopleDirectorSearchBadRequestException
      * @throws \CreditSafe\API\Exception\PeopleDirectorSearchUnauthorizedException
      * @throws \CreditSafe\API\Exception\PeopleDirectorSearchForbiddenException
@@ -163,9 +144,9 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function peopleDirectorSearch(array $queryParameters, array $headerParameters)
+    public function peopleDirectorSearch(array $queryParameters)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\PeopleDirectorSearch($queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\PeopleDirectorSearch($queryParameters));
     }
     /**
      * @param string $personId Identifier of the Person/Director required to order their Director Report. Obtained from `/people` search results.
@@ -173,9 +154,6 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *    "language"?: string, //Report Language - The JSON structure of the Report is language invariant, but field content will return as the given language, where available.
      *    "callRef"?: string, //Call Reference
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\DirectorReportBadRequestException
      * @throws \CreditSafe\API\Exception\DirectorReportUnauthorizedException
      * @throws \CreditSafe\API\Exception\DirectorReportNotFoundException
@@ -183,18 +161,15 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return \CreditSafe\API\Model\GbPeopleReportReponse
      */
-    public function directorReport(string $personId, array $queryParameters, array $headerParameters)
+    public function directorReport(string $personId, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\DirectorReport($personId, $queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\DirectorReport($personId, $queryParameters));
     }
     /**
      * Returns the set of available People Search parameters/fields for a provided list of countries.
      * @param array{
      *    "countries"?: string, //A comma separated list of ISO/Alpha 2 format country codes, or singular country Code. e.g. US,GB will return the common searchable People/Director fields in the United States and Great Britain.
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\PeopleDirectorSearchCriteriaBadRequestException
      * @throws \CreditSafe\API\Exception\PeopleDirectorSearchCriteriaUnauthorizedException
      * @throws \CreditSafe\API\Exception\PeopleDirectorSearchCriteriaForbiddenException
@@ -202,9 +177,9 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function peopleDirectorSearchCriteria(array $queryParameters, array $headerParameters)
+    public function peopleDirectorSearchCriteria(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\PeopleDirectorSearchCriteria($queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\PeopleDirectorSearchCriteria($queryParameters));
     }
     /**
      * Returns the available Images for a given Company connectId.
@@ -213,43 +188,34 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *    "olderThan"?: string, //Returns Images older than this date. Use with newerThan parameter.
      *    "newerThan"?: string, //Returns Images newer than this date. Use with olderThan parameter.
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\CompanyImageDocumentsUnauthorizedException
      * @throws \CreditSafe\API\Exception\CompanyImageDocumentsNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
      * @return \CreditSafe\API\Model\ListCompanyImages
      */
-    public function companyImageDocuments(array $queryParameters, array $headerParameters)
+    public function companyImageDocuments(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CompanyImageDocuments($queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CompanyImageDocuments($queryParameters));
     }
     /**
      * Returns the type of Image that can be returned by for additional meta data.
      * @param array{
      *    "countries"?: string, //Filter Images by country.
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\ImageDocumentCategoryTypesUnauthorizedException
      * @throws \CreditSafe\API\Exception\ImageDocumentCategoryTypesNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
      * @return \CreditSafe\API\Model\GbImageTypesResponse
      */
-    public function imageDocumentCategoryTypes(array $queryParameters, array $headerParameters)
+    public function imageDocumentCategoryTypes(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ImageDocumentCategoryTypes($queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ImageDocumentCategoryTypes($queryParameters));
     }
     /**
      * Endpoint to order an Image Document by Image ID.
      * @param string $imageId Image ID retrieved from `images/companies`
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\CompanyImageBadRequestException
      * @throws \CreditSafe\API\Exception\CompanyImageForbiddenException
      * @throws \CreditSafe\API\Exception\CompanyImageNotFoundException
@@ -257,9 +223,9 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function companyImage(string $imageId, array $headerParameters)
+    public function companyImage(string $imageId)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CompanyImage($imageId, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CompanyImage($imageId));
     }
     /**
      * Returns a list of your submitted Fresh Investigation Orders.
@@ -279,9 +245,6 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *    "sortBy"?: string, //Sorts  returned Fresh Investigations by this field
      *    "sortDir"?: string, //Sorts returned Fresh Investigations by this direction
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\ListSubmittedFreshInvestigationsBadRequestException
      * @throws \CreditSafe\API\Exception\ListSubmittedFreshInvestigationsUnauthorizedException
      * @throws \CreditSafe\API\Exception\ListSubmittedFreshInvestigationsForbiddenException
@@ -290,16 +253,13 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return \CreditSafe\API\Model\ListFreshInvestigationResponse
      */
-    public function listSubmittedFreshInvestigations(array $queryParameters, array $headerParameters)
+    public function listSubmittedFreshInvestigations(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ListSubmittedFreshInvestigations($queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ListSubmittedFreshInvestigations($queryParameters));
     }
     /**
      * Places an order for a Fresh Investigation (Offline Report). Providing as much detail as possible about the Company, our team will use official sources and registries to quickly answer questions about a company’s stability and financial health. Fresh Investigations take 5.5 days on average to complete.
      * @param null|\CreditSafe\API\Model\CreateFreshInvestigationRequest $requestBody
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\RequestFreshInvestigationBadRequestException
      * @throws \CreditSafe\API\Exception\RequestFreshInvestigationUnauthorizedException
      * @throws \CreditSafe\API\Exception\RequestFreshInvestigationForbiddenException
@@ -308,16 +268,13 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return \CreditSafe\API\Model\SubmittedFreshInvestigationRepsonse
      */
-    public function requestFreshInvestigation(?\CreditSafe\API\Model\CreateFreshInvestigationRequest $requestBody, array $headerParameters)
+    public function requestFreshInvestigation(?\CreditSafe\API\Model\CreateFreshInvestigationRequest $requestBody = null)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\RequestFreshInvestigation($requestBody, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\RequestFreshInvestigation($requestBody));
     }
     /**
      * Currently depreciated as the order may already be in progress with our investigation team. To delete an ongoing Fresh Investigation, please get in touch with us at Group.Help@creditsafe.com quoting the `Transaction Id` against the order in `/freshinvestigations/{orderId}`
      * @param string $orderId
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\DeletePendingFreshInvesitgationBadRequestException
      * @throws \CreditSafe\API\Exception\DeletePendingFreshInvesitgationUnauthorizedException
      * @throws \CreditSafe\API\Exception\DeletePendingFreshInvesitgationForbiddenException
@@ -325,9 +282,9 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function deletePendingFreshInvesitgation(string $orderId, array $headerParameters)
+    public function deletePendingFreshInvesitgation(string $orderId)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\DeletePendingFreshInvesitgation($orderId, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\DeletePendingFreshInvesitgation($orderId));
     }
     /**
      * Returns a specific Fresh Investigation order.
@@ -335,9 +292,6 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @param array{
      *    "sections"?: string, //Specify a value to return a single section, or multiple-comma separated sections of the completed Fresh Investigation. Leave null to return the full report. Available sections; - companyIdentification - creditScore - contactInformation - directors - otherInformation - groupStructure - extendedGroupStructure - financialStatements - negativeInformation - additionalInformation - directorships - localFinancialStatements - paymentData - companySummary - alternateSummary
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\FreshInvestigationReportBadRequestException
      * @throws \CreditSafe\API\Exception\FreshInvestigationReportUnauthorizedException
      * @throws \CreditSafe\API\Exception\FreshInvestigationReportForbiddenException
@@ -345,16 +299,13 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return \CreditSafe\API\Model\CompletedFreshInvestigation
      */
-    public function freshInvestigationReport(string $orderId, array $queryParameters, array $headerParameters)
+    public function freshInvestigationReport(string $orderId, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\FreshInvestigationReport($orderId, $queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\FreshInvestigationReport($orderId, $queryParameters));
     }
     /**
      * Currently depreciated as the order may already be in progress with our investigation team. To edit an ongoing Fresh Investigation, please get in touch with us at Group.Help@creditsafe.com quoting the `Transaction Id` against the order in `/freshinvestigations/{orderId}`
      * @param string $orderId
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\EditPendingFreshInvestigationBadRequestException
      * @throws \CreditSafe\API\Exception\EditPendingFreshInvestigationUnauthorizedException
      * @throws \CreditSafe\API\Exception\EditPendingFreshInvestigationForbiddenException
@@ -363,9 +314,9 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function editPendingFreshInvestigation(string $orderId, array $headerParameters)
+    public function editPendingFreshInvestigation(string $orderId)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\EditPendingFreshInvestigation($orderId, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\EditPendingFreshInvestigation($orderId));
     }
     /**
      * The Bank Verification tool allows customers to instantly verify that small and medium sized companies you are working with are providing correct bank details, to reduce fraud and avoid delays in your on boarding process. The bank data for these companies is provided to Creditsafe by various financial providers, including major banks. When you provides us with a company number and their bank details, we are able to perform instant checks to verify that those bank details are associated with that company and return - </br> • Match – We have bank information on the company, and the data provided by the customer matches this company’s records </br> • No Match – We have bank information on the company, but the data provided does not match any of the company’s records </br> • Data Unavailable – We do not have bank information on the company.
@@ -377,9 +328,6 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *    "iban"?: string, //IBAN to check
      *    "vatNumber"?: string, //VAT Number to check
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\BankMatchBadRequestException
      * @throws \CreditSafe\API\Exception\BankMatchUnauthorizedException
      * @throws \CreditSafe\API\Exception\BankMatchForbiddenException
@@ -387,22 +335,18 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function bankMatch(array $queryParameters, array $headerParameters)
+    public function bankMatch(array $queryParameters)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\BankMatch($queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\BankMatch($queryParameters));
     }
     /**
-     * Endpoint to return all user details relating to the Global Monitoring product.
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
      * @return \CreditSafe\API\Model\UserDetails
      */
-    public function monitoringUserDetails(array $headerParameters)
+    public function monitoringUserDetails()
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\MonitoringUserDetails($headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\MonitoringUserDetails());
     }
     /**
      * Endpoint to return a collection of `events` for the given company, optionally filtered on the supplied search criteria. Event information will only be returned if the company exists in at least one of your `portfolios`.
@@ -413,9 +357,6 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *    "page"?: int, //Starting page number (indexed from 0)
      *    "pageSize"?: int, //Number of items to return per Page (max 1000)
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\CompanyEventsBadRequestException
      * @throws \CreditSafe\API\Exception\CompanyEventsUnauthorizedException
      * @throws \CreditSafe\API\Exception\CompanyEventsForbiddenException
@@ -424,15 +365,11 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return \CreditSafe\API\Model\CompanyEventsResponse
      */
-    public function companyEvents(string $id, array $queryParameters, array $headerParameters)
+    public function companyEvents(string $id, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CompanyEvents($id, $queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CompanyEvents($id, $queryParameters));
     }
     /**
-     * Get all available notification event rules. Notification event rules allow you to control which events you wish to monitor for the `companies` contained within a given `portfolio`.
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\AllEventRulesBadRequestException
      * @throws \CreditSafe\API\Exception\AllEventRulesUnauthorizedException
      * @throws \CreditSafe\API\Exception\AllEventRulesForbiddenException
@@ -441,16 +378,13 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return \CreditSafe\API\Model\EventRulesResponse
      */
-    public function allEventRules(array $headerParameters)
+    public function allEventRules()
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\AllEventRules($headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\AllEventRules());
     }
     /**
      * Get all available notification event rules for the given `countryCode`. Notification event rules allow you to control which events you wish to monitor for the `companies` contained within a given `portfolio`.
      * @param string $countryCode ISO/Alpha 2 format country code for which notification event rules will be retured.
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\FilteredEventRulesBadRequestException
      * @throws \CreditSafe\API\Exception\FilteredEventRulesForbiddenException
      * @throws \CreditSafe\API\Exception\FilteredEventRulesNotFoundException
@@ -458,9 +392,9 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return \CreditSafe\API\Model\EventRulesResponse
      */
-    public function filteredEventRules(string $countryCode, array $headerParameters)
+    public function filteredEventRules(string $countryCode)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\FilteredEventRules($countryCode, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\FilteredEventRules($countryCode));
     }
     /**
      * Get all notification events generated for companies monitored in your portfolios, based on the notification rules enabled. The notification events returned will be filtered based upon the supplied search criteria.
@@ -473,9 +407,6 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *    "page"?: int, //Starting page number (indexed from 0)
      *    "pageSize"?: int, //Number of items to return per Page (max 1000)
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\NotificationEventsBadRequestException
      * @throws \CreditSafe\API\Exception\NotificationEventsUnauthorizedException
      * @throws \CreditSafe\API\Exception\NotificationEventsForbiddenException
@@ -484,9 +415,9 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return \CreditSafe\API\Model\NotificationEventsResponse
      */
-    public function notificationEvents(array $queryParameters, array $headerParameters)
+    public function notificationEvents(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\NotificationEvents($queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\NotificationEvents($queryParameters));
     }
     /**
      * Endpoint to get all Portfolios based on the supplied Search Criteria.
@@ -495,9 +426,6 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *    "page"?: int, //Starting page number (indexed from 0).
      *    "pageSize"?: int, //Number of items to return per Page (max 1000).
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\ListAllPortfoliosBadRequestException
      * @throws \CreditSafe\API\Exception\ListAllPortfoliosUnauthorizedException
      * @throws \CreditSafe\API\Exception\ListAllPortfoliosForbiddenException
@@ -506,16 +434,13 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function listAllPortfolios(array $queryParameters, array $headerParameters)
+    public function listAllPortfolios(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ListAllPortfolios($queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ListAllPortfolios($queryParameters));
     }
     /**
      * Endpoint to create a new Portfolio based on the supplied criteria. A portfolio can contain any number of `companies` that you wish to monitor changes to.
      * @param \CreditSafe\API\Model\MonitoringPortfoliosPostBody $requestBody
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\CreateMonitoringPortfolioBadRequestException
      * @throws \CreditSafe\API\Exception\CreateMonitoringPortfolioUnauthorizedException
      * @throws \CreditSafe\API\Exception\CreateMonitoringPortfolioForbiddenException
@@ -524,16 +449,13 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function createMonitoringPortfolio(\CreditSafe\API\Model\MonitoringPortfoliosPostBody $requestBody, array $headerParameters)
+    public function createMonitoringPortfolio(\CreditSafe\API\Model\MonitoringPortfoliosPostBody $requestBody)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CreateMonitoringPortfolio($requestBody, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CreateMonitoringPortfolio($requestBody));
     }
     /**
      * Delete the portfolio with portfolioId
      * @param string $portfolioId The unique identifier of the portfolio that you wish to delete, obtained from `/portfolios`.
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\DeleteMonitoringPortfolioByPortfolioIdBadRequestException
      * @throws \CreditSafe\API\Exception\DeleteMonitoringPortfolioByPortfolioIdUnauthorizedException
      * @throws \CreditSafe\API\Exception\DeleteMonitoringPortfolioByPortfolioIdForbiddenException
@@ -542,16 +464,13 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function deleteMonitoringPortfolioByPortfolioId(string $portfolioId, array $headerParameters)
+    public function deleteMonitoringPortfolioByPortfolioId(string $portfolioId)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\DeleteMonitoringPortfolioByPortfolioId($portfolioId, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\DeleteMonitoringPortfolioByPortfolioId($portfolioId));
     }
     /**
      * Get the portfolio with portfolioId
      * @param string $portfolioId The unique identifier for the portfolio that you wish to retrieve, obtained from `/portfolios`.
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\RetrievePortfolioByIdBadRequestException
      * @throws \CreditSafe\API\Exception\RetrievePortfolioByIdUnauthorizedException
      * @throws \CreditSafe\API\Exception\RetrievePortfolioByIdForbiddenException
@@ -560,17 +479,14 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function retrievePortfolioById(string $portfolioId, array $headerParameters)
+    public function retrievePortfolioById(string $portfolioId)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\RetrievePortfolioById($portfolioId, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\RetrievePortfolioById($portfolioId));
     }
     /**
      * Update Portfolio details such as Name, email reciepients, language and subject line.
      * @param string $portfolioId The unique identifier of the portfolio, obtained from `/portfolios`.
      * @param null|\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdPatchBody $requestBody
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\UpdatePortfolioDetailsBadRequestException
      * @throws \CreditSafe\API\Exception\UpdatePortfolioDetailsForbiddenException
      * @throws \CreditSafe\API\Exception\UpdatePortfolioDetailsNotFoundException
@@ -578,16 +494,13 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return mixed
      */
-    public function updatePortfolioDetails(string $portfolioId, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdPatchBody $requestBody, array $headerParameters)
+    public function updatePortfolioDetails(string $portfolioId, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\UpdatePortfolioDetails($portfolioId, $requestBody, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\UpdatePortfolioDetails($portfolioId, $requestBody));
     }
     /**
      * Get a list of distinct countries of companies monitored within a portfolio.
      * @param string $portfolioId The unique identifier of the portfolio, obtained from `/portfolios`.
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\ListCountriesOfMonitoredCompaniesBadRequestException
      * @throws \CreditSafe\API\Exception\ListCountriesOfMonitoredCompaniesUnauthorizedException
      * @throws \CreditSafe\API\Exception\ListCountriesOfMonitoredCompaniesForbiddenException
@@ -596,16 +509,13 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return array
      */
-    public function listCountriesOfMonitoredCompanies(string $portfolioId, array $headerParameters)
+    public function listCountriesOfMonitoredCompanies(string $portfolioId)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ListCountriesOfMonitoredCompanies($portfolioId, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ListCountriesOfMonitoredCompanies($portfolioId));
     }
     /**
      * Get all notification `eventRules` for the given `portfolioId`. Notification event rules allow you to control which events you wish to monitor for the `companies` contained within the given `portfolio`.
      * @param string $portfolioId The unique identifier for the portfolio that you wish to retrieve notification event rules for, obtained from `/portfolios`.
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\ListPortfolioEventRulesBadRequestException
      * @throws \CreditSafe\API\Exception\ListPortfolioEventRulesUnauthorizedException
      * @throws \CreditSafe\API\Exception\ListPortfolioEventRulesForbiddenException
@@ -614,17 +524,14 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return \CreditSafe\API\Model\EventRulesResponse
      */
-    public function listPortfolioEventRules(string $portfolioId, array $headerParameters)
+    public function listPortfolioEventRules(string $portfolioId)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ListPortfolioEventRules($portfolioId, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ListPortfolioEventRules($portfolioId));
     }
     /**
      * Get all eventRules, optionally filtered by country code
      * @param string $portfolioId The unique identifier of the portfolio, obtained from `/portfolios`.
      * @param string $countryCode Country code to show events for.
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\GetFilteredPortfolioEventRulesBadRequestException
      * @throws \CreditSafe\API\Exception\GetFilteredPortfolioEventRulesUnauthorizedException
      * @throws \CreditSafe\API\Exception\GetFilteredPortfolioEventRulesForbiddenException
@@ -633,18 +540,15 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function getFilteredPortfolioEventRules(string $portfolioId, string $countryCode, array $headerParameters)
+    public function getFilteredPortfolioEventRules(string $portfolioId, string $countryCode)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\GetFilteredPortfolioEventRules($portfolioId, $countryCode, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\GetFilteredPortfolioEventRules($portfolioId, $countryCode));
     }
     /**
      * Update eventRules for a portfolio
      * @param string $portfolioId The unique identifier of the portfolio, obtained from `/portfolios`.
      * @param string $countryCode Country code to show events for
      * @param null|\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdEventRulesCountryCodePutBodyItem[] $requestBody
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\PutMonitoringPortfoliosByPortfolioIdEventRuleByCountryCodeBadRequestException
      * @throws \CreditSafe\API\Exception\PutMonitoringPortfoliosByPortfolioIdEventRuleByCountryCodeUnauthorizedException
      * @throws \CreditSafe\API\Exception\PutMonitoringPortfoliosByPortfolioIdEventRuleByCountryCodeForbiddenException
@@ -653,16 +557,13 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return mixed
      */
-    public function putMonitoringPortfoliosByPortfolioIdEventRuleByCountryCode(string $portfolioId, string $countryCode, ?array $requestBody, array $headerParameters)
+    public function putMonitoringPortfoliosByPortfolioIdEventRuleByCountryCode(string $portfolioId, string $countryCode, ?array $requestBody = null)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\PutMonitoringPortfoliosByPortfolioIdEventRuleByCountryCode($portfolioId, $countryCode, $requestBody, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\PutMonitoringPortfoliosByPortfolioIdEventRuleByCountryCode($portfolioId, $countryCode, $requestBody));
     }
     /**
      * Update a portofolios event rules to default state. In Connect, default state means all rules are turned off.
      * @param string $portfolioId The unique identifier of the portfolio, obtained from `/portfolios`.
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\ResetPortfolioEventRulesToDefaultValuesBadRequestException
      * @throws \CreditSafe\API\Exception\ResetPortfolioEventRulesToDefaultValuesUnauthorizedException
      * @throws \CreditSafe\API\Exception\ResetPortfolioEventRulesToDefaultValuesForbiddenException
@@ -671,17 +572,14 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return mixed
      */
-    public function resetPortfolioEventRulesToDefaultValues(string $portfolioId, array $headerParameters)
+    public function resetPortfolioEventRulesToDefaultValues(string $portfolioId)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ResetPortfolioEventRulesToDefaultValues($portfolioId, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ResetPortfolioEventRulesToDefaultValues($portfolioId));
     }
     /**
      * Import companies into a portfolio using .csv, .xls or .xlsx file. Additionally provide an email address to get notified when the import process is done.
      * @param string $portfolioId The unique identifier of the portfolio, obtained from `/portfolios`.
      * @param \CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdImportPostBody $requestBody
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\PostMonitoringPortfoliosByPortfolioIdImportBadRequestException
      * @throws \CreditSafe\API\Exception\PostMonitoringPortfoliosByPortfolioIdImportUnauthorizedException
      * @throws \CreditSafe\API\Exception\PostMonitoringPortfoliosByPortfolioIdImportForbiddenException
@@ -690,17 +588,14 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function postMonitoringPortfoliosByPortfolioIdImport(string $portfolioId, \CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdImportPostBody $requestBody, array $headerParameters)
+    public function postMonitoringPortfoliosByPortfolioIdImport(string $portfolioId, \CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdImportPostBody $requestBody)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\PostMonitoringPortfoliosByPortfolioIdImport($portfolioId, $requestBody, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\PostMonitoringPortfoliosByPortfolioIdImport($portfolioId, $requestBody));
     }
     /**
      * Delete companies from portfolio and update new companies from CSV file
      * @param string $portfolioId The unique identifier of the portfolio, obtained from `/portfolios`.
      * @param \CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdSyncPostBody $requestBody
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\SyncPortfolioCompaniesToCSVRecordsBadRequestException
      * @throws \CreditSafe\API\Exception\SyncPortfolioCompaniesToCSVRecordsUnauthorizedException
      * @throws \CreditSafe\API\Exception\SyncPortfolioCompaniesToCSVRecordsForbiddenException
@@ -709,16 +604,13 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function syncPortfolioCompaniesToCSVRecords(string $portfolioId, \CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdSyncPostBody $requestBody, array $headerParameters)
+    public function syncPortfolioCompaniesToCSVRecords(string $portfolioId, \CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdSyncPostBody $requestBody)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\SyncPortfolioCompaniesToCSVRecords($portfolioId, $requestBody, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\SyncPortfolioCompaniesToCSVRecords($portfolioId, $requestBody));
     }
     /**
      * Get current portfolio risk summary information
      * @param string $portfolioId The unique identifier of the portfolio, obtained from `/portfolios`.
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\PortoflioRiskSummaryBadRequestException
      * @throws \CreditSafe\API\Exception\PortoflioRiskSummaryUnauthorizedException
      * @throws \CreditSafe\API\Exception\PortoflioRiskSummaryForbiddenException
@@ -727,9 +619,9 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function portoflioRiskSummary(string $portfolioId, array $headerParameters)
+    public function portoflioRiskSummary(string $portfolioId)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\PortoflioRiskSummary($portfolioId, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\PortoflioRiskSummary($portfolioId));
     }
     /**
      * Get all notificationEvents based on the portfolio id, optionally filter with query parameters
@@ -741,9 +633,6 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *    "page"?: int, //Starting page number (indexed from 0)
      *    "sortBy"?: string, //Sort results by this column. Null values of sort column are listed after non-nulls.
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\ListNotificationEventsInAPortfolioFilteredBadRequestException
      * @throws \CreditSafe\API\Exception\ListNotificationEventsInAPortfolioFilteredUnauthorizedException
      * @throws \CreditSafe\API\Exception\ListNotificationEventsInAPortfolioFilteredForbiddenException
@@ -752,18 +641,15 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function listNotificationEventsInAPortfolioFiltered(string $portfolioId, array $queryParameters, array $headerParameters)
+    public function listNotificationEventsInAPortfolioFiltered(string $portfolioId, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ListNotificationEventsInAPortfolioFiltered($portfolioId, $queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ListNotificationEventsInAPortfolioFiltered($portfolioId, $queryParameters));
     }
     /**
      * Set a `true` or `false` flag on isProcessed for a given event
      * @param string $portfolioId The unique identifier of the portfolio, obtained from `/portfolios`.
      * @param string $notificationEventId A unique notification event ID.
      * @param null|\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdNotificationEventsNotificationEventIdPatchBody $requestBody
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\UpdateIsProcessedFlagOnAnNotificationEventBadRequestException
      * @throws \CreditSafe\API\Exception\UpdateIsProcessedFlagOnAnNotificationEventUnauthorizedException
      * @throws \CreditSafe\API\Exception\UpdateIsProcessedFlagOnAnNotificationEventForbiddenException
@@ -772,9 +658,9 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function updateIsProcessedFlagOnAnNotificationEvent(string $portfolioId, string $notificationEventId, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdNotificationEventsNotificationEventIdPatchBody $requestBody, array $headerParameters)
+    public function updateIsProcessedFlagOnAnNotificationEvent(string $portfolioId, string $notificationEventId, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdNotificationEventsNotificationEventIdPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\UpdateIsProcessedFlagOnAnNotificationEvent($portfolioId, $notificationEventId, $requestBody, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\UpdateIsProcessedFlagOnAnNotificationEvent($portfolioId, $notificationEventId, $requestBody));
     }
     /**
      * Get all companies from a specific portfolio based on the portfolio id, optionally filter with query parameters
@@ -786,9 +672,6 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *    "countryCode"?: string, //Return <<resourcePathName>> that match the given countryCode
      *    "events"?: bool, //If set to true, all events will be returned for each company
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\ListFilteredCompaniesInAPortfolioBadRequestException
      * @throws \CreditSafe\API\Exception\ListFilteredCompaniesInAPortfolioUnauthorizedException
      * @throws \CreditSafe\API\Exception\ListFilteredCompaniesInAPortfolioForbiddenException
@@ -797,17 +680,14 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function listFilteredCompaniesInAPortfolio(string $portfolioId, array $queryParameters, array $headerParameters)
+    public function listFilteredCompaniesInAPortfolio(string $portfolioId, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ListFilteredCompaniesInAPortfolio($portfolioId, $queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ListFilteredCompaniesInAPortfolio($portfolioId, $queryParameters));
     }
     /**
      * Add new company to portfolio
      * @param string $portfolioId The unique identifier of the portfolio, obtained from `/portfolios`.
      * @param null|\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdCompaniesPostBody $requestBody
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\PostMonitoringPortfoliosByPortfolioIdCompanyBadRequestException
      * @throws \CreditSafe\API\Exception\PostMonitoringPortfoliosByPortfolioIdCompanyUnauthorizedException
      * @throws \CreditSafe\API\Exception\PostMonitoringPortfoliosByPortfolioIdCompanyForbiddenException
@@ -816,9 +696,9 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function postMonitoringPortfoliosByPortfolioIdCompany(string $portfolioId, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdCompaniesPostBody $requestBody, array $headerParameters)
+    public function postMonitoringPortfoliosByPortfolioIdCompany(string $portfolioId, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdCompaniesPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\PostMonitoringPortfoliosByPortfolioIdCompany($portfolioId, $requestBody, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\PostMonitoringPortfoliosByPortfolioIdCompany($portfolioId, $requestBody));
     }
     /**
      * Copy companies from one portfolio to single (or) multiple portfolios.
@@ -827,9 +707,6 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @param array{
      *    "copyAll"?: bool, //When CopyAll queryparameter is False, portfolios and companies list needs to be passed. When CopyAll queryparameter is True, only portfolios need to be passed and companies List must be empty. All companies are copied from current portfolio are considered here.
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\CopyCompaniesFromOneToAnotherPortfolioSBadRequestException
      * @throws \CreditSafe\API\Exception\CopyCompaniesFromOneToAnotherPortfolioSUnauthorizedException
      * @throws \CreditSafe\API\Exception\CopyCompaniesFromOneToAnotherPortfolioSForbiddenException
@@ -838,9 +715,9 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function copyCompaniesFromOneToAnotherPortfolioS(string $portfolioId, \CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdCompaniesCopyPostBody $requestBody, array $queryParameters, array $headerParameters)
+    public function copyCompaniesFromOneToAnotherPortfolioS(string $portfolioId, \CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdCompaniesCopyPostBody $requestBody, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CopyCompaniesFromOneToAnotherPortfolioS($portfolioId, $requestBody, $queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CopyCompaniesFromOneToAnotherPortfolioS($portfolioId, $requestBody, $queryParameters));
     }
     /**
      * Move companies from one portfolio to single (or) multiple portfolios.
@@ -849,9 +726,6 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @param array{
      *    "removeAll"?: bool, //When RemoveAll queryparameter is False, portfolios and companies List needs to be passed. When RemoveAll queryparameter is True, only portfolios need to be passed and companies List must be empty. All companies are moved and deleted from current portfolio
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\MoveCompaniesFromOneToAnotherPortfolioSBadRequestException
      * @throws \CreditSafe\API\Exception\MoveCompaniesFromOneToAnotherPortfolioSUnauthorizedException
      * @throws \CreditSafe\API\Exception\MoveCompaniesFromOneToAnotherPortfolioSForbiddenException
@@ -860,9 +734,9 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function moveCompaniesFromOneToAnotherPortfolioS(string $portfolioId, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdCompaniesRemovePostBody $requestBody, array $queryParameters, array $headerParameters)
+    public function moveCompaniesFromOneToAnotherPortfolioS(string $portfolioId, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdCompaniesRemovePostBody $requestBody = null, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\MoveCompaniesFromOneToAnotherPortfolioS($portfolioId, $requestBody, $queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\MoveCompaniesFromOneToAnotherPortfolioS($portfolioId, $requestBody, $queryParameters));
     }
     /**
      * Delete companies from current portfolio
@@ -871,9 +745,6 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @param array{
      *    "clearAll"?: bool, //When ClearAll queryparameter is False,Companies List needs to be passed. When ClearAll queryparameter is True, Companies List must be empty. All companies will be deleted
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\ClearCompaniesFromAPortfolioBadRequestException
      * @throws \CreditSafe\API\Exception\ClearCompaniesFromAPortfolioUnauthorizedException
      * @throws \CreditSafe\API\Exception\ClearCompaniesFromAPortfolioForbiddenException
@@ -882,17 +753,14 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function clearCompaniesFromAPortfolio(string $portfolioId, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdCompaniesClearPatchBody $requestBody, array $queryParameters, array $headerParameters)
+    public function clearCompaniesFromAPortfolio(string $portfolioId, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdCompaniesClearPatchBody $requestBody = null, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ClearCompaniesFromAPortfolio($portfolioId, $requestBody, $queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ClearCompaniesFromAPortfolio($portfolioId, $requestBody, $queryParameters));
     }
     /**
      * Delete a Company
      * @param string $portfolioId The unique identifier of the portfolio, obtained from `/portfolios`.
      * @param string $id A company Safe Number or Connect ID.
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\DeleteMonitoringPortfoliosByPortfolioIdCompanyByIdBadRequestException
      * @throws \CreditSafe\API\Exception\DeleteMonitoringPortfoliosByPortfolioIdCompanyByIdUnauthorizedException
      * @throws \CreditSafe\API\Exception\DeleteMonitoringPortfoliosByPortfolioIdCompanyByIdForbiddenException
@@ -901,17 +769,14 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function deleteMonitoringPortfoliosByPortfolioIdCompanyById(string $portfolioId, string $id, array $headerParameters)
+    public function deleteMonitoringPortfoliosByPortfolioIdCompanyById(string $portfolioId, string $id)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\DeleteMonitoringPortfoliosByPortfolioIdCompanyById($portfolioId, $id, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\DeleteMonitoringPortfoliosByPortfolioIdCompanyById($portfolioId, $id));
     }
     /**
      * Get a company from a portofolio using a company id
      * @param string $portfolioId The unique identifier of the portfolio, obtained from `/portfolios`.
      * @param string $id A company Safe Number or Connect ID.
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\GetAMonitoredCompanyFromAPortfolioBadRequestException
      * @throws \CreditSafe\API\Exception\GetAMonitoredCompanyFromAPortfolioUnauthorizedException
      * @throws \CreditSafe\API\Exception\GetAMonitoredCompanyFromAPortfolioForbiddenException
@@ -920,18 +785,15 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function getAMonitoredCompanyFromAPortfolio(string $portfolioId, string $id, array $headerParameters)
+    public function getAMonitoredCompanyFromAPortfolio(string $portfolioId, string $id)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\GetAMonitoredCompanyFromAPortfolio($portfolioId, $id, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\GetAMonitoredCompanyFromAPortfolio($portfolioId, $id));
     }
     /**
      * Updates the company details in a specified portfolio
      * @param string $portfolioId The unique identifier of the portfolio, obtained from `/portfolios`.
      * @param string $id A company Safe Number or Connect ID.
      * @param null|\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdCompaniesIdPatchBody $requestBody
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\UpdateCompanyDetailsInAPortfolioBadRequestException
      * @throws \CreditSafe\API\Exception\UpdateCompanyDetailsInAPortfolioUnauthorizedException
      * @throws \CreditSafe\API\Exception\UpdateCompanyDetailsInAPortfolioForbiddenException
@@ -940,9 +802,9 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return mixed
      */
-    public function updateCompanyDetailsInAPortfolio(string $portfolioId, string $id, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdCompaniesIdPatchBody $requestBody, array $headerParameters)
+    public function updateCompanyDetailsInAPortfolio(string $portfolioId, string $id, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdCompaniesIdPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\UpdateCompanyDetailsInAPortfolio($portfolioId, $id, $requestBody, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\UpdateCompanyDetailsInAPortfolio($portfolioId, $id, $requestBody));
     }
     /**
      * List of notification events based on the company id,optionally filtered with query parameters
@@ -956,9 +818,6 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *    "isProcessed"?: bool, //A flag that can be set to `true` boolean value to mark it as an event that has beebn actioned.
      *    "sortBy"?: string, //Sort results by this column. Null values of sort column are listed after non-nulls.
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\ListCompanySpecificNotificationEventsBadRequestException
      * @throws \CreditSafe\API\Exception\ListCompanySpecificNotificationEventsUnauthorizedException
      * @throws \CreditSafe\API\Exception\ListCompanySpecificNotificationEventsForbiddenException
@@ -967,16 +826,13 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function listCompanySpecificNotificationEvents(string $portfolioId, string $id, array $queryParameters, array $headerParameters)
+    public function listCompanySpecificNotificationEvents(string $portfolioId, string $id, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ListCompanySpecificNotificationEvents($portfolioId, $id, $queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ListCompanySpecificNotificationEvents($portfolioId, $id, $queryParameters));
     }
     /**
      * Retrieve user permissions within the customer for a portfolio
      * @param string $portfolioId The unique identifier of the portfolio, obtained from `/portfolios`.
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\PortfolioUserPermissionsBadRequestException
      * @throws \CreditSafe\API\Exception\PortfolioUserPermissionsUnauthorizedException
      * @throws \CreditSafe\API\Exception\PortfolioUserPermissionsForbiddenException
@@ -985,17 +841,14 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function portfolioUserPermissions(string $portfolioId, array $headerParameters)
+    public function portfolioUserPermissions(string $portfolioId)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\PortfolioUserPermissions($portfolioId, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\PortfolioUserPermissions($portfolioId));
     }
     /**
      * Update/Create user permissions within the customer for portfolio
      * @param string $portfolioId The unique identifier of the portfolio, obtained from `/portfolios`.
      * @param null|\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdSharingPermissionsPatchBody $requestBody
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\SharePortfolioIdBadRequestException
      * @throws \CreditSafe\API\Exception\SharePortfolioIdUnauthorizedException
      * @throws \CreditSafe\API\Exception\SharePortfolioIdForbiddenException
@@ -1004,9 +857,9 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function sharePortfolioId(string $portfolioId, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdSharingPermissionsPatchBody $requestBody, array $headerParameters)
+    public function sharePortfolioId(string $portfolioId, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdSharingPermissionsPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\SharePortfolioId($portfolioId, $requestBody, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\SharePortfolioId($portfolioId, $requestBody));
     }
     /**
      * List available decision trees available.
@@ -1016,9 +869,6 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *    "sortDir"?: string,
      *    "callRef"?: string, //Call Reference
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\ListDecisionTreesBadRequestException
      * @throws \CreditSafe\API\Exception\ListDecisionTreesUnauthorizedException
      * @throws \CreditSafe\API\Exception\ListDecisionTreesNotFoundException
@@ -1026,9 +876,9 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return \CreditSafe\API\Model\GuidSuccessResponse
      */
-    public function listDecisionTrees(array $queryParameters, array $headerParameters)
+    public function listDecisionTrees(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ListDecisionTrees($queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ListDecisionTrees($queryParameters));
     }
     /**
      * Calls a Decision Tree with the provided parameters to return a Decision.
@@ -1039,9 +889,6 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *    "originationId"?: string, //the origin id of the company we want a decision on. Only up to 100 characters are allowed, the rest will be truncated.
      *    "callRef"?: string, //Call Reference
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\RunDecisionTreeBadRequestException
      * @throws \CreditSafe\API\Exception\RunDecisionTreeUnauthorizedException
      * @throws \CreditSafe\API\Exception\RunDecisionTreeForbiddenException
@@ -1050,15 +897,11 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function runDecisionTree(string $provenirId, ?\stdClass $requestBody, array $queryParameters, array $headerParameters)
+    public function runDecisionTree(string $provenirId, ?\stdClass $requestBody, array $queryParameters)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\RunDecisionTree($provenirId, $requestBody, $queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\RunDecisionTree($provenirId, $requestBody, $queryParameters));
     }
     /**
-     * Returns the search parameters available to use when making a compliance search request against any Company `predefined Search`.
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\CompanyComplianceSearchCriteriaBadRequestException
      * @throws \CreditSafe\API\Exception\CompanyComplianceSearchCriteriaUnauthorizedException
      * @throws \CreditSafe\API\Exception\CompanyComplianceSearchCriteriaForbiddenException
@@ -1067,15 +910,11 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function companyComplianceSearchCriteria(array $headerParameters)
+    public function companyComplianceSearchCriteria()
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CompanyComplianceSearchCriteria($headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CompanyComplianceSearchCriteria());
     }
     /**
-     * This endpoint returns the list of all available company `predefined Search` types. A `predefined Search` is defined by the compliance watchlist to be be screened, the confidence in matches returned by your search and the entity type (company or person). They are set at 5% increments between 75-100% match confidence. For example - Searching against the `predefined Search` `c-Sanct-95` will look to match your search criteria against the Company Sanctions watchlist and return anything with 95% match confidence.
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\ListOfCompanyPreDefinedSearchesBadRequestException
      * @throws \CreditSafe\API\Exception\ListOfCompanyPreDefinedSearchesUnauthorizedException
      * @throws \CreditSafe\API\Exception\ListOfCompanyPreDefinedSearchesForbiddenException
@@ -1083,9 +922,9 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return \CreditSafe\API\Model\CompliancePreDefinedSearches
      */
-    public function listOfCompanyPreDefinedSearches(array $headerParameters)
+    public function listOfCompanyPreDefinedSearches()
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ListOfCompanyPreDefinedSearches($headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ListOfCompanyPreDefinedSearches());
     }
     /**
      * Searches the provided `Predefined search` list with your search criteria. Results returned here indicate potential matches (depending on the predefined Search used).
@@ -1100,9 +939,6 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *    "province"?: string, //Address part identifier - Province/State of the entity.
      *    "phoneNo"?: string, //Phone Number of the entity.
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\CompanyComplianceSearchBadRequestException
      * @throws \CreditSafe\API\Exception\CompanyComplianceSearchUnauthorizedException
      * @throws \CreditSafe\API\Exception\CompanyComplianceSearchForbiddenException
@@ -1110,15 +946,11 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return \CreditSafe\API\Model\ComplianceSearchResult
      */
-    public function companyComplianceSearch(string $predefinedSearch, array $queryParameters, array $headerParameters)
+    public function companyComplianceSearch(string $predefinedSearch, array $queryParameters)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CompanyComplianceSearch($predefinedSearch, $queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CompanyComplianceSearch($predefinedSearch, $queryParameters));
     }
     /**
-     * Returns the search parameters available to use when making a compliance search request against any Individual/Person `predefined Search`.
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\IndividualsComplianceSearchCriteriaBadRequestException
      * @throws \CreditSafe\API\Exception\IndividualsComplianceSearchCriteriaUnauthorizedException
      * @throws \CreditSafe\API\Exception\IndividualsComplianceSearchCriteriaForbiddenException
@@ -1127,15 +959,11 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function individualsComplianceSearchCriteria(array $headerParameters)
+    public function individualsComplianceSearchCriteria()
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\IndividualsComplianceSearchCriteria($headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\IndividualsComplianceSearchCriteria());
     }
     /**
-     * This endpoint returns the list of all available company `predefined Search` types. A `predefined Search` is defined by the compliance watchlist to be be screened, the confidence in matches returned by your search and the entity type (company or person). They are set at 5% increments between 75-100% match confidence. For example - Searching against the `predefined Search` `p-Sanct-95` will look to match your search criteria against the Individuals/Person Sanctions watchlist and return anything with 95% match confidence.
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\ListOfIndividualsPreDefinedSearchesBadRequestException
      * @throws \CreditSafe\API\Exception\ListOfIndividualsPreDefinedSearchesUnauthorizedException
      * @throws \CreditSafe\API\Exception\ListOfIndividualsPreDefinedSearchesForbiddenException
@@ -1143,9 +971,9 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return \CreditSafe\API\Model\CompliancePreDefinedSearches
      */
-    public function listOfIndividualsPreDefinedSearches(array $headerParameters)
+    public function listOfIndividualsPreDefinedSearches()
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ListOfIndividualsPreDefinedSearches($headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\ListOfIndividualsPreDefinedSearches());
     }
     /**
      * Searches the provided `Predefined search` list with your search criteria. Results returned here indicate potential matches (depending on the predefined Search used).
@@ -1160,9 +988,6 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *    "province"?: string, //Address part identifier - Province/State of the entity.
      *    "phoneNo"?: string, //Phone Number of the entity.
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\IndividualPersonComplianceSearchBadRequestException
      * @throws \CreditSafe\API\Exception\IndividualPersonComplianceSearchUnauthorizedException
      * @throws \CreditSafe\API\Exception\IndividualPersonComplianceSearchForbiddenException
@@ -1170,9 +995,9 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return \CreditSafe\API\Model\ComplianceSearchResult
      */
-    public function individualPersonComplianceSearch(string $predefinedSearch, array $queryParameters, array $headerParameters)
+    public function individualPersonComplianceSearch(string $predefinedSearch, array $queryParameters)
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\IndividualPersonComplianceSearch($predefinedSearch, $queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\IndividualPersonComplianceSearch($predefinedSearch, $queryParameters));
     }
     /**
      * Endpoint to return mandatory parameters or metadata associated with specific country Company Report requests. To add a custom data parameter, add a Parameter with the key=value pair in the format customData=key::allowedValue I.e. Suppling `DE` as a country code will return a list of reasons for requesting a DE Credit Report (which is a legal requirement to supply with each Credit Report request in Germany). This will provide a list of allowedValues to enter into the mandatory Parameter `customData` = `de_reason_code::allowedValue`
@@ -1180,9 +1005,6 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @param array{
      *    "template"?: string, //Report template (currently unncessary to provide.)
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      * @throws \CreditSafe\API\Exception\CustomReportParametersBadRequestException
      * @throws \CreditSafe\API\Exception\CustomReportParametersUnauthorizedException
      * @throws \CreditSafe\API\Exception\CustomReportParametersForbiddenException
@@ -1191,9 +1013,9 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      *
      * @return null
      */
-    public function customReportParameters(string $country, array $queryParameters, array $headerParameters)
+    public function customReportParameters(string $country, array $queryParameters = [])
     {
-        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CustomReportParameters($country, $queryParameters, $headerParameters));
+        return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CustomReportParameters($country, $queryParameters));
     }
     /**
      * @param list<callable(\Symfony\Contracts\HttpClient\HttpClientInterface): \Symfony\Contracts\HttpClient\HttpClientInterface> $additionalPlugins HttpClientInterface decorator factories, applied left-to-right after the server URL decorator

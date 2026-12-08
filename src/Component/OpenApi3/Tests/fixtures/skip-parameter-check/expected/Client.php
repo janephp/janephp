@@ -8,11 +8,11 @@ class Client extends \Jane\OpenApi3\Tests\Expected\SkipParameterCheck\Runtime\Cl
      * @param string $testPath
      * @param array{
      *    "testQuery": string,
-     *    "testQuerySkipped": string,
+     *    "testQuerySkipped"?: mixed,
      * } $queryParameters
      * @param array{
      *    "testHeader": string,
-     *    "testHeaderSkipped": string,
+     *    "testHeaderSkipped"?: mixed,
      * } $headerParameters
      *
      * @return null

@@ -303,6 +303,9 @@ class PaginatedOperationGenerator
         foreach ($declaredQueryParameters as $name => $declaredQueryParameter) {
             if (1 === \count($declaredQueryParameter['types']) && \in_array($declaredQueryParameter['types'][0], ['int', 'float', 'bool'], true)) {
                 $scalarTypes[$name] = $declaredQueryParameter['types'][0];
+            } elseif (['int', 'float'] === $declaredQueryParameter['types']) {
+                // a `number` parameter
+                $scalarTypes[$name] = 'float';
             }
         }
 

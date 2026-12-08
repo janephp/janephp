@@ -15,6 +15,8 @@ use PhpParser\Node\Stmt;
 
 trait GetGetPathStylesTrait
 {
+    use ParameterContentTypeTrait;
+
     public function getPathStylesMethod(OperationGuess $operation, string $methodName, GuessClass $guessClass): ?Stmt\ClassMethod
     {
         $styles = [];
@@ -27,8 +29,13 @@ trait GetGetPathStylesTrait
                 continue;
             }
 
-            // Content based serialization takes precedence over styles.
-            if (null !== ($parameter->content ?? null)) {
+            // A parameter with a `content` is encoded with its media type.
+            $contentType = $this->getParameterContentType($parameter);
+            if (null !== $contentType) {
+                $styles[$parameter->name] = new Expr\Array_([
+                    new Expr\ArrayItem(new Scalar\String_($contentType), new Scalar\String_('contentType')),
+                ]);
+
                 continue;
             }
 

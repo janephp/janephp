@@ -38,7 +38,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Parameters\Runtime\
      * @param array{
      *    "testString"?: string,
      *    "testInteger"?: int,
-     *    "testFloat"?: int,
+     *    "testFloat"?: int|float,
      *    "testArray"?: array,
      *    "testRequired": string,
      *    "testDefault"?: string,
@@ -55,7 +55,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Parameters\Runtime\
      * @param array{
      *    "testString"?: string,
      *    "testInteger"?: int,
-     *    "testFloat"?: int,
+     *    "testFloat"?: int|float,
      *    "testArray"?: array,
      *    "testRequired": string,
      *    "testDefault"?: string,
@@ -101,12 +101,12 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Parameters\Runtime\
     /**
      * @param string $testString
      * @param int $testInteger
-     * @param int $testFloat
+     * @param float $testFloat
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Parameters\Exception\BadResponseException
      *
      * @return null
      */
-    public function testPathParameters(string $testString, int $testInteger, int $testFloat)
+    public function testPathParameters(string $testString, int $testInteger, float $testFloat)
     {
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Parameters\Endpoint\TestPathParameters($testString, $testInteger, $testFloat));
     }
@@ -159,7 +159,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Parameters\Runtime\
     /**
      * @param array{
      *    "columns"?: array,
-     *    "properties[]"?: array,
+     *    "properties"?: array,
      * } $queryParameters
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Parameters\Exception\BadResponseException
      *

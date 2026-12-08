@@ -8,7 +8,7 @@ class TestHeaderParameters extends \Jane\Component\OpenApi2\Tests\Expected\Param
      * @param array{
      *    "testString"?: string,
      *    "testInteger"?: int,
-     *    "testFloat"?: int,
+     *    "testFloat"?: int|float,
      *    "testArray"?: array,
      *    "testRequired": string,
      *    "testDefault"?: string,
@@ -39,7 +39,7 @@ class TestHeaderParameters extends \Jane\Component\OpenApi2\Tests\Expected\Param
         $optionsResolver->setDefaults(['testDefault' => 'test']);
         $optionsResolver->addAllowedTypes('testString', ['string']);
         $optionsResolver->addAllowedTypes('testInteger', ['int']);
-        $optionsResolver->addAllowedTypes('testFloat', ['int']);
+        $optionsResolver->addAllowedTypes('testFloat', ['int', 'float']);
         $optionsResolver->addAllowedTypes('testArray', ['array']);
         $optionsResolver->addAllowedTypes('testRequired', ['string']);
         $optionsResolver->addAllowedTypes('testDefault', ['string']);

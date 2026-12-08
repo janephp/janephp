@@ -9,11 +9,11 @@ class Client extends \Jane\OpenApi2\Tests\Expected\SkipParameterCheck\Runtime\Cl
      * @param array|null $testBody
      * @param array{
      *    "testQuery": string,
-     *    "testQuerySkipped": string,
+     *    "testQuerySkipped"?: mixed,
      * } $queryParameters
      * @param array{
      *    "testHeader"?: string,
-     *    "testHeaderSkipped"?: string,
+     *    "testHeaderSkipped"?: mixed,
      * } $headerParameters
      * @throws \Jane\OpenApi2\Tests\Expected\SkipParameterCheck\Exception\BadResponseException
      *

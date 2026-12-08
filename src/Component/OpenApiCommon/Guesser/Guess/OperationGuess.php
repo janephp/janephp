@@ -53,6 +53,64 @@ class OperationGuess
         return $this->parameters;
     }
 
+    /**
+     * An operation parameter overrides the path item parameter with the same `name` and `in`
+     * (the specification forbids duplicates): it takes the place of the path item one.
+     *
+     * @param callable(mixed): mixed $resolve resolves a parameter, or a reference to one, to the parameter object
+     */
+    public function deduplicateParameters(callable $resolve): void
+    {
+        $parameters = $positions = [];
+        foreach ($this->parameters as $parameter) {
+            $identity = self::parameterIdentity($resolve($parameter));
+
+            if (null !== $identity && isset($positions[$identity])) {
+                $parameters[$positions[$identity]] = $parameter;
+
+                continue;
+            }
+
+            $parameters[] = $parameter;
+            if (null !== $identity) {
+                $positions[$identity] = array_key_last($parameters);
+            }
+        }
+
+        $this->parameters = $parameters;
+    }
+
+    /**
+     * Drops the parameters the predicate matches.
+     *
+     * @param callable(mixed): mixed $resolve   resolves a parameter, or a reference to one, to the parameter object
+     * @param callable(object): bool $predicate tells whether a resolved parameter is dropped
+     */
+    public function removeParameters(callable $resolve, callable $predicate): void
+    {
+        $this->parameters = array_values(array_filter($this->parameters, static function ($parameter) use ($resolve, $predicate): bool {
+            $resolved = $resolve($parameter);
+
+            return !\is_object($resolved) || !$predicate($resolved);
+        }));
+    }
+
+    private static function parameterIdentity(mixed $parameter): ?string
+    {
+        if (!\is_object($parameter)) {
+            return null;
+        }
+
+        $name = $parameter->name ?? null;
+        $in = $parameter->in ?? null;
+
+        if (!\is_string($name) || !\is_string($in)) {
+            return null;
+        }
+
+        return $in . "\0" . $name;
+    }
+
     public function getMethod(): string
     {
         return $this->method;

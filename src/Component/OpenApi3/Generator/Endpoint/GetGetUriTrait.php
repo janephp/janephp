@@ -48,9 +48,10 @@ trait GetGetUriTrait
 
             // Parameters declaring a non-default style are serialized by the
             // runtime encoder, their declaration lives in getPathStyles().
+            // So are the parameters with a `content`, encoded with their media type.
             $style = ($parameter->style ?? null) ?? 'simple';
             $explode = ($parameter->explode ?? null) ?? false;
-            if ('simple' !== $style || $explode) {
+            if ('simple' !== $style || $explode || null !== ($parameter->content ?? null)) {
                 $styledParameterNames[$index] = ($parameter->name ?? null);
             }
         }

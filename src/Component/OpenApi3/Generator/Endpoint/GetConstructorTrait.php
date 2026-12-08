@@ -31,9 +31,9 @@ trait GetConstructorTrait
 
     public function getConstructor(OperationGuess $operation, Context $context, GuessClass $guessClass, NonBodyParameterGenerator $nonBodyParameterGenerator, RequestBodyGenerator $requestBodyGenerator): array
     {
-        $pathParams = $pathParamsDoc = $pathParamsWithDefaultValue = $pathParamsWithDefaultValueDoc = $queryParamsDoc = $headerParamsDoc = $methodStatements = $pathProperties = $queryParamsInfo = [];
+        $pathParams = $pathParamsDoc = $pathParamsWithDefaultValue = $pathParamsWithDefaultValueDoc = $queryParamsDoc = $headerParamsDoc = $cookieParamsDoc = $methodStatements = $pathProperties = $queryParamsInfo = [];
         $bodyParam = $bodyDoc = $bodyAssign = null;
-        $queryParamsRequired = $headerParamsRequired = false;
+        $queryParamsRequired = $headerParamsRequired = $cookieParamsRequired = false;
         $parameters = [];
         $contentTypes = $this->getContentTypes($operation, $guessClass, $context);
 
@@ -84,6 +84,10 @@ trait GetConstructorTrait
                 $headerParamsDoc[] = $nonBodyParameterGenerator->generateOptionDocParameter($parameter);
                 $headerParamsRequired = $headerParamsRequired || $nonBodyParameterGenerator->isOptionRequired($parameter);
             }
+            if ($parameter instanceof Parameter && EndpointGenerator::IN_COOKIE === ($parameter->in ?? null)) {
+                $cookieParamsDoc[] = $nonBodyParameterGenerator->generateOptionDocParameter($parameter);
+                $cookieParamsRequired = $cookieParamsRequired || $nonBodyParameterGenerator->isOptionRequired($parameter);
+            }
         }
 
         if (($requestBody = $operation->getOperation()->requestBody ?? null) instanceof RequestBody && null !== $requestBody->content) {
@@ -101,6 +105,7 @@ trait GetConstructorTrait
             $bodyAssign !== null ? [$bodyAssign] : [],
             \count($queryParamsDoc) > 0 ? [new Stmt\Expression(new Expr\Assign(new Expr\PropertyFetch(new Expr\Variable('this'), 'queryParameters'), new Expr\Variable('queryParameters')))] : [],
             \count($headerParamsDoc) > 0 ? [new Stmt\Expression(new Expr\Assign(new Expr\PropertyFetch(new Expr\Variable('this'), 'headerParameters'), new Expr\Variable('headerParameters')))] : [],
+            \count($cookieParamsDoc) > 0 ? [new Stmt\Expression(new Expr\Assign(new Expr\PropertyFetch(new Expr\Variable('this'), 'cookieParameters'), new Expr\Variable('cookieParameters')))] : [],
             \count($contentTypes) > 1 ? [new Stmt\Expression(new Expr\Assign(new Expr\PropertyFetch(new Expr\Variable('this'), 'accept'), new Expr\Variable('accept')))] : []
         );
 
@@ -114,6 +119,7 @@ trait GetConstructorTrait
             $bodyParam ? [$bodyParam] : [],
             \count($queryParamsDoc) > 0 ? [$this->optionsArrayParameter('queryParameters', $queryParamsRequired)] : [],
             \count($headerParamsDoc) > 0 ? [$this->optionsArrayParameter('headerParameters', $headerParamsRequired)] : [],
+            \count($cookieParamsDoc) > 0 ? [$this->optionsArrayParameter('cookieParameters', $cookieParamsRequired)] : [],
             \count($contentTypes) > 1 ? [new Node\Param(new Expr\Variable('accept'), new Expr\Array_(), new Name('array'))] : []
         ));
 
@@ -123,6 +129,7 @@ trait GetConstructorTrait
             $bodyDoc ? [$bodyDoc] : [],
             \count($queryParamsDoc) > 0 ? [$nonBodyParameterGenerator->generateOptionsArrayDocParameter('queryParameters', $queryParamsDoc)] : [],
             \count($headerParamsDoc) > 0 ? [$nonBodyParameterGenerator->generateOptionsArrayDocParameter('headerParameters', $headerParamsDoc)] : [],
+            \count($cookieParamsDoc) > 0 ? [$nonBodyParameterGenerator->generateOptionsArrayDocParameter('cookieParameters', $cookieParamsDoc)] : [],
             \count($contentTypes) > 1 ? [' * @param array $accept Accept content header ' .
                 str_replace('*/', '*\\/', implode('|', $this->getContentTypes($operation, $guessClass, $context)))] : []
         );
@@ -189,6 +196,8 @@ trait GetConstructorTrait
                 $reservedVariables[] = 'queryParameters';
             } elseif (EndpointGenerator::IN_HEADER === ($parameter->in ?? null)) {
                 $reservedVariables[] = 'headerParameters';
+            } elseif (EndpointGenerator::IN_COOKIE === ($parameter->in ?? null)) {
+                $reservedVariables[] = 'cookieParameters';
             }
         }
 

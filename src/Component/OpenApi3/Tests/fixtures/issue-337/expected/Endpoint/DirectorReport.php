@@ -11,15 +11,11 @@ class DirectorReport extends \CreditSafe\API\Runtime\Client\BaseEndpoint impleme
      *    "language"?: string, //Report Language - The JSON structure of the Report is language invariant, but field content will return as the given language, where available.
      *    "callRef"?: string, //Call Reference
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      */
-    public function __construct(string $personId, array $queryParameters, array $headerParameters)
+    public function __construct(string $personId, array $queryParameters = [])
     {
         $this->personId = $personId;
         $this->queryParameters = $queryParameters;
-        $this->headerParameters = $headerParameters;
     }
     use \CreditSafe\API\Runtime\Client\EndpointTrait;
     public function getMethod(): string
@@ -46,15 +42,6 @@ class DirectorReport extends \CreditSafe\API\Runtime\Client\BaseEndpoint impleme
         $optionsResolver->setDefaults(['language' => 'en']);
         $optionsResolver->addAllowedTypes('language', ['string']);
         $optionsResolver->addAllowedTypes('callRef', ['string']);
-        return $optionsResolver;
-    }
-    protected function getHeadersOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
-    {
-        $optionsResolver = parent::getHeadersOptionsResolver();
-        $optionsResolver->setDefined(['Authorization']);
-        $optionsResolver->setRequired(['Authorization']);
-        $optionsResolver->setDefaults([]);
-        $optionsResolver->addAllowedTypes('Authorization', ['string']);
         return $optionsResolver;
     }
     /**

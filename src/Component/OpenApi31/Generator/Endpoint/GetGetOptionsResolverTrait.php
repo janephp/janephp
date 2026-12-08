@@ -27,7 +27,7 @@ trait GetGetOptionsResolverTrait
 
             if ($parameter instanceof Parameter && $parameterIn === ($parameter->in ?? null)) {
                 $parameters[] = $parameter;
-                if (\in_array($parameter->name ?? null, $customResolverKeys)) {
+                if (\in_array($parameter->name ?? null, $customResolverKeys) && !$nonBodyParameterGenerator->isValidationSkipped($parameter)) {
                     $queryResolverNormalizerStms[] = $this->generateOptionResolverNormalizationStatement($parameter->name ?? null, $customResolver[$parameter->name ?? null]);
                 }
             }

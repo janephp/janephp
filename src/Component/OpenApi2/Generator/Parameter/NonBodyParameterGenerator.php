@@ -9,7 +9,6 @@ use Jane\Component\OpenApi2\JsonSchema\Model\PathParameterSubSchema;
 use Jane\Component\OpenApi2\JsonSchema\Model\QueryParameterSubSchema;
 use Jane\Component\OpenApiCommon\Generator\Endpoint\PathParameterNameTrait;
 use Jane\Component\OpenApiCommon\Generator\Parameter\ParameterGenerator;
-use Jane\Component\OpenApiCommon\Generator\Traits\OpenApiNumberTypeResolverTrait;
 use Jane\Component\OpenApiCommon\Generator\Traits\OptionResolverNormalizationTrait;
 use PhpParser\Node;
 use PhpParser\Node\Expr;
@@ -18,7 +17,6 @@ use PhpParser\Node\Stmt;
 
 class NonBodyParameterGenerator extends ParameterGenerator
 {
-    use OpenApiNumberTypeResolverTrait;
     use OptionResolverNormalizationTrait;
     use PathParameterNameTrait;
 
@@ -68,6 +66,11 @@ class NonBodyParameterGenerator extends ParameterGenerator
                 $defined[$parameterName] = new Expr\ArrayItem(new Scalar\String_($parameterName));
             }
 
+            // Validation skipped: the option is accepted whatever its value, without default nor normalizer.
+            if ($this->isValidationSkipped($parameter)) {
+                continue;
+            }
+
             if ($parameter->required && null === ($parameter->default ?? null)) {
                 $required[] = new Expr\ArrayItem(new Scalar\String_($parameterName));
             }
@@ -76,7 +79,7 @@ class NonBodyParameterGenerator extends ParameterGenerator
             if (($parameter->type ?? null) ?? null) {
                 $types = [];
 
-                foreach ($this->convertParameterType($parameter) as $typeString) {
+                foreach ($this->convertParameterType($parameter, true) as $typeString) {
                     if (\in_array($typeString, $genericResolverKeys)) {
                         $matchGenericResolver = $typeString;
                     }
@@ -140,7 +143,8 @@ class NonBodyParameterGenerator extends ParameterGenerator
         return $this->formatOptionDocEntry(
             $parameter->name ?? '',
             $this->isOptionRequired($parameter),
-            implode('|', $this->convertParameterType($parameter)),
+            // A parameter skipping validation accepts any value.
+            $this->isValidationSkipped($parameter) ? 'mixed' : implode('|', $this->convertParameterType($parameter, true)),
             $parameter->description ?? null
         );
     }
@@ -151,7 +155,7 @@ class NonBodyParameterGenerator extends ParameterGenerator
      */
     public function isOptionRequired(PathParameterSubSchema|HeaderParameterSubSchema|FormDataParameterSubSchema|QueryParameterSubSchema $parameter): bool
     {
-        return $parameter->required && null === ($parameter->default ?? null);
+        return !$this->isValidationSkipped($parameter) && $parameter->required && null === ($parameter->default ?? null);
     }
 
     /**
@@ -184,26 +188,32 @@ class NonBodyParameterGenerator extends ParameterGenerator
      */
     public function getOptionAllowedTypes(PathParameterSubSchema|HeaderParameterSubSchema|FormDataParameterSubSchema|QueryParameterSubSchema $parameter): array
     {
-        if (!($parameter->type ?? null)) {
+        if ($this->isValidationSkipped($parameter) || !($parameter->type ?? null)) {
             return [];
         }
 
-        return $this->convertParameterType($parameter);
+        return $this->convertParameterType($parameter, true);
     }
 
-    private function convertParameterType(PathParameterSubSchema|HeaderParameterSubSchema|FormDataParameterSubSchema|QueryParameterSubSchema $parameter): array
+    /**
+     * Tell whether the parameter opts out of the options resolver checks (`x-jane-skip-validation`):
+     * the option stays defined, so any value is accepted.
+     */
+    public function isValidationSkipped(PathParameterSubSchema|HeaderParameterSubSchema|FormDataParameterSubSchema|QueryParameterSubSchema $parameter): bool
+    {
+        return $parameter->offsetExists('x-jane-skip-validation') && (bool) $parameter->offsetGet('x-jane-skip-validation');
+    }
+
+    /**
+     * @param bool $forOptions the types of an options resolver option: a `number` accepts an int and a float,
+     *                         while a method argument typed float accepts an int already
+     */
+    private function convertParameterType(PathParameterSubSchema|HeaderParameterSubSchema|FormDataParameterSubSchema|QueryParameterSubSchema $parameter, bool $forOptions = false): array
     {
         $type = (($parameter->type ?? null) ?? null);
         $convertArray = [
             'string' => ['string'],
-            'number' => [$this->isNumberFloat(
-                ($parameter->format ?? null) ?? null,
-                $parameter->default ?? null,
-                $parameter->minimum ?? null,
-                $parameter->maximum ?? null,
-                $parameter->multipleOf ?? null,
-                ($parameter->enum ?? null) ?? null
-            ) ? 'float' : 'int'],
+            'number' => $forOptions ? ['int', 'float'] : ['float'],
             'boolean' => ['bool'],
             'integer' => ['int'],
             'array' => ['array'],

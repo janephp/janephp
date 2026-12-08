@@ -26,12 +26,8 @@ trait GetGetOptionsResolverTrait
             }
 
             if ($parameter instanceof Parameter && $parameterIn === ($parameter->in ?? null)) {
-                if ($parameter->offsetExists('x-jane-skip-validation') && $parameter->offsetGet('x-jane-skip-validation')) {
-                    continue;
-                }
-
                 $parameters[] = $parameter;
-                if (\in_array($parameter->name ?? null, $customResolverKeys)) {
+                if (\in_array($parameter->name ?? null, $customResolverKeys) && !$nonBodyParameterGenerator->isValidationSkipped($parameter)) {
                     $queryResolverNormalizerStms[] = $this->generateOptionResolverNormalizationStatement($parameter->name ?? null, $customResolver[$parameter->name ?? null]);
                 }
             }

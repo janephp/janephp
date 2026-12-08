@@ -10,7 +10,7 @@ class FindControllerStatisticsById extends \Jane\Component\OpenApi3\Tests\Expect
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "interval"?: string, //Interval, only valid of (QUARTER, HOUR, DAY). Default: QUARTER
-     *    "size"?: float, //Size, list size to response. Default: 32
+     *    "size"?: int|float, //Size, list size to response. Default: 32
      * } $queryParameters
      */
     public function __construct(string $id, array $queryParameters)
@@ -39,7 +39,7 @@ class FindControllerStatisticsById extends \Jane\Component\OpenApi3\Tests\Expect
         $optionsResolver->setDefaults([]);
         $optionsResolver->addAllowedTypes('serviceTicket', ['string']);
         $optionsResolver->addAllowedTypes('interval', ['string']);
-        $optionsResolver->addAllowedTypes('size', ['float']);
+        $optionsResolver->addAllowedTypes('size', ['int', 'float']);
         return $optionsResolver;
     }
     /**

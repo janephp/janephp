@@ -4,16 +4,6 @@ namespace CreditSafe\API\Endpoint;
 
 class IndividualsComplianceSearchCriteria extends \CreditSafe\API\Runtime\Client\BaseEndpoint implements \CreditSafe\API\Runtime\Client\Endpoint
 {
-    /**
-     * Returns the search parameters available to use when making a compliance search request against any Individual/Person `predefined Search`.
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
-     */
-    public function __construct(array $headerParameters)
-    {
-        $this->headerParameters = $headerParameters;
-    }
     use \CreditSafe\API\Runtime\Client\EndpointTrait;
     public function getMethod(): string
     {
@@ -30,15 +20,6 @@ class IndividualsComplianceSearchCriteria extends \CreditSafe\API\Runtime\Client
     public function getExtraHeaders(): array
     {
         return ['Accept' => ['application/json']];
-    }
-    protected function getHeadersOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
-    {
-        $optionsResolver = parent::getHeadersOptionsResolver();
-        $optionsResolver->setDefined(['Authorization']);
-        $optionsResolver->setRequired(['Authorization']);
-        $optionsResolver->setDefaults([]);
-        $optionsResolver->addAllowedTypes('Authorization', ['string']);
-        return $optionsResolver;
     }
     /**
      * {@inheritdoc}

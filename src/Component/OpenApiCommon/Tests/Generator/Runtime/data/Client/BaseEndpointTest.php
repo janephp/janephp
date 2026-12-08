@@ -46,7 +46,9 @@ final class BaseEndpointTest extends TestCase
     public static function queryParamsProviderWithAllowingReservedCharacters(): iterable
     {
         yield 'string' => [['queryParam' => 'te?st'], ['queryParam'], 'queryParam=te?st'];
-        yield 'array' => [['queryParam' => ['te?st', 'tes*&']], ['queryParam'], 'queryParam%5B0%5D=te?st&queryParam%5B1%5D=tes*&'];
+        yield 'array' => [['queryParam' => ['te?st', 'tes*&']], ['queryParam'], 'queryParam%5B0%5D=te?st&queryParam%5B1%5D=tes*%26'];
+        yield 'characters with a meaning in a query string stay encoded' => [['queryParam' => 'a/b&c#d+e[f] g%'], ['queryParam'], 'queryParam=a/b%26c%23d%2Be%5Bf%5D%20g%25'];
+        yield 'percent-encoded triples pass through' => [['queryParam' => 'a%2Fb%zz'], ['queryParam'], 'queryParam=a%2Fb%25zz'];
     }
 
     public static function styledQueryParamsProvider(): iterable
@@ -102,6 +104,16 @@ final class BaseEndpointTest extends TestCase
             ['color' => ['style' => 'pipeDelimited', 'explode' => false]],
             'color=blue|black',
         ];
+        yield 'pipe delimited exploded array repeats parameter name' => [
+            ['color' => ['blue', 'black']],
+            ['color' => ['style' => 'pipeDelimited', 'explode' => true]],
+            'color=blue&color=black',
+        ];
+        yield 'space delimited exploded array repeats parameter name' => [
+            ['color' => ['blue', 'black']],
+            ['color' => ['style' => 'spaceDelimited', 'explode' => true]],
+            'color=blue&color=black',
+        ];
         yield 'deep object flat' => [
             ['filter' => ['from' => 'a', 'to' => 'b']],
             ['filter' => ['style' => 'deepObject', 'explode' => true]],
@@ -150,13 +162,14 @@ final class BaseEndpointTest extends TestCase
             ['search' => ['name' => 'jo?hn&']],
             ['search'],
             ['search' => ['style' => 'form', 'explode' => true]],
-            'name=jo?hn&',
+            'name=jo?hn%26',
         ];
         yield 'pipe delimited reserved characters' => [
             ['color' => ['bl|ue', 'bla*ck']],
             ['color'],
             ['color' => ['style' => 'pipeDelimited', 'explode' => false]],
-            'color=bl|ue|bla*ck',
+            // `|` is not a reserved character: an item holding it stays distinct from the delimiter
+            'color=bl%7Cue|bla*ck',
         ];
     }
 
@@ -563,7 +576,7 @@ final class BaseEndpointTest extends TestCase
         yield 'matrix array non exploded' => ['id', [3, 4, 5], ['id' => ['style' => 'matrix', 'explode' => false]], ';id=3,4,5'];
         yield 'matrix array exploded' => ['id', [3, 4, 5], ['id' => ['style' => 'matrix', 'explode' => true]], ';id=3;id=4;id=5'];
         yield 'matrix object non exploded' => ['id', ['role' => 'admin', 'firstName' => 'Alex'], ['id' => ['style' => 'matrix', 'explode' => false]], ';id=role,admin,firstName,Alex'];
-        yield 'matrix object exploded' => ['id', ['role' => 'admin', 'firstName' => 'Alex'], ['id' => ['style' => 'matrix', 'explode' => true]], ';id=role=admin;id=firstName=Alex'];
+        yield 'matrix object exploded' => ['id', ['role' => 'admin', 'firstName' => 'Alex'], ['id' => ['style' => 'matrix', 'explode' => true]], ';role=admin;firstName=Alex'];
 
         yield 'default style keeps separators literal (issue #1165)' => ['ids', ['1', '2', '3'], [], '1,2,3'];
         yield 'default style on an object' => ['role', ['role' => 'admin'], [], 'role,admin'];

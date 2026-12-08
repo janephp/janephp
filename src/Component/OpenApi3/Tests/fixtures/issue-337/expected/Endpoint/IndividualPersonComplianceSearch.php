@@ -18,15 +18,11 @@ class IndividualPersonComplianceSearch extends \CreditSafe\API\Runtime\Client\Ba
      *    "province"?: string, //Address part identifier - Province/State of the entity.
      *    "phoneNo"?: string, //Phone Number of the entity.
      * } $queryParameters
-     * @param array{
-     *    "Authorization": string, //Bearer JWT (Authentication Token) generated from the /authenticate endpoint.
-     * } $headerParameters
      */
-    public function __construct(string $predefinedSearch, array $queryParameters, array $headerParameters)
+    public function __construct(string $predefinedSearch, array $queryParameters)
     {
         $this->predefinedSearch = $predefinedSearch;
         $this->queryParameters = $queryParameters;
-        $this->headerParameters = $headerParameters;
     }
     use \CreditSafe\API\Runtime\Client\EndpointTrait;
     public function getMethod(): string
@@ -59,15 +55,6 @@ class IndividualPersonComplianceSearch extends \CreditSafe\API\Runtime\Client\Ba
         $optionsResolver->addAllowedTypes('postCode', ['string']);
         $optionsResolver->addAllowedTypes('province', ['string']);
         $optionsResolver->addAllowedTypes('phoneNo', ['string']);
-        return $optionsResolver;
-    }
-    protected function getHeadersOptionsResolver(): \Symfony\Component\OptionsResolver\OptionsResolver
-    {
-        $optionsResolver = parent::getHeadersOptionsResolver();
-        $optionsResolver->setDefined(['Authorization']);
-        $optionsResolver->setRequired(['Authorization']);
-        $optionsResolver->setDefaults([]);
-        $optionsResolver->addAllowedTypes('Authorization', ['string']);
         return $optionsResolver;
     }
     /**

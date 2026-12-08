@@ -49,6 +49,15 @@ class SchemaDenormalizer implements DenormalizerInterface, DenormalizerAwareInte
             $data['schema'] = $this->denormalizeSchemaField($data['schema'], $format, $context);
         }
 
+        // The media types of a parameter or header `content` are denormalized within this pass: their schemas too.
+        if (\in_array($type, [Parameter::class, Header::class], true) && \is_array($data) && \is_array($data['content'] ?? null)) {
+            foreach ($data['content'] as $mediaType => $mediaTypeData) {
+                if (\is_array($mediaTypeData) && \array_key_exists('schema', $mediaTypeData)) {
+                    $data['content'][$mediaType]['schema'] = $this->denormalizeSchemaField($mediaTypeData['schema'], $format, $context);
+                }
+            }
+        }
+
         return $this->denormalizer->denormalize($data, $type, $format, $context);
     }
 

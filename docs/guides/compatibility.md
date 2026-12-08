@@ -105,6 +105,19 @@ Unsupported feature(s) found in your schema:
 Object-typed parameters (e.g. `deepObject` style) and schemas relying on an
 `enum` alone remain fully supported.
 
+### Parameter `style` not allowed in its location
+
+OpenAPI 3.x lists the styles of each parameter location: `matrix`, `label` and
+`simple` for a path parameter; `form`, `spaceDelimited`, `pipeDelimited` and
+`deepObject` for a query parameter; `simple` for a header and `form` for a
+cookie. Any other combination cannot be serialized and stops generation, with
+every offending parameter listed:
+
+```text
+Unsupported feature(s) found in your schema:
+Style "matrix" of the query parameter "filter" is not allowed in its location, expected "form" or "spaceDelimited" or "pipeDelimited" or "deepObject" at "/paths/~1things/get/parameters/0/style".
+```
+
 ### Malformed `securitySchemes` entries
 
 `securitySchemes` (in OpenAPI 3.x) and `securityDefinitions` (in OpenAPI 2.0)

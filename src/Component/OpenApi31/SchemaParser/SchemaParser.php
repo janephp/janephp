@@ -3,6 +3,7 @@
 namespace Jane\Component\OpenApi31\SchemaParser;
 
 use Jane\Component\OpenApi31\JsonSchema\Model\OpenApi;
+use Jane\Component\OpenApiCommon\SchemaParser\ParameterStyleValidator;
 use Jane\Component\OpenApiCommon\SchemaParser\SchemaParser as CommonSchemaParser;
 
 /**
@@ -37,7 +38,8 @@ class SchemaParser extends CommonSchemaParser
     {
         return array_merge(
             SecuritySchemeValidator::validate($openApiSpecData),
-            FetchModeValidator::validate($openApiSpecData)
+            FetchModeValidator::validate($openApiSpecData),
+            ParameterStyleValidator::validate($openApiSpecData)
         );
     }
 }
