@@ -56,7 +56,7 @@ class PostReserved extends \Jane\Component\OpenApi3\Tests\Expected\NamingCollisi
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/json', 'application/xml']];
+            return ['Accept' => 'application/json, application/xml'];
         }
         return $this->accept;
     }

@@ -32,7 +32,7 @@ class DeleteBooking extends \Jane\Component\OpenApi31\Tests\Expected\TrainTravel
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/problem+json', 'application/problem+xml']];
+            return ['Accept' => 'application/problem+json, application/problem+xml'];
         }
         return $this->accept;
     }

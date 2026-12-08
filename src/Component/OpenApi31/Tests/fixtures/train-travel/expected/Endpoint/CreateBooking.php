@@ -37,7 +37,7 @@ class CreateBooking extends \Jane\Component\OpenApi31\Tests\Expected\TrainTravel
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/json', 'application/xml', 'application/problem+json', 'application/problem+xml']];
+            return ['Accept' => 'application/json, application/xml, application/problem+json, application/problem+xml'];
         }
         return $this->accept;
     }

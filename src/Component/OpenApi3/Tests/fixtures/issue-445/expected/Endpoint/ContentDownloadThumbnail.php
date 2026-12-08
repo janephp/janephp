@@ -40,7 +40,7 @@ class ContentDownloadThumbnail extends \PicturePark\API\Runtime\Client\BaseEndpo
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/json', 'application/octet-stream']];
+            return ['Accept' => 'application/json, application/octet-stream'];
         }
         return $this->accept;
     }

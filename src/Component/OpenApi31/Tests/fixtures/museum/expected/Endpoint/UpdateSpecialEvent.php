@@ -37,7 +37,7 @@ class UpdateSpecialEvent extends \Jane\Component\OpenApi31\Tests\Expected\Museum
     public function getExtraHeaders(): array
     {
         if (empty($this->accept)) {
-            return ['Accept' => ['application/json', 'application/problem+json']];
+            return ['Accept' => 'application/json, application/problem+json'];
         }
         return $this->accept;
     }
