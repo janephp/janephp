@@ -5,7 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterT
 class TestMixedRequestBody extends \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Runtime\Client\BaseEndpoint implements \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Runtime\Client\Endpoint
 {
     /**
-     * @param mixed $requestBody
+     * @param \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Model\FooBarAnyOf0|\Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Model\FooBarAnyOf1|array $requestBody
      */
     public function __construct($requestBody)
     {
@@ -22,8 +22,8 @@ class TestMixedRequestBody extends \Jane\Component\OpenApi3\Tests\Expected\AnyOf
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (isset($this->body)) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+        if ($this->body instanceof \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Model\FooBarAnyOf0 || $this->body instanceof \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Model\FooBarAnyOf1 || is_array($this->body)) {
+            return [['Content-Type' => ['application/json']], \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
         return [[], null];
     }

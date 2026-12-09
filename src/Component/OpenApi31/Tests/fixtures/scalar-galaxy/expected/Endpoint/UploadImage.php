@@ -30,27 +30,7 @@ class UploadImage extends \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         if ($this->body instanceof \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\PlanetsPlanetIdImagePostBody) {
-            $bodyBuilder = new \Jane\Component\OpenApiRuntime\Client\MultipartStreamBuilder();
-            $formParameters = $this->normalizeBody($serializer, $this->body);
-            $partOptions = ['image' => ['filename' => 'image']];
-            foreach ($formParameters as $key => $value) {
-                $value = is_int($value) ? (string) $value : $value;
-                if (is_array($value) || $value instanceof \stdClass) {
-                    $value = $serializer->serialize((array) $value, 'json');
-                }
-                $resourceOptions = $partOptions[$key] ?? [];
-                if (isset($resourceOptions['filename'])) {
-                    $uri = null;
-                    if (is_resource($value)) {
-                        $uri = stream_get_meta_data($value)['uri'];
-                    }
-                    if (is_string($uri) && is_file($uri)) {
-                        unset($resourceOptions['filename']);
-                    }
-                }
-                $bodyBuilder->addResource($key, $value, $resourceOptions);
-            }
-            return [['Content-Type' => ['multipart/form-data; boundary="' . ($bodyBuilder->getBoundary() . '"')]], $bodyBuilder->build()];
+            return $this->getMultipartEncodedBody($serializer, ['image' => ['filename' => 'image']]);
         }
         return [[], null];
     }

@@ -9,9 +9,9 @@ class DatabasesUpdateMaintenanceWindow extends \Jane\Generated\DigitalOcean\Runt
      * To configure the window when automatic maintenance should be performed for a database cluster, send a PUT request to `/v2/databases/$DATABASE_ID/maintenance`.
      * A successful request will receive a 204 No Content status code with no body in response.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.
-     * @param \Jane\Generated\DigitalOcean\Model\DatabaseMaintenanceWindow $requestBody
+     * @param null|\Jane\Generated\DigitalOcean\Model\DatabaseMaintenanceWindow $requestBody
      */
-    public function __construct(string $databaseClusterUuid, \Jane\Generated\DigitalOcean\Model\DatabaseMaintenanceWindow $requestBody)
+    public function __construct(string $databaseClusterUuid, ?\Jane\Generated\DigitalOcean\Model\DatabaseMaintenanceWindow $requestBody)
     {
         $this->database_cluster_uuid = $databaseClusterUuid;
         $this->body = $requestBody;
@@ -27,6 +27,9 @@ class DatabasesUpdateMaintenanceWindow extends \Jane\Generated\DigitalOcean\Runt
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
+        if (null === $this->body) {
+            return [['Content-Type' => ['application/json']], 'null'];
+        }
         if ($this->body instanceof \Jane\Generated\DigitalOcean\Model\DatabaseMaintenanceWindow) {
             return [['Content-Type' => ['application/json']], \Jane\Generated\DigitalOcean\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }

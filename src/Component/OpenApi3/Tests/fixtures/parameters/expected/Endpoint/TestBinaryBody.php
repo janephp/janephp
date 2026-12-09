@@ -5,7 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\Expected\Parameters\Endpoint;
 class TestBinaryBody extends \Jane\Component\OpenApi3\Tests\Expected\Parameters\Runtime\Client\BaseEndpoint implements \Jane\Component\OpenApi3\Tests\Expected\Parameters\Runtime\Client\Endpoint
 {
     /**
-     * @param string|resource $requestBody
+     * @param string|resource|\Psr\Http\Message\StreamInterface $requestBody
      */
     public function __construct($requestBody)
     {
@@ -22,8 +22,8 @@ class TestBinaryBody extends \Jane\Component\OpenApi3\Tests\Expected\Parameters\
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (is_string($this->body) or is_resource($this->body)) {
-            return [['Content-Type' => ['test/plain']], $this->body];
+        if (is_string($this->body) or is_resource($this->body) or $this->body instanceof \Psr\Http\Message\StreamInterface) {
+            return $this->getRawBody('test/plain', $serializer);
         }
         return [[], null];
     }

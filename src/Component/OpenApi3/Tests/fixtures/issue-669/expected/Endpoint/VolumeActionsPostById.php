@@ -35,7 +35,7 @@ class VolumeActionsPostById extends \Jane\Generated\DigitalOcean\Runtime\Client\
      * | region         | Set to the slug representing the region where the volume is located |
      * Volumes may only be resized upwards. The maximum size for a volume is 16TiB.
      * @param string $volumeId The ID of the block storage volume.
-     * @param mixed $requestBody
+     * @param \Jane\Generated\DigitalOcean\Model\VolumeActionPostAttach|\Jane\Generated\DigitalOcean\Model\VolumeActionPostDetach|\Jane\Generated\DigitalOcean\Model\VolumeActionPostResize|array $requestBody
      * @param array{
      *    "per_page"?: int, //Number of items returned per page
      *    "page"?: int, //Which 'page' of paginated results to return.
@@ -58,8 +58,8 @@ class VolumeActionsPostById extends \Jane\Generated\DigitalOcean\Runtime\Client\
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (isset($this->body)) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+        if ($this->body instanceof \Jane\Generated\DigitalOcean\Model\VolumeActionPostAttach || $this->body instanceof \Jane\Generated\DigitalOcean\Model\VolumeActionPostDetach || $this->body instanceof \Jane\Generated\DigitalOcean\Model\VolumeActionPostResize || is_array($this->body)) {
+            return [['Content-Type' => ['application/json']], \Jane\Generated\DigitalOcean\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
         return [[], null];
     }

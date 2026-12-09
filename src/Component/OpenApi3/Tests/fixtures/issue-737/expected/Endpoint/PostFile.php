@@ -23,28 +23,7 @@ class PostFile extends \Jane\Component\OpenApi3\Tests\Expected\Issue737\Runtime\
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         if ($this->body instanceof \Jane\Component\OpenApi3\Tests\Expected\Issue737\Model\FilePostBody) {
-            $bodyBuilder = new \Jane\Component\OpenApiRuntime\Client\MultipartStreamBuilder();
-            $formParameters = $this->normalizeBody($serializer, $this->body);
-            $partOptions = ['fichier' => ['filename' => 'fichier']];
-            foreach ($formParameters as $key => $value) {
-                $value = is_int($value) ? (string) $value : $value;
-                $value = is_bool($value) ? $value ? 'true' : 'false' : $value;
-                if (is_array($value) || $value instanceof \stdClass) {
-                    $value = $serializer->serialize((array) $value, 'json');
-                }
-                $resourceOptions = $partOptions[$key] ?? [];
-                if (isset($resourceOptions['filename'])) {
-                    $uri = null;
-                    if (is_resource($value)) {
-                        $uri = stream_get_meta_data($value)['uri'];
-                    }
-                    if (is_string($uri) && is_file($uri)) {
-                        unset($resourceOptions['filename']);
-                    }
-                }
-                $bodyBuilder->addResource($key, $value, $resourceOptions);
-            }
-            return [['Content-Type' => ['multipart/form-data; boundary="' . ($bodyBuilder->getBoundary() . '"')]], $bodyBuilder->build()];
+            return $this->getMultipartEncodedBody($serializer, ['fichier' => ['filename' => 'fichier']]);
         }
         return [[], null];
     }

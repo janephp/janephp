@@ -5,14 +5,15 @@ namespace Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings;
 class Client extends \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Runtime\Client\Client
 {
     /**
-     * @param mixed|\Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Model\InviteUpload $requestBody
+     * @param \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Model\GroupInvite|\Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Model\GuildInvite|array|\Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Model\InviteUpload $requestBody
+     * @param string|null $contentType Content-Type of the request body application/json|application/x-www-form-urlencoded|multipart/form-data, null for the first one the body matches
      * @throws \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Exception\BadResponseException
      *
      * @return \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Model\Reactions
      */
-    public function createInvite($requestBody)
+    public function createInvite($requestBody, ?string $contentType = null)
     {
-        return $this->executeEndpoint(new \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Endpoint\CreateInvite($requestBody));
+        return $this->executeEndpoint(new \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Endpoint\CreateInvite($requestBody, $contentType));
     }
     /**
      * @throws \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Exception\BadResponseException

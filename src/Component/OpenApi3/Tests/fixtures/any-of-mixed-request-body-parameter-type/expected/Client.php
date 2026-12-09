@@ -5,7 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterT
 class Client extends \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Runtime\Client\Client
 {
     /**
-     * @param mixed $requestBody
+     * @param \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Model\FooBarAnyOf0|\Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Model\FooBarAnyOf1|array $requestBody
      * @throws \Jane\Component\OpenApi3\Tests\Expected\AnyOfMixedRequestBodyParameterType\Exception\BadResponseException
      *
      * @return null

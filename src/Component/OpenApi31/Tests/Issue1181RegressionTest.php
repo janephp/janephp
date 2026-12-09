@@ -121,10 +121,10 @@ class Issue1181RegressionTest extends TestCase
         $this->assertSame('[{"id":"a"},{"id":"b"}]', $body);
     }
 
-    public function testAnEmptyArrayStillGoesOutWithoutABody(): void
+    public function testAnEmptyArrayGoesOutAsAnEmptyJsonArray(): void
     {
-        // No item, so no model tells which content type the body has. This is unchanged.
-        $this->assertSame([[], null], $this->body('PostOrders', []));
+        // An empty list of models is still a list: it goes out as `[]`, not without a body.
+        $this->assertSame([['Content-Type' => ['application/json']], '[]'], $this->body('PostOrders', []));
     }
 
     public function testOneModelIsUnchanged(): void

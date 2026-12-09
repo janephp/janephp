@@ -10,7 +10,7 @@ class PartnerAttachmentsPatch extends \Jane\Generated\DigitalOcean\Runtime\Clien
      * `/v2/partner_network_connect/attachments/{pa_id}` with a JSON object containing the
      * fields to be updated.
      * @param string $paId A unique identifier for a partner attachment.
-     * @param null|mixed $requestBody
+     * @param null|\Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOf0|\Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOf1|\Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOf2|array $requestBody
      */
     public function __construct(string $paId, $requestBody = null)
     {
@@ -28,8 +28,8 @@ class PartnerAttachmentsPatch extends \Jane\Generated\DigitalOcean\Runtime\Clien
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (isset($this->body)) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+        if ($this->body instanceof \Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOf0 || $this->body instanceof \Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOf1 || $this->body instanceof \Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOf2 || is_array($this->body)) {
+            return [['Content-Type' => ['application/json']], \Jane\Generated\DigitalOcean\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
         return [[], null];
     }

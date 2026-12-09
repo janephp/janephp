@@ -26,7 +26,7 @@ class DropletsCreate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEnd
      * operation, just that the request has been accepted for processing. The array
      * of `actions` returned as part of the response's `links` object can be used to
      * check the status of each individual Droplet create event.
-     * @param null|mixed $requestBody
+     * @param null|\Jane\Generated\DigitalOcean\Model\DropletSingleCreate|\Jane\Generated\DigitalOcean\Model\DropletMultiCreate|array $requestBody
      */
     public function __construct($requestBody = null)
     {
@@ -43,8 +43,8 @@ class DropletsCreate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEnd
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (isset($this->body)) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+        if ($this->body instanceof \Jane\Generated\DigitalOcean\Model\DropletSingleCreate || $this->body instanceof \Jane\Generated\DigitalOcean\Model\DropletMultiCreate || is_array($this->body)) {
+            return [['Content-Type' => ['application/json']], \Jane\Generated\DigitalOcean\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
         return [[], null];
     }

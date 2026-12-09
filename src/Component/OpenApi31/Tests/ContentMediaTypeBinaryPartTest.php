@@ -32,8 +32,7 @@ class ContentMediaTypeBinaryPartTest extends TestCase
         try {
             $endpoint = $this->read($generatedDirectory . '/Endpoint/UploadFile.php');
 
-            self::assertStringContainsString("\$partOptions = ['file' => ['filename' => 'file']];", $endpoint);
-            self::assertStringContainsString('$bodyBuilder->addResource($key, $value, $resourceOptions);', $endpoint);
+            self::assertStringContainsString("return \$this->getMultipartEncodedBody(\$serializer, ['file' => ['filename' => 'file']]);", $endpoint);
         } finally {
             $this->removeDirectory($fixtureDirectory);
         }
@@ -48,7 +47,7 @@ class ContentMediaTypeBinaryPartTest extends TestCase
 
         try {
             self::assertStringContainsString(
-                "\$partOptions = ['file' => ['filename' => 'file']];",
+                "return \$this->getMultipartEncodedBody(\$serializer, ['file' => ['filename' => 'file']]);",
                 $this->read($generatedDirectory . '/Endpoint/UploadFile.php')
             );
         } finally {
@@ -68,7 +67,7 @@ class ContentMediaTypeBinaryPartTest extends TestCase
 
         try {
             self::assertStringContainsString(
-                "\$partOptions = ['file' => ['filename' => 'file', 'headers' => ['Content-Type' => 'application/pdf']]];",
+                "return \$this->getMultipartEncodedBody(\$serializer, ['file' => ['filename' => 'file', 'headers' => ['Content-Type' => 'application/pdf']]]);",
                 $this->read($generatedDirectory . '/Endpoint/UploadFile.php')
             );
         } finally {
@@ -85,8 +84,8 @@ class ContentMediaTypeBinaryPartTest extends TestCase
         try {
             $endpoint = $this->read($generatedDirectory . '/Endpoint/UploadFile.php');
 
-            self::assertStringNotContainsString('$partOptions', $endpoint);
-            self::assertStringContainsString('$bodyBuilder->addResource($key, $value);', $endpoint);
+            self::assertStringNotContainsString("'filename'", $endpoint);
+            self::assertStringContainsString('return $this->getMultipartEncodedBody($serializer);', $endpoint);
         } finally {
             $this->removeDirectory($fixtureDirectory);
         }

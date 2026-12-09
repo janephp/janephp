@@ -5,7 +5,7 @@ namespace Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Endpoint;
 class CreateCelestialBody extends \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Runtime\Client\BaseEndpoint implements \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Runtime\Client\Endpoint
 {
     /**
-     * @param mixed $requestBody
+     * @param \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Planet|\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Satellite|array $requestBody
      */
     public function __construct($requestBody)
     {
@@ -22,8 +22,8 @@ class CreateCelestialBody extends \Jane\Component\OpenApi31\Tests\Expected\Scala
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (isset($this->body)) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+        if ($this->body instanceof \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Planet || $this->body instanceof \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Satellite || is_array($this->body)) {
+            return [['Content-Type' => ['application/json']], \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
         return [[], null];
     }

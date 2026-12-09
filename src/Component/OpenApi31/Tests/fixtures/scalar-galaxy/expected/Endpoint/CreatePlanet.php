@@ -9,11 +9,13 @@ class CreatePlanet extends \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy
      * Time to play god and create a new planet. What do you think? Ah, don't think too much. What could go wrong anyway?
      * @param null|\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Planet $requestBody
      * @param array $accept Accept content header application/json|application/xml
+     * @param string|null $contentType Content-Type of the request body application/json|application/xml, null for the first one the body matches
      */
-    public function __construct(?\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Planet $requestBody = null, array $accept = [])
+    public function __construct(?\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Planet $requestBody = null, array $accept = [], ?string $contentType = null)
     {
         $this->body = $requestBody;
         $this->accept = $accept;
+        $this->requestContentType = $this->chooseRequestContentType($contentType, ['application/json', 'application/xml']);
     }
     use \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Runtime\Client\EndpointTrait;
     public function getMethod(): string
@@ -26,11 +28,14 @@ class CreatePlanet extends \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if ($this->body instanceof \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Planet) {
+        if ((null === $this->requestContentType || 'application/json' === $this->requestContentType) && $this->body instanceof \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Planet) {
             return [['Content-Type' => ['application/json']], \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
-        if ($this->body instanceof \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Planet) {
-            return [['Content-Type' => ['application/xml']], $this->body];
+        if ((null === $this->requestContentType || 'application/xml' === $this->requestContentType) && $this->body instanceof \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Planet) {
+            return $this->getEncodedBody($serializer, 'xml', 'application/xml');
+        }
+        if (null !== $this->requestContentType && null !== $this->body) {
+            throw new \InvalidArgumentException(\sprintf('The request body does not match the schema of its "%s" content type.', $this->requestContentType));
         }
         return [[], null];
     }

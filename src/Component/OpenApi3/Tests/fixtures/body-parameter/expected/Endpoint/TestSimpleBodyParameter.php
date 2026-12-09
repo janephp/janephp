@@ -23,7 +23,7 @@ class TestSimpleBodyParameter extends \Jane\Component\OpenApi3\Tests\Expected\Bo
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         if (is_string($this->body) or is_resource($this->body)) {
-            return [['Content-Type' => ['text/plain']], $this->body];
+            return $this->getRawBody('text/plain', $serializer);
         }
         return [[], null];
     }

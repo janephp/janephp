@@ -22,7 +22,7 @@ class TestObjectListBodyParameter extends \Jane\Component\OpenApi3\Tests\Expecte
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (is_array($this->body) and (array_values($this->body)[0] ?? null) instanceof \Jane\Component\OpenApi3\Tests\Expected\BodyParameter\Model\Schema) {
+        if (is_array($this->body) && ([] === $this->body || (array_values($this->body)[0] ?? null) instanceof \Jane\Component\OpenApi3\Tests\Expected\BodyParameter\Model\Schema)) {
             return [['Content-Type' => ['application/json']], $serializer->serialize(array_values($this->body), 'json')];
         }
         return [[], null];

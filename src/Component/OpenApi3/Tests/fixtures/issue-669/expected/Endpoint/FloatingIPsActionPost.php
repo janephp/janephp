@@ -14,7 +14,7 @@ class FloatingIPsActionPost extends \Jane\Generated\DigitalOcean\Runtime\Client\
      * | `assign`   | Assigns a floating IP to a Droplet
      * | `unassign` | Unassign a floating IP from a Droplet
      * @param string $floatingIp A floating IP address.
-     * @param null|mixed $requestBody
+     * @param null|\Jane\Generated\DigitalOcean\Model\FloatingIpActionUnassign|\Jane\Generated\DigitalOcean\Model\FloatingIpActionAssign|array $requestBody
      */
     public function __construct(string $floatingIp, $requestBody = null)
     {
@@ -32,8 +32,8 @@ class FloatingIPsActionPost extends \Jane\Generated\DigitalOcean\Runtime\Client\
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (isset($this->body)) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+        if ($this->body instanceof \Jane\Generated\DigitalOcean\Model\FloatingIpActionUnassign || $this->body instanceof \Jane\Generated\DigitalOcean\Model\FloatingIpActionAssign || is_array($this->body)) {
+            return [['Content-Type' => ['application/json']], \Jane\Generated\DigitalOcean\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
         return [[], null];
     }

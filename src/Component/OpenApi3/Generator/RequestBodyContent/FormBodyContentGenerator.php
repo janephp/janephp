@@ -5,138 +5,37 @@ namespace Jane\Component\OpenApi3\Generator\RequestBodyContent;
 use Jane\Component\JsonSchema\Generator\Context\Context;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use Jane\Component\OpenApi3\JsonSchema\Model\Encoding;
+use Jane\Component\OpenApi3\JsonSchema\Model\Header;
 use Jane\Component\OpenApi3\JsonSchema\Model\MediaType;
 use Jane\Component\OpenApi3\JsonSchema\Model\Schema;
+use Jane\Component\OpenApiCommon\Generator\ContentType;
 use Jane\Component\OpenApiCommon\Generator\RequestBodyContent\AbstractBodyContentGenerator;
-use Jane\Component\OpenApiRuntime\Client\MultipartStreamBuilder;
-use PhpParser\Node\Arg;
-use PhpParser\Node\Expr;
-use PhpParser\Node\Name;
-use PhpParser\Node\Scalar;
-use PhpParser\Node\Stmt;
+use Jane\Component\OpenApiCommon\Generator\RequestBodyContent\FormBodyStatementsTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 
 class FormBodyContentGenerator extends AbstractBodyContentGenerator
 {
-    public function __construct(DenormalizerInterface $denormalizer)
+    use FormBodyStatementsTrait;
+
+    public function __construct(DenormalizerInterface $denormalizer, string $dateFormat = \DateTimeInterface::RFC3339, string $fullDateFormat = 'Y-m-d')
     {
-        parent::__construct($denormalizer, Schema::class);
+        parent::__construct($denormalizer, Schema::class, $dateFormat, $fullDateFormat);
     }
 
     public function getSerializeStatements($content, string $contentType, string $reference, Context $context): array
     {
-        if (preg_match('/multipart\/form-data/', $contentType)) {
-            $partOptions = $this->guessPartOptions($content);
-            $addResourceArgs = [
-                new Arg(new Expr\Variable('key')),
-                new Arg(new Expr\Variable('value')),
-            ];
-            $statements = [
-                new Stmt\Expression(new Expr\Assign(new Expr\Variable('bodyBuilder'), new Expr\New_(new Name('\\' . MultipartStreamBuilder::class)))),
-                // normalize() is only promised by NormalizerInterface (not
-                // SerializerInterface): delegate to the runtime helper so the
-                // capability check and the narrowing live in statically
-                // analysed code.
-                new Stmt\Expression(new Expr\Assign(new Expr\Variable('formParameters'), new Expr\MethodCall(
-                    new Expr\Variable('this'),
-                    'normalizeBody',
-                    [
-                        new Arg(new Expr\Variable('serializer')),
-                        new Arg(new Expr\PropertyFetch(new Expr\Variable('this'), 'body')),
-                    ]
-                ))),
-            ];
-
-            $resourceOptionsStatements = [];
-            if (\count($partOptions) > 0) {
-                $statements[] = new Stmt\Expression(new Expr\Assign(new Expr\Variable('partOptions'), $this->partOptionsToExpr($partOptions)));
-                $resourceOptionsStatements = $this->resourceOptionsStatements([] !== array_filter($partOptions, static fn (array $options): bool => isset($options['filename'])));
-                $addResourceArgs[] = new Arg(new Expr\Variable('resourceOptions'));
-            }
-
-            $statements[] = new Stmt\Foreach_(new Expr\Variable('formParameters'), new Expr\Variable('value'), [
-                'keyVar' => new Expr\Variable('key'),
-                'stmts' => [
-                    new Stmt\Expression(new Expr\Assign(new Expr\Variable('value'),
-                        new Expr\Ternary(
-                            new Expr\FuncCall(new Name('is_int'), [new Arg(new Expr\Variable('value'))]),
-                            new Expr\Cast\String_(new Expr\Variable('value')),
-                            new Expr\Variable('value')
-                        )
-                    )),
-                    new Stmt\Expression(new Expr\Assign(new Expr\Variable('value'),
-                        new Expr\Ternary(
-                            new Expr\FuncCall(new Name('is_bool'), [new Arg(new Expr\Variable('value'))]),
-                            new Expr\Ternary(
-                                new Expr\Variable('value'),
-                                new Scalar\String_('true'),
-                                new Scalar\String_('false'),
-                            ),
-                            new Expr\Variable('value')
-                        )
-                    )),
-                    new Stmt\If_(
-                        new Expr\BinaryOp\BooleanOr(
-                            new Expr\FuncCall(new Name('is_array'), [new Arg(new Expr\Variable('value'))]),
-                            new Expr\Instanceof_(new Expr\Variable('value'), new Name('\stdClass'))
-                        ),
-                        [
-                            'stmts' => [
-                                new Stmt\Expression(new Expr\Assign(
-                                    new Expr\Variable('value'),
-                                    new Expr\MethodCall(new Expr\Variable('serializer'), 'serialize', [
-                                        new Arg(new Expr\Cast\Array_(new Expr\Variable('value'))),
-                                        new Arg(new Scalar\String_('json')),
-                                    ])
-                                )),
-                            ],
-                        ]
-                    ),
-                    ...$resourceOptionsStatements,
-                    new Stmt\Expression(new Expr\MethodCall(new Expr\Variable('bodyBuilder'), 'addResource', $addResourceArgs)),
-                ],
-            ]);
-            $statements[] = new Stmt\Return_(new Expr\Array_([
-                new Expr\Array_([
-                    new Expr\ArrayItem(
-                        new Expr\Array_([new Expr\ArrayItem(
-                            new Expr\BinaryOp\Concat(
-                                new Scalar\String_('multipart/form-data; boundary="'),
-                                new Expr\BinaryOp\Concat(
-                                    new Expr\MethodCall(new Expr\Variable('bodyBuilder'), 'getBoundary'),
-                                    new Scalar\String_('"')
-                                )
-                            )
-                        )]),
-                        new Scalar\String_('Content-Type')
-                    ),
-                ]),
-                new Expr\MethodCall(new Expr\Variable('bodyBuilder'), 'build'),
-            ]));
-
-            return $statements;
+        if (ContentType::isMultipart($contentType)) {
+            return $this->formSerializeStatements($contentType, $this->guessPartOptions($content), []);
         }
 
-        return [new Stmt\Return_(new Expr\Array_([
-            new Expr\Array_([
-                new Expr\ArrayItem(
-                    new Expr\Array_([new Expr\ArrayItem(new Scalar\String_($contentType))]),
-                    new Scalar\String_('Content-Type')
-                ),
-            ]),
-            new Expr\FuncCall(new Name('http_build_query'), [
-                new Arg(new Expr\MethodCall(new Expr\Variable('this'), 'normalizeBody', [
-                    new Arg(new Expr\Variable('serializer')),
-                    new Arg(new Expr\PropertyFetch(new Expr\Variable('this'), 'body')),
-                ])),
-            ]),
-        ]))];
+        return $this->formSerializeStatements($contentType, [], $this->guessFormEncoding($content));
     }
 
     /**
      * Compute per-part options for MultipartStreamBuilder::addResource(): a
-     * filename for binary (file upload) properties, and a Content-Type header
-     * when the media type declares one through the encoding object.
+     * filename for binary (file upload) properties and lists of them, and the
+     * part headers the encoding object declares: its Content-Type, and the
+     * `encoding.headers` with a `default` value.
      *
      * @return array<string, array{filename?: string, headers?: array<string, string>}>
      */
@@ -152,11 +51,13 @@ class FormBodyContentGenerator extends AbstractBodyContentGenerator
 
         if ($schema instanceof Schema && null !== ($schema->properties ?? null)) {
             foreach (($schema->properties ?? null ?? []) as $property => $propertySchema) {
-                if ($propertySchema instanceof Reference) {
-                    [, $propertySchema] = $this->guessClass->resolve($propertySchema, Schema::class);
+                $propertySchema = $this->resolveSchema($propertySchema);
+
+                if ($propertySchema instanceof Schema && 'array' === ($propertySchema->type ?? null)) {
+                    $propertySchema = $this->resolveSchema($propertySchema->items ?? null);
                 }
 
-                if ($propertySchema instanceof Schema && 'string' === ($propertySchema->type ?? null) && 'binary' === ($propertySchema->format ?? null)) {
+                if ($this->isBinaryStringSchema($propertySchema)) {
                     $partOptions[$property]['filename'] = $property;
                 }
             }
@@ -167,105 +68,102 @@ class FormBodyContentGenerator extends AbstractBodyContentGenerator
                 continue;
             }
 
-            $encodingContentType = ($encoding->contentType ?? null);
+            $headers = [];
+            foreach (($encoding->headers ?? null) ?? [] as $name => $header) {
+                if ($header instanceof Reference) {
+                    [, $header] = $this->guessClass->resolve($header, Header::class);
+                }
 
-            // wildcard and comma-separated values are match constraints, not a concrete media type
-            if (null === $encodingContentType || str_contains($encodingContentType, '*') || str_contains($encodingContentType, ',')) {
-                continue;
+                // the Content-Type of a part is the one of its encoding
+                if (!$header instanceof Header || 'content-type' === strtolower((string) $name)) {
+                    continue;
+                }
+
+                $value = $this->headerSchemaValue($this->resolveSchema($header->schema ?? null));
+                if (null !== $value) {
+                    $headers[(string) $name] = $value;
+                }
             }
 
-            $partOptions[$property]['headers'] = ['Content-Type' => $encodingContentType];
+            $encodingContentType = $this->encodingContentType($encoding->contentType ?? null);
+            if (null !== $encodingContentType) {
+                $headers['Content-Type'] = $encodingContentType;
+            }
+
+            if ([] !== $headers) {
+                $partOptions[$property]['headers'] = $headers;
+            }
         }
 
         return $partOptions;
     }
 
     /**
-     * Statements resolving the effective addResource() options for the current
-     * form parameter: the generation-time default filename is dropped when the
-     * value is a resource backed by a real file, so that the multipart builder
-     * keeps deriving the actual file name (and guessing a Content-Type from
-     * its extension) exactly as it did before.
+     * The `encoding` of the properties of an application/x-www-form-urlencoded body, for
+     * BaseEndpoint::getFormEncodedBody(): the declared serialization style, and a JSON
+     * `contentType`. A property without `style`, `explode` or `allowReserved` keeps the PHP bracket notation.
      *
-     * Emitted PHP:
-     *
-     *     $resourceOptions = $partOptions[$key] ?? [];
-     *     if (isset($resourceOptions['filename'])) {
-     *         $uri = null;
-     *         if (is_resource($value)) {
-     *             $uri = stream_get_meta_data($value)['uri'];
-     *         }
-     *         if (is_string($uri) && is_file($uri)) {
-     *             unset($resourceOptions['filename']);
-     *         }
-     *     }
-     *
-     * The filename guard is only emitted when a part has a default filename:
-     * without one it could never run.
-     *
-     * @return Stmt[]
+     * @return array<string, array{style?: string, explode?: bool, allowReserved?: bool, contentType?: string}>
      */
-    private function resourceOptionsStatements(bool $hasDefaultFilename): array
+    private function guessFormEncoding(MediaType $content): array
     {
-        $statements = [
-            new Stmt\Expression(new Expr\Assign(new Expr\Variable('resourceOptions'), new Expr\BinaryOp\Coalesce(
-                new Expr\ArrayDimFetch(new Expr\Variable('partOptions'), new Expr\Variable('key')),
-                new Expr\Array_([])
-            ))),
-        ];
+        $formEncoding = [];
 
-        if (!$hasDefaultFilename) {
-            return $statements;
+        foreach (($content->encoding ?? null) ?? [] as $property => $encoding) {
+            if (!$encoding instanceof Encoding) {
+                continue;
+            }
+
+            $encodingContentType = $this->encodingContentType($encoding->contentType ?? null);
+            if (null !== $encodingContentType && ContentType::isJson($encodingContentType)) {
+                $formEncoding[$property] = ['contentType' => $encodingContentType];
+
+                continue;
+            }
+
+            $style = ($encoding->style ?? null);
+            $explode = ($encoding->explode ?? null);
+            $allowReserved = true === ($encoding->allowReserved ?? null);
+
+            if (null === $style && null === $explode && !$allowReserved) {
+                continue;
+            }
+
+            $style = \is_string($style) ? $style : 'form';
+            $formEncoding[$property] = [
+                'style' => $style,
+                // `explode` defaults to true for the `form` style only
+                'explode' => $explode ?? 'form' === $style,
+                'allowReserved' => $allowReserved,
+            ];
         }
 
-        return [
-            ...$statements,
-            new Stmt\If_(
-                new Expr\Isset_([new Expr\ArrayDimFetch(new Expr\Variable('resourceOptions'), new Scalar\String_('filename'))]),
-                [
-                    'stmts' => [
-                        new Stmt\Expression(new Expr\Assign(new Expr\Variable('uri'), new Expr\ConstFetch(new Name('null')))),
-                        new Stmt\If_(
-                            new Expr\FuncCall(new Name('is_resource'), [new Arg(new Expr\Variable('value'))]),
-                            [
-                                'stmts' => [
-                                    new Stmt\Expression(new Expr\Assign(new Expr\Variable('uri'), new Expr\ArrayDimFetch(
-                                        new Expr\FuncCall(new Name('stream_get_meta_data'), [new Arg(new Expr\Variable('value'))]),
-                                        new Scalar\String_('uri')
-                                    ))),
-                                ],
-                            ]
-                        ),
-                        new Stmt\If_(
-                            new Expr\BinaryOp\BooleanAnd(
-                                new Expr\FuncCall(new Name('is_string'), [new Arg(new Expr\Variable('uri'))]),
-                                new Expr\FuncCall(new Name('is_file'), [new Arg(new Expr\Variable('uri'))])
-                            ),
-                            [
-                                'stmts' => [
-                                    new Stmt\Unset_([new Expr\ArrayDimFetch(new Expr\Variable('resourceOptions'), new Scalar\String_('filename'))]),
-                                ],
-                            ]
-                        ),
-                    ],
-                ]
-            ),
-        ];
+        return $formEncoding;
+    }
+
+    private function resolveSchema(mixed $schema): mixed
+    {
+        if ($schema instanceof Reference) {
+            [, $schema] = $this->guessClass->resolve($schema, Schema::class);
+        }
+
+        return $schema;
+    }
+
+    private function isBinaryStringSchema(mixed $propertySchema): bool
+    {
+        return $propertySchema instanceof Schema && 'string' === ($propertySchema->type ?? null) && 'binary' === ($propertySchema->format ?? null);
     }
 
     /**
-     * @param array<string, string|array<string, mixed>> $values
+     * A part header can only be sent with the value its schema fixes: its `default`.
      */
-    private function partOptionsToExpr(array $values): Expr\Array_
+    private function headerSchemaValue(mixed $schema): ?string
     {
-        $items = [];
-        foreach ($values as $key => $value) {
-            $items[] = new Expr\ArrayItem(
-                \is_array($value) ? $this->partOptionsToExpr($value) : new Scalar\String_($value),
-                new Scalar\String_($key)
-            );
+        if (!$schema instanceof Schema) {
+            return null;
         }
 
-        return new Expr\Array_($items);
+        return $this->encodingHeaderValue($schema->default ?? null);
     }
 }

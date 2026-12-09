@@ -149,7 +149,7 @@ final class MultipartStreamBuilder
      * Add a part to the multipart body.
      *
      * @param string                                                    $name     the form field name
-     * @param string|resource                                           $resource the part content
+     * @param string|resource|\Psr\Http\Message\StreamInterface         $resource the part content
      * @param array{headers?: array<string, string>, filename?: string} $options
      *
      * Options:
@@ -162,6 +162,12 @@ final class MultipartStreamBuilder
         $headers = $options['headers'] ?? [];
         $contents = null;
         $uri = null;
+
+        // A PSR-7 stream (a binary model property): its PHP resource, or its contents.
+        if ($resource instanceof \Psr\Http\Message\StreamInterface) {
+            $detached = null !== $resource->getMetadata('stream_type') ? $resource->detach() : null;
+            $resource = \is_resource($detached) ? $detached : (string) $resource;
+        }
 
         if (\is_resource($resource)) {
             $metadata = stream_get_meta_data($resource);
@@ -200,9 +206,8 @@ final class MultipartStreamBuilder
         if (!$this->hasHeader($headers, 'content-type') && $hasFilename) {
             $mimetype = $this->getMimetypeFromFilename($filename);
 
-            if (null !== $mimetype) {
-                $headers['Content-Type'] = $mimetype;
-            }
+            // OpenAPI: the default Content-Type of a binary part is application/octet-stream.
+            $headers['Content-Type'] = $mimetype ?? 'application/octet-stream';
         }
 
         $this->parts[] = ['contents' => $contents, 'headers' => $headers];

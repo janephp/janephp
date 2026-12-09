@@ -12,7 +12,7 @@ class CertificatesCreate extends \Jane\Generated\DigitalOcean\Runtime\Client\Bas
      * be provided. The type must be set to `custom`.
      * When using Let's Encrypt to create a certificate, the `dns_names` attribute
      * must be provided, and the type must be set to `lets_encrypt`.
-     * @param mixed $requestBody
+     * @param \Jane\Generated\DigitalOcean\Model\CertificateRequestLetsEncrypt|\Jane\Generated\DigitalOcean\Model\CertificateRequestCustom|array $requestBody
      */
     public function __construct($requestBody)
     {
@@ -29,8 +29,8 @@ class CertificatesCreate extends \Jane\Generated\DigitalOcean\Runtime\Client\Bas
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (isset($this->body)) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+        if ($this->body instanceof \Jane\Generated\DigitalOcean\Model\CertificateRequestLetsEncrypt || $this->body instanceof \Jane\Generated\DigitalOcean\Model\CertificateRequestCustom || is_array($this->body)) {
+            return [['Content-Type' => ['application/json']], \Jane\Generated\DigitalOcean\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
         return [[], null];
     }

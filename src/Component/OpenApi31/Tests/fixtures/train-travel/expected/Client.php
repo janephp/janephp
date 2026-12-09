@@ -77,6 +77,7 @@ class Client extends \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtim
      * A booking is a temporary hold on a trip. It is not confirmed until the payment is processed.
      * @param \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Booking $requestBody
      * @param array $accept Accept content header application/json|application/xml|application/problem+json|application/problem+xml
+     * @param string|null $contentType Content-Type of the request body application/json|application/xml, null for the first one the body matches
      * @throws \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Exception\CreateBookingBadRequestException
      * @throws \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Exception\CreateBookingUnauthorizedException
      * @throws \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Exception\CreateBookingNotFoundException
@@ -87,9 +88,9 @@ class Client extends \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtim
      *
      * @return \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingsPostJsonResponse201|string
      */
-    public function createBooking(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Booking $requestBody, array $accept = [])
+    public function createBooking(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Booking $requestBody, array $accept = [], ?string $contentType = null)
     {
-        return $this->executeEndpoint(new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Endpoint\CreateBooking($requestBody, $accept));
+        return $this->executeEndpoint(new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Endpoint\CreateBooking($requestBody, $accept, $contentType));
     }
     /**
      * Deletes a booking, cancelling the hold on the trip.

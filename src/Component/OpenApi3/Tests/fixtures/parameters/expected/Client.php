@@ -89,7 +89,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Parameters\Runtime\
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Parameters\Endpoint\TestFormFileParameters($requestBody));
     }
     /**
-     * @param string|resource $requestBody
+     * @param string|resource|\Psr\Http\Message\StreamInterface $requestBody
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Parameters\Exception\BadResponseException
      *
      * @return null

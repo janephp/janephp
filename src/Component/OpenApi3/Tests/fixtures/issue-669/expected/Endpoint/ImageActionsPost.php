@@ -16,7 +16,7 @@ class ImageActionsPost extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseE
      * `region` attribute to the slug identifier of the region you wish to transfer
      * to.
      * @param int $imageId A unique number that can be used to identify and reference a specific image.
-     * @param null|mixed $requestBody
+     * @param null|\Jane\Generated\DigitalOcean\Model\ImageActionBase|\Jane\Generated\DigitalOcean\Model\ImageActionTransfer|array $requestBody
      */
     public function __construct(int $imageId, $requestBody = null)
     {
@@ -34,8 +34,8 @@ class ImageActionsPost extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseE
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (isset($this->body)) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+        if ($this->body instanceof \Jane\Generated\DigitalOcean\Model\ImageActionBase || $this->body instanceof \Jane\Generated\DigitalOcean\Model\ImageActionTransfer || is_array($this->body)) {
+            return [['Content-Type' => ['application/json']], \Jane\Generated\DigitalOcean\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
         return [[], null];
     }
