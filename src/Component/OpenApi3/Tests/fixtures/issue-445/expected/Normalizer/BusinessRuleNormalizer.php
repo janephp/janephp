@@ -110,10 +110,10 @@ class BusinessRuleNormalizer implements DenormalizerInterface, NormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->kind ?? null) and 'BusinessRuleConfigurable' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'BusinessRuleConfigurable' === $data->kind and $data instanceof \PicturePark\API\Model\BusinessRuleConfigurable) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'BusinessRuleScript' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'BusinessRuleScript' === $data->kind and $data instanceof \PicturePark\API\Model\BusinessRuleScript) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {

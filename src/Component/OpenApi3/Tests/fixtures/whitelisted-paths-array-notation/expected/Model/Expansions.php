@@ -8,19 +8,19 @@ class Expansions implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var list<CompactUser>|list<DefaultUser>|list<DetailedUser>
+     * @var list<CompactUser|DefaultUser|DetailedUser>
      */
     public array $users;
     /**
-     * @var list<CompactTweet>|list<DefaultTweet>|list<DetailedTweet>
+     * @var list<CompactTweet|DefaultTweet|DetailedTweet>
      */
     public array $tweets;
     /**
-     * @var list<CompactPlace>|list<DefaultPlace>|list<DetailedPlace>
+     * @var list<CompactPlace|DefaultPlace|DetailedPlace>
      */
     public array $places;
     /**
-     * @var list<Photo>|list<Video>|list<AnimatedGif>
+     * @var list<Photo|Video|AnimatedGif>
      */
     public array $media;
     /**

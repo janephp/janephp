@@ -9,7 +9,7 @@ class SalesInvoiceFilter
      */
     public ?array $invoiceIds;
     /**
-     * @var list<LinkLinkBase>|list<LinkInvoiceLink>|null
+     * @var list<LinkLinkBase|LinkInvoiceLink>|null
      */
     public ?array $links;
     /**

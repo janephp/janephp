@@ -1,0 +1,200 @@
+{
+    "description": "Composition: allOf, unions of lists, boolean schemas, conditional and unevaluated keywords, array or object, tuples",
+    "type": "object",
+    "definitions": {
+        "Base": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": "string"
+                }
+            },
+            "required": ["name"]
+        },
+        "TypelessMember": {
+            "allOf": [
+                {
+                    "$ref": "#/definitions/Base"
+                },
+                {
+                    "properties": {
+                        "extra": {
+                            "type": "string"
+                        }
+                    }
+                }
+            ]
+        },
+        "InheritedRequired": {
+            "allOf": [
+                {
+                    "$ref": "#/definitions/Base"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "code": {
+                            "type": "integer"
+                        }
+                    }
+                },
+                {
+                    "required": ["label"]
+                }
+            ],
+            "required": ["code"]
+        },
+        "Cat": {
+            "type": "object",
+            "properties": {
+                "meow": {
+                    "type": "string"
+                }
+            }
+        },
+        "Dog": {
+            "type": "object",
+            "properties": {
+                "bark": {
+                    "type": "string"
+                }
+            }
+        },
+        "Conditional": {
+            "type": "object",
+            "properties": {
+                "kind": {
+                    "type": "string"
+                }
+            },
+            "if": {
+                "properties": {
+                    "kind": {
+                        "const": "card"
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "cardNumber": {
+                        "type": "string"
+                    }
+                }
+            },
+            "else": {
+                "properties": {
+                    "iban": {
+                        "type": "string"
+                    }
+                }
+            },
+            "dependentSchemas": {
+                "kind": {
+                    "properties": {
+                        "kindLabel": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "Unevaluated": {
+            "type": "object",
+            "properties": {
+                "known": {
+                    "type": "string"
+                }
+            },
+            "unevaluatedProperties": true
+        }
+    },
+    "properties": {
+        "typeless": {
+            "$ref": "#/definitions/TypelessMember"
+        },
+        "inherited": {
+            "$ref": "#/definitions/InheritedRequired"
+        },
+        "single": {
+            "description": "A single reference wrapped in allOf",
+            "allOf": [
+                {
+                    "$ref": "#/definitions/Cat"
+                }
+            ]
+        },
+        "lists": {
+            "oneOf": [
+                {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/Cat"
+                    }
+                },
+                {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                }
+            ]
+        },
+        "mixedItems": {
+            "type": "array",
+            "items": {
+                "oneOf": [
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "type": "integer"
+                    }
+                ]
+            }
+        },
+        "anything": true,
+        "forbidden": false,
+        "conditional": {
+            "$ref": "#/definitions/Conditional"
+        },
+        "unevaluated": {
+            "$ref": "#/definitions/Unevaluated"
+        },
+        "arrayOrObject": {
+            "type": ["array", "object"]
+        },
+        "tuple": {
+            "type": "array",
+            "items": [
+                {
+                    "type": "string"
+                },
+                {
+                    "$ref": "#/definitions/Cat"
+                }
+            ],
+            "additionalItems": {
+                "type": "integer"
+            }
+        },
+        "prefixTuple": {
+            "type": "array",
+            "prefixItems": [
+                {
+                    "type": "integer"
+                },
+                {
+                    "type": "object",
+                    "properties": {
+                        "x": {
+                            "type": "number"
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}

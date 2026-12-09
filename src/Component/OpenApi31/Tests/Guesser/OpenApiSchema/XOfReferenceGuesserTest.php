@@ -119,7 +119,18 @@ class XOfReferenceGuesserTest extends TestCase
         $nullableScalar->{$keyword} = [$string, $null];
 
         self::assertTrue($guesser->supportObject($inlineObjects));
-        self::assertFalse($guesser->supportObject($nullableScalar));
+        // A scalar anyOf is typed by the anyOf guesser; a scalar oneOf is left to OneOfGuesser.
+        self::assertSame('anyOf' === $keyword, $guesser->supportObject($nullableScalar));
+
+        // So is an anyOf whose reference follows a null branch.
+        $nullFirst = new Schema();
+        $nullFirst->{$keyword} = [$null, new Reference('#/components/schemas/Cat', $this->document)];
+        self::assertSame('anyOf' === $keyword, $guesser->supportObject($nullFirst));
+
+        // A branch without a type, next to no reference, leaves the union untyped.
+        $untyped = new Schema();
+        $untyped->{$keyword} = [$string, new Schema()];
+        self::assertFalse($guesser->supportObject($untyped));
     }
 
     public static function guesserProvider(): iterable

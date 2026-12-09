@@ -51,9 +51,10 @@ class MetaMetaNormalizer implements DenormalizerInterface, NormalizerInterface, 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('total', get_object_vars($data)) && null !== ($data->total ?? null)) {
-            $dataArray['total'] = $data->total;
+        if (!array_key_exists('total', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\MetaMeta::class, 'total');
         }
+        $dataArray['total'] = $data->total;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

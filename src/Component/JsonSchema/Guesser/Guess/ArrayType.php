@@ -27,18 +27,12 @@ class ArrayType extends Type
         return $this->itemType;
     }
 
+    /**
+     * A list of a union documents the union once, `list<A|B>`: its items are denormalized one by one, so a list can
+     * mix the branches.
+     */
     public function getDocTypeHint(string $namespace): string|Name|null
     {
-        if ($this->itemType instanceof MultipleType) {
-            $typesString = [];
-
-            foreach ($this->itemType->getTypes() as $type) {
-                $typesString[] = \sprintf('list<%1$s>', $this->getItemDocTypeHint($type, $namespace));
-            }
-
-            return implode('|', $typesString);
-        }
-
         return \sprintf('list<%1$s>', $this->getItemDocTypeHint($this->itemType, $namespace));
     }
 

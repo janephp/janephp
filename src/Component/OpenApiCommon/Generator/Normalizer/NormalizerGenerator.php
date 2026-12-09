@@ -18,6 +18,7 @@ use PhpParser\Node\Stmt;
 
 trait NormalizerGenerator
 {
+    use ChildClassTrait;
     use JsonSchemaNormalizerGenerator {
         normalizeMethodStatements as jsonSchemaNormalizeMethodStatements;
     }
@@ -35,10 +36,15 @@ trait NormalizerGenerator
                     new Expr\ConstFetch(new Name('null'))
                 );
 
+                // Only a child instance goes to the normalizer of its class: a parent instance whose discriminator
+                // names a child would come back here forever.
                 $statements[] = new Stmt\If_(
                     new Expr\BinaryOp\LogicalAnd(
-                        new Expr\BinaryOp\NotIdentical(new Expr\ConstFetch(new Name('null')), $guardedPropertyVar),
-                        new Expr\BinaryOp\Identical(new Scalar\String_($discriminatorValue), $propertyVar)
+                        new Expr\BinaryOp\LogicalAnd(
+                            new Expr\BinaryOp\NotIdentical(new Expr\ConstFetch(new Name('null')), $guardedPropertyVar),
+                            new Expr\BinaryOp\Identical(new Scalar\String_((string) $discriminatorValue), $propertyVar)
+                        ),
+                        new Expr\Instanceof_($objectVar, new Name\FullyQualified($this->getChildClassFqcn($classGuess, (string) $discriminatorValue, $context)))
                     ),
                     [
                         'stmts' => [

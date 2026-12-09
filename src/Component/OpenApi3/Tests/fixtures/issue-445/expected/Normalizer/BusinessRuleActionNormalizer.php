@@ -84,34 +84,34 @@ class BusinessRuleActionNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->kind ?? null) and 'AssignLayerAction' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'AssignLayerAction' === $data->kind and $data instanceof \PicturePark\API\Model\AssignLayerAction) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'UnassignLayerAction' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'UnassignLayerAction' === $data->kind and $data instanceof \PicturePark\API\Model\UnassignLayerAction) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'AssignValueAction' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'AssignValueAction' === $data->kind and $data instanceof \PicturePark\API\Model\AssignValueAction) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'AssignTagboxItemsAction' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'AssignTagboxItemsAction' === $data->kind and $data instanceof \PicturePark\API\Model\AssignTagboxItemsAction) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'UnassignTagboxItemsAction' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'UnassignTagboxItemsAction' === $data->kind and $data instanceof \PicturePark\API\Model\UnassignTagboxItemsAction) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'AssignContentPermissionSetsAction' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'AssignContentPermissionSetsAction' === $data->kind and $data instanceof \PicturePark\API\Model\AssignContentPermissionSetsAction) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'UnassignContentPermissionSetsAction' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'UnassignContentPermissionSetsAction' === $data->kind and $data instanceof \PicturePark\API\Model\UnassignContentPermissionSetsAction) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'ProduceMessageAction' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ProduceMessageAction' === $data->kind and $data instanceof \PicturePark\API\Model\ProduceMessageAction) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'AssignTagboxItemsInLayerAction' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'AssignTagboxItemsInLayerAction' === $data->kind and $data instanceof \PicturePark\API\Model\AssignTagboxItemsInLayerAction) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'EnqueueTaggingAction' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'EnqueueTaggingAction' === $data->kind and $data instanceof \PicturePark\API\Model\EnqueueTaggingAction) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (array_key_exists('traceRefId', get_object_vars($data)) && null !== ($data->traceRefId ?? null)) {

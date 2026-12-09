@@ -63,19 +63,19 @@ class AnalyzerBaseNormalizer implements DenormalizerInterface, NormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->kind ?? null) and 'EdgeNGramAnalyzer' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'EdgeNGramAnalyzer' === $data->kind and $data instanceof \PicturePark\API\Model\EdgeNGramAnalyzer) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'LanguageAnalyzer' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'LanguageAnalyzer' === $data->kind and $data instanceof \PicturePark\API\Model\LanguageAnalyzer) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'NGramAnalyzer' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'NGramAnalyzer' === $data->kind and $data instanceof \PicturePark\API\Model\NGramAnalyzer) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'PathHierarchyAnalyzer' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'PathHierarchyAnalyzer' === $data->kind and $data instanceof \PicturePark\API\Model\PathHierarchyAnalyzer) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'SimpleAnalyzer' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'SimpleAnalyzer' === $data->kind and $data instanceof \PicturePark\API\Model\SimpleAnalyzer) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (!array_key_exists('kind', get_object_vars($data))) {

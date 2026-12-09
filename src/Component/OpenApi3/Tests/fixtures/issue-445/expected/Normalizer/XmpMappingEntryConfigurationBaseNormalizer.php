@@ -51,7 +51,7 @@ class XmpMappingEntryConfigurationBaseNormalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->kind ?? null) and 'XmpMappingEntryConfigurationTagbox' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'XmpMappingEntryConfigurationTagbox' === $data->kind and $data instanceof \PicturePark\API\Model\XmpMappingEntryConfigurationTagbox) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (!array_key_exists('kind', get_object_vars($data))) {

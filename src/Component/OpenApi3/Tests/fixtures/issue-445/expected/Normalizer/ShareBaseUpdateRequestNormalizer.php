@@ -105,10 +105,10 @@ class ShareBaseUpdateRequestNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->kind ?? null) and 'ShareBasicUpdateRequest' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ShareBasicUpdateRequest' === $data->kind and $data instanceof \PicturePark\API\Model\ShareBasicUpdateRequest) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'ShareEmbedUpdateRequest' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ShareEmbedUpdateRequest' === $data->kind and $data instanceof \PicturePark\API\Model\ShareEmbedUpdateRequest) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (!array_key_exists('name', get_object_vars($data))) {

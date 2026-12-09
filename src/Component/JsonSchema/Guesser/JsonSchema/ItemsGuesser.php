@@ -15,6 +15,10 @@ class ItemsGuesser implements GuesserInterface, ClassGuesserInterface, ChainGues
 
     public function guessClass($object, string $name, string $reference, Registry $registry): void
     {
+        foreach (array_values(\is_array($object->prefixItems ?? null) ? $object->prefixItems : []) as $position => $item) {
+            $this->chainGuesser->guessClass($item, $name . 'Item' . $position, $reference . '/prefixItems/' . $position, $registry);
+        }
+
         if (($object->items ?? null) instanceof JsonSchema) {
             $this->chainGuesser->guessClass($object->items ?? null, $name . 'Item', $reference . '/items', $registry);
         } else {
@@ -33,6 +37,7 @@ class ItemsGuesser implements GuesserInterface, ClassGuesserInterface, ChainGues
             && (
                 ($object->items ?? null) instanceof $class
                 || (\is_array($object->items ?? null) && \count($object->items ?? null) > 0)
+                || (\is_array($object->prefixItems ?? null) && \count($object->prefixItems ?? null) > 0)
             )
         ;
     }

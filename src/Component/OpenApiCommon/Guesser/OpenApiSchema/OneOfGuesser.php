@@ -87,18 +87,12 @@ class OneOfGuesser extends BaseOneOfGuesser
     public function guessType($object, string $name, string $reference, Registry $registry): Type
     {
         $type = new MultipleType($object);
-        $mapping = null;
-        $supportsDiscriminator = false;
+        $discriminants = null;
+        $discriminator = $object->discriminator ?? null;
 
-        if (property_exists($object, 'discriminator') && ($object->discriminator ?? null)
-            && \is_object($object->discriminator ?? null) && property_exists($object->discriminator ?? null, 'propertyName')
-            && ($object->discriminator ?? null)->propertyName) {
-            $supportsDiscriminator = true;
-            $type->setDiscriminatorProperty(($object->discriminator ?? null)->propertyName);
-
-            if (property_exists($object->discriminator ?? null, 'mapping') && ($object->discriminator ?? null)->mapping) {
-                $mapping = array_flip((array) ($object->discriminator ?? null)->mapping);
-            }
+        if (\is_object($discriminator) && \is_string($discriminator->propertyName ?? null) && '' !== $discriminator->propertyName) {
+            $type->setDiscriminatorProperty($discriminator->propertyName);
+            $discriminants = DiscriminatorMappingResolver::branchDiscriminants($discriminator, $reference, self::branchPointers($object->oneOf ?? []));
         }
 
         foreach (($object->oneOf ?? null ?? []) as $oneOfKey => $oneOf) {
@@ -121,14 +115,32 @@ class OneOfGuesser extends BaseOneOfGuesser
 
             $oneOfType = $this->chainGuesser->guessType($oneOfSchema, $name, $oneOfReference, $registry);
 
-            if ($supportsDiscriminator && $oneOf instanceof Reference) {
-                $objectRef = '#' . $oneOf->getMergedUri()->getFragment();
-                $type->addType($oneOfType, $mapping[$objectRef] ?? $objectRef);
+            if (null !== $discriminants && $oneOf instanceof Reference) {
+                $type->addType($oneOfType, $discriminants['#' . $oneOf->getMergedUri()->getFragment()]);
             } else {
                 $type->addType($oneOfType);
             }
         }
 
         return $type;
+    }
+
+    /**
+     * The pointers of the union branches given as references, e.g. "#/components/schemas/Cat".
+     *
+     * @param mixed[] $union
+     *
+     * @return string[]
+     */
+    public static function branchPointers(array $union): array
+    {
+        $pointers = [];
+        foreach ($union as $element) {
+            if ($element instanceof Reference) {
+                $pointers[] = '#' . $element->getMergedUri()->getFragment();
+            }
+        }
+
+        return $pointers;
     }
 }

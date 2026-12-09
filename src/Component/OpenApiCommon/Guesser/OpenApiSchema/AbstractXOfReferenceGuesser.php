@@ -186,15 +186,11 @@ abstract class AbstractXOfReferenceGuesser implements ChainGuesserAwareInterface
             return $type;
         }
 
-        $mapping = null;
-        $supportsDiscriminator = false;
+        $discriminants = null;
         $discriminator = ($object->discriminator ?? null);
-        if (null !== $discriminator && null !== ($discriminator->propertyName ?? null)) {
-            $supportsDiscriminator = true;
-            $type->setDiscriminatorProperty($discriminator->propertyName ?? null);
-            if (($discriminator->mapping ?? []) ?? null) {
-                $mapping = array_flip((array) (($discriminator->mapping ?? []) ?? null));
-            }
+        if (\is_object($discriminator) && \is_string($discriminator->propertyName ?? null) && '' !== $discriminator->propertyName) {
+            $type->setDiscriminatorProperty($discriminator->propertyName);
+            $discriminants = DiscriminatorMappingResolver::branchDiscriminants($discriminator, $reference, OneOfGuesser::branchPointers($union));
         }
 
         $unionName = $this->getUnionName();
@@ -217,9 +213,8 @@ abstract class AbstractXOfReferenceGuesser implements ChainGuesserAwareInterface
 
             if ($this->hasUnionContent($resolved)) {
                 $elementType = $this->chainGuesser->guessType($resolved, $name, $elementReference, $registry);
-                if ($supportsDiscriminator && $element instanceof Reference) {
-                    $objectRef = '#' . $element->getMergedUri()->getFragment();
-                    $type->addType($elementType, null !== $mapping ? ($mapping[$objectRef] ?? $objectRef) : $objectRef);
+                if (null !== $discriminants && $element instanceof Reference) {
+                    $type->addType($elementType, $discriminants['#' . $element->getMergedUri()->getFragment()]);
                 } else {
                     $type->addType($elementType);
                 }

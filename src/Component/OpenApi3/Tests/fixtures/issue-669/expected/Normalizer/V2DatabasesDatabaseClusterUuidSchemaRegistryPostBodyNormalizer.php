@@ -59,15 +59,18 @@ class V2DatabasesDatabaseClusterUuidSchemaRegistryPostBodyNormalizer implements 
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('subjectName', get_object_vars($data)) && null !== ($data->subjectName ?? null)) {
-            $dataArray['subject_name'] = $data->subjectName;
+        if (!array_key_exists('subjectName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\V2DatabasesDatabaseClusterUuidSchemaRegistryPostBody::class, 'subjectName');
         }
-        if (array_key_exists('schemaType', get_object_vars($data)) && null !== ($data->schemaType ?? null)) {
-            $dataArray['schema_type'] = $data->schemaType;
+        $dataArray['subject_name'] = $data->subjectName;
+        if (!array_key_exists('schemaType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\V2DatabasesDatabaseClusterUuidSchemaRegistryPostBody::class, 'schemaType');
         }
-        if (array_key_exists('schema', get_object_vars($data)) && null !== ($data->schema ?? null)) {
-            $dataArray['schema'] = $data->schema;
+        $dataArray['schema_type'] = $data->schemaType;
+        if (!array_key_exists('schema', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\V2DatabasesDatabaseClusterUuidSchemaRegistryPostBody::class, 'schema');
         }
+        $dataArray['schema'] = $data->schema;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

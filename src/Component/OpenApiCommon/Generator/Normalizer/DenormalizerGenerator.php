@@ -14,6 +14,7 @@ use PhpParser\Node\Stmt;
 
 trait DenormalizerGenerator
 {
+    use ChildClassTrait;
     use JsonSchemaDenormalizerGenerator {
         denormalizeMethodStatements as jsonSchemaDenormalizeMethodStatements;
     }
@@ -57,21 +58,5 @@ trait DenormalizerGenerator
         }
 
         return $statements;
-    }
-
-    /**
-     * The name of the class guessed for the child schema, which a name
-     * collision may have suffixed; the name derived from the mapping otherwise.
-     */
-    private function getChildClassName(ParentClass $classGuess, string $discriminatorValue, Context $context): string
-    {
-        $reference = $classGuess->getChildEntryReferenceByKey($discriminatorValue);
-        $childGuess = null !== $reference ? $context->getRegistry()->getClass($reference) : null;
-
-        if (null !== $childGuess) {
-            return $childGuess->getName();
-        }
-
-        return $this->getNaming()->getClassName((string) $classGuess->getChildEntryClassNameByKey($discriminatorValue));
     }
 }

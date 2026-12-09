@@ -57,10 +57,10 @@ class PetNormalizer implements DenormalizerInterface, NormalizerInterface, Denor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->petType ?? null) and 'Cat' === $data->petType) {
+        if (null !== ($data->petType ?? null) and 'Cat' === $data->petType and $data instanceof \Jane\Component\OpenApi2\Tests\Expected\Discriminator\Model\Cat) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->petType ?? null) and 'Dog' === $data->petType) {
+        if (null !== ($data->petType ?? null) and 'Dog' === $data->petType and $data instanceof \Jane\Component\OpenApi2\Tests\Expected\Discriminator\Model\Dog) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (!array_key_exists('name', get_object_vars($data))) {

@@ -54,4 +54,43 @@ final class DiscriminatorMappingResolver
         // A pointer into the current document.
         return [str_replace('#/components/schemas/', '', $entryReference), $origin . $entryReference];
     }
+
+    /**
+     * The discriminator value of each branch of a discriminated union, by the pointer of the branch schema, e.g.
+     * `['#/components/schemas/Cat' => 'cat']`.
+     *
+     * A mapping entry may be written in any form resolve() accepts. A branch the mapping leaves out takes its schema
+     * name, the last segment of its pointer, as the specification says.
+     *
+     * @param string[] $branchPointers The pointers of the branches given as references, e.g. "#/components/schemas/Cat"
+     *
+     * @return array<string, string>
+     */
+    public static function branchDiscriminants(object $discriminator, string $parentReference, array $branchPointers): array
+    {
+        $mapped = [];
+        $mapping = $discriminator->mapping ?? null;
+
+        foreach (is_iterable($mapping) ? $mapping : [] as $value => $entryReference) {
+            if (!\is_string($entryReference)) {
+                continue;
+            }
+
+            [, $childReference] = self::resolve($parentReference, $entryReference);
+            $pointer = strstr($childReference, '#');
+
+            // Several values may name the same schema: the first one is the value the branch is told by.
+            if (false !== $pointer && !\array_key_exists($pointer, $mapped)) {
+                $mapped[$pointer] = (string) $value;
+            }
+        }
+
+        $discriminants = [];
+        foreach ($branchPointers as $pointer) {
+            $segments = explode('/', $pointer);
+            $discriminants[$pointer] = $mapped[$pointer] ?? str_replace(['~1', '~0'], ['/', '~'], (string) end($segments));
+        }
+
+        return $discriminants;
+    }
 }

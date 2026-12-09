@@ -6,7 +6,7 @@ use Jane\Component\JsonSchema\Guesser\ChainGuesserAwareInterface;
 use Jane\Component\JsonSchema\Guesser\ChainGuesserAwareTrait;
 use Jane\Component\JsonSchema\Guesser\ClassGuesserInterface;
 use Jane\Component\JsonSchema\Guesser\Guess\ArrayType;
-use Jane\Component\JsonSchema\Guesser\Guess\MultipleType;
+use Jane\Component\JsonSchema\Guesser\Guess\TupleType;
 use Jane\Component\JsonSchema\Guesser\Guess\Type;
 use Jane\Component\JsonSchema\Guesser\GuesserInterface;
 use Jane\Component\JsonSchema\Guesser\TypeGuesserInterface;
@@ -46,7 +46,7 @@ class ArrayGuesser implements GuesserInterface, TypeGuesserInterface, ChainGuess
 
     public function supportObject($object): bool
     {
-        return ($object instanceof JsonSchema) && 'array' === ($object->type ?? null);
+        return ($object instanceof JsonSchema) && ('array' === ($object->type ?? null) || (null === ($object->type ?? null) && \is_array($object->prefixItems ?? null) && [] !== $object->prefixItems));
     }
 
     public function guessType($object, string $name, string $reference, Registry $registry): Type
@@ -58,22 +58,42 @@ class ArrayGuesser implements GuesserInterface, TypeGuesserInterface, ChainGuess
         }
 
         $items = ($object->items ?? null);
+        $prefixItems = $object->prefixItems ?? null;
 
-        if (null === $items || (\is_array($items) && 0 === \count($items))) {
+        if (\is_array($prefixItems) && [] !== $prefixItems) {
+            // JSON Schema 2020-12: `items` types the items after the positional ones.
+            return $this->guessTupleType($object, $prefixItems, 'prefixItems', $items, 'items', $name, $reference, $registry);
+        }
+
+        if (\is_array($items) && [] !== $items) {
+            // Up to 2019-09: `additionalItems` types the items after the positional ones.
+            return $this->guessTupleType($object, $items, 'items', $object->additionalItems ?? null, 'additionalItems', $name, $reference, $registry);
+        }
+
+        if (null === $items || \is_array($items) || \is_bool($items)) {
             return new ArrayType($object, new Type($object, 'mixed'));
         }
 
-        if (!\is_array($items)) {
-            return new ArrayType($object, $this->chainGuesser->guessType($items, $name . 'Item', $reference . '/items', $registry));
+        return new ArrayType($object, $this->chainGuesser->guessType($items, $name . 'Item', $reference . '/items', $registry));
+    }
+
+    /**
+     * @param array<int, mixed> $positionalItems
+     */
+    private function guessTupleType(object $object, array $positionalItems, string $positionalKeyword, mixed $restItems, string $restKeyword, string $name, string $reference, Registry $registry): TupleType
+    {
+        $positionalTypes = [];
+        foreach (array_values($positionalItems) as $position => $item) {
+            $positionalTypes[] = $this->chainGuesser->guessType($item, $name . 'Item' . $position, $reference . '/' . $positionalKeyword . '/' . $position, $registry);
         }
 
-        $type = new MultipleType($object);
+        $restType = match (true) {
+            false === $restItems => null,
+            null === $restItems || true === $restItems => new Type($object, 'mixed'),
+            default => $this->chainGuesser->guessType($restItems, $name . ('items' === $restKeyword ? 'Item' : 'AdditionalItems'), $reference . '/' . $restKeyword, $registry),
+        };
 
-        foreach ($items as $key => $item) {
-            $type->addType(new ArrayType($object, $this->chainGuesser->guessType($item, $name . 'Item', $reference . '/items/' . $key, $registry)));
-        }
-
-        return $type;
+        return new TupleType($object, $positionalTypes, $restType, (int) ($object->minItems ?? 0));
     }
 
     protected function getSchemaClass(): string

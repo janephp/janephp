@@ -8,7 +8,7 @@ class TweetLookupResponse implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var list<CompactTweet>|list<DefaultTweet>|list<DetailedTweet>
+     * @var list<CompactTweet|DefaultTweet|DetailedTweet>
      */
     public array $data;
     /**
@@ -16,7 +16,7 @@ class TweetLookupResponse implements AdditionalPropertiesInterface
      */
     public Expansions $includes;
     /**
-     * @var list<GenericProblem>|list<InvalidRequestProblem>|list<ClientForbiddenProblem>|list<ResourceNotFoundProblem>|list<ResourceUnauthorizedProblem>|list<DisallowedResourceProblem>|list<UnsupportedAuthenticationProblem>|list<UsageCapExceededProblem>|list<ConnectionExceptionProblem>|list<ClientDisconnectedProblem>|list<OperationalDisconnectProblem>|list<RulesCapProblem>|list<InvalidRuleProblem>
+     * @var list<GenericProblem|InvalidRequestProblem|ClientForbiddenProblem|ResourceNotFoundProblem|ResourceUnauthorizedProblem|DisallowedResourceProblem|UnsupportedAuthenticationProblem|UsageCapExceededProblem|ConnectionExceptionProblem|ClientDisconnectedProblem|OperationalDisconnectProblem|RulesCapProblem|InvalidRuleProblem>
      */
     public array $errors;
     public function definedProperties(): array

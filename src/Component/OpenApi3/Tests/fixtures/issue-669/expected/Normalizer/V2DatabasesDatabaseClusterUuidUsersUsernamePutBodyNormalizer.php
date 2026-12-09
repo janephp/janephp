@@ -51,10 +51,11 @@ class V2DatabasesDatabaseClusterUuidUsersUsernamePutBodyNormalizer implements De
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('settings', get_object_vars($data)) && null !== ($data->settings ?? null)) {
-            $normalized = $this->normalizer->normalize($data->settings, 'json', $context);
-            $dataArray['settings'] = \is_iterable($normalized) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('settings', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\V2DatabasesDatabaseClusterUuidUsersUsernamePutBody::class, 'settings');
         }
+        $normalized = $data->settings === null ? null : $this->normalizer->normalize($data->settings, 'json', $context);
+        $dataArray['settings'] = \is_iterable($normalized) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized) : $normalized;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

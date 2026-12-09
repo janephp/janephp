@@ -41,7 +41,7 @@ class SalesRetrieveInvoicesRequestNormalizer implements DenormalizerInterface, N
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('filter', $data) && $data['filter'] !== null) {
-            $object->filter = $this->denormalizer->denormalize($data['filter'], \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Model\SalesRetrieveInvoicesRequestFilter::class, 'json', $context);
+            $object->filter = $this->denormalizer->denormalize($data['filter'], \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Model\SalesInvoiceFilter::class, 'json', $context);
         }
         elseif (\array_key_exists('filter', $data)) {
             $object->filter = null;

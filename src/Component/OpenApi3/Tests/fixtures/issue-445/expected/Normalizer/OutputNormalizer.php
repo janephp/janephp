@@ -110,7 +110,7 @@ class OutputNormalizer implements DenormalizerInterface, NormalizerInterface, De
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->kind ?? null) and 'OutputDetail' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'OutputDetail' === $data->kind and $data instanceof \PicturePark\API\Model\OutputDetail) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {

@@ -120,70 +120,70 @@ class BusinessRuleConditionNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->kind ?? null) and 'BooleanCondition' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'BooleanCondition' === $data->kind and $data instanceof \PicturePark\API\Model\BooleanCondition) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'AndCondition' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'AndCondition' === $data->kind and $data instanceof \PicturePark\API\Model\AndCondition) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'OrCondition' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'OrCondition' === $data->kind and $data instanceof \PicturePark\API\Model\OrCondition) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'LayerAssignedCondition' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'LayerAssignedCondition' === $data->kind and $data instanceof \PicturePark\API\Model\LayerAssignedCondition) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'LayerUnassignedCondition' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'LayerUnassignedCondition' === $data->kind and $data instanceof \PicturePark\API\Model\LayerUnassignedCondition) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'ContentPermissionSetAssignedCondition' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ContentPermissionSetAssignedCondition' === $data->kind and $data instanceof \PicturePark\API\Model\ContentPermissionSetAssignedCondition) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'ContentPermissionSetUnassignedCondition' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ContentPermissionSetUnassignedCondition' === $data->kind and $data instanceof \PicturePark\API\Model\ContentPermissionSetUnassignedCondition) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'FieldValueChangedCondition' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'FieldValueChangedCondition' === $data->kind and $data instanceof \PicturePark\API\Model\FieldValueChangedCondition) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'MatchRegexCondition' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'MatchRegexCondition' === $data->kind and $data instanceof \PicturePark\API\Model\MatchRegexCondition) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'TagboxItemAssignedCondition' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'TagboxItemAssignedCondition' === $data->kind and $data instanceof \PicturePark\API\Model\TagboxItemAssignedCondition) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'TagboxItemUnassignedCondition' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'TagboxItemUnassignedCondition' === $data->kind and $data instanceof \PicturePark\API\Model\TagboxItemUnassignedCondition) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'ContentSchemaCondition' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ContentSchemaCondition' === $data->kind and $data instanceof \PicturePark\API\Model\ContentSchemaCondition) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'NumberCompareCondition' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'NumberCompareCondition' === $data->kind and $data instanceof \PicturePark\API\Model\NumberCompareCondition) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'ContentRelationItemAssignedCondition' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ContentRelationItemAssignedCondition' === $data->kind and $data instanceof \PicturePark\API\Model\ContentRelationItemAssignedCondition) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'ContentRelationItemUnassignedCondition' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ContentRelationItemUnassignedCondition' === $data->kind and $data instanceof \PicturePark\API\Model\ContentRelationItemUnassignedCondition) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'GeoPointWithinPolygonCondition' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'GeoPointWithinPolygonCondition' === $data->kind and $data instanceof \PicturePark\API\Model\GeoPointWithinPolygonCondition) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'ContentPermissionSetsChangedCondition' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ContentPermissionSetsChangedCondition' === $data->kind and $data instanceof \PicturePark\API\Model\ContentPermissionSetsChangedCondition) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'ContentRelationItemsChangedCondition' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ContentRelationItemsChangedCondition' === $data->kind and $data instanceof \PicturePark\API\Model\ContentRelationItemsChangedCondition) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'LayersChangedCondition' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'LayersChangedCondition' === $data->kind and $data instanceof \PicturePark\API\Model\LayersChangedCondition) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'TagboxItemsChangedCondition' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'TagboxItemsChangedCondition' === $data->kind and $data instanceof \PicturePark\API\Model\TagboxItemsChangedCondition) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'FieldEmptyCondition' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'FieldEmptyCondition' === $data->kind and $data instanceof \PicturePark\API\Model\FieldEmptyCondition) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'NotCondition' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'NotCondition' === $data->kind and $data instanceof \PicturePark\API\Model\NotCondition) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (array_key_exists('traceRefId', get_object_vars($data)) && null !== ($data->traceRefId ?? null)) {

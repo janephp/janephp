@@ -72,25 +72,25 @@ class MetadataValuesChangeCommandBaseNormalizer implements DenormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->kind ?? null) and 'MetadataValuesSchemaUpdateCommand' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'MetadataValuesSchemaUpdateCommand' === $data->kind and $data instanceof \PicturePark\API\Model\MetadataValuesSchemaUpdateCommand) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'MetadataValuesSchemaUpsertCommand' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'MetadataValuesSchemaUpsertCommand' === $data->kind and $data instanceof \PicturePark\API\Model\MetadataValuesSchemaUpsertCommand) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'MetadataValuesSchemaRemoveCommand' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'MetadataValuesSchemaRemoveCommand' === $data->kind and $data instanceof \PicturePark\API\Model\MetadataValuesSchemaRemoveCommand) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'MetadataValuesSchemaReplaceCommand' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'MetadataValuesSchemaReplaceCommand' === $data->kind and $data instanceof \PicturePark\API\Model\MetadataValuesSchemaReplaceCommand) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'MetadataValuesFieldRemoveCommand' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'MetadataValuesFieldRemoveCommand' === $data->kind and $data instanceof \PicturePark\API\Model\MetadataValuesFieldRemoveCommand) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'MetadataValuesSchemaItemAddCommand' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'MetadataValuesSchemaItemAddCommand' === $data->kind and $data instanceof \PicturePark\API\Model\MetadataValuesSchemaItemAddCommand) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'MetadataValuesSchemaItemRemoveCommand' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'MetadataValuesSchemaItemRemoveCommand' === $data->kind and $data instanceof \PicturePark\API\Model\MetadataValuesSchemaItemRemoveCommand) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (!array_key_exists('schemaId', get_object_vars($data))) {

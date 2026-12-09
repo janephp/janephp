@@ -75,25 +75,25 @@ class BusinessRuleTransformationNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->kind ?? null) and 'TakeDictionaryValueTransformation' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'TakeDictionaryValueTransformation' === $data->kind and $data instanceof \PicturePark\API\Model\TakeDictionaryValueTransformation) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'TakeArrayValueTransformation' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'TakeArrayValueTransformation' === $data->kind and $data instanceof \PicturePark\API\Model\TakeArrayValueTransformation) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'JoinByTransformation' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'JoinByTransformation' === $data->kind and $data instanceof \PicturePark\API\Model\JoinByTransformation) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'LookupCacheTransformation' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'LookupCacheTransformation' === $data->kind and $data instanceof \PicturePark\API\Model\LookupCacheTransformation) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'NGramTransformation' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'NGramTransformation' === $data->kind and $data instanceof \PicturePark\API\Model\NGramTransformation) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'ProjectionTransformation' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ProjectionTransformation' === $data->kind and $data instanceof \PicturePark\API\Model\ProjectionTransformation) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'SplitTransformation' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'SplitTransformation' === $data->kind and $data instanceof \PicturePark\API\Model\SplitTransformation) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (array_key_exists('traceRefId', get_object_vars($data)) && null !== ($data->traceRefId ?? null)) {

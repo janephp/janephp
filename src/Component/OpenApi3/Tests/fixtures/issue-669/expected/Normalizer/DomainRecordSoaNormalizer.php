@@ -123,9 +123,10 @@ class DomainRecordSoaNormalizer implements DenormalizerInterface, NormalizerInte
         if (array_key_exists('port', get_object_vars($data)) && null !== ($data->port ?? null)) {
             $dataArray['port'] = $data->port;
         }
-        if (array_key_exists('ttl', get_object_vars($data)) && null !== ($data->ttl ?? null)) {
-            $dataArray['ttl'] = $data->ttl;
+        if (!array_key_exists('ttl', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\DomainRecordSoa::class, 'ttl');
         }
+        $dataArray['ttl'] = $data->ttl;
         if (array_key_exists('weight', get_object_vars($data)) && null !== ($data->weight ?? null)) {
             $dataArray['weight'] = $data->weight;
         }

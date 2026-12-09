@@ -11,6 +11,7 @@ class Property
     private bool $readOnly;
     private bool $writeOnly;
     private bool $deprecated = false;
+    private bool $required;
     /** @var string Used for generate getter/setter name */
     private string $accessorName;
 
@@ -19,13 +20,14 @@ class Property
         private readonly string $name,
         private readonly string $reference,
         private readonly bool $nullable = false,
-        private readonly bool $required = false,
+        bool $required = false,
         private ?Type $type = null,
         private readonly ?string $description = null,
         private readonly mixed $default = null,
         ?bool $readOnly = null,
         ?bool $writeOnly = null,
     ) {
+        $this->required = $required;
         $this->readOnly = $readOnly ?? false;
         $this->writeOnly = $writeOnly ?? false;
     }
@@ -81,6 +83,15 @@ class Property
     public function isRequired(): bool
     {
         return $this->required;
+    }
+
+    /**
+     * Mark the property as required by a schema other than the one declaring it, such as the
+     * `required` list of an allOf wrapper or of another allOf member.
+     */
+    public function setRequired(bool $required): void
+    {
+        $this->required = $required;
     }
 
     public function getType(): Type

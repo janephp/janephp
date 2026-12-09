@@ -106,25 +106,25 @@ class AggregatorBaseNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->kind ?? null) and 'DateRangeAggregator' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'DateRangeAggregator' === $data->kind and $data instanceof \PicturePark\API\Model\DateRangeAggregator) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'GeoDistanceAggregator' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'GeoDistanceAggregator' === $data->kind and $data instanceof \PicturePark\API\Model\GeoDistanceAggregator) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'NestedAggregator' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'NestedAggregator' === $data->kind and $data instanceof \PicturePark\API\Model\NestedAggregator) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'NumericRangeAggregator' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'NumericRangeAggregator' === $data->kind and $data instanceof \PicturePark\API\Model\NumericRangeAggregator) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'TermsAggregator' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'TermsAggregator' === $data->kind and $data instanceof \PicturePark\API\Model\TermsAggregator) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'TermsRelationAggregator' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'TermsRelationAggregator' === $data->kind and $data instanceof \PicturePark\API\Model\TermsRelationAggregator) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'TermsEnumAggregator' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'TermsEnumAggregator' === $data->kind and $data instanceof \PicturePark\API\Model\TermsEnumAggregator) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (!array_key_exists('name', get_object_vars($data))) {

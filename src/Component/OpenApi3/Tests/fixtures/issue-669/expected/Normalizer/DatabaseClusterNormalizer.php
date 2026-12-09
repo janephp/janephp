@@ -193,7 +193,7 @@ class DatabaseClusterNormalizer implements DenormalizerInterface, NormalizerInte
             unset($data['metrics_endpoints']);
         }
         if (\array_key_exists('autoscale', $data)) {
-            $object->autoscale = $this->denormalizer->denormalize($data['autoscale'], \Jane\Generated\DigitalOcean\Model\DatabaseClusterAutoscale::class, 'json', $context);
+            $object->autoscale = $this->denormalizer->denormalize($data['autoscale'], \Jane\Generated\DigitalOcean\Model\DatabaseAutoscaleParams::class, 'json', $context);
             unset($data['autoscale']);
         }
         foreach ($data as $key => $value_5) {

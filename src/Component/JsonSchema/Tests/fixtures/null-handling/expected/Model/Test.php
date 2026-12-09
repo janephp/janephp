@@ -37,7 +37,7 @@ class Test
      */
     public iterable $bareObject;
     /**
-     * @var list<list<string>>|list<null|null>
+     * @var list<list<string>|null>
      */
     public array $lists;
 }

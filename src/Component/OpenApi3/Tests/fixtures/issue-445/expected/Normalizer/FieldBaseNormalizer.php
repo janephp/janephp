@@ -181,64 +181,64 @@ class FieldBaseNormalizer implements DenormalizerInterface, NormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->kind ?? null) and 'FieldBoolean' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'FieldBoolean' === $data->kind and $data instanceof \PicturePark\API\Model\FieldBoolean) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'FieldDate' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'FieldDate' === $data->kind and $data instanceof \PicturePark\API\Model\FieldDate) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'FieldDateTime' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'FieldDateTime' === $data->kind and $data instanceof \PicturePark\API\Model\FieldDateTime) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'FieldDateTimeArray' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'FieldDateTimeArray' === $data->kind and $data instanceof \PicturePark\API\Model\FieldDateTimeArray) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'FieldDecimal' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'FieldDecimal' === $data->kind and $data instanceof \PicturePark\API\Model\FieldDecimal) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'FieldDictionary' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'FieldDictionary' === $data->kind and $data instanceof \PicturePark\API\Model\FieldDictionary) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'FieldDictionaryArray' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'FieldDictionaryArray' === $data->kind and $data instanceof \PicturePark\API\Model\FieldDictionaryArray) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'FieldGeoPoint' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'FieldGeoPoint' === $data->kind and $data instanceof \PicturePark\API\Model\FieldGeoPoint) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'FieldTrigger' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'FieldTrigger' === $data->kind and $data instanceof \PicturePark\API\Model\FieldTrigger) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'FieldLong' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'FieldLong' === $data->kind and $data instanceof \PicturePark\API\Model\FieldLong) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'FieldLongArray' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'FieldLongArray' === $data->kind and $data instanceof \PicturePark\API\Model\FieldLongArray) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'FieldSingleFieldset' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'FieldSingleFieldset' === $data->kind and $data instanceof \PicturePark\API\Model\FieldSingleFieldset) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'FieldMultiFieldset' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'FieldMultiFieldset' === $data->kind and $data instanceof \PicturePark\API\Model\FieldMultiFieldset) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'FieldSingleTagbox' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'FieldSingleTagbox' === $data->kind and $data instanceof \PicturePark\API\Model\FieldSingleTagbox) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'FieldMultiTagbox' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'FieldMultiTagbox' === $data->kind and $data instanceof \PicturePark\API\Model\FieldMultiTagbox) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'FieldString' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'FieldString' === $data->kind and $data instanceof \PicturePark\API\Model\FieldString) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'FieldStringArray' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'FieldStringArray' === $data->kind and $data instanceof \PicturePark\API\Model\FieldStringArray) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'FieldTranslatedString' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'FieldTranslatedString' === $data->kind and $data instanceof \PicturePark\API\Model\FieldTranslatedString) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'FieldSingleRelation' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'FieldSingleRelation' === $data->kind and $data instanceof \PicturePark\API\Model\FieldSingleRelation) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'FieldMultiRelation' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'FieldMultiRelation' === $data->kind and $data instanceof \PicturePark\API\Model\FieldMultiRelation) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (!array_key_exists('id', get_object_vars($data))) {

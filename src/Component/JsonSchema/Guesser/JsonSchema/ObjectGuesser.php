@@ -71,6 +71,45 @@ class ObjectGuesser implements GuesserInterface, PropertiesGuesserInterface, Typ
         foreach (($object->properties ?? null ?? []) as $key => $property) {
             $this->chainGuesser->guessClass($property, $name . ucfirst($key), $reference . '/properties/' . $key, $registry);
         }
+
+        foreach ($this->getConditionalSchemas($object, $reference) as $conditionalReference => $conditionalSchema) {
+            foreach (($conditionalSchema->properties ?? null ?? []) as $key => $property) {
+                if (!\array_key_exists($key, (array) ($object->properties ?? []))) {
+                    $this->chainGuesser->guessClass($property, $name . ucfirst($key), $conditionalReference . '/properties/' . $key, $registry);
+                }
+            }
+        }
+
+        if (\is_object($unevaluatedProperties = $this->getOpeningUnevaluatedProperties($object))) {
+            $this->chainGuesser->guessClass($unevaluatedProperties, $name . 'Item', $reference . '/unevaluatedProperties', $registry);
+        }
+    }
+
+    /**
+     * The schemas that apply to the object under a condition, `then`, `else` and each `dependentSchemas` entry, by
+     * reference: the properties they declare are kept in the model, as optional properties.
+     *
+     * @return array<string, object>
+     */
+    private function getConditionalSchemas($object, string $reference): array
+    {
+        $schemas = [];
+
+        foreach (['then', 'else'] as $keyword) {
+            $schema = $object->{$keyword} ?? null;
+
+            if (\is_object($schema) && !$schema instanceof Reference) {
+                $schemas[$reference . '/' . $keyword] = $schema;
+            }
+        }
+
+        foreach ($object->dependentSchemas ?? [] as $key => $schema) {
+            if (\is_object($schema) && !$schema instanceof Reference) {
+                $schemas[$reference . '/dependentSchemas/' . $key] = $schema;
+            }
+        }
+
+        return array_filter($schemas, static fn (object $schema): bool => null !== ($schema->properties ?? null));
     }
 
     protected function resolveAdditionalProperties($object, string $reference): array
@@ -78,7 +117,12 @@ class ObjectGuesser implements GuesserInterface, PropertiesGuesserInterface, Typ
         $extensions = [];
         $additionalProperties = $this->getEffectiveAdditionalProperties($object);
 
-        if ($additionalProperties) {
+        if (null !== ($unevaluatedProperties = $this->getOpeningUnevaluatedProperties($object))) {
+            $extensions['.*'] = [
+                'object' => \is_object($unevaluatedProperties) ? $unevaluatedProperties : null,
+                'reference' => $reference . '/unevaluatedProperties',
+            ];
+        } elseif ($additionalProperties) {
             $extensionObject = null;
 
             if (\is_object($additionalProperties)) {
@@ -103,9 +147,28 @@ class ObjectGuesser implements GuesserInterface, PropertiesGuesserInterface, Typ
 
     public function guessProperties($object, string $name, string $reference, Registry $registry): array
     {
+        $this->initChainValidator($registry);
+        $properties = $this->guessPropertiesOf($object, $name, $reference, true);
+
+        // The properties of a schema applying under a condition are kept as optional, not validated: whether they
+        // apply depends on the data, and `then` and `else` may declare the same property differently.
+        foreach ($this->getConditionalSchemas($object, $reference) as $conditionalReference => $conditionalSchema) {
+            foreach ($this->guessPropertiesOf($conditionalSchema, $name, $conditionalReference, false) as $key => $property) {
+                $property->setRequired(false);
+                $properties[$key] ??= $property;
+            }
+        }
+
+        return $properties;
+    }
+
+    /**
+     * @return array<string, Property>
+     */
+    private function guessPropertiesOf($object, string $name, string $reference, bool $validate): array
+    {
         /** @var JsonSchema $object */
         $properties = [];
-        $this->initChainValidator($registry);
 
         foreach (($object->properties ?? null ?? []) as $key => $property) {
             $propertyObj = $property;
@@ -114,22 +177,33 @@ class ObjectGuesser implements GuesserInterface, PropertiesGuesserInterface, Typ
                 $propertyObj = $this->resolve($propertyObj, $this->getSchemaClass());
             }
 
+            $required = false;
+            if (\is_array($object->required ?? null)) {
+                $required = \in_array($key, $object->required ?? null);
+            }
+
+            if (true === $propertyObj) {
+                // A `true` schema accepts any value, like an empty schema: there is nothing to validate.
+                $schemaClass = $this->getSchemaClass();
+                $properties[$key] = new Property(new $schemaClass(), $key, $reference . '/properties/' . $key, false, $required);
+
+                continue;
+            }
+
+            // A `false` schema forbids the property.
             if (!\is_object($propertyObj)) {
                 continue;
             }
 
             $nullable = $this->isPropertyNullable($propertyObj);
 
-            $required = false;
-            if (\is_array($object->required ?? null)) {
-                $required = \in_array($key, $object->required ?? null);
-            }
-
             $newProperty = new Property($property, $key, $reference . '/properties/' . $key, $nullable, $required, null, $propertyObj->description ?? null, $propertyObj->default ?? null, $propertyObj->readOnly ?? null, $propertyObj->writeOnly ?? null);
             if (property_exists($propertyObj, 'deprecated')) {
                 $newProperty->setDeprecated($propertyObj->deprecated ?? null);
             }
-            $this->chainValidator->guess($propertyObj, $name, $newProperty);
+            if ($validate) {
+                $this->chainValidator->guess($propertyObj, $name, $newProperty);
+            }
             $properties[$key] = $newProperty;
         }
 
@@ -253,6 +327,10 @@ class ObjectGuesser implements GuesserInterface, PropertiesGuesserInterface, Typ
 
         $visited[] = $object;
         $properties = array_map('strval', array_keys((array) ($object->properties ?? [])));
+
+        foreach ($this->getConditionalSchemas($object, '') as $conditionalSchema) {
+            $properties = [...$properties, ...array_map('strval', array_keys((array) ($conditionalSchema->properties ?? [])))];
+        }
 
         foreach (($object->allOf ?? null ?? []) as $allOf) {
             if ($allOf instanceof Reference) {

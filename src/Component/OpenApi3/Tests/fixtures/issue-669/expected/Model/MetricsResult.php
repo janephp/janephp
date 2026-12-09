@@ -16,7 +16,7 @@ class MetricsResult implements AdditionalPropertiesInterface
     /**
      * An array of values for the metric.
      *
-     * @var list<list<int>|list<string>>
+     * @var list<list<int|string>>
      */
     public array $values;
     public function definedProperties(): array

@@ -51,7 +51,7 @@ class LinkLinkBaseNormalizer implements DenormalizerInterface, NormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->discriminator ?? null) and 'Link_InvoiceLink' === $data->discriminator) {
+        if (null !== ($data->discriminator ?? null) and 'Link_InvoiceLink' === $data->discriminator and $data instanceof \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Model\LinkInvoiceLink) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (!array_key_exists('discriminator', get_object_vars($data))) {

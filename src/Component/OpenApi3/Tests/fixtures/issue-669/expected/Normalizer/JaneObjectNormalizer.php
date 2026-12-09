@@ -432,8 +432,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Jane\Generated\DigitalOcean\Model\DatabaseClusterMaintenanceWindow::class => \Jane\Generated\DigitalOcean\Normalizer\DatabaseClusterMaintenanceWindowNormalizer::class,
         
-        \Jane\Generated\DigitalOcean\Model\DatabaseClusterAutoscale::class => \Jane\Generated\DigitalOcean\Normalizer\DatabaseClusterAutoscaleNormalizer::class,
-        
         \Jane\Generated\DigitalOcean\Model\DatabaseBackup::class => \Jane\Generated\DigitalOcean\Normalizer\DatabaseBackupNormalizer::class,
         
         \Jane\Generated\DigitalOcean\Model\MysqlIncrementalBackup::class => \Jane\Generated\DigitalOcean\Normalizer\MysqlIncrementalBackupNormalizer::class,
@@ -2214,7 +2212,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \Jane\Generated\DigitalOcean\Normalizer\DatabaseClusterStandbyConnectionNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\DatabaseClusterStandbyConnectionNormalizer(),
             \Jane\Generated\DigitalOcean\Normalizer\DatabaseClusterStandbyPrivateConnectionNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\DatabaseClusterStandbyPrivateConnectionNormalizer(),
             \Jane\Generated\DigitalOcean\Normalizer\DatabaseClusterMaintenanceWindowNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\DatabaseClusterMaintenanceWindowNormalizer(),
-            \Jane\Generated\DigitalOcean\Normalizer\DatabaseClusterAutoscaleNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\DatabaseClusterAutoscaleNormalizer(),
             \Jane\Generated\DigitalOcean\Normalizer\DatabaseBackupNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\DatabaseBackupNormalizer(),
             \Jane\Generated\DigitalOcean\Normalizer\MysqlIncrementalBackupNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\MysqlIncrementalBackupNormalizer(),
             \Jane\Generated\DigitalOcean\Normalizer\MysqlAdvancedConfigNormalizer::class => new \Jane\Generated\DigitalOcean\Normalizer\MysqlAdvancedConfigNormalizer(),
