@@ -158,9 +158,9 @@ class V2DatabasesPostBody implements AdditionalPropertiesInterface
     /**
      * Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null, autoscaling is not configured for the cluster.
      *
-     * @var DatabaseClusterAutoscale
+     * @var DatabaseAutoscaleParams
      */
-    public DatabaseClusterAutoscale $autoscale;
+    public DatabaseAutoscaleParams $autoscale;
     /**
      * @var DatabaseBackup
      */

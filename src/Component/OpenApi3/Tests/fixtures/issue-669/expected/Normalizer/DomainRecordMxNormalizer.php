@@ -114,12 +114,14 @@ class DomainRecordMxNormalizer implements DenormalizerInterface, NormalizerInter
         if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
             $dataArray['name'] = $data->name;
         }
-        if (array_key_exists('data', get_object_vars($data)) && null !== ($data->data ?? null)) {
-            $dataArray['data'] = $data->data;
+        if (!array_key_exists('data', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\DomainRecordMx::class, 'data');
         }
-        if (array_key_exists('priority', get_object_vars($data)) && null !== ($data->priority ?? null)) {
-            $dataArray['priority'] = $data->priority;
+        $dataArray['data'] = $data->data;
+        if (!array_key_exists('priority', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\DomainRecordMx::class, 'priority');
         }
+        $dataArray['priority'] = $data->priority;
         if (array_key_exists('port', get_object_vars($data)) && null !== ($data->port ?? null)) {
             $dataArray['port'] = $data->port;
         }

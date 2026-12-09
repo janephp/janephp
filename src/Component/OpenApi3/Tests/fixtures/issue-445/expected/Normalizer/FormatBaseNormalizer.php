@@ -105,61 +105,61 @@ class FormatBaseNormalizer implements DenormalizerInterface, NormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->kind ?? null) and 'ImageFormatBase' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ImageFormatBase' === $data->kind and $data instanceof \PicturePark\API\Model\ImageFormatBase) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'OriginalFormat' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'OriginalFormat' === $data->kind and $data instanceof \PicturePark\API\Model\OriginalFormat) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'JpegFormat' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'JpegFormat' === $data->kind and $data instanceof \PicturePark\API\Model\JpegFormat) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'PngFormat' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'PngFormat' === $data->kind and $data instanceof \PicturePark\API\Model\PngFormat) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'TiffFormat' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'TiffFormat' === $data->kind and $data instanceof \PicturePark\API\Model\TiffFormat) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'VideoFormatBase' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'VideoFormatBase' === $data->kind and $data instanceof \PicturePark\API\Model\VideoFormatBase) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'AudioFormatBase' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'AudioFormatBase' === $data->kind and $data instanceof \PicturePark\API\Model\AudioFormatBase) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'Mp4VideoFormat' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'Mp4VideoFormat' === $data->kind and $data instanceof \PicturePark\API\Model\Mp4VideoFormat) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'VideoSpriteFormat' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'VideoSpriteFormat' === $data->kind and $data instanceof \PicturePark\API\Model\VideoSpriteFormat) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'VideoStillFormat' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'VideoStillFormat' === $data->kind and $data instanceof \PicturePark\API\Model\VideoStillFormat) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'AacAudioFormat' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'AacAudioFormat' === $data->kind and $data instanceof \PicturePark\API\Model\AacAudioFormat) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'AudioStillFormat' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'AudioStillFormat' === $data->kind and $data instanceof \PicturePark\API\Model\AudioStillFormat) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'Mp3AudioFormat' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'Mp3AudioFormat' === $data->kind and $data instanceof \PicturePark\API\Model\Mp3AudioFormat) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'DocumentFormatBase' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'DocumentFormatBase' === $data->kind and $data instanceof \PicturePark\API\Model\DocumentFormatBase) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'DocumentStillFormat' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'DocumentStillFormat' === $data->kind and $data instanceof \PicturePark\API\Model\DocumentStillFormat) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'PdfFormat' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'PdfFormat' === $data->kind and $data instanceof \PicturePark\API\Model\PdfFormat) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'VectorFormatBase' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'VectorFormatBase' === $data->kind and $data instanceof \PicturePark\API\Model\VectorFormatBase) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'SvgFormat' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'SvgFormat' === $data->kind and $data instanceof \PicturePark\API\Model\SvgFormat) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'VectorStillFormat' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'VectorStillFormat' === $data->kind and $data instanceof \PicturePark\API\Model\VectorStillFormat) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (!array_key_exists('kind', get_object_vars($data))) {

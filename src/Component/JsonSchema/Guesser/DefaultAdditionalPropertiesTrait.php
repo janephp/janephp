@@ -34,4 +34,21 @@ trait DefaultAdditionalPropertiesTrait
 
         return $object->additionalProperties ?? null;
     }
+
+    /**
+     * The `unevaluatedProperties` keyword when it opens the object (true or a schema) and `additionalProperties` is
+     * not set: the properties no other keyword evaluates are then kept like additional properties. Null otherwise.
+     *
+     * @param object $object
+     */
+    protected function getOpeningUnevaluatedProperties($object): mixed
+    {
+        if (null !== ($object->additionalProperties ?? null)) {
+            return null;
+        }
+
+        $unevaluatedProperties = $object->unevaluatedProperties ?? null;
+
+        return true === $unevaluatedProperties || \is_object($unevaluatedProperties) ? $unevaluatedProperties : null;
+    }
 }

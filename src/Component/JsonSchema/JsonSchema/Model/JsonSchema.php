@@ -44,11 +44,11 @@ class JsonSchema implements AdditionalPropertiesInterface
      */
     public ?iterable $dollarDefs;
     /**
-     * @var list<JsonSchema>|list<bool>|null
+     * @var list<JsonSchema|bool>|null
      */
     public ?array $prefixItems;
     /**
-     * @var JsonSchema|bool|list<JsonSchema>|list<bool>|null
+     * @var JsonSchema|bool|list<JsonSchema|bool>|null
      */
     public $items;
     /**
@@ -88,15 +88,15 @@ class JsonSchema implements AdditionalPropertiesInterface
      */
     public $else;
     /**
-     * @var list<JsonSchema>|list<bool>|null
+     * @var list<JsonSchema|bool>|null
      */
     public ?array $allOf;
     /**
-     * @var list<JsonSchema>|list<bool>|null
+     * @var list<JsonSchema|bool>|null
      */
     public ?array $anyOf;
     /**
-     * @var list<JsonSchema>|list<bool>|null
+     * @var list<JsonSchema|bool>|null
      */
     public ?array $oneOf;
     /**

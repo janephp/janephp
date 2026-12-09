@@ -20,8 +20,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Model\SalesRetrieveInvoicesRequest::class => \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Normalizer\SalesRetrieveInvoicesRequestNormalizer::class,
         
-        \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Model\SalesRetrieveInvoicesRequestFilter::class => \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Normalizer\SalesRetrieveInvoicesRequestFilterNormalizer::class,
-        
         \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Model\SalesRetrieveSettlementRequestBase::class => \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Normalizer\SalesRetrieveSettlementRequestBaseNormalizer::class,
         
         \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Model\SalesInvoiceFilter::class => \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Normalizer\SalesInvoiceFilterNormalizer::class,
@@ -70,7 +68,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
     {
         $normalizer = match ($normalizerClass) {
             \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Normalizer\SalesRetrieveInvoicesRequestNormalizer::class => new \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Normalizer\SalesRetrieveInvoicesRequestNormalizer(),
-            \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Normalizer\SalesRetrieveInvoicesRequestFilterNormalizer::class => new \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Normalizer\SalesRetrieveInvoicesRequestFilterNormalizer(),
             \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Normalizer\SalesRetrieveSettlementRequestBaseNormalizer::class => new \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Normalizer\SalesRetrieveSettlementRequestBaseNormalizer(),
             \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Normalizer\SalesInvoiceFilterNormalizer::class => new \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Normalizer\SalesInvoiceFilterNormalizer(),
             \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Normalizer\LinkInvoiceLinkNormalizer::class => new \Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Normalizer\LinkInvoiceLinkNormalizer(),

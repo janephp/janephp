@@ -42,9 +42,9 @@ class FooBarNormalizer implements DenormalizerInterface, NormalizerInterface, De
         }
         if (\array_key_exists('what', $data)) {
             $value = $data['what'];
-            if (is_array($data['what']) and (isset($data['what']['type']) and $data['what']['type'] == '#/components/schemas/Foo')) {
+            if (is_array($data['what']) and (isset($data['what']['type']) and $data['what']['type'] == 'Foo')) {
                 $value = $this->denormalizer->denormalize($data['what'], \Jane\Component\OpenApi3\Tests\Expected\AnyOfDiscriminator\Model\Foo::class, 'json', $context);
-            } elseif (is_array($data['what']) and (isset($data['what']['type']) and $data['what']['type'] == '#/components/schemas/Bar')) {
+            } elseif (is_array($data['what']) and (isset($data['what']['type']) and $data['what']['type'] == 'Bar')) {
                 $value = $this->denormalizer->denormalize($data['what'], \Jane\Component\OpenApi3\Tests\Expected\AnyOfDiscriminator\Model\Bar::class, 'json', $context);
             }
             $object->what = $value;

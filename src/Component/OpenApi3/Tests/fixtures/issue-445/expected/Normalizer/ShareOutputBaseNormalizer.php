@@ -88,10 +88,10 @@ class ShareOutputBaseNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->kind ?? null) and 'ShareOutputBasic' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ShareOutputBasic' === $data->kind and $data instanceof \PicturePark\API\Model\ShareOutputBasic) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'ShareOutputEmbed' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ShareOutputEmbed' === $data->kind and $data instanceof \PicturePark\API\Model\ShareOutputEmbed) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (!array_key_exists('contentId', get_object_vars($data))) {

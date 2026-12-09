@@ -5,7 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\Expected\AllOfSchemaWithOneOfProperty\Mo
 class SalesRetrieveInvoicesRequest extends SalesRetrieveSettlementRequestBase
 {
     /**
-     * @var SalesRetrieveInvoicesRequestFilter|null
+     * @var SalesInvoiceFilter|null
      */
-    public ?SalesRetrieveInvoicesRequestFilter $filter;
+    public ?SalesInvoiceFilter $filter;
 }

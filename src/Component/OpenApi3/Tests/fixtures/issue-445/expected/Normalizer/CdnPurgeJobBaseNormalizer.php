@@ -63,10 +63,10 @@ class CdnPurgeJobBaseNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->kind ?? null) and 'CdnPurgeJobByTag' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'CdnPurgeJobByTag' === $data->kind and $data instanceof \PicturePark\API\Model\CdnPurgeJobByTag) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'CdnPurgeJobByUri' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'CdnPurgeJobByUri' === $data->kind and $data instanceof \PicturePark\API\Model\CdnPurgeJobByUri) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (!array_key_exists('success', get_object_vars($data))) {

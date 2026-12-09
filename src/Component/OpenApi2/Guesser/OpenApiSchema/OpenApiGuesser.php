@@ -36,7 +36,7 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
     private FetchModeResolver $fetchModeResolver;
     private ?GuessClass $guessClass;
 
-    public function __construct(?OperationNamingInterface $naming = null, ?string $defaultFetchMode = null, ?DenormalizerInterface $denormalizer = null)
+    public function __construct(?OperationNamingInterface $naming = null, ?string $defaultFetchMode = null, ?DenormalizerInterface $denormalizer = null, private readonly ?DiscriminatorChildren $discriminatorChildren = null)
     {
         $this->naming = $naming ?? OperationNamingFactory::create();
         // resolves the path items and the parameters given as references
@@ -56,6 +56,9 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
      */
     public function guessClass($object, string $name, string $reference, Registry $registry): void
     {
+        // The children of the discriminated definitions, before the classes of the parents are guessed.
+        $this->discriminatorChildren?->collect($object, $reference);
+
         if (null !== ($object->definitions ?? null)) {
             foreach (($object->definitions ?? null ?? []) as $key => $definition) {
                 $definitionReference = $reference . '/definitions/' . JsonPointer::escapeToken($key);

@@ -67,21 +67,26 @@ class ResponseKafkaSchemaVersionNormalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('schemaId', get_object_vars($data)) && null !== ($data->schemaId ?? null)) {
-            $dataArray['schema_id'] = $data->schemaId;
+        if (!array_key_exists('schemaId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ResponseKafkaSchemaVersion::class, 'schemaId');
         }
-        if (array_key_exists('version', get_object_vars($data)) && null !== ($data->version ?? null)) {
-            $dataArray['version'] = $data->version;
+        $dataArray['schema_id'] = $data->schemaId;
+        if (!array_key_exists('version', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ResponseKafkaSchemaVersion::class, 'version');
         }
-        if (array_key_exists('subjectName', get_object_vars($data)) && null !== ($data->subjectName ?? null)) {
-            $dataArray['subject_name'] = $data->subjectName;
+        $dataArray['version'] = $data->version;
+        if (!array_key_exists('subjectName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ResponseKafkaSchemaVersion::class, 'subjectName');
         }
-        if (array_key_exists('schemaType', get_object_vars($data)) && null !== ($data->schemaType ?? null)) {
-            $dataArray['schema_type'] = $data->schemaType;
+        $dataArray['subject_name'] = $data->subjectName;
+        if (!array_key_exists('schemaType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ResponseKafkaSchemaVersion::class, 'schemaType');
         }
-        if (array_key_exists('schema', get_object_vars($data)) && null !== ($data->schema ?? null)) {
-            $dataArray['schema'] = $data->schema;
+        $dataArray['schema_type'] = $data->schemaType;
+        if (!array_key_exists('schema', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\ResponseKafkaSchemaVersion::class, 'schema');
         }
+        $dataArray['schema'] = $data->schema;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

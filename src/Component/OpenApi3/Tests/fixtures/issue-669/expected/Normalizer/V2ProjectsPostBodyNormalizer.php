@@ -107,15 +107,17 @@ class V2ProjectsPostBodyNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
-            $dataArray['name'] = $data->name;
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\V2ProjectsPostBody::class, 'name');
         }
+        $dataArray['name'] = $data->name;
         if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
             $dataArray['description'] = $data->description;
         }
-        if (array_key_exists('purpose', get_object_vars($data)) && null !== ($data->purpose ?? null)) {
-            $dataArray['purpose'] = $data->purpose;
+        if (!array_key_exists('purpose', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\V2ProjectsPostBody::class, 'purpose');
         }
+        $dataArray['purpose'] = $data->purpose;
         if (array_key_exists('environment', get_object_vars($data)) && null !== ($data->environment ?? null)) {
             $dataArray['environment'] = $data->environment;
         }

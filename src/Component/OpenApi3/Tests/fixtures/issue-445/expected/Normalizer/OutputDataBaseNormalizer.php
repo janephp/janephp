@@ -96,22 +96,22 @@ class OutputDataBaseNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->kind ?? null) and 'OutputDataImage' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'OutputDataImage' === $data->kind and $data instanceof \PicturePark\API\Model\OutputDataImage) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'OutputDataAudio' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'OutputDataAudio' === $data->kind and $data instanceof \PicturePark\API\Model\OutputDataAudio) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'OutputDataVideo' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'OutputDataVideo' === $data->kind and $data instanceof \PicturePark\API\Model\OutputDataVideo) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'OutputDataDocument' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'OutputDataDocument' === $data->kind and $data instanceof \PicturePark\API\Model\OutputDataDocument) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'OutputDataVector' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'OutputDataVector' === $data->kind and $data instanceof \PicturePark\API\Model\OutputDataVector) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'OutputDataDefault' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'OutputDataDefault' === $data->kind and $data instanceof \PicturePark\API\Model\OutputDataDefault) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (array_key_exists('fileExtension', get_object_vars($data)) && null !== ($data->fileExtension ?? null)) {

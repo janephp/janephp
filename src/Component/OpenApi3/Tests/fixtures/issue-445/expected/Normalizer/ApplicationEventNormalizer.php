@@ -108,49 +108,49 @@ class ApplicationEventNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->kind ?? null) and 'TransferEvent' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'TransferEvent' === $data->kind and $data instanceof \PicturePark\API\Model\TransferEvent) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'ReindexEvent' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ReindexEvent' === $data->kind and $data instanceof \PicturePark\API\Model\ReindexEvent) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'ContentDetailViewEvent' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ContentDetailViewEvent' === $data->kind and $data instanceof \PicturePark\API\Model\ContentDetailViewEvent) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'ContentDownloadEvent' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ContentDownloadEvent' === $data->kind and $data instanceof \PicturePark\API\Model\ContentDownloadEvent) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'SessionRenewalEvent' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'SessionRenewalEvent' === $data->kind and $data instanceof \PicturePark\API\Model\SessionRenewalEvent) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'SharePageViewEvent' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'SharePageViewEvent' === $data->kind and $data instanceof \PicturePark\API\Model\SharePageViewEvent) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'ApiStatisticsEvent' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ApiStatisticsEvent' === $data->kind and $data instanceof \PicturePark\API\Model\ApiStatisticsEvent) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'BusinessProcessEvent' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'BusinessProcessEvent' === $data->kind and $data instanceof \PicturePark\API\Model\BusinessProcessEvent) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'OutputRenderedEvent' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'OutputRenderedEvent' === $data->kind and $data instanceof \PicturePark\API\Model\OutputRenderedEvent) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'ConfigurationChangeEvent' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ConfigurationChangeEvent' === $data->kind and $data instanceof \PicturePark\API\Model\ConfigurationChangeEvent) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'CustomerChangeEvent' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'CustomerChangeEvent' === $data->kind and $data instanceof \PicturePark\API\Model\CustomerChangeEvent) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'SearchReindexCompletedEvent' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'SearchReindexCompletedEvent' === $data->kind and $data instanceof \PicturePark\API\Model\SearchReindexCompletedEvent) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'BusinessRuleFiredEvent' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'BusinessRuleFiredEvent' === $data->kind and $data instanceof \PicturePark\API\Model\BusinessRuleFiredEvent) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'BusinessProcessCancellationRequestedEvent' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'BusinessProcessCancellationRequestedEvent' === $data->kind and $data instanceof \PicturePark\API\Model\BusinessProcessCancellationRequestedEvent) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'XmpWritebackCompletedEvent' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'XmpWritebackCompletedEvent' === $data->kind and $data instanceof \PicturePark\API\Model\XmpWritebackCompletedEvent) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (!array_key_exists('timestamp', get_object_vars($data))) {

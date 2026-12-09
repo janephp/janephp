@@ -55,6 +55,6 @@ class GetPet extends \Jane\Component\OpenApi2\Tests\Expected\LazyRuntime\Runtime
     }
     public function getTargetClass(): ?string
     {
-        return \Jane\Component\OpenApi2\Tests\Expected\LazyRuntime\Model\Pet::class;
+        return null;
     }
 }

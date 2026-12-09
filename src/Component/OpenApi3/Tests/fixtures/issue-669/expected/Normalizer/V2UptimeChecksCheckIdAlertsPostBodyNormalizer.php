@@ -78,25 +78,29 @@ class V2UptimeChecksCheckIdAlertsPostBodyNormalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
-            $dataArray['name'] = $data->name;
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\V2UptimeChecksCheckIdAlertsPostBody::class, 'name');
         }
-        if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null)) {
-            $dataArray['type'] = $data->type;
+        $dataArray['name'] = $data->name;
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\V2UptimeChecksCheckIdAlertsPostBody::class, 'type');
         }
+        $dataArray['type'] = $data->type;
         if (array_key_exists('threshold', get_object_vars($data)) && null !== ($data->threshold ?? null)) {
             $dataArray['threshold'] = $data->threshold;
         }
         if (array_key_exists('comparison', get_object_vars($data)) && null !== ($data->comparison ?? null)) {
             $dataArray['comparison'] = $data->comparison;
         }
-        if (array_key_exists('notifications', get_object_vars($data)) && null !== ($data->notifications ?? null)) {
-            $normalized = $this->normalizer->normalize($data->notifications, 'json', $context);
-            $dataArray['notifications'] = \is_iterable($normalized) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('notifications', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\V2UptimeChecksCheckIdAlertsPostBody::class, 'notifications');
         }
-        if (array_key_exists('period', get_object_vars($data)) && null !== ($data->period ?? null)) {
-            $dataArray['period'] = $data->period;
+        $normalized = $data->notifications === null ? null : $this->normalizer->normalize($data->notifications, 'json', $context);
+        $dataArray['notifications'] = \is_iterable($normalized) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('period', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\V2UptimeChecksCheckIdAlertsPostBody::class, 'period');
         }
+        $dataArray['period'] = $data->period;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

@@ -60,10 +60,10 @@ class ReservedIpv6ActionTypeNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->type ?? null) and 'assign' === $data->type) {
+        if (null !== ($data->type ?? null) and 'assign' === $data->type and $data instanceof \Jane\Generated\DigitalOcean\Model\ReservedIpv6ActionAssign) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->type ?? null) and 'unassign' === $data->type) {
+        if (null !== ($data->type ?? null) and 'unassign' === $data->type and $data instanceof \Jane\Generated\DigitalOcean\Model\ReservedIpv6ActionUnassign) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (!array_key_exists('type', get_object_vars($data))) {

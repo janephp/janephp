@@ -60,16 +60,16 @@ class ImageActionBaseNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->kind ?? null) and 'AlphaHandlingAction' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'AlphaHandlingAction' === $data->kind and $data instanceof \PicturePark\API\Model\AlphaHandlingAction) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'CropAction' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'CropAction' === $data->kind and $data instanceof \PicturePark\API\Model\CropAction) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'UnsharpenMaskAction' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'UnsharpenMaskAction' === $data->kind and $data instanceof \PicturePark\API\Model\UnsharpenMaskAction) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'WatermarkAction' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'WatermarkAction' === $data->kind and $data instanceof \PicturePark\API\Model\WatermarkAction) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (!array_key_exists('kind', get_object_vars($data))) {

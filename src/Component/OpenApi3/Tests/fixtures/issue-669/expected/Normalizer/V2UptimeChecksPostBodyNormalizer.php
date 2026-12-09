@@ -77,25 +77,33 @@ class V2UptimeChecksPostBodyNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
-            $dataArray['name'] = $data->name;
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\V2UptimeChecksPostBody::class, 'name');
         }
-        if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null)) {
-            $dataArray['type'] = $data->type;
+        $dataArray['name'] = $data->name;
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\V2UptimeChecksPostBody::class, 'type');
         }
-        if (array_key_exists('target', get_object_vars($data)) && null !== ($data->target ?? null)) {
-            $dataArray['target'] = $data->target;
+        $dataArray['type'] = $data->type;
+        if (!array_key_exists('target', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\V2UptimeChecksPostBody::class, 'target');
         }
-        if (array_key_exists('regions', get_object_vars($data)) && null !== ($data->regions ?? null)) {
+        $dataArray['target'] = $data->target;
+        if (!array_key_exists('regions', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\V2UptimeChecksPostBody::class, 'regions');
+        }
+        $values = null;
+        if (null !== $data->regions) {
             $values = [];
             foreach ($data->regions as $value) {
                 $values[] = $value;
             }
-            $dataArray['regions'] = $values;
         }
-        if (array_key_exists('enabled', get_object_vars($data)) && null !== ($data->enabled ?? null) && $data->enabled !== true) {
-            $dataArray['enabled'] = $data->enabled;
+        $dataArray['regions'] = $values;
+        if (!array_key_exists('enabled', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\V2UptimeChecksPostBody::class, 'enabled');
         }
+        $dataArray['enabled'] = $data->enabled;
         foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;

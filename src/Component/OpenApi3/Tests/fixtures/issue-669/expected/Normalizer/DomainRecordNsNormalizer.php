@@ -111,12 +111,14 @@ class DomainRecordNsNormalizer implements DenormalizerInterface, NormalizerInter
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\DomainRecordNs::class, 'type');
         }
         $dataArray['type'] = $data->type;
-        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
-            $dataArray['name'] = $data->name;
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\DomainRecordNs::class, 'name');
         }
-        if (array_key_exists('data', get_object_vars($data)) && null !== ($data->data ?? null)) {
-            $dataArray['data'] = $data->data;
+        $dataArray['name'] = $data->name;
+        if (!array_key_exists('data', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\DomainRecordNs::class, 'data');
         }
+        $dataArray['data'] = $data->data;
         if (array_key_exists('priority', get_object_vars($data)) && null !== ($data->priority ?? null)) {
             $dataArray['priority'] = $data->priority;
         }
@@ -129,12 +131,14 @@ class DomainRecordNsNormalizer implements DenormalizerInterface, NormalizerInter
         if (array_key_exists('weight', get_object_vars($data)) && null !== ($data->weight ?? null)) {
             $dataArray['weight'] = $data->weight;
         }
-        if (array_key_exists('flags', get_object_vars($data)) && null !== ($data->flags ?? null)) {
-            $dataArray['flags'] = $data->flags;
+        if (!array_key_exists('flags', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\DomainRecordNs::class, 'flags');
         }
-        if (array_key_exists('tag', get_object_vars($data)) && null !== ($data->tag ?? null)) {
-            $dataArray['tag'] = $data->tag;
+        $dataArray['flags'] = $data->flags;
+        if (!array_key_exists('tag', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\DomainRecordNs::class, 'tag');
         }
+        $dataArray['tag'] = $data->tag;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

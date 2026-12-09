@@ -158,9 +158,9 @@ class DatabaseCluster implements AdditionalPropertiesInterface
     /**
      * Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null, autoscaling is not configured for the cluster.
      *
-     * @var DatabaseClusterAutoscale
+     * @var DatabaseAutoscaleParams
      */
-    public DatabaseClusterAutoscale $autoscale;
+    public DatabaseAutoscaleParams $autoscale;
     public function definedProperties(): array
     {
         return ['id' => 'id', 'name' => 'name', 'engine' => 'engine', 'version' => 'version', 'semanticVersion' => 'semantic_version', 'numNodes' => 'num_nodes', 'size' => 'size', 'region' => 'region', 'status' => 'status', 'createdAt' => 'created_at', 'privateNetworkUuid' => 'private_network_uuid', 'tags' => 'tags', 'dbNames' => 'db_names', 'uiConnection' => 'ui_connection', 'schemaRegistryConnection' => 'schema_registry_connection', 'connection' => 'connection', 'privateConnection' => 'private_connection', 'standbyConnection' => 'standby_connection', 'standbyPrivateConnection' => 'standby_private_connection', 'users' => 'users', 'maintenanceWindow' => 'maintenance_window', 'projectId' => 'project_id', 'rules' => 'rules', 'versionEndOfLife' => 'version_end_of_life', 'versionEndOfAvailability' => 'version_end_of_availability', 'storageSizeMib' => 'storage_size_mib', 'metricsEndpoints' => 'metrics_endpoints', 'autoscale' => 'autoscale'];

@@ -60,10 +60,10 @@ class FloatingIPsActionNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->type ?? null) and 'assign' === $data->type) {
+        if (null !== ($data->type ?? null) and 'assign' === $data->type and $data instanceof \Jane\Generated\DigitalOcean\Model\FloatingIpActionAssign) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->type ?? null) and 'unassign' === $data->type) {
+        if (null !== ($data->type ?? null) and 'unassign' === $data->type and $data instanceof \Jane\Generated\DigitalOcean\Model\FloatingIpActionUnassign) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (!array_key_exists('type', get_object_vars($data))) {

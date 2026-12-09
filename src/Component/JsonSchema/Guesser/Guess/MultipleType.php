@@ -13,6 +13,9 @@ use PhpParser\Node\Stmt;
 
 class MultipleType extends Type
 {
+    /** @var array<array-key, string> The discriminator value of each branch added with one, by branch key */
+    private array $discriminants = [];
+
     /**
      * @param array<Type> $types
      */
@@ -49,6 +52,7 @@ class MultipleType extends Type
 
         if ($discriminant !== null) {
             $this->types[$discriminant] = $type;
+            $this->discriminants[$discriminant] = (string) $discriminant;
         } else {
             $this->types[] = $type;
         }
@@ -212,7 +216,24 @@ class MultipleType extends Type
         return $condition instanceof Expr\FuncCall && $condition->name instanceof Name && 'isset' === $condition->name->toString();
     }
 
-    private function createDiscriminatorCondition(Expr $input, $discriminant): Expr
+    /**
+     * The value of the discriminator property that selects a branch: the one it was added with, else the one an
+     * inline object branch narrows the property to (`const` or a one-value `enum`). Null when the branch has none.
+     */
+    private function getBranchDiscriminant(int|string $key, Type $type): ?string
+    {
+        if (\array_key_exists($key, $this->discriminants)) {
+            return $this->discriminants[$key];
+        }
+
+        if ($type instanceof ObjectType && \array_key_exists((string) $this->discriminatorProperty, $type->getNarrowedValues())) {
+            return (string) $type->getNarrowedValues()[(string) $this->discriminatorProperty];
+        }
+
+        return null;
+    }
+
+    private function createDiscriminatorCondition(Expr $input, string $discriminant): Expr
     {
         $issetCondition = new Expr\FuncCall(
             new Name('isset'),
@@ -240,6 +261,13 @@ class MultipleType extends Type
         $ifStmt = null;
         $hasNullBranch = false;
         [$types, $objectBranchConditions] = $this->getObjectBranchConditions($input, $this->getTypesSorted());
+        $listItemConditions = $this->getListItemConditions($input, $types, false);
+
+        if ($this->discriminatorProperty) {
+            // A branch told by its discriminator value comes before one that is not, which takes any object.
+            $discriminated = array_filter($types, fn (Type $type, int|string $key): bool => null !== $this->getBranchDiscriminant($key, $type), \ARRAY_FILTER_USE_BOTH);
+            $types = $discriminated + array_diff_key($types, $discriminated);
+        }
         foreach ($types as $discriminant => $type) {
             if ($type instanceof EnumType) {
                 $typeStatements = [];
@@ -252,10 +280,14 @@ class MultipleType extends Type
                 if (isset($objectBranchConditions[$discriminant])) {
                     $condition = new Expr\BinaryOp\BooleanAnd($condition, $objectBranchConditions[$discriminant]);
                 }
+
+                if (isset($listItemConditions[$discriminant])) {
+                    $condition = new Expr\BinaryOp\BooleanAnd($condition, $listItemConditions[$discriminant]);
+                }
             }
 
-            if ($this->discriminatorProperty) {
-                $condition = new Expr\BinaryOp\LogicalAnd($condition, $this->createDiscriminatorCondition($input, $discriminant));
+            if ($this->discriminatorProperty && null !== ($branchDiscriminant = $this->getBranchDiscriminant($discriminant, $type))) {
+                $condition = new Expr\BinaryOp\LogicalAnd($condition, $this->createDiscriminatorCondition($input, $branchDiscriminant));
             }
             $statement = array_merge($typeStatements, [new Stmt\Expression(new Expr\Assign($output, $typeOutput))]);
 
@@ -428,6 +460,88 @@ class MultipleType extends Type
         return [$sortedTypes, $conditions];
     }
 
+    /**
+     * Tell apart the lists of a union with several list branches, `list<Cat>|list<int>`: every decoded list passes
+     * the condition of each of them, so the first branch would take the data of all. A list branch is taken when
+     * every item matches its item type (and, for models, the conditions telling the item models apart, see
+     * getObjectBranchConditions()). A branch whose items can be anything keeps its own condition.
+     *
+     * @param array<array-key, Type> $types
+     *
+     * @return array<array-key, Expr> The additional condition of each list branch
+     */
+    private function getListItemConditions(Expr $input, array $types, bool $normalization): array
+    {
+        /** @var array<array-key, ArrayType> $listTypes */
+        $listTypes = array_filter($types, static fn (Type $type): bool => $type instanceof ArrayType && !$type instanceof MapType && !$type instanceof TupleType);
+
+        if (\count($listTypes) < 2) {
+            return [];
+        }
+
+        $item = new Expr\Variable('item');
+        $itemObjectConditions = [];
+        if (!$normalization) {
+            [, $itemObjectConditions] = $this->getObjectBranchConditions($item, array_map(static fn (ArrayType $type): Type => $type->getItemType(), $listTypes));
+        }
+
+        $conditions = [];
+        foreach ($listTypes as $key => $listType) {
+            $itemCondition = self::createItemCondition($listType->getItemType(), $item, $normalization);
+
+            if (null === $itemCondition) {
+                continue;
+            }
+
+            if (isset($itemObjectConditions[$key])) {
+                $itemCondition = new Expr\BinaryOp\BooleanAnd($itemCondition, $itemObjectConditions[$key]);
+            }
+
+            // \count(\array_filter($input, static fn ($item) => <item condition>)) === \count($input)
+            $conditions[$key] = new Expr\BinaryOp\Identical(
+                new Expr\FuncCall(new Name('\count'), [new Arg(new Expr\FuncCall(new Name('\array_filter'), [
+                    new Arg($input),
+                    new Arg(new Expr\ArrowFunction(['static' => true, 'params' => [new Node\Param($item)], 'expr' => $itemCondition])),
+                ]))]),
+                new Expr\FuncCall(new Name('\count'), [new Arg($input)])
+            );
+        }
+
+        return $conditions;
+    }
+
+    /**
+     * The condition an item of a list branch must match, null when any item matches.
+     */
+    private static function createItemCondition(Type $itemType, Expr $item, bool $normalization): ?Expr
+    {
+        if ($itemType instanceof self) {
+            $condition = null;
+
+            foreach ($itemType->getTypes() as $type) {
+                $typeCondition = self::createItemCondition($type, $item, $normalization);
+
+                if (null === $typeCondition) {
+                    return null;
+                }
+
+                $condition = null === $condition ? $typeCondition : new Expr\BinaryOp\BooleanOr($condition, $typeCondition);
+            }
+
+            return $condition;
+        }
+
+        if ('mixed' === $itemType->getName() || ($itemType instanceof ObjectType && 'Reference' === $itemType->getClassName())) {
+            return null;
+        }
+
+        if ($itemType instanceof EnumType && !$normalization) {
+            return $itemType->createUnionBranchConditionStatement($item, false);
+        }
+
+        return $normalization ? $itemType->createNormalizationConditionStatement($item) : $itemType->createConditionStatement($item);
+    }
+
     private static function createEmptyArray(): Expr\Array_
     {
         return new Expr\Array_([], ['kind' => Expr\Array_::KIND_SHORT]);
@@ -513,13 +627,18 @@ class MultipleType extends Type
 
         /** @var Stmt\If_|null $ifStmt */
         $ifStmt = null;
-        foreach ($this->getTypesSorted() as $type) {
+        $types = $this->getTypesSorted();
+        $listItemConditions = $this->getListItemConditions($input, $types, true);
+        foreach ($types as $key => $type) {
             // Every branch condition (is_object(), is_string(), !is_null(), ...)
             // already guarantees a non-null input, so the branch statements are
             // emitted without their null-safety wrappers.
             list($typeStatements, $typeOutput) = $type->createNormalizationStatement($context, $input, $normalizerFromObject, false);
 
             $condition = $type->createNormalizationConditionStatement($input);
+            if (isset($listItemConditions[$key])) {
+                $condition = new Expr\BinaryOp\BooleanAnd($condition, $listItemConditions[$key]);
+            }
             $statement = array_merge($typeStatements, [new Stmt\Expression(new Expr\Assign($output, $typeOutput))]);
 
             if ($ifStmt === null) {

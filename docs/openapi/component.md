@@ -443,6 +443,29 @@ When several branches are objects, the normalizer picks the model of the branch 
 Data that no branch matches keeps its decoded value instead of losing its fields to the first branch: declare a
 `discriminator` or a narrowed property to make every value land in a model.
 
+Several list branches (`oneOf: [{type: array, items: {$ref: Cat}}, {type: array, items: {type: integer}}]`) are told
+apart by their items: a list goes to the branch whose item type every item matches. A list of a union is documented
+`list<A|B>`, as its items are read one by one.
+
+### Discriminator values
+
+A `discriminator` `mapping` entry may be a pointer (`#/components/schemas/Cat`), the same pointer without its `#`
+(`components/schemas/Cat`), or a bare schema name (`Cat`). A branch that the `mapping` leaves out, or every branch of
+a `discriminator` without a `mapping`, is told by its schema name (`Cat`), as the specification says. An inline branch
+is told by the value its `const` or one-value `enum` gives the discriminator property.
+
+In OpenAPI 2.0, a definition with a `discriminator` (the name of the property) is the parent of every definition that
+composes it with `allOf: [{$ref: '#/definitions/Pet'}, …]`. Such a child is told by its definition name, or by its
+`x-discriminator-value` extension when it has one, and its class extends the parent class. The undocumented form, an
+`enum` of child definition names on the parent, is still read.
+
+### A single `$ref` in `allOf`
+
+A schema nested in another one (a property, an item, a union branch) that only wraps one `$ref` in `allOf`, to add
+annotations such as `description`, `readOnly`, `default` or, in OpenAPI 3.0, `nullable: true`, is typed with the
+referenced model: no copy of the model is generated for it. A component, a request body or a response written this
+way keeps a class of its own, as operations and other schemas name it.
+
 ### Responses
 
 A response whose schema is a `oneOf` or an `anyOf` of models returns the model of its branch, picked by the
@@ -472,8 +495,9 @@ names no branch, or a union without such a property, returns the decoded JSON.
 
 Limits:
 
-- No base class is generated for a `oneOf` schema. Use a `discriminator` with a `mapping` to generate a parent class
-  with its children.
+- No base class is generated for a `oneOf` schema. In OpenAPI 3.x, use a `discriminator` with a `mapping` (or an
+  `enum` of child names) on the parent schema to generate a parent class with its children: the children that
+  compose the parent with `allOf` are not looked up as they are in OpenAPI 2.0.
 - In OpenAPI 3.0, a `type: object` schema with its own `properties`, or whose `oneOf` has inline object branches, keeps
   being generated as before for a property (a model, or a map of values). Move the branches to `components.schemas`
   and reference them to get a union.

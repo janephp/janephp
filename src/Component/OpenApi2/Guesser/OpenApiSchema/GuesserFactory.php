@@ -46,8 +46,9 @@ class GuesserFactory
         $chainGuesser->addGuesser(new DateTimeGuesser(Schema::class, $outputDateTimeFormat, $inputDateTimeFormat, $datePreferInterface));
         $chainGuesser->addGuesser(new BinaryStringFormatGuesser(Schema::class));
         $chainGuesser->addGuesser(new ReferenceGuesser($denormalizer, Schema::class));
-        $chainGuesser->addGuesser(new OpenApiGuesser($operationNaming, $defaultFetchMode, $denormalizer));
-        $chainGuesser->addGuesser(new SchemaGuesser($denormalizer, $naming, $defaultAdditionalProperties, $chainValidatorFactory));
+        $discriminatorChildren = new DiscriminatorChildren();
+        $chainGuesser->addGuesser(new OpenApiGuesser($operationNaming, $defaultFetchMode, $denormalizer, $discriminatorChildren));
+        $chainGuesser->addGuesser(new SchemaGuesser($denormalizer, $naming, $defaultAdditionalProperties, $chainValidatorFactory, $discriminatorChildren));
         $chainGuesser->addGuesser(new AdditionalPropertiesGuesser(Schema::class, $defaultAdditionalProperties));
         $chainGuesser->addGuesser(new AllOfGuesser($denormalizer, $naming, Schema::class, $defaultAdditionalProperties));
         $chainGuesser->addGuesser(new ArrayGuesser(Schema::class));

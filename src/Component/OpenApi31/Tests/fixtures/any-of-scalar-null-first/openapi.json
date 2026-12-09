@@ -1,0 +1,109 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "anyOf with scalar branches, a null branch first, and discriminated unions",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/owners": {
+            "get": {
+                "operationId": "getOwner",
+                "responses": {
+                    "200": {
+                        "description": "The owner",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Owner"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Cat": {
+                "type": "object",
+                "properties": {
+                    "petType": {
+                        "type": "string"
+                    },
+                    "meow": {
+                        "type": "string"
+                    }
+                },
+                "required": ["petType"]
+            },
+            "Dog": {
+                "type": "object",
+                "properties": {
+                    "petType": {
+                        "type": "string"
+                    },
+                    "bark": {
+                        "type": "string"
+                    }
+                },
+                "required": ["petType"]
+            },
+            "Owner": {
+                "type": "object",
+                "properties": {
+                    "scalar": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "integer"
+                            }
+                        ]
+                    },
+                    "nullFirst": {
+                        "anyOf": [
+                            {
+                                "type": "null"
+                            },
+                            {
+                                "$ref": "#/components/schemas/Cat"
+                            }
+                        ]
+                    },
+                    "bareNameMapping": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/Cat"
+                            },
+                            {
+                                "$ref": "#/components/schemas/Dog"
+                            }
+                        ],
+                        "discriminator": {
+                            "propertyName": "petType",
+                            "mapping": {
+                                "cat": "Cat",
+                                "dog": "components/schemas/Dog"
+                            }
+                        }
+                    },
+                    "noMapping": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/Cat"
+                            },
+                            {
+                                "$ref": "#/components/schemas/Dog"
+                            }
+                        ],
+                        "discriminator": {
+                            "propertyName": "petType"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

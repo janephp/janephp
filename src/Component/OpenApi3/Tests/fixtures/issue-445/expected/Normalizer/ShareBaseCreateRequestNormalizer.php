@@ -105,10 +105,10 @@ class ShareBaseCreateRequestNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->kind ?? null) and 'ShareBasicCreateRequest' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ShareBasicCreateRequest' === $data->kind and $data instanceof \PicturePark\API\Model\ShareBasicCreateRequest) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'ShareEmbedCreateRequest' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ShareEmbedCreateRequest' === $data->kind and $data instanceof \PicturePark\API\Model\ShareEmbedCreateRequest) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (!array_key_exists('name', get_object_vars($data))) {

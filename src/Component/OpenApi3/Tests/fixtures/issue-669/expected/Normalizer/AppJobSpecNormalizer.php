@@ -133,9 +133,10 @@ class AppJobSpecNormalizer implements DenormalizerInterface, NormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
-            $dataArray['name'] = $data->name;
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\AppJobSpec::class, 'name');
         }
+        $dataArray['name'] = $data->name;
         if (array_key_exists('git', get_object_vars($data)) && null !== ($data->git ?? null)) {
             $normalized = $this->normalizer->normalize($data->git, 'json', $context);
             $dataArray['git'] = \is_iterable($normalized) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized) : $normalized;

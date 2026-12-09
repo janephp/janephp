@@ -2,16 +2,8 @@
 
 namespace Jane\Component\OpenApi2\Tests\Expected\LazyRuntime\Model;
 
-class Dog
+class Dog extends Pet
 {
-    /**
-     * @var string
-     */
-    public string $name;
-    /**
-     * @var string
-     */
-    public string $petType;
     /**
      * @var int
      */

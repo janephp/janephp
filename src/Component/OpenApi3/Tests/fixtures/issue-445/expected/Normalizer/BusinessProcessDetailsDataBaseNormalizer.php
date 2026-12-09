@@ -60,16 +60,16 @@ class BusinessProcessDetailsDataBaseNormalizer implements DenormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->kind ?? null) and 'BusinessProcessDetailsDataBatchResponse' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'BusinessProcessDetailsDataBatchResponse' === $data->kind and $data instanceof \PicturePark\API\Model\BusinessProcessDetailsDataBatchResponse) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'BusinessProcessDetailsDataSchemaImport' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'BusinessProcessDetailsDataSchemaImport' === $data->kind and $data instanceof \PicturePark\API\Model\BusinessProcessDetailsDataSchemaImport) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'BusinessProcessDetailsDataCdnPurge' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'BusinessProcessDetailsDataCdnPurge' === $data->kind and $data instanceof \PicturePark\API\Model\BusinessProcessDetailsDataCdnPurge) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'BusinessProcessDetailsDataContentImport' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'BusinessProcessDetailsDataContentImport' === $data->kind and $data instanceof \PicturePark\API\Model\BusinessProcessDetailsDataContentImport) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (!array_key_exists('kind', get_object_vars($data))) {

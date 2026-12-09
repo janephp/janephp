@@ -25,6 +25,11 @@ class AllOfGuesser implements GuesserInterface, TypeGuesserInterface, ChainGuess
     use DefaultAdditionalPropertiesTrait;
     use GuesserResolverTrait;
 
+    /**
+     * The reference of a schema nested in another schema: a property, an item, an additional property or a branch.
+     */
+    private const NESTED_SCHEMA_REFERENCE = '#/(?:(?:properties|patternProperties)/[^/]+|items|additionalItems|additionalProperties|unevaluatedProperties|(?:items|prefixItems|allOf|anyOf|oneOf)/\d+)$#';
+
     public function __construct(
         DenormalizerInterface $denormalizer,
         protected Naming $naming,
@@ -36,6 +41,13 @@ class AllOfGuesser implements GuesserInterface, TypeGuesserInterface, ChainGuess
 
     public function guessClass($object, string $name, string $reference, Registry $registry): void
     {
+        if ($this->isReferenceAlias($object, $reference)) {
+            // The referenced schema gets its class, the wrapper is typed with it (see guessType()).
+            $this->chainGuesser->guessClass($object->allOf[0], $name, $reference . '/allOf/0', $registry);
+
+            return;
+        }
+
         $hasSubObject = false;
 
         foreach (($object->allOf ?? null ?? []) as $allOf) {
@@ -73,6 +85,36 @@ class AllOfGuesser implements GuesserInterface, TypeGuesserInterface, ChainGuess
         }
     }
 
+    /**
+     * Whether the schema only wraps a single reference in allOf, declaring nothing of its own besides annotations
+     * (`description`, `nullable`, `readOnly`, `default`, ...): it then stands for the referenced schema instead of a
+     * copy of its class. Only a schema nested in another one, such as a property: a definition, a request body or a
+     * response keeps its own class, as other schemas and operations name them.
+     */
+    private function isReferenceAlias($object, string $reference): bool
+    {
+        $allOf = $object->allOf ?? null;
+
+        if (!\is_array($allOf) || 1 !== \count($allOf) || !(reset($allOf) instanceof Reference)) {
+            return false;
+        }
+
+        if (1 !== preg_match(self::NESTED_SCHEMA_REFERENCE, $reference)) {
+            return false;
+        }
+
+        foreach (['properties', 'additionalProperties', 'patternProperties', 'unevaluatedProperties', 'dependentSchemas', 'then', 'else', 'oneOf', 'anyOf'] as $keyword) {
+            $value = $object->{$keyword} ?? null;
+
+            // A boolean additionalProperties adds nothing to the referenced schema (OpenAPI 3.0 sets it by default).
+            if (null !== $value && [] !== $value && !\is_bool($value)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     private function isObjectSchema($schema): bool
     {
         $type = ($schema->type ?? null);
@@ -89,7 +131,12 @@ class AllOfGuesser implements GuesserInterface, TypeGuesserInterface, ChainGuess
         $extensions = [];
         $additionalProperties = $this->getEffectiveAdditionalProperties($object);
 
-        if ($additionalProperties) {
+        if (null !== ($unevaluatedProperties = $this->getOpeningUnevaluatedProperties($object))) {
+            $extensions['.*'] = [
+                'object' => \is_object($unevaluatedProperties) ? $unevaluatedProperties : null,
+                'reference' => $reference . '/unevaluatedProperties',
+            ];
+        } elseif ($additionalProperties) {
             $extensionObject = null;
 
             if (\is_object($additionalProperties)) {
@@ -130,6 +177,10 @@ class AllOfGuesser implements GuesserInterface, TypeGuesserInterface, ChainGuess
             return new ObjectType($object, $class->getName(), $schema->getNamespace(), [], $class->getSubNamespace());
         }
 
+        if ($this->isReferenceAlias($object, $reference)) {
+            return $this->chainGuesser->guessType($object->allOf[0], $name, $reference . '/allOf/0', $registry);
+        }
+
         foreach (($object->allOf ?? null ?? []) as $allOfIndex => $allOf) {
             $allOfSchema = $allOf;
             $allOfReference = $reference . '/allOf/' . $allOfIndex;
@@ -144,17 +195,20 @@ class AllOfGuesser implements GuesserInterface, TypeGuesserInterface, ChainGuess
                 $allOfSchema = $this->resolve($allOfSchema, $this->getSchemaClass());
             }
 
-            if (null !== ($allOfSchema->type ?? null)) {
+            // A member declaring properties without a type describes an object.
+            $memberType = $allOfSchema->type ?? ($this->isObjectSchema($allOfSchema) ? 'object' : null);
+
+            if (null !== $memberType) {
                 // The schema's own type wins over a conflicting member type.
-                if (null !== $ownType && $ownType !== ($allOfSchema->type ?? null)) {
+                if (null !== $ownType && $ownType !== $memberType) {
                     continue;
                 }
 
-                if (null !== $type && $allOfType !== ($allOfSchema->type ?? null)) {
+                if (null !== $type && $allOfType !== $memberType) {
                     throw new \RuntimeException('an allOf instruction with 2 or more types is strictly impossible, check your schema');
                 }
 
-                $allOfType = ($allOfSchema->type ?? null);
+                $allOfType = $memberType;
                 $type = $this->chainGuesser->guessType($allOf, $name, $allOfReference, $registry);
             }
         }
@@ -205,10 +259,34 @@ class AllOfGuesser implements GuesserInterface, TypeGuesserInterface, ChainGuess
                 $allOfSchema = $this->resolve($allOfSchema, $this->getSchemaClass());
             }
 
-            $properties = array_merge($properties, $this->chainGuesser->guessProperties($allOfSchema, $name, $allOfReference, $registry));
+            $properties = array_merge($properties, $this->chainGuesser->guessProperties($this->withObjectType($allOfSchema), $name, $allOfReference, $registry));
+        }
+
+        // A property is required when any schema of the composition requires it, not only the one declaring it.
+        $required = $this->guessRequired($object);
+        foreach ($properties as $key => $property) {
+            if (\in_array((string) $key, $required, true)) {
+                $property->setRequired(true);
+            }
         }
 
         return $properties;
+    }
+
+    /**
+     * A member declaring properties without a type describes an object: give it the type, so the object guesser
+     * reads its properties.
+     */
+    private function withObjectType(mixed $schema): mixed
+    {
+        if (!\is_object($schema) || null !== ($schema->type ?? null) || null === ($schema->properties ?? null)) {
+            return $schema;
+        }
+
+        $typed = clone $schema;
+        $typed->type = 'object';
+
+        return $typed;
     }
 
     /**

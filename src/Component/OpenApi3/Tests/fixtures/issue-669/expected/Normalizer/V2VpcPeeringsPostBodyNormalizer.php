@@ -62,16 +62,21 @@ class V2VpcPeeringsPostBodyNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
-            $dataArray['name'] = $data->name;
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\V2VpcPeeringsPostBody::class, 'name');
         }
-        if (array_key_exists('vpcIds', get_object_vars($data)) && null !== ($data->vpcIds ?? null)) {
+        $dataArray['name'] = $data->name;
+        if (!array_key_exists('vpcIds', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\V2VpcPeeringsPostBody::class, 'vpcIds');
+        }
+        $values = null;
+        if (null !== $data->vpcIds) {
             $values = [];
             foreach ($data->vpcIds as $value) {
                 $values[] = $value;
             }
-            $dataArray['vpc_ids'] = $values;
         }
+        $dataArray['vpc_ids'] = $values;
         foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value_1;

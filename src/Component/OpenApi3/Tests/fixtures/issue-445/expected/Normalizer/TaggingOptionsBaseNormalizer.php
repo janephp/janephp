@@ -84,10 +84,10 @@ class TaggingOptionsBaseNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->kind ?? null) and 'ClarifaiTaggingOptions' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ClarifaiTaggingOptions' === $data->kind and $data instanceof \PicturePark\API\Model\ClarifaiTaggingOptions) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'SimulatedTaggingOptions' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'SimulatedTaggingOptions' === $data->kind and $data instanceof \PicturePark\API\Model\SimulatedTaggingOptions) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (array_key_exists('tagOutputFormatId', get_object_vars($data)) && null !== ($data->tagOutputFormatId ?? null)) {

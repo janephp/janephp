@@ -93,49 +93,49 @@ class FilterBaseNormalizer implements DenormalizerInterface, NormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->kind ?? null) and 'AndFilter' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'AndFilter' === $data->kind and $data instanceof \PicturePark\API\Model\AndFilter) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'OrFilter' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'OrFilter' === $data->kind and $data instanceof \PicturePark\API\Model\OrFilter) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'NotFilter' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'NotFilter' === $data->kind and $data instanceof \PicturePark\API\Model\NotFilter) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'DateRangeFilter' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'DateRangeFilter' === $data->kind and $data instanceof \PicturePark\API\Model\DateRangeFilter) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'ExistsFilter' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ExistsFilter' === $data->kind and $data instanceof \PicturePark\API\Model\ExistsFilter) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'GeoBoundingBoxFilter' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'GeoBoundingBoxFilter' === $data->kind and $data instanceof \PicturePark\API\Model\GeoBoundingBoxFilter) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'GeoDistanceFilter' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'GeoDistanceFilter' === $data->kind and $data instanceof \PicturePark\API\Model\GeoDistanceFilter) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'NestedFilter' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'NestedFilter' === $data->kind and $data instanceof \PicturePark\API\Model\NestedFilter) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'NumericRangeFilter' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'NumericRangeFilter' === $data->kind and $data instanceof \PicturePark\API\Model\NumericRangeFilter) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'PrefixFilter' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'PrefixFilter' === $data->kind and $data instanceof \PicturePark\API\Model\PrefixFilter) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'TermFilter' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'TermFilter' === $data->kind and $data instanceof \PicturePark\API\Model\TermFilter) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'TermsFilter' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'TermsFilter' === $data->kind and $data instanceof \PicturePark\API\Model\TermsFilter) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'AggregationFilter' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'AggregationFilter' === $data->kind and $data instanceof \PicturePark\API\Model\AggregationFilter) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'ChildFilter' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ChildFilter' === $data->kind and $data instanceof \PicturePark\API\Model\ChildFilter) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'ParentFilter' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ParentFilter' === $data->kind and $data instanceof \PicturePark\API\Model\ParentFilter) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (!array_key_exists('kind', get_object_vars($data))) {

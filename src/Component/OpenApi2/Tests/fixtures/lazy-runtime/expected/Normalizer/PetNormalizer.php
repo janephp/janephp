@@ -40,6 +40,9 @@ class PetNormalizer implements DenormalizerInterface, NormalizerInterface, Denor
         if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
+        if (array_key_exists('petType', $data) and 'Dog' === $data['petType']) {
+            return $this->denormalizer->denormalize($data, 'Jane\Component\OpenApi2\Tests\Expected\LazyRuntime\Model\Dog', $format, $context);
+        }
         if (\array_key_exists('name', $data)) {
             $object->name = $data['name'];
         }
@@ -51,6 +54,9 @@ class PetNormalizer implements DenormalizerInterface, NormalizerInterface, Denor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        if (null !== ($data->petType ?? null) and 'Dog' === $data->petType and $data instanceof \Jane\Component\OpenApi2\Tests\Expected\LazyRuntime\Model\Dog) {
+            return $this->normalizer->normalize($data, $format, $context);
+        }
         if (!array_key_exists('name', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi2\Tests\Expected\LazyRuntime\Model\Pet::class, 'name');
         }

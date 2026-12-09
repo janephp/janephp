@@ -111,12 +111,14 @@ class DomainRecordCnameNormalizer implements DenormalizerInterface, NormalizerIn
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\DomainRecordCname::class, 'type');
         }
         $dataArray['type'] = $data->type;
-        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
-            $dataArray['name'] = $data->name;
+        if (!array_key_exists('name', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\DomainRecordCname::class, 'name');
         }
-        if (array_key_exists('data', get_object_vars($data)) && null !== ($data->data ?? null)) {
-            $dataArray['data'] = $data->data;
+        $dataArray['name'] = $data->name;
+        if (!array_key_exists('data', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\DomainRecordCname::class, 'data');
         }
+        $dataArray['data'] = $data->data;
         if (array_key_exists('priority', get_object_vars($data)) && null !== ($data->priority ?? null)) {
             $dataArray['priority'] = $data->priority;
         }

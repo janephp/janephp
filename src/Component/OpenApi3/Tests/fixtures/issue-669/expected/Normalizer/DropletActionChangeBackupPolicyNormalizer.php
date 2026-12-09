@@ -59,10 +59,11 @@ class DropletActionChangeBackupPolicyNormalizer implements DenormalizerInterface
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\DropletActionChangeBackupPolicy::class, 'type');
         }
         $dataArray['type'] = $data->type;
-        if (array_key_exists('backupPolicy', get_object_vars($data)) && null !== ($data->backupPolicy ?? null)) {
-            $normalized = $this->normalizer->normalize($data->backupPolicy, 'json', $context);
-            $dataArray['backup_policy'] = \is_iterable($normalized) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('backupPolicy', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Generated\DigitalOcean\Model\DropletActionChangeBackupPolicy::class, 'backupPolicy');
         }
+        $normalized = $data->backupPolicy === null ? null : $this->normalizer->normalize($data->backupPolicy, 'json', $context);
+        $dataArray['backup_policy'] = \is_iterable($normalized) ? new \Jane\Generated\DigitalOcean\Runtime\JsonObject($normalized) : $normalized;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

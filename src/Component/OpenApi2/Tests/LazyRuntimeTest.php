@@ -17,17 +17,16 @@ class LazyRuntimeTest extends LazyRuntimeTestCase
     }
 
     /**
-     * The OpenAPI 2.0 denormalizer of a model with a discriminator gives that model, never a
-     * subclass: the endpoint stays lazy.
+     * A definition composing a discriminated one with allOf is its child (the standard OpenAPI 2.0 form): the
+     * denormalizer of the parent may give the child, so the endpoint runs eagerly.
      */
-    public function testADiscriminatorParentStaysLazy(): void
+    public function testADiscriminatorParentRunsEagerlyAndGivesTheSubclass(): void
     {
-        self::skipWithoutGhosts();
-        self::assertSame(self::model('Pet'), self::endpoint('GetPet', 'rex')->getTargetClass());
+        self::assertNull(self::endpoint('GetPet', 'rex')->getTargetClass(), 'the denormalizer of a discriminator parent may give a subclass.');
 
-        $pet = self::client(200, '{"name":"Rex","petType":"Dog","packSize":3}')->getPet('rex');
+        $dog = self::client(200, '{"name":"Rex","petType":"Dog","packSize":3}')->getPet('rex');
 
-        self::assertSame(self::model('Pet'), $pet::class);
-        self::assertSame('Rex', $pet->name);
+        self::assertInstanceOf(self::model('Dog'), $dog);
+        self::assertSame(3, $dog->packSize);
     }
 }

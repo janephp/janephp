@@ -244,6 +244,27 @@ property that the branches narrow to their own value (`const` or a one-value `en
 only one branch declares (the data has one of them, and none that only another branch declares). Data that no branch
 matches keeps its decoded value instead of losing its fields to the first branch.
 
+Several list branches are told apart by their items: a list goes to the branch whose item type every item matches.
+A list of a union is documented `list<A|B>`.
+
+## Composition and other keywords
+
+- `allOf`: the properties of every member are merged into one model, also those of a member that declares
+  `properties` without `type: object`, and a property required by any schema of the composition is required. A
+  property, item or branch that only wraps one `$ref` in `allOf` (next to annotations such as `description` or
+  `default`) is typed with the referenced model instead of a copy of it.
+- A property whose schema is `true` accepts any value (`mixed`); a property whose schema is `false` is left out.
+- The properties declared under `if`/`then`/`else` (`then` and `else`) and `dependentSchemas` become optional
+  properties of the model. They are kept, not validated: whether they apply depends on the data.
+- `unevaluatedProperties: true` (or a schema) keeps the properties the schema does not declare, like
+  `additionalProperties`, when `additionalProperties` is not set.
+- Tuples, `prefixItems` (2020-12) or an `items` list (up to 2019-09), are typed by position
+  (`array{0?: string, 1?: Cat, ...<int, int>}`): each item is read with the type of its position, and the items after
+  them with `items` (next to `prefixItems`) or `additionalItems` (next to an `items` list). Each object position gets
+  its model, named by its position (`…Item0`, `…Item1`).
+- `type: [array, object]` keeps an object with keys as an object (a `JsonObject`) and a list as an array. An empty
+  object stays an empty array: once decoded, JSON `{}` and `[]` are the same PHP array.
+
 ## Using a generated Model
 
 This library generates basics P.O.P.O. objects (Plain Old PHP Objects) with a bunch of setters / getters. It also

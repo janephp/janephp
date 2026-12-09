@@ -73,10 +73,10 @@ class MetadataValuesChangeRequestBaseNormalizer implements DenormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (null !== ($data->kind ?? null) and 'ContentFieldsBatchUpdateFilterRequest' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ContentFieldsBatchUpdateFilterRequest' === $data->kind and $data instanceof \PicturePark\API\Model\ContentFieldsBatchUpdateFilterRequest) {
             return $this->normalizer->normalize($data, $format, $context);
         }
-        if (null !== ($data->kind ?? null) and 'ContentFieldsBatchUpdateRequest' === $data->kind) {
+        if (null !== ($data->kind ?? null) and 'ContentFieldsBatchUpdateRequest' === $data->kind and $data instanceof \PicturePark\API\Model\ContentFieldsBatchUpdateRequest) {
             return $this->normalizer->normalize($data, $format, $context);
         }
         if (!array_key_exists('changeCommands', get_object_vars($data))) {

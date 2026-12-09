@@ -51,9 +51,10 @@ class ContainersIdArchiveHeadResponse400Normalizer implements DenormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('message', get_object_vars($data)) && null !== ($data->message ?? null)) {
-            $dataArray['message'] = $data->message;
+        if (!array_key_exists('message', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\ContainersIdArchiveHeadResponse400::class, 'message');
         }
+        $dataArray['message'] = $data->message;
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($dataArray, $this->getValidationConstraint(\Docker\Api\Validator\ContainersIdArchiveHeadResponse400Constraint::class, static fn() => new \Docker\Api\Validator\ContainersIdArchiveHeadResponse400Constraint()));
         }
