@@ -280,7 +280,7 @@ class RequestBodySerializationRuntimeTest extends TestCase
                 return true;
             }
 
-            public function seek(int $offset, int $whence = \SEEK_SET): void
+            public function seek($offset, $whence = \SEEK_SET): void
             {
                 fseek($this->resource, $offset, $whence);
             }
@@ -295,7 +295,7 @@ class RequestBodySerializationRuntimeTest extends TestCase
                 return false;
             }
 
-            public function write(string $string): int
+            public function write($string): int
             {
                 return 0;
             }
@@ -305,7 +305,7 @@ class RequestBodySerializationRuntimeTest extends TestCase
                 return true;
             }
 
-            public function read(int $length): string
+            public function read($length): string
             {
                 return (string) fread($this->resource, $length);
             }
@@ -315,7 +315,7 @@ class RequestBodySerializationRuntimeTest extends TestCase
                 return (string) stream_get_contents($this->resource);
             }
 
-            public function getMetadata(?string $key = null)
+            public function getMetadata($key = null)
             {
                 $metadata = stream_get_meta_data($this->resource);
 
