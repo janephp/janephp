@@ -23,7 +23,7 @@ class TestSimple extends \Jane\Component\OpenApi3\Tests\Expected\Issue828\Runtim
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         if (is_array($this->body)) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+            return [['Content-Type' => ['application/json']], $serializer->serialize(array_values($this->body), 'json')];
         }
         return [[], null];
     }

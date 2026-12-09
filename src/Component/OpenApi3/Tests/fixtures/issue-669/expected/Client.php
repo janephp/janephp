@@ -1018,7 +1018,7 @@ class Client extends \Jane\Generated\DigitalOcean\Runtime\Client\Client
      * be provided. The type must be set to `custom`.
      * When using Let's Encrypt to create a certificate, the `dns_names` attribute
      * must be provided, and the type must be set to `lets_encrypt`.
-     * @param mixed $requestBody
+     * @param \Jane\Generated\DigitalOcean\Model\CertificateRequestLetsEncrypt|\Jane\Generated\DigitalOcean\Model\CertificateRequestCustom|array $requestBody
      * @throws \Jane\Generated\DigitalOcean\Exception\CertificatesCreateUnauthorizedException
      * @throws \Jane\Generated\DigitalOcean\Exception\CertificatesCreateTooManyRequestsException
      * @throws \Jane\Generated\DigitalOcean\Exception\CertificatesCreateInternalServerErrorException
@@ -1455,7 +1455,7 @@ class Client extends \Jane\Generated\DigitalOcean\Runtime\Client\Client
      * To configure the window when automatic maintenance should be performed for a database cluster, send a PUT request to `/v2/databases/$DATABASE_ID/maintenance`.
      * A successful request will receive a 204 No Content status code with no body in response.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.
-     * @param \Jane\Generated\DigitalOcean\Model\DatabaseMaintenanceWindow $requestBody
+     * @param null|\Jane\Generated\DigitalOcean\Model\DatabaseMaintenanceWindow $requestBody
      * @throws \Jane\Generated\DigitalOcean\Exception\DatabasesUpdateMaintenanceWindowUnauthorizedException
      * @throws \Jane\Generated\DigitalOcean\Exception\DatabasesUpdateMaintenanceWindowNotFoundException
      * @throws \Jane\Generated\DigitalOcean\Exception\DatabasesUpdateMaintenanceWindowTooManyRequestsException
@@ -1464,7 +1464,7 @@ class Client extends \Jane\Generated\DigitalOcean\Runtime\Client\Client
      *
      * @return null|\Jane\Generated\DigitalOcean\Model\Error
      */
-    public function databasesUpdateMaintenanceWindow(string $databaseClusterUuid, \Jane\Generated\DigitalOcean\Model\DatabaseMaintenanceWindow $requestBody)
+    public function databasesUpdateMaintenanceWindow(string $databaseClusterUuid, ?\Jane\Generated\DigitalOcean\Model\DatabaseMaintenanceWindow $requestBody)
     {
         return $this->executeEndpoint(new \Jane\Generated\DigitalOcean\Endpoint\DatabasesUpdateMaintenanceWindow($databaseClusterUuid, $requestBody));
     }
@@ -2529,7 +2529,7 @@ class Client extends \Jane\Generated\DigitalOcean\Runtime\Client\Client
      * See the [attribute table](#tag/Domain-Records) for details regarding record
      * types and their respective required attributes.
      * @param string $domainName The name of the domain itself.
-     * @param null|mixed $requestBody
+     * @param null|\Jane\Generated\DigitalOcean\Model\DomainRecordA|\Jane\Generated\DigitalOcean\Model\DomainRecordAaaa|\Jane\Generated\DigitalOcean\Model\DomainRecordCaa|\Jane\Generated\DigitalOcean\Model\DomainRecordCname|\Jane\Generated\DigitalOcean\Model\DomainRecordMx|\Jane\Generated\DigitalOcean\Model\DomainRecordNs|\Jane\Generated\DigitalOcean\Model\DomainRecordSoa|\Jane\Generated\DigitalOcean\Model\DomainRecordSrv|\Jane\Generated\DigitalOcean\Model\DomainRecordTxt|array $requestBody
      * @throws \Jane\Generated\DigitalOcean\Exception\DomainsCreateRecordUnauthorizedException
      * @throws \Jane\Generated\DigitalOcean\Exception\DomainsCreateRecordNotFoundException
      * @throws \Jane\Generated\DigitalOcean\Exception\DomainsCreateRecordTooManyRequestsException
@@ -2694,7 +2694,7 @@ class Client extends \Jane\Generated\DigitalOcean\Runtime\Client\Client
      * operation, just that the request has been accepted for processing. The array
      * of `actions` returned as part of the response's `links` object can be used to
      * check the status of each individual Droplet create event.
-     * @param null|mixed $requestBody
+     * @param null|\Jane\Generated\DigitalOcean\Model\DropletSingleCreate|\Jane\Generated\DigitalOcean\Model\DropletMultiCreate|array $requestBody
      * @throws \Jane\Generated\DigitalOcean\Exception\DropletsCreateUnauthorizedException
      * @throws \Jane\Generated\DigitalOcean\Exception\DropletsCreateTooManyRequestsException
      * @throws \Jane\Generated\DigitalOcean\Exception\DropletsCreateInternalServerErrorException
@@ -2879,7 +2879,7 @@ class Client extends \Jane\Generated\DigitalOcean\Runtime\Client\Client
      * | <nobr>`enable_ipv6`</nobr>               | Enables IPv6 for a Droplet. Once enabled for a Droplet, IPv6 can not be disabled. When enabling IPv6 on an existing Droplet, [additional OS-level configuration](https://docs.digitalocean.com/products/networking/ipv6/how-to/enable/#on-existing-droplets) is required. | |
      * | <nobr>`snapshot`</nobr>                  | Takes a snapshot of a Droplet. | image:create |
      * @param int $dropletId A unique identifier for a Droplet instance.
-     * @param null|mixed $requestBody
+     * @param null|\Jane\Generated\DigitalOcean\Model\DropletAction|\Jane\Generated\DigitalOcean\Model\DropletActionEnableBackups|\Jane\Generated\DigitalOcean\Model\DropletActionChangeBackupPolicy|\Jane\Generated\DigitalOcean\Model\DropletActionRestore|\Jane\Generated\DigitalOcean\Model\DropletActionResize|\Jane\Generated\DigitalOcean\Model\DropletActionRebuild|\Jane\Generated\DigitalOcean\Model\DropletActionRename|\Jane\Generated\DigitalOcean\Model\DropletActionChangeKernel|\Jane\Generated\DigitalOcean\Model\DropletActionSnapshot|array $requestBody
      * @throws \Jane\Generated\DigitalOcean\Exception\DropletActionsPostUnauthorizedException
      * @throws \Jane\Generated\DigitalOcean\Exception\DropletActionsPostNotFoundException
      * @throws \Jane\Generated\DigitalOcean\Exception\DropletActionsPostTooManyRequestsException
@@ -2905,7 +2905,7 @@ class Client extends \Jane\Generated\DigitalOcean\Runtime\Client\Client
      * - `enable_backups`
      * - `disable_backups`
      * - `snapshot` (also requires `image:create` permission)
-     * @param null|mixed $requestBody
+     * @param null|\Jane\Generated\DigitalOcean\Model\DropletAction|\Jane\Generated\DigitalOcean\Model\DropletActionSnapshot|array $requestBody
      * @param array{
      *    "tag_name"?: string, //Used to filter Droplets by a specific tag. Can not be combined with `name` or `type`.<br>Requires `tag:read` scope.
      * } $queryParameters
@@ -3509,7 +3509,7 @@ class Client extends \Jane\Generated\DigitalOcean\Runtime\Client\Client
      *   request to `/v2/floating_ips` with the `droplet_id` attribute.
      * * To create a new floating IP reserved to a region, send a POST request to
      *   `/v2/floating_ips` with the `region` attribute.
-     * @param mixed $requestBody
+     * @param \Jane\Generated\DigitalOcean\Model\FloatingIpCreateOneOf0|\Jane\Generated\DigitalOcean\Model\FloatingIpCreateOneOf1|array $requestBody
      * @throws \Jane\Generated\DigitalOcean\Exception\FloatingIPsCreateUnauthorizedException
      * @throws \Jane\Generated\DigitalOcean\Exception\FloatingIPsCreateTooManyRequestsException
      * @throws \Jane\Generated\DigitalOcean\Exception\FloatingIPsCreateInternalServerErrorException
@@ -3578,7 +3578,7 @@ class Client extends \Jane\Generated\DigitalOcean\Runtime\Client\Client
      * | `assign`   | Assigns a floating IP to a Droplet
      * | `unassign` | Unassign a floating IP from a Droplet
      * @param string $floatingIp A floating IP address.
-     * @param null|mixed $requestBody
+     * @param null|\Jane\Generated\DigitalOcean\Model\FloatingIpActionUnassign|\Jane\Generated\DigitalOcean\Model\FloatingIpActionAssign|array $requestBody
      * @throws \Jane\Generated\DigitalOcean\Exception\FloatingIPsActionPostUnauthorizedException
      * @throws \Jane\Generated\DigitalOcean\Exception\FloatingIPsActionPostNotFoundException
      * @throws \Jane\Generated\DigitalOcean\Exception\FloatingIPsActionPostTooManyRequestsException
@@ -3885,7 +3885,7 @@ class Client extends \Jane\Generated\DigitalOcean\Runtime\Client\Client
      * `region` attribute to the slug identifier of the region you wish to transfer
      * to.
      * @param int $imageId A unique number that can be used to identify and reference a specific image.
-     * @param null|mixed $requestBody
+     * @param null|\Jane\Generated\DigitalOcean\Model\ImageActionBase|\Jane\Generated\DigitalOcean\Model\ImageActionTransfer|array $requestBody
      * @throws \Jane\Generated\DigitalOcean\Exception\ImageActionsPostUnauthorizedException
      * @throws \Jane\Generated\DigitalOcean\Exception\ImageActionsPostNotFoundException
      * @throws \Jane\Generated\DigitalOcean\Exception\ImageActionsPostTooManyRequestsException
@@ -5803,7 +5803,7 @@ class Client extends \Jane\Generated\DigitalOcean\Runtime\Client\Client
      * | <nobr>`attach`</nobr>            | Attaches an NFS share to a VPC. Set the vpc_id attribute to the desired VPC ID |
      * | <nobr>`detach`</nobr>            | Detaches an NFS share from a VPC. Set the vpc_id attribute to the desired VPC ID |
      * @param string $nfsId The unique ID of the NFS share
-     * @param mixed $requestBody
+     * @param \Jane\Generated\DigitalOcean\Model\NfsActionResize|\Jane\Generated\DigitalOcean\Model\NfsActionSnapshot|\Jane\Generated\DigitalOcean\Model\NfsActionAttach|\Jane\Generated\DigitalOcean\Model\NfsActionDetach|array $requestBody
      * @throws \Jane\Generated\DigitalOcean\Exception\NfsCreateActionUnauthorizedException
      * @throws \Jane\Generated\DigitalOcean\Exception\NfsCreateActionNotFoundException
      * @throws \Jane\Generated\DigitalOcean\Exception\NfsCreateActionTooManyRequestsException
@@ -5947,7 +5947,7 @@ class Client extends \Jane\Generated\DigitalOcean\Runtime\Client\Client
      * `/v2/partner_network_connect/attachments/{pa_id}` with a JSON object containing the
      * fields to be updated.
      * @param string $paId A unique identifier for a partner attachment.
-     * @param null|mixed $requestBody
+     * @param null|\Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOf0|\Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOf1|\Jane\Generated\DigitalOcean\Model\PartnerAttachmentUpdatableAnyOf2|array $requestBody
      * @throws \Jane\Generated\DigitalOcean\Exception\PartnerAttachmentsPatchUnauthorizedException
      * @throws \Jane\Generated\DigitalOcean\Exception\PartnerAttachmentsPatchNotFoundException
      * @throws \Jane\Generated\DigitalOcean\Exception\PartnerAttachmentsPatchTooManyRequestsException
@@ -7024,7 +7024,7 @@ class Client extends \Jane\Generated\DigitalOcean\Runtime\Client\Client
      *   request to `/v2/reserved_ips` with the `droplet_id` attribute.
      * * To create a new reserved IP reserved to a region, send a POST request to
      *   `/v2/reserved_ips` with the `region` attribute.
-     * @param mixed $requestBody
+     * @param \Jane\Generated\DigitalOcean\Model\ReservedIpCreateOneOf0|\Jane\Generated\DigitalOcean\Model\ReservedIpCreateOneOf1|array $requestBody
      * @throws \Jane\Generated\DigitalOcean\Exception\ReservedIPsCreateUnauthorizedException
      * @throws \Jane\Generated\DigitalOcean\Exception\ReservedIPsCreateTooManyRequestsException
      * @throws \Jane\Generated\DigitalOcean\Exception\ReservedIPsCreateInternalServerErrorException
@@ -7093,7 +7093,7 @@ class Client extends \Jane\Generated\DigitalOcean\Runtime\Client\Client
      * | `assign`   | Assigns a reserved IP to a Droplet
      * | `unassign` | Unassign a reserved IP from a Droplet
      * @param string $reservedIp A reserved IP address.
-     * @param null|mixed $requestBody
+     * @param null|\Jane\Generated\DigitalOcean\Model\ReservedIpActionUnassign|\Jane\Generated\DigitalOcean\Model\ReservedIpActionAssign|array $requestBody
      * @throws \Jane\Generated\DigitalOcean\Exception\ReservedIPsActionsPostUnauthorizedException
      * @throws \Jane\Generated\DigitalOcean\Exception\ReservedIPsActionsPostNotFoundException
      * @throws \Jane\Generated\DigitalOcean\Exception\ReservedIPsActionsPostTooManyRequestsException
@@ -7198,7 +7198,7 @@ class Client extends \Jane\Generated\DigitalOcean\Runtime\Client\Client
      * | `assign`   | Assigns a reserved IPv6 to a Droplet
      * | `unassign` | Unassign a reserved IPv6 from a Droplet
      * @param string $reservedIpv6 A reserved IPv6 address.
-     * @param null|mixed $requestBody
+     * @param null|\Jane\Generated\DigitalOcean\Model\ReservedIpv6ActionUnassign|\Jane\Generated\DigitalOcean\Model\ReservedIpv6ActionAssign|array $requestBody
      * @throws \Jane\Generated\DigitalOcean\Exception\ReservedIPv6ActionsPostUnauthorizedException
      * @throws \Jane\Generated\DigitalOcean\Exception\ReservedIPv6ActionsPostNotFoundException
      * @throws \Jane\Generated\DigitalOcean\Exception\ReservedIPv6ActionsPostTooManyRequestsException
@@ -7678,7 +7678,7 @@ class Client extends \Jane\Generated\DigitalOcean\Runtime\Client\Client
     }
     /**
      * To create a new volume, send a POST request to `/v2/volumes`. Optionally, a `filesystem_type` attribute may be provided in order to automatically format the volume's filesystem. Pre-formatted volumes are automatically mounted when attached to Ubuntu, Debian, Fedora, Fedora Atomic, and CentOS Droplets created on or after April 26, 2018. Attaching pre-formatted volumes to Droplets without support for auto-mounting is not recommended.
-     * @param mixed $requestBody
+     * @param \Jane\Generated\DigitalOcean\Model\VolumesExt4|\Jane\Generated\DigitalOcean\Model\VolumesXfs|array $requestBody
      * @throws \Jane\Generated\DigitalOcean\Exception\VolumesCreateBadRequestException
      * @throws \Jane\Generated\DigitalOcean\Exception\VolumesCreateUnauthorizedException
      * @throws \Jane\Generated\DigitalOcean\Exception\VolumesCreateNotFoundException
@@ -7716,7 +7716,7 @@ class Client extends \Jane\Generated\DigitalOcean\Runtime\Client\Client
      * | volume_name | The name of the block storage volume                                |
      * | droplet_id  | Set to the Droplet's ID                                             |
      * | region      | Set to the slug representing the region where the volume is located |
-     * @param mixed $requestBody
+     * @param \Jane\Generated\DigitalOcean\Model\VolumeActionPostAttach|\Jane\Generated\DigitalOcean\Model\VolumeActionPostDetach|array $requestBody
      * @param array{
      *    "per_page"?: int, //Number of items returned per page
      *    "page"?: int, //Which 'page' of paginated results to return.
@@ -7846,7 +7846,7 @@ class Client extends \Jane\Generated\DigitalOcean\Runtime\Client\Client
      * | region         | Set to the slug representing the region where the volume is located |
      * Volumes may only be resized upwards. The maximum size for a volume is 16TiB.
      * @param string $volumeId The ID of the block storage volume.
-     * @param mixed $requestBody
+     * @param \Jane\Generated\DigitalOcean\Model\VolumeActionPostAttach|\Jane\Generated\DigitalOcean\Model\VolumeActionPostDetach|\Jane\Generated\DigitalOcean\Model\VolumeActionPostResize|array $requestBody
      * @param array{
      *    "per_page"?: int, //Number of items returned per page
      *    "page"?: int, //Which 'page' of paginated results to return.

@@ -1,8 +1,8 @@
 {
     "algorithm": "sha256",
     "files": {
-        "Client.php": "eac8188c8af79f3e5648210b9552a8e7abd6a3d14d79595554d1d8ab28e1a8ed",
-        "Endpoint/AddOrDeleteRules.php": "c54aafc7c65053ba0626bb642f7f0799a27f64edfbf4392b1e860a0add70aea3",
+        "Client.php": "4c2d7b4e4e03b69738f2b6af8ac11a51160de382db74ee102d44d196e3dc1b13",
+        "Endpoint/AddOrDeleteRules.php": "c83c9ee7f747e9f48717f42d666db693488631c23faeb88168f10c805cdf5994",
         "Endpoint/FindPrivateTweetMetricsById.php": "11ad193aea9e47d686597e7b3332d8ad8827e2267c05a54357b70f856ea8f31a",
         "Endpoint/FindTweetsById.php": "db15bbda94b50e85e4765a6e8f26459d6dc41412fbd80d6ee473b0f396d389c3",
         "Endpoint/FindUsersByIdOrUsername.php": "1c6a5694935915a929906dd747a12d91471eebc2fca9b9cbd9351c866c2d89b9",

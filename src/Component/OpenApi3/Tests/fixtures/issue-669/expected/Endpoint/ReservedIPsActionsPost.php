@@ -14,7 +14,7 @@ class ReservedIPsActionsPost extends \Jane\Generated\DigitalOcean\Runtime\Client
      * | `assign`   | Assigns a reserved IP to a Droplet
      * | `unassign` | Unassign a reserved IP from a Droplet
      * @param string $reservedIp A reserved IP address.
-     * @param null|mixed $requestBody
+     * @param null|\Jane\Generated\DigitalOcean\Model\ReservedIpActionUnassign|\Jane\Generated\DigitalOcean\Model\ReservedIpActionAssign|array $requestBody
      */
     public function __construct(string $reservedIp, $requestBody = null)
     {
@@ -32,8 +32,8 @@ class ReservedIPsActionsPost extends \Jane\Generated\DigitalOcean\Runtime\Client
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (isset($this->body)) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+        if ($this->body instanceof \Jane\Generated\DigitalOcean\Model\ReservedIpActionUnassign || $this->body instanceof \Jane\Generated\DigitalOcean\Model\ReservedIpActionAssign || is_array($this->body)) {
+            return [['Content-Type' => ['application/json']], \Jane\Generated\DigitalOcean\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
         return [[], null];
     }

@@ -10,7 +10,7 @@ class ReservedIPsCreate extends \Jane\Generated\DigitalOcean\Runtime\Client\Base
      *   request to `/v2/reserved_ips` with the `droplet_id` attribute.
      * * To create a new reserved IP reserved to a region, send a POST request to
      *   `/v2/reserved_ips` with the `region` attribute.
-     * @param mixed $requestBody
+     * @param \Jane\Generated\DigitalOcean\Model\ReservedIpCreateOneOf0|\Jane\Generated\DigitalOcean\Model\ReservedIpCreateOneOf1|array $requestBody
      */
     public function __construct($requestBody)
     {
@@ -27,8 +27,8 @@ class ReservedIPsCreate extends \Jane\Generated\DigitalOcean\Runtime\Client\Base
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (isset($this->body)) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+        if ($this->body instanceof \Jane\Generated\DigitalOcean\Model\ReservedIpCreateOneOf0 || $this->body instanceof \Jane\Generated\DigitalOcean\Model\ReservedIpCreateOneOf1 || is_array($this->body)) {
+            return [['Content-Type' => ['application/json']], \Jane\Generated\DigitalOcean\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
         return [[], null];
     }

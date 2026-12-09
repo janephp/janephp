@@ -345,6 +345,36 @@ Additional rules:
 - Parameters declaring a `content` field are serialized from their content and ignore `style` / `explode`,
   as specified by OpenAPI.
 
+## Request bodies (OpenAPI 3.x)
+
+The `getBody()` method of an endpoint sends its body with the first media type of `requestBody.content` the
+value matches. Media types are matched without their parameters and case-insensitively:
+`application/json; charset=utf-8` and `Application/JSON` are JSON, and the declared media type, parameters included,
+is the `Content-Type` sent.
+
+| Media type | Body sent |
+|------------|-----------|
+| `application/json`, any `+json` | JSON. A list is a JSON array whatever its keys, an empty list included (`[]`). A `date` or `date-time` body is a JSON string in the `full-date-format` or `date-format` format. A required body whose schema allows `null` sends `null` |
+| `application/xml`, `text/xml`, any `+xml` | encoded with the `xml` format of the serializer. The serializer built by `Client::create()` has no XML encoder: create the client with a serializer that has Symfony's `XmlEncoder` (`new Client($httpClient, $serializer)`), or the request throws a `\LogicException`. A string or a resource is sent as is |
+| `application/x-www-form-urlencoded` | form encoded. A property with an `encoding` `style`, `explode` or `allowReserved` is serialized like a query parameter with that style (`tags=a&tags=b` for an exploded `form`), a property with a JSON `encoding.contentType` as its JSON. The other properties keep the PHP bracket notation (`tags[0]=a`) |
+| `multipart/form-data` | one part per property. A list of strings, numbers, booleans or files gives one part per item, under the name of the property; an object or a list of objects one JSON part (`Content-Type: application/json`); a number its string and a boolean `true` or `false`. A file part without a known extension is `application/octet-stream`. A part takes the first concrete type of its `encoding.contentType`, and the `encoding.headers` whose schema has a `const` or a `default` |
+| any other type (`text/plain`, `application/octet-stream`) | as is: a string or a resource, a number or a boolean as its string, an array or an object as its JSON |
+| a range (`*/*`, `text/*`, `application/*`) | as is, with a concrete type: `text/plain` for `text/*`, `application/json` for an array or an object, `application/octet-stream` for a string or a resource. `application/*+json` is sent as `application/json` |
+
+A binary body (`format: binary`, or a 3.1 `contentMediaType` without `contentEncoding`) accepts a string, a
+resource or a PSR-7 `StreamInterface`.
+
+When `requestBody.content` declares several media types, the endpoint constructor and the client method take a last
+`?string $contentType = null` argument to choose one:
+
+```php
+$client->createPet($pet);                                        // the first media type the body matches
+$client->createPet($pet, 'application/x-www-form-urlencoded');   // form encoded
+```
+
+The type is matched without its parameters and case-insensitively. A type the operation does not declare throws an
+`\InvalidArgumentException`, and so does a body that does not match the schema of the chosen type.
+
 ## Namespacing generated code with `x-namespace`
 
 By default, Jane generates every Endpoint in `Endpoint\`, every Model in `Model\`, ... With the OpenAPI

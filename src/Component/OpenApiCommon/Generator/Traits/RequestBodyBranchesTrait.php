@@ -14,13 +14,14 @@ trait RequestBodyBranchesTrait
      * type whose schema guesses no type gets the catch-all `isset($this->body)`
      * condition, so it goes after the typed ones (`instanceof`, `is_string`,
      * ...), and only the first of several catch-all branches is kept (two
-     * untyped content types), as it always wins.
+     * untyped content types), as it always wins. With $keepAllCatchAll (the
+     * caller chooses the media type), every catch-all branch is kept.
      *
      * @param list<Stmt\If_> $branches
      *
      * @return list<Stmt\If_>
      */
-    private function orderRequestBodyBranches(array $branches): array
+    private function orderRequestBodyBranches(array $branches, bool $keepAllCatchAll = false): array
     {
         $printer = new Standard();
         $typed = [];
@@ -29,6 +30,12 @@ trait RequestBodyBranchesTrait
         foreach ($branches as $branch) {
             if (!$branch->cond instanceof Expr\Isset_ && !($branch->cond instanceof Expr\FuncCall && $branch->cond->name instanceof Name && 'isset' === $branch->cond->name->toString())) {
                 $typed[] = $branch;
+
+                continue;
+            }
+
+            if ($keepAllCatchAll) {
+                $catchAll[] = $branch;
 
                 continue;
             }

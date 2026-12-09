@@ -40,7 +40,7 @@ class TransferUploadFile extends \PicturePark\API\Runtime\Client\BaseEndpoint im
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         if (is_string($this->body) or is_resource($this->body)) {
-            return [['Content-Type' => ['application/octet-stream']], $this->body];
+            return $this->getRawBody('application/octet-stream', $serializer);
         }
         return [[], null];
     }

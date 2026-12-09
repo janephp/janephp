@@ -5,10 +5,10 @@ namespace Jane\Component\OpenApi3\Generator;
 use Jane\Component\JsonSchema\Generator\Context\Context;
 use Jane\Component\OpenApi3\JsonSchema\Model\Reference;
 use Jane\Component\OpenApi3\JsonSchema\Model\RequestBody;
-use Jane\Component\OpenApiCommon\Generator\ContentType;
 use Jane\Component\OpenApiCommon\Generator\RequestBodyContent\AbstractBodyContentGenerator;
 use Jane\Component\OpenApiCommon\Generator\RequestBodyContent\RequestBodyContentGeneratorInterface;
 use Jane\Component\OpenApiCommon\Generator\Traits\RequestBodyBranchesTrait;
+use Jane\Component\OpenApiCommon\Generator\Traits\RequestBodyGeneratorResolverTrait;
 use PhpParser\Node\Expr;
 use PhpParser\Node\Name;
 use PhpParser\Node\Param;
@@ -17,20 +17,14 @@ use PhpParser\Node\Stmt;
 class RequestBodyGenerator
 {
     use RequestBodyBranchesTrait;
+    use RequestBodyGeneratorResolverTrait;
 
-    /** @var RequestBodyContentGeneratorInterface[] */
+    /** @var RequestBodyContentGeneratorInterface[] indexed by media type, without parameters and lowercased */
     private array $generators = [];
 
     public function __construct(
         private readonly RequestBodyContentGeneratorInterface $defaultRequestBodyGenerator,
     ) {
-    }
-
-    public function addRequestBodyGenerator(array $contentTypes, RequestBodyContentGeneratorInterface $requestBodyGenerator): void
-    {
-        foreach ($contentTypes as $contentType) {
-            $this->generators[$contentType] = $requestBodyGenerator;
-        }
     }
 
     public function generateMethodParameter(RequestBody|Reference $requestBody, string $reference, Context $context): ?Param
@@ -54,6 +48,9 @@ class RequestBodyGenerator
         if (!($requestBody->required ?? null) || !$context->isStrict()) {
             $default = new Expr\ConstFetch(new Name('null'));
             $paramType = null === $paramType ? $paramType : "?$paramType";
+        } elseif (null !== $paramType && $this->isNullableRequiredBody($requestBody)) {
+            // a required body whose schema allows null: null is sent as a JSON null
+            $paramType = "?$paramType";
         }
 
         return new Param(new Expr\Variable($name), $default, $paramType === null ? $paramType : new Name($paramType));
@@ -63,7 +60,7 @@ class RequestBodyGenerator
     {
         [$types] = $this->getTypes($requestBody, $reference, $context);
 
-        if (!($requestBody->required ?? null) || !$context->isStrict()) {
+        if (!($requestBody->required ?? null) || !$context->isStrict() || $this->isNullableRequiredBody($requestBody)) {
             array_unshift($types, 'null');
         }
 
@@ -81,11 +78,7 @@ class RequestBodyGenerator
         $onlyArray = null;
 
         foreach (($requestBody->content ?? null ?? []) as $contentType => $content) {
-            $generator = $this->defaultRequestBodyGenerator;
-
-            if (isset($this->generators[$contentType])) {
-                $generator = $this->generators[$contentType];
-            }
+            $generator = $this->resolveBodyContentGenerator((string) $contentType);
 
             [$newTypes, $isArray] = $generator->getTypes($content, $reference . '/content/' . $contentType, $context);
 
@@ -112,31 +105,6 @@ class RequestBodyGenerator
             ];
         }
 
-        $statements = [];
-
-        foreach (($requestBody->content ?? null ?? []) as $contentType => $content) {
-            $generator = $this->defaultRequestBodyGenerator;
-
-            if (\array_key_exists($contentType, $this->generators)) {
-                $generator = $this->generators[$contentType];
-            } elseif (str_starts_with($contentType, 'application/json') || str_ends_with(ContentType::withoutParameters($contentType), '+json')) {
-                $generator = $this->generators['application/json'];
-            }
-
-            $statements[] = new Stmt\If_(
-                $generator->getTypeCondition($content, $reference . '/content/' . $contentType, $context),
-                [
-                    'stmts' => $generator->getSerializeStatements($content, $contentType, $reference . '/content/' . $contentType, $context),
-                ]
-            );
-        }
-
-        $statements = $this->orderRequestBodyBranches($statements);
-        $statements[] = new Stmt\Return_(new Expr\Array_([
-            new Expr\Array_(),
-            new Expr\ConstFetch(new Name('null')),
-        ]));
-
-        return $statements;
+        return $this->getRequestBodySerializeStatements($requestBody, $reference, $context);
     }
 }

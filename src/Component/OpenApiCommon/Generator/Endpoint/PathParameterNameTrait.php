@@ -54,7 +54,7 @@ trait PathParameterNameTrait
     protected function resolvePathPropertyNames(array $parameterNames, bool $hasAccept = false): array
     {
         // declared by the runtime BaseEndpoint
-        $reservedProperties = ['formParameters', 'queryParameters', 'headerParameters', 'cookieParameters', 'body'];
+        $reservedProperties = ['formParameters', 'queryParameters', 'headerParameters', 'cookieParameters', 'body', 'requestContentType'];
         if ($hasAccept) {
             $reservedProperties[] = 'accept';
         }

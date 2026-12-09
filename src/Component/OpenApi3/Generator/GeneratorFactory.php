@@ -11,6 +11,7 @@ use Jane\Component\OpenApiCommon\Generator\ExceptionGenerator;
 use Jane\Component\OpenApiCommon\Generator\OperationGenerator;
 use Jane\Component\OpenApiCommon\Generator\RequestBodyContent\DefaultBodyContentGenerator;
 use Jane\Component\OpenApiCommon\Generator\RequestBodyContent\JsonBodyContentGenerator;
+use Jane\Component\OpenApiCommon\Generator\RequestBodyContent\XmlBodyContentGenerator;
 use Jane\Component\OpenApiCommon\Naming\OperationNamingFactory;
 use Jane\Component\OpenApiCommon\Naming\OperationNamingInterface;
 use Jane\Component\OpenApiCommon\Naming\UniqueOperationNaming;
@@ -19,7 +20,11 @@ use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 
 class GeneratorFactory
 {
-    public static function build(DenormalizerInterface $serializer, EndpointGeneratorInterface|string $endpointGenerator, ?OperationNamingInterface $operationNaming = null): GeneratorInterface
+    /**
+     * @param string $dateFormat     the format of a `date-time` request body (the `date-format` option)
+     * @param string $fullDateFormat the format of a `date` request body (the `full-date-format` option)
+     */
+    public static function build(DenormalizerInterface $serializer, EndpointGeneratorInterface|string $endpointGenerator, ?OperationNamingInterface $operationNaming = null, string $dateFormat = \DateTimeInterface::RFC3339, string $fullDateFormat = 'Y-m-d'): GeneratorInterface
     {
         $parser = (new ParserFactory())->createForHostVersion();
 
@@ -28,10 +33,11 @@ class GeneratorFactory
         $operationNaming ??= OperationNamingFactory::create();
         $operationNaming = new UniqueOperationNaming($operationNaming);
 
-        $defaultContentGenerator = new DefaultBodyContentGenerator($serializer, Schema::class);
+        $defaultContentGenerator = new DefaultBodyContentGenerator($serializer, Schema::class, $dateFormat, $fullDateFormat);
         $requestBodyGenerator = new RequestBodyGenerator($defaultContentGenerator);
-        $requestBodyGenerator->addRequestBodyGenerator(JsonBodyContentGenerator::JSON_TYPES, new JsonBodyContentGenerator($serializer, Schema::class));
-        $requestBodyGenerator->addRequestBodyGenerator(['application/x-www-form-urlencoded', 'multipart/form-data'], new FormBodyContentGenerator($serializer));
+        $requestBodyGenerator->addRequestBodyGenerator(JsonBodyContentGenerator::JSON_TYPES, new JsonBodyContentGenerator($serializer, Schema::class, $dateFormat, $fullDateFormat));
+        $requestBodyGenerator->addRequestBodyGenerator(XmlBodyContentGenerator::XML_TYPES, new XmlBodyContentGenerator($serializer, Schema::class, $dateFormat, $fullDateFormat));
+        $requestBodyGenerator->addRequestBodyGenerator(['application/x-www-form-urlencoded', 'multipart/form-data'], new FormBodyContentGenerator($serializer, $dateFormat, $fullDateFormat));
 
         if (!$endpointGenerator instanceof EndpointGeneratorInterface) {
             if (!class_exists($endpointGenerator)) {

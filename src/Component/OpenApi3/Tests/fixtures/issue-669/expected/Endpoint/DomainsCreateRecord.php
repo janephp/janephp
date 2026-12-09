@@ -13,7 +13,7 @@ class DomainsCreateRecord extends \Jane\Generated\DigitalOcean\Runtime\Client\Ba
      * See the [attribute table](#tag/Domain-Records) for details regarding record
      * types and their respective required attributes.
      * @param string $domainName The name of the domain itself.
-     * @param null|mixed $requestBody
+     * @param null|\Jane\Generated\DigitalOcean\Model\DomainRecordA|\Jane\Generated\DigitalOcean\Model\DomainRecordAaaa|\Jane\Generated\DigitalOcean\Model\DomainRecordCaa|\Jane\Generated\DigitalOcean\Model\DomainRecordCname|\Jane\Generated\DigitalOcean\Model\DomainRecordMx|\Jane\Generated\DigitalOcean\Model\DomainRecordNs|\Jane\Generated\DigitalOcean\Model\DomainRecordSoa|\Jane\Generated\DigitalOcean\Model\DomainRecordSrv|\Jane\Generated\DigitalOcean\Model\DomainRecordTxt|array $requestBody
      */
     public function __construct(string $domainName, $requestBody = null)
     {
@@ -31,8 +31,8 @@ class DomainsCreateRecord extends \Jane\Generated\DigitalOcean\Runtime\Client\Ba
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (isset($this->body)) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+        if ($this->body instanceof \Jane\Generated\DigitalOcean\Model\DomainRecordA || $this->body instanceof \Jane\Generated\DigitalOcean\Model\DomainRecordAaaa || $this->body instanceof \Jane\Generated\DigitalOcean\Model\DomainRecordCaa || $this->body instanceof \Jane\Generated\DigitalOcean\Model\DomainRecordCname || $this->body instanceof \Jane\Generated\DigitalOcean\Model\DomainRecordMx || $this->body instanceof \Jane\Generated\DigitalOcean\Model\DomainRecordNs || $this->body instanceof \Jane\Generated\DigitalOcean\Model\DomainRecordSoa || $this->body instanceof \Jane\Generated\DigitalOcean\Model\DomainRecordSrv || $this->body instanceof \Jane\Generated\DigitalOcean\Model\DomainRecordTxt || is_array($this->body)) {
+            return [['Content-Type' => ['application/json']], \Jane\Generated\DigitalOcean\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
         return [[], null];
     }

@@ -23,28 +23,7 @@ class UploadDocument extends \Jane\Component\OpenApi3\Tests\ExpectedIssue1036\Ru
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         if ($this->body instanceof \Jane\Component\OpenApi3\Tests\ExpectedIssue1036\Model\DocumentUpload) {
-            $bodyBuilder = new \Jane\Component\OpenApiRuntime\Client\MultipartStreamBuilder();
-            $formParameters = $this->normalizeBody($serializer, $this->body);
-            $partOptions = ['file' => ['filename' => 'file', 'headers' => ['Content-Type' => 'application/pdf']], 'preview' => ['filename' => 'preview']];
-            foreach ($formParameters as $key => $value) {
-                $value = is_int($value) ? (string) $value : $value;
-                $value = is_bool($value) ? $value ? 'true' : 'false' : $value;
-                if (is_array($value) || $value instanceof \stdClass) {
-                    $value = $serializer->serialize((array) $value, 'json');
-                }
-                $resourceOptions = $partOptions[$key] ?? [];
-                if (isset($resourceOptions['filename'])) {
-                    $uri = null;
-                    if (is_resource($value)) {
-                        $uri = stream_get_meta_data($value)['uri'];
-                    }
-                    if (is_string($uri) && is_file($uri)) {
-                        unset($resourceOptions['filename']);
-                    }
-                }
-                $bodyBuilder->addResource($key, $value, $resourceOptions);
-            }
-            return [['Content-Type' => ['multipart/form-data; boundary="' . ($bodyBuilder->getBoundary() . '"')]], $bodyBuilder->build()];
+            return $this->getMultipartEncodedBody($serializer, ['file' => ['filename' => 'file', 'headers' => ['Content-Type' => 'application/pdf']], 'preview' => ['filename' => 'preview']]);
         }
         return [[], null];
     }

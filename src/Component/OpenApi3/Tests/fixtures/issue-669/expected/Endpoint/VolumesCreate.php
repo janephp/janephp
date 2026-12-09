@@ -6,7 +6,7 @@ class VolumesCreate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndp
 {
     /**
      * To create a new volume, send a POST request to `/v2/volumes`. Optionally, a `filesystem_type` attribute may be provided in order to automatically format the volume's filesystem. Pre-formatted volumes are automatically mounted when attached to Ubuntu, Debian, Fedora, Fedora Atomic, and CentOS Droplets created on or after April 26, 2018. Attaching pre-formatted volumes to Droplets without support for auto-mounting is not recommended.
-     * @param mixed $requestBody
+     * @param \Jane\Generated\DigitalOcean\Model\VolumesExt4|\Jane\Generated\DigitalOcean\Model\VolumesXfs|array $requestBody
      */
     public function __construct($requestBody)
     {
@@ -23,8 +23,8 @@ class VolumesCreate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndp
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (isset($this->body)) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+        if ($this->body instanceof \Jane\Generated\DigitalOcean\Model\VolumesExt4 || $this->body instanceof \Jane\Generated\DigitalOcean\Model\VolumesXfs || is_array($this->body)) {
+            return [['Content-Type' => ['application/json']], \Jane\Generated\DigitalOcean\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
         return [[], null];
     }

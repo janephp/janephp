@@ -5,11 +5,13 @@ namespace Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Endpoint;
 class CreateInvite extends \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Runtime\Client\BaseEndpoint implements \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Runtime\Client\Endpoint
 {
     /**
-     * @param mixed|\Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Model\InviteUpload $requestBody
+     * @param \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Model\GroupInvite|\Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Model\GuildInvite|array|\Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Model\InviteUpload $requestBody
+     * @param string|null $contentType Content-Type of the request body application/json|application/x-www-form-urlencoded|multipart/form-data, null for the first one the body matches
      */
-    public function __construct($requestBody)
+    public function __construct($requestBody, ?string $contentType = null)
     {
         $this->body = $requestBody;
+        $this->requestContentType = $this->chooseRequestContentType($contentType, ['application/json', 'application/x-www-form-urlencoded', 'multipart/form-data']);
     }
     use \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Runtime\Client\EndpointTrait;
     public function getMethod(): string
@@ -22,22 +24,17 @@ class CreateInvite extends \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFi
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if ($this->body instanceof \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Model\InviteUpload) {
-            $bodyBuilder = new \Jane\Component\OpenApiRuntime\Client\MultipartStreamBuilder();
-            $formParameters = $this->normalizeBody($serializer, $this->body);
-            $partOptions = ['session' => ['headers' => ['Content-Type' => 'application/json']]];
-            foreach ($formParameters as $key => $value) {
-                $value = is_int($value) ? (string) $value : $value;
-                if (is_array($value) || $value instanceof \stdClass) {
-                    $value = $serializer->serialize((array) $value, 'json');
-                }
-                $resourceOptions = $partOptions[$key] ?? [];
-                $bodyBuilder->addResource($key, $value, $resourceOptions);
-            }
-            return [['Content-Type' => ['multipart/form-data; boundary="' . ($bodyBuilder->getBoundary() . '"')]], $bodyBuilder->build()];
+        if ((null === $this->requestContentType || 'application/json' === $this->requestContentType) && ($this->body instanceof \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Model\GroupInvite || $this->body instanceof \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Model\GuildInvite || is_array($this->body))) {
+            return [['Content-Type' => ['application/json']], \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
-        if (isset($this->body)) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+        if ((null === $this->requestContentType || 'application/x-www-form-urlencoded' === $this->requestContentType) && ($this->body instanceof \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Model\GroupInvite || $this->body instanceof \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Model\GuildInvite || is_array($this->body))) {
+            return $this->getFormEncodedBody($serializer, 'application/x-www-form-urlencoded');
+        }
+        if ((null === $this->requestContentType || 'multipart/form-data' === $this->requestContentType) && $this->body instanceof \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Model\InviteUpload) {
+            return $this->getMultipartEncodedBody($serializer, ['session' => ['headers' => ['Content-Type' => 'application/json']]]);
+        }
+        if (null !== $this->requestContentType && null !== $this->body) {
+            throw new \InvalidArgumentException(\sprintf('The request body does not match the schema of its "%s" content type.', $this->requestContentType));
         }
         return [[], null];
     }

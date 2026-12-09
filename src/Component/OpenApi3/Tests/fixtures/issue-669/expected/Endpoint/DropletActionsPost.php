@@ -28,7 +28,7 @@ class DropletActionsPost extends \Jane\Generated\DigitalOcean\Runtime\Client\Bas
      * | <nobr>`enable_ipv6`</nobr>               | Enables IPv6 for a Droplet. Once enabled for a Droplet, IPv6 can not be disabled. When enabling IPv6 on an existing Droplet, [additional OS-level configuration](https://docs.digitalocean.com/products/networking/ipv6/how-to/enable/#on-existing-droplets) is required. | |
      * | <nobr>`snapshot`</nobr>                  | Takes a snapshot of a Droplet. | image:create |
      * @param int $dropletId A unique identifier for a Droplet instance.
-     * @param null|mixed $requestBody
+     * @param null|\Jane\Generated\DigitalOcean\Model\DropletAction|\Jane\Generated\DigitalOcean\Model\DropletActionEnableBackups|\Jane\Generated\DigitalOcean\Model\DropletActionChangeBackupPolicy|\Jane\Generated\DigitalOcean\Model\DropletActionRestore|\Jane\Generated\DigitalOcean\Model\DropletActionResize|\Jane\Generated\DigitalOcean\Model\DropletActionRebuild|\Jane\Generated\DigitalOcean\Model\DropletActionRename|\Jane\Generated\DigitalOcean\Model\DropletActionChangeKernel|\Jane\Generated\DigitalOcean\Model\DropletActionSnapshot|array $requestBody
      */
     public function __construct(int $dropletId, $requestBody = null)
     {
@@ -46,8 +46,8 @@ class DropletActionsPost extends \Jane\Generated\DigitalOcean\Runtime\Client\Bas
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (isset($this->body)) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+        if ($this->body instanceof \Jane\Generated\DigitalOcean\Model\DropletAction || $this->body instanceof \Jane\Generated\DigitalOcean\Model\DropletActionEnableBackups || $this->body instanceof \Jane\Generated\DigitalOcean\Model\DropletActionChangeBackupPolicy || $this->body instanceof \Jane\Generated\DigitalOcean\Model\DropletActionRestore || $this->body instanceof \Jane\Generated\DigitalOcean\Model\DropletActionResize || $this->body instanceof \Jane\Generated\DigitalOcean\Model\DropletActionRebuild || $this->body instanceof \Jane\Generated\DigitalOcean\Model\DropletActionRename || $this->body instanceof \Jane\Generated\DigitalOcean\Model\DropletActionChangeKernel || $this->body instanceof \Jane\Generated\DigitalOcean\Model\DropletActionSnapshot || is_array($this->body)) {
+            return [['Content-Type' => ['application/json']], \Jane\Generated\DigitalOcean\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
         return [[], null];
     }

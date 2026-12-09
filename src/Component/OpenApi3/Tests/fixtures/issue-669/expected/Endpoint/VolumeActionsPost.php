@@ -28,7 +28,7 @@ class VolumeActionsPost extends \Jane\Generated\DigitalOcean\Runtime\Client\Base
      * | volume_name | The name of the block storage volume                                |
      * | droplet_id  | Set to the Droplet's ID                                             |
      * | region      | Set to the slug representing the region where the volume is located |
-     * @param mixed $requestBody
+     * @param \Jane\Generated\DigitalOcean\Model\VolumeActionPostAttach|\Jane\Generated\DigitalOcean\Model\VolumeActionPostDetach|array $requestBody
      * @param array{
      *    "per_page"?: int, //Number of items returned per page
      *    "page"?: int, //Which 'page' of paginated results to return.
@@ -50,8 +50,8 @@ class VolumeActionsPost extends \Jane\Generated\DigitalOcean\Runtime\Client\Base
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (isset($this->body)) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+        if ($this->body instanceof \Jane\Generated\DigitalOcean\Model\VolumeActionPostAttach || $this->body instanceof \Jane\Generated\DigitalOcean\Model\VolumeActionPostDetach || is_array($this->body)) {
+            return [['Content-Type' => ['application/json']], \Jane\Generated\DigitalOcean\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
         return [[], null];
     }

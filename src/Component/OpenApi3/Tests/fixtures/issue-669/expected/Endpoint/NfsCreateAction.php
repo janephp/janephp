@@ -16,7 +16,7 @@ class NfsCreateAction extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEn
      * | <nobr>`attach`</nobr>            | Attaches an NFS share to a VPC. Set the vpc_id attribute to the desired VPC ID |
      * | <nobr>`detach`</nobr>            | Detaches an NFS share from a VPC. Set the vpc_id attribute to the desired VPC ID |
      * @param string $nfsId The unique ID of the NFS share
-     * @param mixed $requestBody
+     * @param \Jane\Generated\DigitalOcean\Model\NfsActionResize|\Jane\Generated\DigitalOcean\Model\NfsActionSnapshot|\Jane\Generated\DigitalOcean\Model\NfsActionAttach|\Jane\Generated\DigitalOcean\Model\NfsActionDetach|array $requestBody
      */
     public function __construct(string $nfsId, $requestBody)
     {
@@ -34,8 +34,8 @@ class NfsCreateAction extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEn
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (isset($this->body)) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+        if ($this->body instanceof \Jane\Generated\DigitalOcean\Model\NfsActionResize || $this->body instanceof \Jane\Generated\DigitalOcean\Model\NfsActionSnapshot || $this->body instanceof \Jane\Generated\DigitalOcean\Model\NfsActionAttach || $this->body instanceof \Jane\Generated\DigitalOcean\Model\NfsActionDetach || is_array($this->body)) {
+            return [['Content-Type' => ['application/json']], \Jane\Generated\DigitalOcean\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
         return [[], null];
     }

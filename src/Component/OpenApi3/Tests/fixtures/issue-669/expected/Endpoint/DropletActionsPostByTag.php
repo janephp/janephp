@@ -17,7 +17,7 @@ class DropletActionsPostByTag extends \Jane\Generated\DigitalOcean\Runtime\Clien
      * - `enable_backups`
      * - `disable_backups`
      * - `snapshot` (also requires `image:create` permission)
-     * @param null|mixed $requestBody
+     * @param null|\Jane\Generated\DigitalOcean\Model\DropletAction|\Jane\Generated\DigitalOcean\Model\DropletActionSnapshot|array $requestBody
      * @param array{
      *    "tag_name"?: string, //Used to filter Droplets by a specific tag. Can not be combined with `name` or `type`.<br>Requires `tag:read` scope.
      * } $queryParameters
@@ -38,8 +38,8 @@ class DropletActionsPostByTag extends \Jane\Generated\DigitalOcean\Runtime\Clien
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (isset($this->body)) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+        if ($this->body instanceof \Jane\Generated\DigitalOcean\Model\DropletAction || $this->body instanceof \Jane\Generated\DigitalOcean\Model\DropletActionSnapshot || is_array($this->body)) {
+            return [['Content-Type' => ['application/json']], \Jane\Generated\DigitalOcean\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
         return [[], null];
     }

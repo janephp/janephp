@@ -14,7 +14,7 @@ class ReservedIPv6ActionsPost extends \Jane\Generated\DigitalOcean\Runtime\Clien
      * | `assign`   | Assigns a reserved IPv6 to a Droplet
      * | `unassign` | Unassign a reserved IPv6 from a Droplet
      * @param string $reservedIpv6 A reserved IPv6 address.
-     * @param null|mixed $requestBody
+     * @param null|\Jane\Generated\DigitalOcean\Model\ReservedIpv6ActionUnassign|\Jane\Generated\DigitalOcean\Model\ReservedIpv6ActionAssign|array $requestBody
      */
     public function __construct(string $reservedIpv6, $requestBody = null)
     {
@@ -32,8 +32,8 @@ class ReservedIPv6ActionsPost extends \Jane\Generated\DigitalOcean\Runtime\Clien
     }
     public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
-        if (isset($this->body)) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+        if ($this->body instanceof \Jane\Generated\DigitalOcean\Model\ReservedIpv6ActionUnassign || $this->body instanceof \Jane\Generated\DigitalOcean\Model\ReservedIpv6ActionAssign || is_array($this->body)) {
+            return [['Content-Type' => ['application/json']], \Jane\Generated\DigitalOcean\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
         return [[], null];
     }

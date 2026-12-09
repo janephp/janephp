@@ -46,7 +46,7 @@ class JaneOpenApi extends CommonJaneOpenApi
         yield new NormalizerGenerator($naming, $parser, $options->reference, $options->useCacheableSupportsMethod ?? false, $options->skipNullValues, $options->skipRequiredFields, $options->validation, $options->includeNullValue);
         yield new AuthenticationGenerator();
         $operationNaming = OperationNamingFactory::create($options->operationNamings);
-        yield GeneratorFactory::build($denormalizer, $options->endpointGenerator ?? EndpointGenerator::class, $operationNaming);
+        yield GeneratorFactory::build($denormalizer, $options->endpointGenerator ?? EndpointGenerator::class, $operationNaming, $options->dateFormat, $options->fullDateFormat);
         if (false !== $options->validation) {
             yield new ValidatorGenerator($naming, $options->defaultAdditionalProperties);
         }

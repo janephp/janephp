@@ -52,7 +52,10 @@ trait GetConstructorTrait
 
         $requestBody = $operation->getOperation()->requestBody ?? null;
         $hasRequestBody = $requestBody instanceof RequestBody && null !== $requestBody->content;
-        [$pathPropertyNames, $pathVariableNames] = $this->resolveConstructorParameterNames($parameters, $hasRequestBody, \count($contentTypes) > 1);
+        // the caller chooses the media type of a body declaring several
+        $requestContentTypes = $hasRequestBody ? $requestBodyGenerator->getDeclaredContentTypes($requestBody) : [];
+        $hasContentTypeChoice = \count($requestContentTypes) > 1;
+        [$pathPropertyNames, $pathVariableNames] = $this->resolveConstructorParameterNames($parameters, $hasRequestBody, \count($contentTypes) > 1, $hasContentTypeChoice);
 
         foreach ($parameters as $key => $parameter) {
             if ($parameter instanceof Parameter && EndpointGenerator::IN_PATH === ($parameter->in ?? null)) {
@@ -106,7 +109,14 @@ trait GetConstructorTrait
             \count($queryParamsDoc) > 0 ? [new Stmt\Expression(new Expr\Assign(new Expr\PropertyFetch(new Expr\Variable('this'), 'queryParameters'), new Expr\Variable('queryParameters')))] : [],
             \count($headerParamsDoc) > 0 ? [new Stmt\Expression(new Expr\Assign(new Expr\PropertyFetch(new Expr\Variable('this'), 'headerParameters'), new Expr\Variable('headerParameters')))] : [],
             \count($cookieParamsDoc) > 0 ? [new Stmt\Expression(new Expr\Assign(new Expr\PropertyFetch(new Expr\Variable('this'), 'cookieParameters'), new Expr\Variable('cookieParameters')))] : [],
-            \count($contentTypes) > 1 ? [new Stmt\Expression(new Expr\Assign(new Expr\PropertyFetch(new Expr\Variable('this'), 'accept'), new Expr\Variable('accept')))] : []
+            \count($contentTypes) > 1 ? [new Stmt\Expression(new Expr\Assign(new Expr\PropertyFetch(new Expr\Variable('this'), 'accept'), new Expr\Variable('accept')))] : [],
+            $hasContentTypeChoice ? [new Stmt\Expression(new Expr\Assign(
+                new Expr\PropertyFetch(new Expr\Variable('this'), 'requestContentType'),
+                new Expr\MethodCall(new Expr\Variable('this'), 'chooseRequestContentType', [
+                    new Node\Arg(new Expr\Variable('contentType')),
+                    new Node\Arg(new Expr\Array_(array_map(static fn (string $contentType): Expr\ArrayItem => new Expr\ArrayItem(new Node\Scalar\String_($contentType)), $requestContentTypes))),
+                ])
+            ))] : []
         );
 
         if (\count($methodStatements) === 0) {
@@ -120,7 +130,8 @@ trait GetConstructorTrait
             \count($queryParamsDoc) > 0 ? [$this->optionsArrayParameter('queryParameters', $queryParamsRequired)] : [],
             \count($headerParamsDoc) > 0 ? [$this->optionsArrayParameter('headerParameters', $headerParamsRequired)] : [],
             \count($cookieParamsDoc) > 0 ? [$this->optionsArrayParameter('cookieParameters', $cookieParamsRequired)] : [],
-            \count($contentTypes) > 1 ? [new Node\Param(new Expr\Variable('accept'), new Expr\Array_(), new Name('array'))] : []
+            \count($contentTypes) > 1 ? [new Node\Param(new Expr\Variable('accept'), new Expr\Array_(), new Name('array'))] : [],
+            $hasContentTypeChoice ? [new Node\Param(new Expr\Variable('contentType'), new Expr\ConstFetch(new Name('null')), new Node\NullableType(new Node\Identifier('string')))] : []
         ));
 
         $methodDocumentations = array_merge(
@@ -131,7 +142,9 @@ trait GetConstructorTrait
             \count($headerParamsDoc) > 0 ? [$nonBodyParameterGenerator->generateOptionsArrayDocParameter('headerParameters', $headerParamsDoc)] : [],
             \count($cookieParamsDoc) > 0 ? [$nonBodyParameterGenerator->generateOptionsArrayDocParameter('cookieParameters', $cookieParamsDoc)] : [],
             \count($contentTypes) > 1 ? [' * @param array $accept Accept content header ' .
-                str_replace('*/', '*\\/', implode('|', $this->getContentTypes($operation, $guessClass, $context)))] : []
+                str_replace('*/', '*\\/', implode('|', $this->getContentTypes($operation, $guessClass, $context)))] : [],
+            $hasContentTypeChoice ? [' * @param string|null $contentType Content-Type of the request body ' .
+                str_replace('*/', '*\\/', implode('|', $requestContentTypes)) . ', null for the first one the body matches'] : []
         );
 
         $methodParamsDoc = ['/**'];
@@ -179,7 +192,7 @@ trait GetConstructorTrait
      *
      * @return array{0: array<int|string, string>, 1: array<int|string, string>} path property names and path variable names, indexed by parameter key
      */
-    private function resolveConstructorParameterNames(array $parameters, bool $hasRequestBody, bool $hasAccept): array
+    private function resolveConstructorParameterNames(array $parameters, bool $hasRequestBody, bool $hasAccept, bool $hasContentTypeChoice = false): array
     {
         $pathKeys = $names = [];
         $reservedVariables = $hasRequestBody ? ['requestBody'] : [];
@@ -203,6 +216,10 @@ trait GetConstructorTrait
 
         if ($hasAccept) {
             $reservedVariables[] = 'accept';
+        }
+
+        if ($hasContentTypeChoice) {
+            $reservedVariables[] = 'contentType';
         }
 
         return [

@@ -1,0 +1,294 @@
+openapi: 3.0.3
+info:
+  title: Request body serialization
+  version: 1.0.0
+servers:
+  - url: https://api.example.com
+paths:
+  /charset:
+    post:
+      operationId: postCharset
+      requestBody:
+        required: true
+        content:
+          application/json; charset=utf-8:
+            schema:
+              $ref: '#/components/schemas/Pet'
+      responses:
+        '204':
+          description: No content
+  /uppercase:
+    post:
+      operationId: postUppercase
+      requestBody:
+        required: true
+        content:
+          Application/JSON:
+            schema:
+              $ref: '#/components/schemas/Pet'
+      responses:
+        '204':
+          description: No content
+  /xml:
+    post:
+      operationId: postXml
+      requestBody:
+        required: true
+        content:
+          application/xml:
+            schema:
+              $ref: '#/components/schemas/Pet'
+      responses:
+        '204':
+          description: No content
+  /form:
+    post:
+      operationId: postForm
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                exploded:
+                  type: array
+                  items:
+                    type: string
+                piped:
+                  type: array
+                  items:
+                    type: integer
+                filter:
+                  type: object
+                  properties:
+                    color:
+                      type: string
+                meta:
+                  type: object
+                  properties:
+                    a:
+                      type: integer
+                plain:
+                  type: array
+                  items:
+                    type: string
+            encoding:
+              exploded:
+                style: form
+              piped:
+                style: pipeDelimited
+                explode: false
+              filter:
+                style: deepObject
+                explode: true
+              meta:
+                contentType: application/json
+      responses:
+        '204':
+          description: No content
+  /multipart:
+    post:
+      operationId: postMultipart
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                price:
+                  type: number
+                active:
+                  type: boolean
+                tags:
+                  type: array
+                  items:
+                    type: string
+                files:
+                  type: array
+                  items:
+                    type: string
+                    format: binary
+                meta:
+                  type: object
+                  properties:
+                    a:
+                      type: string
+                avatar:
+                  type: string
+                  format: binary
+            encoding:
+              avatar:
+                contentType: image/*, image/png, image/jpeg
+                headers:
+                  X-Rate-Limit:
+                    schema:
+                      type: integer
+                      default: 10
+                  Content-Type:
+                    schema:
+                      type: string
+                      default: text/plain
+      responses:
+        '204':
+          description: No content
+  /model-list:
+    post:
+      operationId: postModelList
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/Pet'
+      responses:
+        '204':
+          description: No content
+  /scalar-list:
+    post:
+      operationId: postScalarList
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: string
+      responses:
+        '204':
+          description: No content
+  /text:
+    post:
+      operationId: postText
+      requestBody:
+        required: true
+        content:
+          text/plain: {}
+      responses:
+        '204':
+          description: No content
+  /any:
+    post:
+      operationId: postAny
+      requestBody:
+        required: true
+        content:
+          '*/*': {}
+      responses:
+        '204':
+          description: No content
+  /application-any:
+    post:
+      operationId: postApplicationAny
+      requestBody:
+        required: true
+        content:
+          application/*: {}
+      responses:
+        '204':
+          description: No content
+  /json-range:
+    post:
+      operationId: postJsonRange
+      requestBody:
+        required: true
+        content:
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/Pet'
+      responses:
+        '204':
+          description: No content
+  /nullable:
+    post:
+      operationId: postNullable
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: string
+              nullable: true
+      responses:
+        '204':
+          description: No content
+  /date:
+    post:
+      operationId: postDate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: string
+              format: date-time
+      responses:
+        '204':
+          description: No content
+  /one-of:
+    post:
+      operationId: postOneOf
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - $ref: '#/components/schemas/Cat'
+                - $ref: '#/components/schemas/Dog'
+      responses:
+        '204':
+          description: No content
+  /binary:
+    post:
+      operationId: postBinary
+      requestBody:
+        required: true
+        content:
+          application/octet-stream:
+            schema:
+              type: string
+              format: binary
+      responses:
+        '204':
+          description: No content
+  /choice:
+    post:
+      operationId: postChoice
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pet'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Pet'
+      responses:
+        '204':
+          description: No content
+components:
+  schemas:
+    Pet:
+      type: object
+      properties:
+        name:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+    Cat:
+      type: object
+      properties:
+        meow:
+          type: string
+    Dog:
+      type: object
+      properties:
+        bark:
+          type: string
