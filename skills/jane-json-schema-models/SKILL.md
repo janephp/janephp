@@ -2,11 +2,11 @@
 name: jane-json-schema-models
 description: >-
   Generate typed PHP DTO model classes and their normalizers from a JSON Schema
-  specification (draft 2019-09 or 2020-12) with Jane (jane-php). Use whenever the user
-  wants to build PHP POPOs, DTOs, serializers or validators from one or several JSON
-  Schema files. For HTTP client generation from an OpenAPI document, use the
-  jane-openapi-sdk skill instead; to upgrade existing Jane 7 models, use the jane-upgrade
-  skill.
+  specification (draft-04, draft-06, draft-07, 2019-09 or 2020-12) with Jane
+  (jane-php). Use whenever the user wants to build PHP POPOs, DTOs, serializers or
+  validators from one or several JSON Schema files. For HTTP client generation from
+  an OpenAPI document, use the jane-openapi-sdk skill instead; to upgrade existing
+  Jane 7 models, use the jane-upgrade skill.
 ---
 
 # Jane: PHP models from a JSON Schema
@@ -15,7 +15,7 @@ Docs: https://jane.jolicode.com/latest/json_schema/component/ — fetch the link
 when a step needs more detail. Requires PHP >= 8.3.
 
 If the document has `openapi`/`swagger` and `paths`, stop: use the `jane-openapi-sdk` skill.
-Jane generates from drafts 2019-09 and 2020-12.
+Jane generates from draft-04, draft-06, draft-07, 2019-09 and 2020-12.
 The project already depends on `jane-php/*` 7.x? Stop: use the `jane-upgrade` skill.
 
 ## 1. Install

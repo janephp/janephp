@@ -10,7 +10,7 @@ You can also try to fix your schema, here are some tips depending on which schem
 
 ## JSON Schema
 
-Jane supports JSON Schema draft 2019-09 and 2020-12, both of which support `null` type. You just have to add it to your
+Jane supports JSON Schema draft-04 to 2020-12, all of which support the `null` type. You just have to add it to your
 type field as follows:
 
 ```yaml
