@@ -90,19 +90,19 @@ class ServiceLogs extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Do
         }
         if (404 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Docker\Api\Exception\ServiceLogsNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\ServiceLogsNotFoundException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\ServiceLogsNotFoundException(null, $response);
         }
         if (500 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Docker\Api\Exception\ServiceLogsInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\ServiceLogsInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\ServiceLogsInternalServerErrorException(null, $response);
         }
         if (503 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Docker\Api\Exception\ServiceLogsServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\ServiceLogsServiceUnavailableException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\ServiceLogsServiceUnavailableException(null, $response);
         }

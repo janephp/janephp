@@ -57,6 +57,7 @@ class TestGetWithDefaultValuesInPathParameters extends \Jane\Component\OpenApi3\
     /**
      * {@inheritdoc}
      *
+     * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue649\Exception\TestGetWithDefaultValuesInPathParametersDefaultException
      *
      * @return null
      */
@@ -64,7 +65,11 @@ class TestGetWithDefaultValuesInPathParameters extends \Jane\Component\OpenApi3\
     {
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
-        return null;
+        if ($status >= 200 && $status < 300) {
+            return null;
+        } else {
+            throw new \Jane\Component\OpenApi3\Tests\Expected\Issue649\Exception\TestGetWithDefaultValuesInPathParametersDefaultException($body, $response);
+        }
     }
     public function getAuthenticationScopes(): array
     {

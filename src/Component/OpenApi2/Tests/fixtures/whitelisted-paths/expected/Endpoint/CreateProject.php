@@ -30,6 +30,7 @@ class CreateProject extends \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Runti
     /**
      * {@inheritdoc}
      *
+     * @throws \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Exception\CreateProjectDefaultException
      *
      * @return \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Project|\Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Error
      */
@@ -38,9 +39,16 @@ class CreateProject extends \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Runti
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (201 === $status) {
-            return $serializer->deserialize($body, 'Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Project', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Project', 'json');
         }
-        return $serializer->deserialize($body, 'Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Error', 'json');
+        if ($status >= 200 && $status < 300) {
+            return $this->deserializeResponse($serializer, $body, 'Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Error', 'json');
+        } else {
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'json') !== false) {
+                throw new \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Exception\CreateProjectDefaultException($this->deserializeResponse($serializer, $body, 'Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Error', 'json'), $response);
+            }
+            throw new \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Exception\CreateProjectDefaultException(null, $response);
+        }
     }
     public function getAuthenticationScopes(): array
     {

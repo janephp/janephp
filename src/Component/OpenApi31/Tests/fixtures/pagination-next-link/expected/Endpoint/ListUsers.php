@@ -53,7 +53,7 @@ class ListUsers extends \Jane\Component\OpenApi31\Tests\Expected\PaginationNextL
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi31\Tests\Expected\PaginationNextLink\Model\UserCollection', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi31\Tests\Expected\PaginationNextLink\Model\UserCollection', 'json');
         }
         throw new \Jane\Component\OpenApi31\Tests\Expected\PaginationNextLink\Exception\BadResponseException($status, $body, $response);
     }

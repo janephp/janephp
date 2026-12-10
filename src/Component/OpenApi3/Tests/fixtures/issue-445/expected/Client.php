@@ -1605,7 +1605,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
      * @throws \PicturePark\API\Exception\JsonSchemaGetInternalServerErrorException
      * @throws \PicturePark\API\Exception\BadResponseException
      *
-     * @return null
+     * @return mixed
      */
     public function jsonSchemaGet(string $id)
     {
@@ -2732,7 +2732,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
      * @throws \PicturePark\API\Exception\SchemaDeleteInternalServerErrorException
      * @throws \PicturePark\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function schemaDelete(string $id, array $queryParameters = [])
     {

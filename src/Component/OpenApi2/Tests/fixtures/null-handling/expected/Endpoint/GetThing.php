@@ -33,7 +33,7 @@ class GetThing extends \Jane\Component\OpenApi2\Tests\Expected\NullHandling\Runt
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi2\Tests\Expected\NullHandling\Model\Thing', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi2\Tests\Expected\NullHandling\Model\Thing', 'json');
         }
         throw new \Jane\Component\OpenApi2\Tests\Expected\NullHandling\Exception\BadResponseException($status, $body, $response);
     }

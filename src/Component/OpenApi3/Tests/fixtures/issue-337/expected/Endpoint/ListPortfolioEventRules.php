@@ -46,15 +46,15 @@ class ListPortfolioEventRules extends \CreditSafe\API\Runtime\Client\BaseEndpoin
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'CreditSafe\API\Model\EventRulesResponse', 'json');
+            return $this->deserializeResponse($serializer, $body, 'CreditSafe\API\Model\EventRulesResponse', 'json');
         }
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \CreditSafe\API\Exception\ListPortfolioEventRulesBadRequestException($serializer->deserialize($body, 'CreditSafe\API\Model\BadRequestError', 'json'), $response);
+            throw new \CreditSafe\API\Exception\ListPortfolioEventRulesBadRequestException($this->deserializeResponse($serializer, $body, 'CreditSafe\API\Model\BadRequestError', 'json'), $response);
         }
         if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\ListPortfolioEventRulesUnauthorizedException($response);
+                throw new \CreditSafe\API\Exception\ListPortfolioEventRulesUnauthorizedException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -62,7 +62,7 @@ class ListPortfolioEventRules extends \CreditSafe\API\Runtime\Client\BaseEndpoin
         if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\ListPortfolioEventRulesForbiddenException($response);
+                throw new \CreditSafe\API\Exception\ListPortfolioEventRulesForbiddenException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -70,7 +70,7 @@ class ListPortfolioEventRules extends \CreditSafe\API\Runtime\Client\BaseEndpoin
         if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\ListPortfolioEventRulesNotFoundException($response);
+                throw new \CreditSafe\API\Exception\ListPortfolioEventRulesNotFoundException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }

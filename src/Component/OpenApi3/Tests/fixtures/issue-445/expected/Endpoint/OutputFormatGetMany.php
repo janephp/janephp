@@ -68,25 +68,25 @@ class OutputFormatGetMany extends \PicturePark\API\Runtime\Client\BaseEndpoint i
             return $this->deserializeListResponse($serializer, $body, 'PicturePark\API\Model\OutputFormatDetail[]', 'json');
         }
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \PicturePark\API\Exception\OutputFormatGetManyBadRequestException($serializer->deserialize($body, 'PicturePark\API\Model\RequestSizeLimitExceededException', 'json'), $response);
+            throw new \PicturePark\API\Exception\OutputFormatGetManyBadRequestException($this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\RequestSizeLimitExceededException', 'json'), $response);
         }
         if (401 === $status) {
             throw new \PicturePark\API\Exception\OutputFormatGetManyUnauthorizedException($response);
         }
         if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \PicturePark\API\Exception\OutputFormatGetManyNotFoundException($serializer->deserialize($body, 'PicturePark\API\Model\PictureparkNotFoundException', 'json'), $response);
+            throw new \PicturePark\API\Exception\OutputFormatGetManyNotFoundException($this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\PictureparkNotFoundException', 'json'), $response);
         }
         if (405 === $status) {
             throw new \PicturePark\API\Exception\OutputFormatGetManyMethodNotAllowedException($response);
         }
         if ($contentType !== null && (409 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \PicturePark\API\Exception\OutputFormatGetManyConflictException($serializer->deserialize($body, 'PicturePark\API\Model\PictureparkConflictException', 'json'), $response);
+            throw new \PicturePark\API\Exception\OutputFormatGetManyConflictException($this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\PictureparkConflictException', 'json'), $response);
         }
         if (429 === $status) {
             throw new \PicturePark\API\Exception\OutputFormatGetManyTooManyRequestsException($response);
         }
         if ($contentType !== null && (500 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \PicturePark\API\Exception\OutputFormatGetManyInternalServerErrorException($serializer->deserialize($body, 'PicturePark\API\Model\PictureparkException', 'json'), $response);
+            throw new \PicturePark\API\Exception\OutputFormatGetManyInternalServerErrorException($this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\PictureparkException', 'json'), $response);
         }
         throw new \PicturePark\API\Exception\BadResponseException($status, $body, $response);
     }

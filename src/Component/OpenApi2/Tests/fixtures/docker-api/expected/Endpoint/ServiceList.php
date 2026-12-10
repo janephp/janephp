@@ -68,13 +68,13 @@ class ServiceList extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Do
         }
         if (500 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Docker\Api\Exception\ServiceListInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\ServiceListInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\ServiceListInternalServerErrorException(null, $response);
         }
         if (503 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Docker\Api\Exception\ServiceListServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\ServiceListServiceUnavailableException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\ServiceListServiceUnavailableException(null, $response);
         }

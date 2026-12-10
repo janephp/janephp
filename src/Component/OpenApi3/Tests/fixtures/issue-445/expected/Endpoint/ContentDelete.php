@@ -73,25 +73,25 @@ class ContentDelete extends \PicturePark\API\Runtime\Client\BaseEndpoint impleme
             return null;
         }
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \PicturePark\API\Exception\ContentDeleteBadRequestException($serializer->deserialize($body, 'PicturePark\API\Model\PictureparkValidationException', 'json'), $response);
+            throw new \PicturePark\API\Exception\ContentDeleteBadRequestException($this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\PictureparkValidationException', 'json'), $response);
         }
         if (401 === $status) {
             throw new \PicturePark\API\Exception\ContentDeleteUnauthorizedException($response);
         }
         if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \PicturePark\API\Exception\ContentDeleteNotFoundException($serializer->deserialize($body, 'PicturePark\API\Model\PictureparkNotFoundException', 'json'), $response);
+            throw new \PicturePark\API\Exception\ContentDeleteNotFoundException($this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\PictureparkNotFoundException', 'json'), $response);
         }
         if (405 === $status) {
             throw new \PicturePark\API\Exception\ContentDeleteMethodNotAllowedException($response);
         }
         if ($contentType !== null && (409 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \PicturePark\API\Exception\ContentDeleteConflictException($serializer->deserialize($body, 'PicturePark\API\Model\PictureparkConflictException', 'json'), $response);
+            throw new \PicturePark\API\Exception\ContentDeleteConflictException($this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\PictureparkConflictException', 'json'), $response);
         }
         if (429 === $status) {
             throw new \PicturePark\API\Exception\ContentDeleteTooManyRequestsException($response);
         }
         if ($contentType !== null && (500 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \PicturePark\API\Exception\ContentDeleteInternalServerErrorException($serializer->deserialize($body, 'PicturePark\API\Model\PictureparkException', 'json'), $response);
+            throw new \PicturePark\API\Exception\ContentDeleteInternalServerErrorException($this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\PictureparkException', 'json'), $response);
         }
         throw new \PicturePark\API\Exception\BadResponseException($status, $body, $response);
     }

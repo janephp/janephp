@@ -47,13 +47,13 @@ class DistributionInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implem
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Docker\Api\Model\DistributionInspect', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Docker\Api\Model\DistributionInspect', 'json');
         }
         if (401 === $status) {
-            throw new \Docker\Api\Exception\DistributionInspectUnauthorizedException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\DistributionInspectUnauthorizedException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\DistributionInspectInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\DistributionInspectInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

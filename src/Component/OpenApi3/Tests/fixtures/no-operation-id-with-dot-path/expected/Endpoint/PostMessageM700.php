@@ -30,6 +30,7 @@ class PostMessageM700 extends \Jane\Component\OpenApi3\Tests\Expected\NoOperatio
     /**
      * {@inheritdoc}
      *
+     * @throws \Jane\Component\OpenApi3\Tests\Expected\NoOperationIdWithDotPath\Exception\PostMessageM700DefaultException
      *
      * @return null
      */
@@ -37,7 +38,11 @@ class PostMessageM700 extends \Jane\Component\OpenApi3\Tests\Expected\NoOperatio
     {
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
-        return null;
+        if ($status >= 200 && $status < 300) {
+            return null;
+        } else {
+            throw new \Jane\Component\OpenApi3\Tests\Expected\NoOperationIdWithDotPath\Exception\PostMessageM700DefaultException($body, $response);
+        }
     }
     public function getAuthenticationScopes(): array
     {

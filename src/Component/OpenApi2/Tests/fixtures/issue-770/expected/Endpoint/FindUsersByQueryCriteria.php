@@ -66,7 +66,7 @@ class FindUsersByQueryCriteria extends \Jane\Component\OpenApi3\Tests\Expected\I
             throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindUsersByQueryCriteriaUnprocessableEntityException($response);
         }
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ScguserScgUserList', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ScguserScgUserList', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException($status, $body, $response);
     }

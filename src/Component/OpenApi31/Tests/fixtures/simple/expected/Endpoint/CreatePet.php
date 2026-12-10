@@ -44,7 +44,7 @@ class CreatePet extends \Jane\Component\OpenApi31\Tests\Expected\Simple\Runtime\
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (201 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi31\Tests\Expected\Simple\Model\Pet', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi31\Tests\Expected\Simple\Model\Pet', 'json');
         }
         throw new \Jane\Component\OpenApi31\Tests\Expected\Simple\Exception\BadResponseException($status, $body, $response);
     }

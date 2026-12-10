@@ -56,28 +56,28 @@ class ContentPermissionSetUpdate extends \PicturePark\API\Runtime\Client\BaseEnd
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'PicturePark\API\Model\ContentPermissionSetDetail', 'json');
+            return $this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\ContentPermissionSetDetail', 'json');
         }
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \PicturePark\API\Exception\ContentPermissionSetUpdateBadRequestException($serializer->deserialize($body, 'PicturePark\API\Model\PictureparkValidationException', 'json'), $response);
+            throw new \PicturePark\API\Exception\ContentPermissionSetUpdateBadRequestException($this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\PictureparkValidationException', 'json'), $response);
         }
         if (401 === $status) {
             throw new \PicturePark\API\Exception\ContentPermissionSetUpdateUnauthorizedException($response);
         }
         if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \PicturePark\API\Exception\ContentPermissionSetUpdateNotFoundException($serializer->deserialize($body, 'PicturePark\API\Model\PictureparkNotFoundException', 'json'), $response);
+            throw new \PicturePark\API\Exception\ContentPermissionSetUpdateNotFoundException($this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\PictureparkNotFoundException', 'json'), $response);
         }
         if (405 === $status) {
             throw new \PicturePark\API\Exception\ContentPermissionSetUpdateMethodNotAllowedException($response);
         }
         if ($contentType !== null && (409 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \PicturePark\API\Exception\ContentPermissionSetUpdateConflictException($serializer->deserialize($body, 'PicturePark\API\Model\PictureparkConflictException', 'json'), $response);
+            throw new \PicturePark\API\Exception\ContentPermissionSetUpdateConflictException($this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\PictureparkConflictException', 'json'), $response);
         }
         if (429 === $status) {
             throw new \PicturePark\API\Exception\ContentPermissionSetUpdateTooManyRequestsException($response);
         }
         if ($contentType !== null && (500 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \PicturePark\API\Exception\ContentPermissionSetUpdateInternalServerErrorException($serializer->deserialize($body, 'PicturePark\API\Model\PictureparkException', 'json'), $response);
+            throw new \PicturePark\API\Exception\ContentPermissionSetUpdateInternalServerErrorException($this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\PictureparkException', 'json'), $response);
         }
         throw new \PicturePark\API\Exception\BadResponseException($status, $body, $response);
     }

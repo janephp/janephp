@@ -6,9 +6,9 @@ class GetTripsInternalServerErrorException extends InternalServerErrorException
 {
     public function __construct(
         /**
-         * @var \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Problem
+         * @var \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Problem|null
          */
-        private readonly \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Problem $problem,
+        private readonly ?\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Problem $problem,
         /**
          * @var \Symfony\Contracts\HttpClient\ResponseInterface
          */
@@ -17,7 +17,7 @@ class GetTripsInternalServerErrorException extends InternalServerErrorException
     {
         parent::__construct('Internal Server Error');
     }
-    public function getProblem(): \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Problem
+    public function getProblem(): ?\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Problem
     {
         return $this->problem;
     }

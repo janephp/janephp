@@ -34,7 +34,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\ScalarResponse\Runt
     /**
      * @throws \Jane\Component\OpenApi3\Tests\Expected\ScalarResponse\Exception\BadResponseException
      *
-     * @return float
+     * @return float|int
      */
     public function getNumberFloat()
     {
@@ -43,7 +43,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\ScalarResponse\Runt
     /**
      * @throws \Jane\Component\OpenApi3\Tests\Expected\ScalarResponse\Exception\BadResponseException
      *
-     * @return int
+     * @return float|int
      */
     public function getNumberPlain()
     {
@@ -70,7 +70,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\ScalarResponse\Runt
     /**
      * @throws \Jane\Component\OpenApi3\Tests\Expected\ScalarResponse\Exception\BadResponseException
      *
-     * @return int
+     * @return int|null
      */
     public function getNullableInteger()
     {

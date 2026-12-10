@@ -34,7 +34,7 @@ class TestTwo extends \Jane\Component\OpenApi2\Tests\Expected\Two\Runtime\Client
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi2\Tests\Expected\Two\Model\TestTwoGetResponse200', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi2\Tests\Expected\Two\Model\TestTwoGetResponse200', 'json');
         }
         if (404 === $status) {
             throw new \Jane\Component\OpenApi2\Tests\Expected\Two\Exception\TestTwoNotFoundException($response);

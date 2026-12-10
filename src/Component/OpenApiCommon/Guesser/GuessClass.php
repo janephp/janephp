@@ -41,6 +41,69 @@ class GuessClass
     }
 
     /**
+     * The model of a collection that guessClass() does not see: a list of lists of models (any
+     * depth from 2), or a map of models (an object schema without properties whose
+     * `additionalProperties` has a model).
+     *
+     * This method never modifies $schema.
+     *
+     * @return array{ClassGuess, int, bool}|null The model, the depth of the lists (1 for a map) and whether it is a map
+     */
+    public function guessCollectionClass($schema, string $reference, Registry $registry): ?array
+    {
+        if ($schema instanceof Reference) {
+            [$reference, $schema] = $this->resolve($schema, $this->schemaClass);
+        }
+
+        if (!$schema instanceof $this->schemaClass) {
+            return null;
+        }
+
+        if ($this->hasType($schema, 'array')) {
+            $depth = 0;
+
+            while ($schema instanceof $this->schemaClass && $this->hasType($schema, 'array')) {
+                ++$depth;
+                $reference .= '/items';
+                $schema = $schema->items ?? null;
+
+                if ($schema instanceof Reference) {
+                    [$reference, $schema] = $this->resolve($schema, $this->schemaClass);
+                }
+            }
+
+            // A list of models is guessClass()'s.
+            $classGuess = $depth > 1 ? $registry->getClass($reference) : null;
+
+            return null === $classGuess ? null : [$classGuess, $depth, false];
+        }
+
+        if (!$this->hasType($schema, 'object') || [] !== (array) (($schema->properties ?? null) ?? [])) {
+            return null;
+        }
+
+        $values = $schema->additionalProperties ?? null;
+        $reference .= '/additionalProperties';
+
+        if ($values instanceof Reference) {
+            [$reference] = $this->resolve($values, $this->schemaClass);
+        } elseif (!$values instanceof $this->schemaClass) {
+            return null;
+        }
+
+        $classGuess = $registry->getClass($reference);
+
+        return null === $classGuess ? null : [$classGuess, 1, true];
+    }
+
+    private function hasType(object $schema, string $type): bool
+    {
+        $types = $schema->type ?? null;
+
+        return \is_array($types) ? \in_array($type, $types, true) : $type === $types;
+    }
+
+    /**
      * Returns the collection shape a schema allows at its top level: 'array',
      * 'object', or null when the schema only allows plain scalars.
      *

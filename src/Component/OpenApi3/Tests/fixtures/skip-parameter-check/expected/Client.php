@@ -14,6 +14,7 @@ class Client extends \Jane\OpenApi3\Tests\Expected\SkipParameterCheck\Runtime\Cl
      *    "testHeader": string,
      *    "testHeaderSkipped"?: mixed,
      * } $headerParameters
+     * @throws \Jane\OpenApi3\Tests\Expected\SkipParameterCheck\Exception\TestGetWithPathParametersDefaultException
      *
      * @return null
      */

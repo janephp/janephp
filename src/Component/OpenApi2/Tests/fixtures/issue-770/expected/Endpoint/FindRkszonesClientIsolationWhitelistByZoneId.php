@@ -63,7 +63,7 @@ class FindRkszonesClientIsolationWhitelistByZoneId extends \Jane\Component\OpenA
             throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindRkszonesClientIsolationWhitelistByZoneIdInternalServerErrorException($response);
         }
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileClientIsolationWhitelistArray', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileClientIsolationWhitelistArray', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException($status, $body, $response);
     }

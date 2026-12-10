@@ -44,16 +44,16 @@ class SecretCreate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (201 === $status) {
-            return $serializer->deserialize($body, 'Docker\Api\Model\IdResponse', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Docker\Api\Model\IdResponse', 'json');
         }
         if (409 === $status) {
-            throw new \Docker\Api\Exception\SecretCreateConflictException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\SecretCreateConflictException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\SecretCreateInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\SecretCreateInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         if (503 === $status) {
-            throw new \Docker\Api\Exception\SecretCreateServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\SecretCreateServiceUnavailableException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

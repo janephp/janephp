@@ -60,7 +60,7 @@ class FindLicenseServer extends \Jane\Component\OpenApi3\Tests\Expected\Issue770
             throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindLicenseServerInternalServerErrorException($response);
         }
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationLicenseServer', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationLicenseServer', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException($status, $body, $response);
     }

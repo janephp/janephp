@@ -65,10 +65,10 @@ class ConfigList extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
             return $this->deserializeListResponse($serializer, $body, 'Docker\Api\Model\Config[]', 'json');
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\ConfigListInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\ConfigListInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         if (503 === $status) {
-            throw new \Docker\Api\Exception\ConfigListServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\ConfigListServiceUnavailableException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

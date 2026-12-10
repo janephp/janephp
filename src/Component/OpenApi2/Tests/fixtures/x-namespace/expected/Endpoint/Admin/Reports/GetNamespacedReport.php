@@ -29,7 +29,7 @@ class GetNamespacedReport extends \Jane\Component\OpenApi2\Tests\Expected\XNames
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi2\Tests\Expected\XNamespace\Model\Admin\Reports\NamespacedReportGetResponse200', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi2\Tests\Expected\XNamespace\Model\Admin\Reports\NamespacedReportGetResponse200', 'json');
         }
         throw new \Jane\Component\OpenApi2\Tests\Expected\XNamespace\Exception\BadResponseException($status, $body, $response);
     }

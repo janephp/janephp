@@ -34,11 +34,11 @@ class GetError extends \Jane\Component\OpenApi2\Tests\Expected\SwaggerParityResp
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi2\Tests\Expected\SwaggerParityResponses\Model\Pet', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi2\Tests\Expected\SwaggerParityResponses\Model\Pet', 'json');
         }
         if (400 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Jane\Component\OpenApi2\Tests\Expected\SwaggerParityResponses\Exception\GetErrorBadRequestException($serializer->deserialize($body, 'Jane\Component\OpenApi2\Tests\Expected\SwaggerParityResponses\Model\Error', 'json'), $response);
+                throw new \Jane\Component\OpenApi2\Tests\Expected\SwaggerParityResponses\Exception\GetErrorBadRequestException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi2\Tests\Expected\SwaggerParityResponses\Model\Error', 'json'), $response);
             }
             throw new \Jane\Component\OpenApi2\Tests\Expected\SwaggerParityResponses\Exception\GetErrorBadRequestException(null, $response);
         }

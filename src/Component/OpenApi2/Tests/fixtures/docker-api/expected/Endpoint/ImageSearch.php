@@ -66,7 +66,7 @@ class ImageSearch extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Do
             return $this->deserializeListResponse($serializer, $body, 'Docker\Api\Model\ImagesSearchGetResponse200Item[]', 'json');
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\ImageSearchInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\ImageSearchInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

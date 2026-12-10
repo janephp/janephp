@@ -54,7 +54,7 @@ class CreateInvite extends \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFi
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Model\Reactions', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Model\Reactions', 'json');
         }
         throw new \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindings\Exception\BadResponseException($status, $body, $response);
     }

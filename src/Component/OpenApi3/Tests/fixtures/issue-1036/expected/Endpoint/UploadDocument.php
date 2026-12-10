@@ -44,7 +44,7 @@ class UploadDocument extends \Jane\Component\OpenApi3\Tests\ExpectedIssue1036\Ru
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (201 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\ExpectedIssue1036\Model\Document', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\ExpectedIssue1036\Model\Document', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\ExpectedIssue1036\Exception\BadResponseException($status, $body, $response);
     }

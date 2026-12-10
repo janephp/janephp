@@ -9,6 +9,7 @@ class Client extends \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Runtime\Clie
      *
      * Retrieves the company for the currently authenticated user. Returns a
      * company object and a 200 OK response code.
+     * @throws \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Exception\RetrieveCompanyDefaultException
      *
      * @return \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Company|\Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Error
      */
@@ -21,6 +22,7 @@ class Client extends \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Runtime\Clie
      *
      * Updates the company setting the values of the parameters passed. Any parameters not provided will be left unchanged. Returns a company object and a 200 OK response code if the call succeeded.
      * @param \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\CompanyPatchBody $payload json payload
+     * @throws \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Exception\UpdateCompanyDefaultException
      *
      * @return \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Company|\Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Error
      */
@@ -41,6 +43,7 @@ class Client extends \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Runtime\Clie
      *    "page"?: int, //The page number to use in pagination. For instance, if you make a list request and receive 100 records, your subsequent call can include page=2 to retrieve the next page of the list. (Default: 1)
      *    "per_page"?: int, //The number of records to return per page. Can range between 1 and 100.  (Default: 100)
      * } $queryParameters
+     * @throws \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Exception\ListProjectsDefaultException
      *
      * @return \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Projects|\Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Error
      */
@@ -53,6 +56,7 @@ class Client extends \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Runtime\Clie
      *
      * Creates a new project object. Returns a project object and a 201 Created response code if the call succeeded.
      * @param \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\ProjectsPostBody $payload json payload
+     * @throws \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Exception\CreateProjectDefaultException
      *
      * @return \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Project|\Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Error
      */

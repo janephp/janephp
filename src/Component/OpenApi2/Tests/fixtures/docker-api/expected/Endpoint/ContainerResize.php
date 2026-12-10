@@ -65,13 +65,13 @@ class ContainerResize extends \Docker\Api\Runtime\Client\BaseEndpoint implements
         }
         if (404 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'json') !== false) {
-                throw new \Docker\Api\Exception\ContainerResizeNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\ContainerResizeNotFoundException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\ContainerResizeNotFoundException(null, $response);
         }
         if (500 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'json') !== false) {
-                throw new \Docker\Api\Exception\ContainerResizeInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\ContainerResizeInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\ContainerResizeInternalServerErrorException(null, $response);
         }

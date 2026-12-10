@@ -2,8 +2,10 @@
 
 namespace Jane\Component\OpenApi3\Tests\Expected\PaginationNextLink\Runtime\Client;
 
+use Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException;
 use Jane\Component\OpenApiRuntime\Client\MultipartStreamBuilder;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Serializer\Exception\NotEncodableValueException;
 use Symfony\Component\Serializer\SerializerInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 abstract class BaseEndpoint implements Endpoint
@@ -371,7 +373,24 @@ abstract class BaseEndpoint implements Endpoint
      */
     protected function deserializeListResponse(SerializerInterface $serializer, string $body, string $type, string $format = 'json'): array
     {
-        return \iterator_to_array($serializer->deserialize($body, $type, $format));
+        return \iterator_to_array($this->deserializeResponse($serializer, $body, $type, $format));
+    }
+    /**
+     * Deserialize a response body into a model.
+     *
+     * A JSON body that does not parse throws the same MalformedJsonException as a body the
+     * generated code decodes itself, instead of the NotEncodableValueException of the serializer.
+     */
+    protected function deserializeResponse(SerializerInterface $serializer, string $body, string $type, string $format = 'json'): mixed
+    {
+        try {
+            return $serializer->deserialize($body, $type, $format);
+        } catch (NotEncodableValueException $exception) {
+            if ('json' !== $format) {
+                throw $exception;
+            }
+            throw new MalformedJsonException('Malformed JSON response body.', 0, $exception);
+        }
     }
     /**
      * Normalize a form or multipart body.

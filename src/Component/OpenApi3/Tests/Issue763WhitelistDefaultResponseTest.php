@@ -26,7 +26,7 @@ class Issue763WhitelistDefaultResponseTest extends TestCase
             $endpointContent = file_get_contents($generatedDirectory . '/Endpoint/CreateToken.php');
             self::assertIsString($endpointContent);
             self::assertStringContainsString(
-                "deserialize(\$body, 'Jane\\Component\\OpenApi3\\Tests\\Issue763Expected\\Model\\Error', 'json')",
+                "deserializeResponse(\$serializer, \$body, 'Jane\\Component\\OpenApi3\\Tests\\Issue763Expected\\Model\\Error', 'json')",
                 $endpointContent
             );
             self::assertStringContainsString(
@@ -49,7 +49,7 @@ class Issue763WhitelistDefaultResponseTest extends TestCase
             $endpointContent = file_get_contents($generatedDirectory . '/Endpoint/CreateToken.php');
             self::assertIsString($endpointContent);
             self::assertStringContainsString(
-                "deserialize(\$body, 'Jane\\Component\\OpenApi3\\Tests\\Issue763Expected\\Model\\Error', 'json')",
+                "deserializeResponse(\$serializer, \$body, 'Jane\\Component\\OpenApi3\\Tests\\Issue763Expected\\Model\\Error', 'json')",
                 $endpointContent
             );
             self::assertStringNotContainsString('return json_decode($body);', $endpointContent);

@@ -27,6 +27,7 @@ class GetFoo extends \Jane\Component\OpenApi3\Tests\StatusCodeRange\Runtime\Clie
      * @throws \Jane\Component\OpenApi3\Tests\StatusCodeRange\Exception\GetFooNotFoundException
      * @throws \Jane\Component\OpenApi3\Tests\StatusCodeRange\Exception\GetFooClientErrorException
      * @throws \Jane\Component\OpenApi3\Tests\StatusCodeRange\Exception\GetFooServerErrorException
+     * @throws \Jane\Component\OpenApi3\Tests\StatusCodeRange\Exception\GetFooDefaultException
      *
      * @return \Jane\Component\OpenApi3\Tests\StatusCodeRange\Model\Message|null
      */
@@ -35,7 +36,7 @@ class GetFoo extends \Jane\Component\OpenApi3\Tests\StatusCodeRange\Runtime\Clie
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\StatusCodeRange\Model\Message', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\StatusCodeRange\Model\Message', 'json');
         }
         if (404 === $status) {
             throw new \Jane\Component\OpenApi3\Tests\StatusCodeRange\Exception\GetFooNotFoundException($response);
@@ -44,9 +45,13 @@ class GetFoo extends \Jane\Component\OpenApi3\Tests\StatusCodeRange\Runtime\Clie
             throw new \Jane\Component\OpenApi3\Tests\StatusCodeRange\Exception\GetFooClientErrorException($response);
         }
         if ($contentType !== null && ($status >= 500 && $status <= 599 && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Jane\Component\OpenApi3\Tests\StatusCodeRange\Exception\GetFooServerErrorException($serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\StatusCodeRange\Model\Message', 'json'), $response);
+            throw new \Jane\Component\OpenApi3\Tests\StatusCodeRange\Exception\GetFooServerErrorException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\StatusCodeRange\Model\Message', 'json'), $response);
         }
-        return null;
+        if ($status >= 200 && $status < 300) {
+            return null;
+        } else {
+            throw new \Jane\Component\OpenApi3\Tests\StatusCodeRange\Exception\GetFooDefaultException($body, $response);
+        }
     }
     public function getAuthenticationScopes(): array
     {

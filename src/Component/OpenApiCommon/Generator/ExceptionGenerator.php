@@ -82,17 +82,23 @@ class ExceptionGenerator
      *                                       around. The exception then takes the model as nullable
      * @param string|null $modelPropertyName The name of the property holding the model, when several models (the branches of an
      *                                       anyOf / oneOf response) share it; defaults to the name of the model
+     * @param bool        $carriesBody       without a model, the exception takes the body of the response (the decoded JSON
+     *                                       or the raw body), available through getBody()
+     *
+     * The `default` status gives the exception of a non-2xx status reaching the `default` response: it extends the
+     * generated DefaultException, whose getStatusCode() gives the status of the response
      */
-    public function generate(string $functionName, int|string $status, Context $context, ?ClassGuess $classGuess, bool $isArray, ?string $classFqdn, ?string $description, bool $modelIsOptional = false, ?string $modelPropertyName = null): ?string
+    public function generate(string $functionName, int|string $status, Context $context, ?ClassGuess $classGuess, bool $isArray, ?string $classFqdn, ?string $description, bool $modelIsOptional = false, ?string $modelPropertyName = null, bool $carriesBody = false): ?string
     {
+        $isDefault = 'default' === $status;
         $isRange = $this->isStatusCodeRange((string) $status);
         $lowerBound = $isRange ? $this->statusCodeRangeBounds((string) $status)[0] : (int) $status;
 
-        if ($lowerBound < 400) {
+        if (!$isDefault && $lowerBound < 400) {
             return null;
         }
 
-        $status = $isRange ? (string) $status : (int) $status;
+        $status = $isDefault || $isRange ? (string) $status : (int) $status;
 
         if ((null === $description || '' === $description) && \array_key_exists((int) $status, self::STATUS_TEXTS)) {
             $description = self::STATUS_TEXTS[(int) $status];
@@ -101,13 +107,19 @@ class ExceptionGenerator
         $schema = $context->getCurrentSchema();
         $this->createBaseExceptions($context);
 
-        $highLevelExceptionName = $this->createHighLevelException($context, $status);
+        $highLevelExceptionName = $isDefault ? $this->createDefaultHighLevelException($context) : $this->createHighLevelException($context, $status);
         $exceptionName = $this->exceptionNaming->generateExceptionName($status, $functionName);
 
         // The run of a content type with a model writes the class, with a nullable model.
         if (null === $classGuess && $modelIsOptional) {
             return $exceptionName;
         }
+
+        // The exception of the `default` response gives the status of the response as its code.
+        $parentConstructorArgs = array_merge(
+            [new Node\Arg(new Scalar\String_($description))],
+            $isDefault ? [new Node\Arg(new Expr\MethodCall(new Expr\Variable('response'), 'getStatusCode'))] : []
+        );
 
         if ($classGuess) {
             // The models of an anyOf response share one property, named by the caller.
@@ -123,7 +135,8 @@ class ExceptionGenerator
             // Each content type of a response can have its own model. This method runs once per
             // content type and the last run writes the class, so it accepts the models of all runs.
             $unique = $schema->getRootName() . $schema->getDirectory() . $exceptionName;
-            $this->modelTypes[$unique]['\\' . $classFqdn . ($isArray ? '[]' : '')] = $isArray ? 'array' : '\\' . $classFqdn;
+            // The class of a list already ends with `[]`.
+            $this->modelTypes[$unique]['\\' . $classFqdn . ($isArray && !str_ends_with((string) $classFqdn, '[]') ? '[]' : '')] = $isArray ? 'array' : '\\' . $classFqdn;
             $typeNames = array_values(array_unique($this->modelTypes[$unique]));
             $requiredModelType = static fn (): Node\ComplexType|Node\Identifier|Name => 1 === \count($typeNames)
                 ? ($isArray ? new Node\Identifier('array') : new Name('\\' . $classFqdn))
@@ -181,7 +194,7 @@ EOD
                                     ),
                                 ],
                                 'stmts' => [
-                                    new Stmt\Expression(new Expr\StaticCall(new Name('parent'), '__construct', [new Node\Arg(new Scalar\String_($description))])),
+                                    new Stmt\Expression(new Expr\StaticCall(new Name('parent'), '__construct', $parentConstructorArgs)),
                                 ],
                             ]),
                             new Stmt\ClassMethod($methodName, [
@@ -216,6 +229,12 @@ EOD
             $file = new File($schema->getDirectory() . '/Exception/' . $exceptionName . '.php', $exception, 'Exception');
             $schema->addFile($file);
             $context->dispatch(new FileGeneratedEvent($schema, $file));
+
+            return $exceptionName;
+        }
+
+        if ($carriesBody || $isDefault) {
+            $this->writeBodyException($context, $exceptionName, $highLevelExceptionName, $parentConstructorArgs);
 
             return $exceptionName;
         }
@@ -272,6 +291,139 @@ EOD
         $context->dispatch(new FileGeneratedEvent($schema, $file));
 
         return $exceptionName;
+    }
+
+    /**
+     * Write the exception of an error response without a model: it holds the body of the
+     * response (the decoded JSON, or the raw body of a content type that is not JSON).
+     *
+     * @param Node\Arg[] $parentConstructorArgs
+     */
+    private function writeBodyException(Context $context, string $exceptionName, string $highLevelExceptionName, array $parentConstructorArgs): void
+    {
+        $schema = $context->getCurrentSchema();
+        $exception = new Stmt\Namespace_(new Name($schema->getNamespace() . '\\Exception'), [
+            new Stmt\Class_(
+                $exceptionName,
+                [
+                    'extends' => new Name($highLevelExceptionName),
+                    'stmts' => [
+                        new Stmt\ClassMethod('__construct', [
+                            'flags' => Modifiers::PUBLIC,
+                            'params' => [
+                                new Param(
+                                    new Expr\Variable('body'),
+                                    null,
+                                    new Node\Identifier('mixed'),
+                                    false,
+                                    false,
+                                    ['comments' => [new Doc(<<<EOD
+/**
+ * @var mixed The decoded JSON body, or the raw body of another content type
+ */
+EOD
+                                    )]],
+                                    Modifiers::PRIVATE | Modifiers::READONLY
+                                ),
+                                new Param(
+                                    new Expr\Variable('response'),
+                                    null,
+                                    new Name('\\Symfony\\Contracts\\HttpClient\\ResponseInterface'),
+                                    false,
+                                    false,
+                                    ['comments' => [new Doc(<<<EOD
+/**
+ * @var \Symfony\Contracts\HttpClient\ResponseInterface
+ */
+EOD
+                                    )]],
+                                    Modifiers::PRIVATE | Modifiers::READONLY
+                                ),
+                            ],
+                            'stmts' => [
+                                new Stmt\Expression(new Expr\StaticCall(new Name('parent'), '__construct', $parentConstructorArgs)),
+                            ],
+                        ]),
+                        new Stmt\ClassMethod('getBody', [
+                            'flags' => Modifiers::PUBLIC,
+                            'stmts' => [
+                                new Stmt\Return_(new Expr\PropertyFetch(new Expr\Variable('this'), 'body')),
+                            ],
+                            'returnType' => new Node\Identifier('mixed'),
+                        ]),
+                        new Stmt\ClassMethod('getResponse', [
+                            'flags' => Modifiers::PUBLIC,
+                            'stmts' => [
+                                new Stmt\Return_(new Expr\PropertyFetch(new Expr\Variable('this'), 'response')),
+                            ],
+                            'returnType' => new Name('\\Symfony\\Contracts\\HttpClient\\ResponseInterface'),
+                        ]),
+                    ],
+                ]
+            ),
+        ]);
+
+        $file = new File($schema->getDirectory() . '/Exception/' . $exceptionName . '.php', $exception, 'Exception');
+        $schema->addFile($file);
+        $context->dispatch(new FileGeneratedEvent($schema, $file));
+    }
+
+    /**
+     * The parent of the exceptions of the `default` responses: it covers any status, so it is
+     * neither a ClientException nor a ServerException, and gives the status of the response.
+     */
+    private function createDefaultHighLevelException(Context $context): string
+    {
+        $schema = $context->getCurrentSchema();
+        $highLevelExceptionName = $this->exceptionNaming->generateExceptionName('default');
+        $unique = $schema->getRootName() . $schema->getDirectory();
+
+        if ($this->initialized[$unique]['high-level']['default'] ?? false) {
+            return $highLevelExceptionName;
+        }
+        $this->initialized[$unique]['high-level']['default'] = true;
+
+        $highLevelException = new Stmt\Namespace_(new Name($schema->getNamespace() . '\\Exception'), [
+            new Stmt\Class_(
+                $highLevelExceptionName,
+                [
+                    'flags' => Modifiers::ABSTRACT,
+                    'extends' => new Name('\\RuntimeException'),
+                    'implements' => [
+                        new Name('ApiException'),
+                        new Name('WithResponseInterface'),
+                    ],
+                    'stmts' => [
+                        new Stmt\ClassMethod('__construct', [
+                            'flags' => Modifiers::PUBLIC,
+                            'params' => [
+                                new Param(new Expr\Variable('message'), null, new Name('string')),
+                                new Param(new Expr\Variable('statusCode'), null, new Name('int'), false, false, [], Modifiers::PRIVATE | Modifiers::READONLY),
+                            ],
+                            'stmts' => [
+                                new Stmt\Expression(new Expr\StaticCall(new Name('parent'), '__construct', [
+                                    new Node\Arg(new Expr\Variable('message')),
+                                    new Node\Arg(new Expr\Variable('statusCode')),
+                                ])),
+                            ],
+                        ]),
+                        new Stmt\ClassMethod('getStatusCode', [
+                            'flags' => Modifiers::PUBLIC,
+                            'stmts' => [
+                                new Stmt\Return_(new Expr\PropertyFetch(new Expr\Variable('this'), 'statusCode')),
+                            ],
+                            'returnType' => new Name('int'),
+                        ]),
+                    ],
+                ]
+            ),
+        ]);
+
+        $file = new File(\sprintf('%s/Exception/%s.php', $schema->getDirectory(), $highLevelExceptionName), $highLevelException, 'Exception');
+        $schema->addFile($file);
+        $context->dispatch(new FileGeneratedEvent($schema, $file));
+
+        return $highLevelExceptionName;
     }
 
     public function createBaseExceptions(Context $context): void

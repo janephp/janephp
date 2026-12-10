@@ -7,7 +7,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Issue823\Runtime\Client\Clie
     /**
      * @throws \Jane\Component\OpenApi3\Tests\Issue823\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function getApiUser()
     {
@@ -16,7 +16,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Issue823\Runtime\Client\Clie
     /**
      * @throws \Jane\Component\OpenApi3\Tests\Issue823\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function getApiUser2()
     {

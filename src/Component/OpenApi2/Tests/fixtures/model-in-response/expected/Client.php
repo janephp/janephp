@@ -46,6 +46,7 @@ class Client extends \Jane\Component\OpenApi2\Tests\Expected\ModelInResponse\Run
         return $this->executeEndpoint(new \Jane\Component\OpenApi2\Tests\Expected\ModelInResponse\Endpoint\GetTestList());
     }
     /**
+     * @throws \Jane\Component\OpenApi2\Tests\Expected\ModelInResponse\Exception\GetTestComplexListDefaultException
      *
      * @return array|\Jane\Component\OpenApi2\Tests\Expected\ModelInResponse\Model\TestComplexListGetResponsedefault
      */

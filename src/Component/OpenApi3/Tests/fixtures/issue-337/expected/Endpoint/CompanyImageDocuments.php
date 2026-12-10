@@ -58,12 +58,12 @@ class CompanyImageDocuments extends \CreditSafe\API\Runtime\Client\BaseEndpoint 
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'CreditSafe\API\Model\ListCompanyImages', 'json');
+            return $this->deserializeResponse($serializer, $body, 'CreditSafe\API\Model\ListCompanyImages', 'json');
         }
         if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\CompanyImageDocumentsUnauthorizedException($response);
+                throw new \CreditSafe\API\Exception\CompanyImageDocumentsUnauthorizedException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -71,7 +71,7 @@ class CompanyImageDocuments extends \CreditSafe\API\Runtime\Client\BaseEndpoint 
         if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\CompanyImageDocumentsNotFoundException($response);
+                throw new \CreditSafe\API\Exception\CompanyImageDocumentsNotFoundException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }

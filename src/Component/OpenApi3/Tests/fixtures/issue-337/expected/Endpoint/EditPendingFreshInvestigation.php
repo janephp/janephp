@@ -42,7 +42,7 @@ class EditPendingFreshInvestigation extends \CreditSafe\API\Runtime\Client\BaseE
      * @throws \CreditSafe\API\Exception\EditPendingFreshInvestigationNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
@@ -59,7 +59,7 @@ class EditPendingFreshInvestigation extends \CreditSafe\API\Runtime\Client\BaseE
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\EditPendingFreshInvestigationBadRequestException($response);
+                throw new \CreditSafe\API\Exception\EditPendingFreshInvestigationBadRequestException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -67,7 +67,7 @@ class EditPendingFreshInvestigation extends \CreditSafe\API\Runtime\Client\BaseE
         if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\EditPendingFreshInvestigationUnauthorizedException($response);
+                throw new \CreditSafe\API\Exception\EditPendingFreshInvestigationUnauthorizedException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -75,7 +75,7 @@ class EditPendingFreshInvestigation extends \CreditSafe\API\Runtime\Client\BaseE
         if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\EditPendingFreshInvestigationForbiddenException($response);
+                throw new \CreditSafe\API\Exception\EditPendingFreshInvestigationForbiddenException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -83,7 +83,7 @@ class EditPendingFreshInvestigation extends \CreditSafe\API\Runtime\Client\BaseE
         if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\EditPendingFreshInvestigationNotFoundException($response);
+                throw new \CreditSafe\API\Exception\EditPendingFreshInvestigationNotFoundException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }

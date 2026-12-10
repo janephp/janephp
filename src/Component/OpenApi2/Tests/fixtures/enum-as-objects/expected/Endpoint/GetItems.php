@@ -29,7 +29,7 @@ class GetItems extends \Jane\Component\OpenApi2\Tests\EnumAsObjects\Runtime\Clie
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi2\Tests\EnumAsObjects\Model\Item', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi2\Tests\EnumAsObjects\Model\Item', 'json');
         }
         throw new \Jane\Component\OpenApi2\Tests\EnumAsObjects\Exception\BadResponseException($status, $body, $response);
     }

@@ -66,7 +66,7 @@ class FindL3AccessControlPoliciesByQueryCriteria extends \Jane\Component\OpenApi
             throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindL3AccessControlPoliciesByQueryCriteriaUnprocessableEntityException($response);
         }
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileL3AccessControlPolicyArray', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileL3AccessControlPolicyArray', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException($status, $body, $response);
     }

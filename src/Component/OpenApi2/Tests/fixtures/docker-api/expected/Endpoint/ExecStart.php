@@ -55,13 +55,13 @@ class ExecStart extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Dock
         }
         if (404 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'json') !== false) {
-                throw new \Docker\Api\Exception\ExecStartNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\ExecStartNotFoundException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\ExecStartNotFoundException(null, $response);
         }
         if (409 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'json') !== false) {
-                throw new \Docker\Api\Exception\ExecStartConflictException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\ExecStartConflictException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\ExecStartConflictException(null, $response);
         }

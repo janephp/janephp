@@ -66,7 +66,7 @@ class FindRkszonesL2ACLById extends \Jane\Component\OpenApi3\Tests\Expected\Issu
             throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindRkszonesL2ACLByIdInternalServerErrorException($response);
         }
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceL2ACL', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceL2ACL', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException($status, $body, $response);
     }

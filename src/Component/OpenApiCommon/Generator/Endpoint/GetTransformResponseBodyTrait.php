@@ -11,8 +11,6 @@ use Jane\Component\JsonSchemaRuntime\Reference;
 use Jane\Component\OpenApiCommon\Generator\ContentType;
 use Jane\Component\OpenApiCommon\Generator\ExceptionGenerator;
 use Jane\Component\OpenApiCommon\Generator\RequestBodyContent\JsonBodyContentGenerator;
-use Jane\Component\OpenApiCommon\Generator\Traits\OpenApiNumberTypeResolverTrait;
-use Jane\Component\OpenApiCommon\Generator\Traits\StatusCodeRangeTrait;
 use Jane\Component\OpenApiCommon\Guesser\Guess\OperationGuess;
 use Jane\Component\OpenApiCommon\Guesser\Guess\ParentClass;
 use Jane\Component\OpenApiCommon\Guesser\GuessClass;
@@ -31,8 +29,8 @@ use Symfony\Component\Serializer\SerializerInterface;
 trait GetTransformResponseBodyTrait
 {
     use CheckNullableTrait;
-    use OpenApiNumberTypeResolverTrait;
-    use StatusCodeRangeTrait;
+    use DefaultResponseTrait;
+    use ResponseDocTypesTrait;
     use UnmatchedResponseStatementTrait;
 
     /**
@@ -151,25 +149,34 @@ trait GetTransformResponseBodyTrait
                     }
                 }
 
+                // The `default` response covers the statuses no other response declares: a 2xx one
+                // returns its value, any other one throws the `default` exception of the operation.
                 /* @var $response */
-                [$newOutputTypes, $newThrowTypes, $ifStatements] = $this->createResponseDenormalizationStatement(
+                $createStatements = fn (): array => $this->createResponseDenormalizationStatement(
                     $endpointName,
                     'default',
                     $response,
                     $context,
                     $reference,
-                    $response->description ?? null,
+                    ($response->description ?? null) ?? '',
                     $guessClass,
                     $exceptionGenerator
                 );
-
+                [$newOutputTypes, $newThrowTypes, $successStatements] = $createStatements();
                 $outputTypes = array_merge($outputTypes, $newOutputTypes);
                 $throwTypes = array_merge($throwTypes, $newThrowTypes);
-                $outputStatements = array_merge($outputStatements, $ifStatements);
+                $errorStatements = [];
+
+                if ($registry->getGenerateErrorExceptions()) {
+                    [, $newThrowTypes, $errorStatements] = $this->generateDefaultErrorStatements($createStatements);
+                    $throwTypes = array_merge($throwTypes, $newThrowTypes);
+                }
+
+                $outputStatements[] = $this->createDefaultResponseStatement($successStatements, $errorStatements);
             }
 
-            $outputTypes = array_unique($outputTypes);
-            $throwTypes = array_unique($throwTypes);
+            $outputTypes = self::uniqueDocTypes($outputTypes);
+            $throwTypes = array_values(array_unique($throwTypes));
         }
 
         if ($registry->getThrowUnexpectedStatusCode()) {
@@ -226,6 +233,18 @@ EOD
 
     private function createResponseDenormalizationStatement(string $name, string $status, $response, Context $context, string $reference, string $description, GuessClass $guessClass, ExceptionGenerator $exceptionGenerator): array
     {
+        /** @var Registry $registry */
+        $registry = $context->getRegistry();
+        $throwsError = $this->statusLowerBound($status) >= 400 && $registry->getGenerateErrorExceptions();
+
+        // A non-2xx status reaching the `default` response without content: its exception gets
+        // the raw body.
+        if (!($response->content ?? null) && $this->isDefaultErrorPass($status)) {
+            [$throwType, $throwStatement] = $this->createModellessErrorThrow($exceptionGenerator, $name, $status, $context, $description, false, true);
+
+            return [[], [$throwType], [$throwStatement]];
+        }
+
         // No content response
         if (!($response->content ?? null)) {
             [$returnType, $throwType, $returnStatement] = $this->createContentDenormalizationStatement(
@@ -236,7 +255,8 @@ EOD
                 $reference,
                 $description,
                 $guessClass,
-                $exceptionGenerator
+                $exceptionGenerator,
+                hasContent: false
             );
 
             $returnTypes = $returnType === null ? [] : [$returnType];
@@ -265,8 +285,11 @@ EOD
         // null. The generator handles the content types one by one, so it looks at all first.
         $withModel = false;
         $withoutModel = false;
+        $withRawContentType = false;
         foreach (($response->content ?? null ?? []) as $contentType => $content) {
             if (null === $this->contentFormat(ContentType::withoutParameters($contentType))) {
+                $withRawContentType = true;
+
                 continue;
             }
 
@@ -278,22 +301,28 @@ EOD
             }
         }
 
+        // The exception of an error response takes the model when a content type has one: as
+        // nullable when another content type has none, or when a non-2xx status reaching the
+        // `default` response may carry any content type. Without any model, it takes the body:
+        // the decoded JSON, or the raw body of another content type.
+        $modelIsOptional = $withModel && ($withoutModel || $withRawContentType || $this->isDefaultErrorPass($status));
+        $errorCarriesBody = $throwsError && !$withModel;
+
         foreach (($response->content ?? null ?? []) as $contentType => $content) {
             $baseContentType = ContentType::withoutParameters($contentType);
             $format = $this->contentFormat($baseContentType);
 
             if (null === $format) {
-                if ($this->isSuccessStatus($status)) {
-                    // A success response's content type that is not JSON or form
-                    // data (a PDF, a CSV, a wildcard such as application/*...)
-                    // returns the raw body. The branches are appended after the
-                    // JSON and form ones so a wildcard never shadows them, the
-                    // most specific content types first.
+                // A content type that is not JSON or form data (a PDF, a CSV, a
+                // wildcard such as application/*...) returns the raw body for a
+                // success response, and throws the exception of an error one.
+                // The branches are appended after the JSON and form ones so a
+                // wildcard never shadows them, the most specific content types
+                // first. A non-2xx status reaching `default` throws anyway.
+                if ($this->isSuccessStatus($status) || ($throwsError && !$this->isDefaultErrorPass($status))) {
                     $rawBodyContentTypes[] = $baseContentType;
                 }
 
-                // Other statuses (an error response with a raw content type)
-                // keep the historical behavior of the generator.
                 continue;
             }
 
@@ -307,7 +336,8 @@ EOD
                 $guessClass,
                 $exceptionGenerator,
                 $format,
-                $withModel && $withoutModel
+                $modelIsOptional,
+                $errorCarriesBody
             );
 
             if ($returnType !== null) {
@@ -334,14 +364,29 @@ EOD
             );
         }
 
-        // Any other content type of a success response (a PDF, a CSV, a
-        // wildcard such as application/*...) returns the raw body. These
-        // branches come after the JSON and form ones so a wildcard never
-        // shadows them, the most specific content types first.
+        // Any other content type (a PDF, a CSV, a wildcard such as
+        // application/*...) returns the raw body of a success response, or
+        // throws the exception of an error one. These branches come after the
+        // JSON and form ones so a wildcard never shadows them, the most
+        // specific content types first.
         if ([] !== $rawBodyContentTypes) {
-            $returnTypes[] = 'string';
-            $statements = array_merge($statements, $this->createRawBodyStatements($rawBodyContentTypes, $strtolowerCalls));
+            if ($throwsError) {
+                [$throwTypes[], $throwStatement] = $this->createModellessErrorThrow($exceptionGenerator, $name, $status, $context, $description, $modelIsOptional, $errorCarriesBody);
+                $rawBranch = [$throwStatement];
+            } else {
+                $returnTypes[] = 'string';
+                $rawBranch = [new Stmt\Return_(new Expr\Variable('body'))];
+            }
+
+            $statements = array_merge($statements, $this->createRawBodyStatements($rawBodyContentTypes, $strtolowerCalls, $rawBranch));
         }
+
+        if ($this->isDefaultErrorPass($status)) {
+            // A non-2xx status reaching `default` with another content type, or none, throws too.
+            [$throwTypes[], $statements[]] = $this->createModellessErrorThrow($exceptionGenerator, $name, $status, $context, $description, $modelIsOptional, $errorCarriesBody);
+        }
+
+        $throwTypes = array_values(array_unique($throwTypes));
 
         if ('default' === $status) {
             $this->castStrtolowerContentTypeArguments($strtolowerCalls);
@@ -404,17 +449,31 @@ EOD
      * classes of that composite schema in $compositeClassGuesses. Like
      * GuessClass::guessClass(), this resolves a reference in $schema.
      *
+     * A list of lists of models gives the depth of its lists in $listDepth, and a map of models
+     * (an object schema with no properties but `additionalProperties`) sets $map: both set $array.
+     *
      * @param ClassGuess[]|null $compositeClassGuesses
      */
-    private function guessContentClass(string $status, &$schema, string $reference, Context $context, GuessClass $guessClass, ?bool &$array = null, ?array &$compositeClassGuesses = null): ?ClassGuess
+    private function guessContentClass(string $status, &$schema, string $reference, Context $context, GuessClass $guessClass, ?bool &$array = null, ?array &$compositeClassGuesses = null, ?int &$listDepth = null, ?bool &$map = null): ?ClassGuess
     {
         $originalSchema = $schema;
         $classGuess = $guessClass->guessClass($schema, $reference, $context->getRegistry(), $array);
         $compositeClassGuesses = [];
+        $listDepth = $array ? 1 : 0;
+        $map = false;
 
         /** @var Registry $registry */
         $registry = $context->getRegistry();
-        if ((int) $status >= 400 && $registry->getGenerateErrorExceptions() && null === $classGuess) {
+        if (null === $classGuess) {
+            $collection = $guessClass->guessCollectionClass($originalSchema, $reference, $registry);
+
+            if (null !== $collection) {
+                [$classGuess, $listDepth, $map] = $collection;
+                $array = true;
+            }
+        }
+
+        if ($this->statusLowerBound($status) >= 400 && $registry->getGenerateErrorExceptions() && null === $classGuess) {
             $compositeClassGuesses = $guessClass->guessCompositeClasses($originalSchema, $reference, $context->getRegistry());
             $classGuess = $compositeClassGuesses[0] ?? null;
         }
@@ -424,17 +483,32 @@ EOD
 
     /**
      * A 2xx status or status range: only those return a raw body for a
-     * content type the generator does not deserialize.
+     * content type the generator does not deserialize. The `default`
+     * response is one when it handles a 2xx status.
      */
     private function isSuccessStatus(string $status): bool
     {
-        if ('default' === $status) {
-            return false;
-        }
-
-        $lowerBound = $this->isStatusCodeRange($status) ? $this->statusCodeRangeBounds($status)[0] : (int) $status;
+        $lowerBound = $this->statusLowerBound($status);
 
         return $lowerBound >= 200 && $lowerBound < 300;
+    }
+
+    /**
+     * The exception of an error response for a body without a model, and
+     * `throw new <exception>(null, $response);` when another content type has a model
+     * ($modelIsOptional), `throw new <exception>($body, $response);` otherwise.
+     *
+     * @return array{string, Stmt\Expression} The exception type and the statement
+     */
+    private function createModellessErrorThrow(ExceptionGenerator $exceptionGenerator, string $name, string $status, Context $context, string $description, bool $modelIsOptional, bool $carriesBody): array
+    {
+        $exceptionName = $exceptionGenerator->generate($name, $status, $context, null, false, null, $description, $modelIsOptional, carriesBody: $carriesBody);
+        $throwType = '\\' . $context->getCurrentSchema()->getNamespace() . '\\Exception\\' . $exceptionName;
+
+        return [$throwType, new Stmt\Expression(new Expr\Throw_(new Expr\New_(new Name($throwType), [
+            new Arg($modelIsOptional ? new Expr\ConstFetch(new Name('null')) : new Expr\Variable('body')),
+            new Arg(new Expr\Variable('response')),
+        ])))];
     }
 
     /**
@@ -444,11 +518,14 @@ EOD
      * the any-type wildcard (*\/*) returns the body unconditionally. Concrete
      * types come first, then the wildcards, the any-type one last.
      *
-     * @param string[] $contentTypes
+     * An error response throws its exception ($branch) instead of returning the body.
+     *
+     * @param string[]    $contentTypes
+     * @param Stmt[]|null $branch       The statements of a matching content type, `return $body;` by default
      *
      * @return Stmt[]
      */
-    private function createRawBodyStatements(array $contentTypes, array &$strtolowerCalls): array
+    private function createRawBodyStatements(array $contentTypes, array &$strtolowerCalls, ?array $branch = null): array
     {
         $specificity = static fn (string $contentType): int => match (true) {
             '*/*' === $contentType || '*' === $contentType => 2,
@@ -459,7 +536,7 @@ EOD
         $contentTypes = array_values(array_unique($contentTypes));
         usort($contentTypes, static fn (string $a, string $b): int => $specificity($a) <=> $specificity($b));
 
-        $returnBody = [new Stmt\Return_(new Expr\Variable('body'))];
+        $returnBody = $branch ?? [new Stmt\Return_(new Expr\Variable('body'))];
         $statements = [];
 
         foreach ($contentTypes as $contentType) {
@@ -510,10 +587,15 @@ EOD
         }
     }
 
-    private function createContentDenormalizationStatement(string $name, string $status, $schema, Context $context, string $reference, string $description, GuessClass $guessClass, ExceptionGenerator $exceptionGenerator, string $format = 'json', bool $modelIsOptional = false): array
+    /**
+     * @param bool $modelIsOptional  The exception of an error response takes a nullable model
+     * @param bool $errorCarriesBody The exception of an error response takes the body (the decoded JSON, or the raw body)
+     * @param bool $hasContent       False for a response without content: it has no body to read
+     */
+    private function createContentDenormalizationStatement(string $name, string $status, $schema, Context $context, string $reference, string $description, GuessClass $guessClass, ExceptionGenerator $exceptionGenerator, string $format = 'json', bool $modelIsOptional = false, bool $errorCarriesBody = false, bool $hasContent = true): array
     {
         $originalSchema = $schema;
-        $classGuess = $this->guessContentClass($status, $schema, $reference, $context, $guessClass, $array, $compositeClassGuesses);
+        $classGuess = $this->guessContentClass($status, $schema, $reference, $context, $guessClass, $array, $compositeClassGuesses, $listDepth, $map);
 
         /** @var Registry $registry */
         $registry = $context->getRegistry();
@@ -530,24 +612,20 @@ EOD
         $serializeStmt = new Expr\ConstFetch(new Name('null'));
         $class = null;
         $isBareJsonDecode = false;
+        $decodeAssociative = false;
 
         if (null !== $classGuess) {
-            $class = $context->getRegistry()->getSchema($classGuess->getReference())->getNamespace() . '\\Model' . XNamespaceResolver::subNamespaceSuffix($classGuess) . '\\' . $classGuess->getName();
+            $modelClass = $context->getRegistry()->getSchema($classGuess->getReference())->getNamespace() . '\\Model' . XNamespaceResolver::subNamespaceSuffix($classGuess) . '\\' . $classGuess->getName();
+            $class = $modelClass;
 
+            // A list of lists of models gives one `[]` per list, and a map of models one: the
+            // array denormalizer keeps the keys of the map.
             if ($array) {
-                $class .= '[]';
+                $class .= str_repeat('[]', max(1, $listDepth));
             }
 
-            $returnType = '\\' . $class;
-            $serializeStmt = new Expr\MethodCall(
-                new Expr\Variable('serializer'),
-                'deserialize',
-                [
-                    new Arg(new Expr\Variable('body')),
-                    new Arg(new Scalar\String_($class)),
-                    new Arg(new Scalar\String_($format)),
-                ]
-            );
+            $returnType = $map ? 'array<string, \\' . $modelClass . '>' : '\\' . $class;
+            $serializeStmt = $this->createDeserializeCall($class, $format);
 
             // An enum (enums-as-objects) is read from the decoded JSON value, like an enum
             // property of a model: the serializer may have no enum denormalizer.
@@ -555,18 +633,17 @@ EOD
                 $isBareJsonDecode = true;
                 $serializeStmt = new Expr\StaticCall(new Name\FullyQualified($class), 'from', [new Arg(new Expr\Variable('decodedBody'))]);
             }
-        } elseif ($schema instanceof ($schemaClassName = $this->schemaClassName())) {
+        } elseif ($schema instanceof ($schemaClassName = $this->schemaClassName()) || ($hasContent && null === $schema && 'json' === $format)) {
+            // A schema without a model, or a JSON content type without a schema, gives the
+            // decoded JSON.
             $isBareJsonDecode = true;
             $serializeStmt = new Expr\Variable('decodedBody');
-
-            $scalarReturnType = $this->convertResponseType($schema);
-
-            if (null !== $scalarReturnType) {
-                $returnType = $scalarReturnType;
-            }
+            $returnType = $this->convertResponseType($schema) ?? 'mixed';
+            // A map of scalars is an array: a JSON object would decode to a \stdClass.
+            $decodeAssociative = str_starts_with($returnType, 'array<string, ');
         }
 
-        $lowerBound = $this->isStatusCodeRange($status) ? $this->statusCodeRangeBounds($status)[0] : (int) $status;
+        $lowerBound = $this->statusLowerBound($status);
 
         // The denormalizer of an enum gives a case, and the one of a discriminator parent
         // may give a subclass: no lazy ghost proxy of that class can hold the result.
@@ -635,12 +712,8 @@ EOD
             $contentStatement = [
                 new Stmt\If_(new Expr\FuncCall(new Name('is_object'), [new Arg($decodedBody)]), [
                     'stmts' => [
-                        $this->createDiscriminatorSwitch($decodedBody, $property, $cases, static fn (string $branchClass): array => [
-                            $throwModel(new Expr\MethodCall(new Expr\Variable('serializer'), 'deserialize', [
-                                new Arg(new Expr\Variable('body')),
-                                new Arg(new Scalar\String_($branchClass)),
-                                new Arg(new Scalar\String_($format)),
-                            ])),
+                        $this->createDiscriminatorSwitch($decodedBody, $property, $cases, fn (string $branchClass): array => [
+                            $throwModel($this->createDeserializeCall($branchClass, $format)),
                         ]),
                     ],
                 ]),
@@ -659,22 +732,25 @@ EOD
                 $array,
                 $class,
                 $description,
-                $modelIsOptional
+                $modelIsOptional,
+                carriesBody: $errorCarriesBody
             );
 
             $returnType = null;
             $throwType = '\\' . $context->getCurrentSchema()->getNamespace() . '\\Exception\\' . $exceptionName;
-            // A content type without a model passes null when another content type has one.
+            // A content type without a model passes null when another content type has one. With
+            // no model at all, the exception gets the decoded JSON (or the raw body of a form).
             $arguments = match (true) {
                 null !== $classGuess => [new Arg($serializeStmt), new Arg(new Expr\Variable('response'))],
                 $modelIsOptional => [new Arg(new Expr\ConstFetch(new Name('null'))), new Arg(new Expr\Variable('response'))],
+                $errorCarriesBody => [new Arg($isBareJsonDecode ? new Expr\Variable('decodedBody') : new Expr\Variable('body')), new Arg(new Expr\Variable('response'))],
                 default => [new Arg(new Expr\Variable('response'))],
             };
             $contentStatement = [new Stmt\Expression(new Expr\Throw_(new Expr\New_(new Name($throwType), $arguments)))];
         }
 
         if ($isBareJsonDecode) {
-            $contentStatement = [$this->wrapInMalformedJsonHandling($contentStatement)];
+            $contentStatement = [$this->wrapInMalformedJsonHandling($contentStatement, $decodeAssociative)];
         }
 
         return [$returnType, $throwType, $contentStatement];
@@ -710,12 +786,8 @@ EOD
             $statements = [
                 new Stmt\If_(new Expr\FuncCall(new Name('is_object'), [new Arg($decodedBody)]), [
                     'stmts' => [
-                        $this->createDiscriminatorSwitch($decodedBody, $property, $cases, static fn (string $class): array => [
-                            new Stmt\Return_(new Expr\MethodCall(new Expr\Variable('serializer'), 'deserialize', [
-                                new Arg(new Expr\Variable('body')),
-                                new Arg(new Scalar\String_($class)),
-                                new Arg(new Scalar\String_($format)),
-                            ])),
+                        $this->createDiscriminatorSwitch($decodedBody, $property, $cases, fn (string $class): array => [
+                            new Stmt\Return_($this->createDeserializeCall($class, $format)),
                         ]),
                     ],
                 ]),
@@ -1079,9 +1151,24 @@ EOD
      */
     private function createDeserializeListCall(string $class, string $format): Expr\MethodCall
     {
+        return $this->createRuntimeDeserializeCall('deserializeListResponse', $class, $format);
+    }
+
+    /**
+     * Emit `$this->deserializeResponse($serializer, $body, $type, $format)`: the runtime helper
+     * turns a malformed JSON body into a MalformedJsonException, like a body decoded with
+     * json_decode(), instead of the exception of the serializer.
+     */
+    private function createDeserializeCall(string $class, string $format): Expr\MethodCall
+    {
+        return $this->createRuntimeDeserializeCall('deserializeResponse', $class, $format);
+    }
+
+    private function createRuntimeDeserializeCall(string $method, string $class, string $format): Expr\MethodCall
+    {
         return new Expr\MethodCall(
             new Expr\Variable('this'),
-            'deserializeListResponse',
+            $method,
             [
                 new Arg(new Expr\Variable('serializer')),
                 new Arg(new Expr\Variable('body')),
@@ -1098,8 +1185,9 @@ EOD
      * error exception when one is being built).
      *
      * @param Stmt[] $statements
+     * @param bool   $associative Decode JSON objects into arrays (a map) instead of \stdClass
      */
-    private function wrapInMalformedJsonHandling(array $statements): Stmt\TryCatch
+    private function wrapInMalformedJsonHandling(array $statements, bool $associative = false): Stmt\TryCatch
     {
         return new Stmt\TryCatch(
             array_merge(
@@ -1108,7 +1196,7 @@ EOD
                         new Expr\Variable('decodedBody'),
                         new Expr\FuncCall(new Name('json_decode'), [
                             new Arg(new Expr\Variable('body')),
-                            new Arg(new Expr\ConstFetch(new Name('false'))),
+                            new Arg(new Expr\ConstFetch(new Name($associative ? 'true' : 'false'))),
                             new Arg(new Scalar\LNumber(512)),
                             new Arg(new Expr\ConstFetch(new Name('JSON_THROW_ON_ERROR'))),
                         ])
@@ -1132,38 +1220,64 @@ EOD
         );
     }
 
+    /**
+     * The docblock type of the decoded JSON of a schema without a model, or null when the
+     * schema does not tell (the value can be anything).
+     *
+     * A `number` decodes to an int or a float (`2` and `2.5`), an object to a \stdClass, and a
+     * map of scalars (decoded as an associative array) to `array<string, T>`. A schema that
+     * allows `null` (a `null` type, OpenAPI 3.0 `nullable`) adds `|null`.
+     */
     private function convertResponseType($schema): ?string
     {
         if (!$schema instanceof ($schemaClassName = $this->schemaClassName())) {
             return null;
         }
 
-        $type = ($schema->type ?? null);
+        $types = $schema->type ?? null;
+        $types = \is_array($types) ? $types : (null === $types ? [] : [$types]);
+        $nullable = $this->isNullable($schema);
+        $types = array_values(array_filter($types, static fn ($type): bool => 'null' !== $type));
 
-        if (\is_array($type)) {
-            $type = array_filter($type, static fn ($t) => $t !== 'null');
-            $type = reset($type) ?: null;
+        if ([] === $types && null !== ($schema->enum ?? null) && \count($schema->enum ?? null) > 0) {
+            $types = ['string'];
         }
 
-        if (null === $type && null !== ($schema->enum ?? null) && \count($schema->enum ?? null) > 0) {
-            $type = 'string';
+        $docTypes = [];
+        foreach ($types as $type) {
+            $docType = 'object' === $type ? $this->convertMapType($schema) ?? '\\stdClass' : self::scalarDocType($type);
+
+            // A type the generator does not know: the value can be anything.
+            if (null === $docType) {
+                return null;
+            }
+
+            $docTypes[] = $docType;
         }
 
-        return match ($type) {
-            'string' => 'string',
-            'number' => $this->isNumberFloat(
-                $schema->format ?? null,
-                $schema->default ?? null,
-                $schema->minimum ?? null,
-                $schema->maximum ?? null,
-                $schema->multipleOf ?? null,
-                $schema->enum ?? null
-            ) ? 'float' : 'int',
-            'boolean' => 'bool',
-            'integer' => 'int',
-            'array' => 'array',
-            default => null,
-        };
+        if ([] === $docTypes) {
+            return null;
+        }
+
+        return implode('|', array_unique($docTypes)) . ($nullable ? '|null' : '');
+    }
+
+    /**
+     * `array<string, T>` for an object schema whose only keyword is an `additionalProperties`
+     * schema of a scalar type, or null.
+     */
+    private function convertMapType(object $schema): ?string
+    {
+        $schemaClassName = $this->schemaClassName();
+        $values = $schema->additionalProperties ?? null;
+
+        if (!$values instanceof $schemaClassName || [] !== (array) (($schema->properties ?? null) ?? [])) {
+            return null;
+        }
+
+        $valueType = 'array' === ($values->type ?? null) ? null : self::scalarDocType($values->type ?? null);
+
+        return null === $valueType ? null : 'array<string, ' . $valueType . ($this->isNullable($values) ? '|null' : '') . '>';
     }
 
     private function createStatusCondition(int|string $status): Expr\BinaryOp

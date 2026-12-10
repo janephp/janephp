@@ -64,7 +64,7 @@ class AddAvcSignaturePackageV2DownloadAndInstallLastChecked extends \Jane\Compon
             throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\AddAvcSignaturePackageV2DownloadAndInstallLastCheckedUnprocessableEntityException($response);
         }
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AvcDownloadLatestInstallableSignaturePackage', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AvcDownloadLatestInstallableSignaturePackage', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException($status, $body, $response);
     }

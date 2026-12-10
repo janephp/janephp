@@ -39,6 +39,7 @@ class Foo extends \Jane\Component\OpenApi3\Tests\Expected\ParameterTypeReference
     /**
      * {@inheritdoc}
      *
+     * @throws \Jane\Component\OpenApi3\Tests\Expected\ParameterTypeReference\Exception\FooDefaultException
      *
      * @return null
      */
@@ -46,7 +47,11 @@ class Foo extends \Jane\Component\OpenApi3\Tests\Expected\ParameterTypeReference
     {
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
-        return null;
+        if ($status >= 200 && $status < 300) {
+            return null;
+        } else {
+            throw new \Jane\Component\OpenApi3\Tests\Expected\ParameterTypeReference\Exception\FooDefaultException($body, $response);
+        }
     }
     public function getAuthenticationScopes(): array
     {

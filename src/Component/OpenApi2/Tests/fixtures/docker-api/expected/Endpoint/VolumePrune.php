@@ -56,10 +56,10 @@ class VolumePrune extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Do
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Docker\Api\Model\VolumesPrunePostResponse200', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Docker\Api\Model\VolumesPrunePostResponse200', 'json');
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\VolumePruneInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\VolumePruneInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

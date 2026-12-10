@@ -60,7 +60,7 @@ class FindLwapp2scg extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Run
             throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindLwapp2scgInternalServerErrorException($response);
         }
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemLwapp2scgConfiguration', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemLwapp2scgConfiguration', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException($status, $body, $response);
     }

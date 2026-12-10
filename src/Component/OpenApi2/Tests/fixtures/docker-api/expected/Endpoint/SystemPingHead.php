@@ -38,7 +38,7 @@ class SystemPingHead extends \Docker\Api\Runtime\Client\BaseEndpoint implements 
         }
         if (500 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'json') !== false) {
-                throw new \Docker\Api\Exception\SystemPingHeadInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\SystemPingHeadInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\SystemPingHeadInternalServerErrorException(null, $response);
         }

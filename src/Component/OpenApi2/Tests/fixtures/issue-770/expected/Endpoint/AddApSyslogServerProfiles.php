@@ -66,7 +66,7 @@ class AddApSyslogServerProfiles extends \Jane\Component\OpenApi3\Tests\Expected\
             throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\AddApSyslogServerProfilesUnprocessableEntityException($response);
         }
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonCreateResult', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonCreateResult', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException($status, $body, $response);
     }

@@ -1,0 +1,138 @@
+swagger: '2.0'
+info:
+  title: Response handling
+  version: 1.0.0
+host: api.example.com
+schemes: [https]
+produces:
+  - application/json
+paths:
+  /default-model:
+    get:
+      operationId: getDefaultModel
+      responses:
+        '200':
+          description: The pet
+          schema:
+            $ref: '#/definitions/Pet'
+        default:
+          description: Unexpected error
+          schema:
+            $ref: '#/definitions/Error'
+  /default-empty:
+    delete:
+      operationId: deleteDefaultEmpty
+      responses:
+        default:
+          description: Done
+  /text-error:
+    get:
+      operationId: getTextError
+      produces:
+        - text/plain
+      responses:
+        '200':
+          description: The name
+          schema:
+            type: string
+        '400':
+          description: Bad request
+          schema:
+            type: string
+  /schemaless:
+    get:
+      operationId: getSchemaless
+      responses:
+        '200':
+          description: Any JSON
+          schema: {}
+  /scalar-error:
+    get:
+      operationId: getScalarError
+      responses:
+        '200':
+          description: The pet
+          schema:
+            $ref: '#/definitions/Pet'
+        '409':
+          description: Conflict
+          schema:
+            type: string
+  /map:
+    get:
+      operationId: getMap
+      responses:
+        '200':
+          description: The pets by name
+          schema:
+            type: object
+            additionalProperties:
+              $ref: '#/definitions/Pet'
+  /scalar-map:
+    get:
+      operationId: getScalarMap
+      responses:
+        '200':
+          description: The counts by name
+          schema:
+            type: object
+            additionalProperties:
+              type: integer
+  /nested-list:
+    get:
+      operationId: getNestedList
+      responses:
+        '200':
+          description: The pets by page
+          schema:
+            type: array
+            items:
+              type: array
+              items:
+                $ref: '#/definitions/Pet'
+  /list:
+    get:
+      operationId: getList
+      responses:
+        '200':
+          description: The pets
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/Pet'
+        '400':
+          description: The errors
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/Error'
+  /number:
+    get:
+      operationId: getNumber
+      responses:
+        '200':
+          description: A nullable number
+          schema:
+            type: number
+            x-nullable: true
+  /html:
+    get:
+      operationId: getHtml
+      produces:
+        - text/html
+      responses:
+        '200':
+          description: A page
+          schema:
+            type: string
+definitions:
+  Pet:
+    type: object
+    properties:
+      name:
+        type: string
+  Error:
+    type: object
+    properties:
+      message:
+        type: string

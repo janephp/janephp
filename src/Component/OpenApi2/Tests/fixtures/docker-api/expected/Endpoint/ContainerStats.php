@@ -82,7 +82,7 @@ class ContainerStats extends \Docker\Api\Runtime\Client\BaseEndpoint implements 
      * @throws \Docker\Api\Exception\ContainerStatsInternalServerErrorException
      * @throws \Docker\Api\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
@@ -97,10 +97,10 @@ class ContainerStats extends \Docker\Api\Runtime\Client\BaseEndpoint implements 
             }
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\ContainerStatsNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\ContainerStatsNotFoundException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\ContainerStatsInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\ContainerStatsInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

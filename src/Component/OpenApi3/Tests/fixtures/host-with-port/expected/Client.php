@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\Expected\HostWithPort;
 class Client extends \Jane\Component\OpenApi3\Tests\Expected\HostWithPort\Runtime\Client\Client
 {
     /**
+     * @throws \Jane\Component\OpenApi3\Tests\Expected\HostWithPort\Exception\TestHostDefaultException
      *
      * @return null
      */

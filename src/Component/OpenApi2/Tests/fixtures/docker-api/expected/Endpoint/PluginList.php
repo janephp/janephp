@@ -64,7 +64,7 @@ class PluginList extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
             return $this->deserializeListResponse($serializer, $body, 'Docker\Api\Model\Plugin[]', 'json');
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\PluginListInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\PluginListInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

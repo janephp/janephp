@@ -309,9 +309,15 @@ There are many ways to use it. You can either use the `__type` key to specify a 
  `\Generator` that requests the pages one after the other and yields their items. Disabled by default. See the
  [Paginated operations](#paginated-operations) section for more details.
 - `generate-error-exceptions`: Will generate a dedicated exception class for every declared error response (status >= 400)
- and throw it with the deserialized typed error model. When disabled, declared error responses are denormalized into
- their typed model and returned like any other response. Undeclared statuses remain governed by
- `throw-unexpected-status-code`. By default, it's enabled.
+ and throw it with the deserialized typed error model. An error response without a model gives its body through
+ `getBody()` instead: the decoded JSON, or the raw body of another content type (`text/plain`, XML...). The `default`
+ response only covers the statuses no other response declares: a 2xx one returns its value, and any other one throws
+ `<Operation>DefaultException`, which extends the generated `DefaultException` (an `ApiException`, neither a
+ `ClientException` nor a `ServerException`) and gives the status through `getStatusCode()`. When disabled, declared
+ error responses are denormalized into their typed model and returned like any other response, and a non-2xx status
+ reaching `default` is an unmatched response. Undeclared statuses remain governed by `throw-unexpected-status-code`.
+ A malformed JSON body always throws a `Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException`. By
+ default, it's enabled.
 - `throw-unexpected-status-code`: Will throw a `BadResponseException` if nothing has been matched during
  the transformation of the Endpoint body (including described exceptions). This exception extends
  `UnexpectedStatusCodeException` and exposes the original response through its `getResponse()` method.

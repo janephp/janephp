@@ -78,7 +78,7 @@ class NetworkList extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Do
             return $this->deserializeListResponse($serializer, $body, 'Docker\Api\Model\Network[]', 'json');
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\NetworkListInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\NetworkListInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

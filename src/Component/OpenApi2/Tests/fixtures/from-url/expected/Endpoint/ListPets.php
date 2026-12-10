@@ -43,6 +43,7 @@ class ListPets extends \Jane\Component\OpenApi2\Tests\Expected\FromUrl\Runtime\C
     /**
      * {@inheritdoc}
      *
+     * @throws \Jane\Component\OpenApi2\Tests\Expected\FromUrl\Exception\ListPetsDefaultException
      *
      * @return \Jane\Component\OpenApi2\Tests\Expected\FromUrl\Model\Pet[]|\Jane\Component\OpenApi2\Tests\Expected\FromUrl\Model\Error
      */
@@ -53,7 +54,14 @@ class ListPets extends \Jane\Component\OpenApi2\Tests\Expected\FromUrl\Runtime\C
         if (200 === $status) {
             return $this->deserializeListResponse($serializer, $body, 'Jane\Component\OpenApi2\Tests\Expected\FromUrl\Model\Pet[]', 'json');
         }
-        return $serializer->deserialize($body, 'Jane\Component\OpenApi2\Tests\Expected\FromUrl\Model\Error', 'json');
+        if ($status >= 200 && $status < 300) {
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi2\Tests\Expected\FromUrl\Model\Error', 'json');
+        } else {
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Jane\Component\OpenApi2\Tests\Expected\FromUrl\Exception\ListPetsDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi2\Tests\Expected\FromUrl\Model\Error', 'json'), $response);
+            }
+            throw new \Jane\Component\OpenApi2\Tests\Expected\FromUrl\Exception\ListPetsDefaultException(null, $response);
+        }
     }
     public function getAuthenticationScopes(): array
     {

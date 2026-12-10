@@ -227,8 +227,16 @@ class SwaggerParityRuntimeTest extends TestCase
 
         self::assertInstanceOf(self::RESPONSES . '\Model\Pet', $client->getDefaultFirst());
 
+        // A non-2xx status reaching `default` throws its exception, with the model.
         $status = 500;
-        self::assertInstanceOf(self::RESPONSES . '\Model\Error', $client->getDefaultFirst());
+        try {
+            $client->getDefaultFirst();
+            self::fail('The default exception is thrown.');
+        } catch (\Throwable $exception) {
+            self::assertInstanceOf(self::RESPONSES . '\Exception\GetDefaultFirstDefaultException', $exception);
+            self::assertInstanceOf(self::RESPONSES . '\Model\Error', [$exception, 'getError']());
+            self::assertSame(500, [$exception, 'getStatusCode']());
+        }
     }
 
     public function testBasePathWithoutHostPrefixesTheUri(): void

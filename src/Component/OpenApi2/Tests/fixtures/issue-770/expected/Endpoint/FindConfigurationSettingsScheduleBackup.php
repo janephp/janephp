@@ -60,7 +60,7 @@ class FindConfigurationSettingsScheduleBackup extends \Jane\Component\OpenApi3\T
             throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindConfigurationSettingsScheduleBackupInternalServerErrorException($response);
         }
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationScheduleBackup', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationScheduleBackup', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException($status, $body, $response);
     }

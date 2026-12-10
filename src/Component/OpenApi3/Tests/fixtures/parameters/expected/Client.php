@@ -12,6 +12,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Parameters\Runtime\
      * @param array{
      *    "testHeader"?: string,
      * } $headerParameters
+     * @throws \Jane\Component\OpenApi3\Tests\Expected\Parameters\Exception\TestGetWithPathParametersDefaultException
      *
      * @return null
      */
@@ -27,6 +28,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Parameters\Runtime\
      * @param array{
      *    "testHeader"?: string,
      * } $headerParameters
+     * @throws \Jane\Component\OpenApi3\Tests\Expected\Parameters\Exception\TestPostWithPathParametersDefaultException
      *
      * @return null
      */

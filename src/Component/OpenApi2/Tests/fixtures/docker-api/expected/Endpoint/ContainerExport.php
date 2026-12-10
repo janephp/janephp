@@ -50,13 +50,13 @@ class ContainerExport extends \Docker\Api\Runtime\Client\BaseEndpoint implements
         }
         if (404 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'json') !== false) {
-                throw new \Docker\Api\Exception\ContainerExportNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\ContainerExportNotFoundException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\ContainerExportNotFoundException(null, $response);
         }
         if (500 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'json') !== false) {
-                throw new \Docker\Api\Exception\ContainerExportInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\ContainerExportInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\ContainerExportInternalServerErrorException(null, $response);
         }

@@ -53,7 +53,7 @@ class ListItems extends \Jane\Component\OpenApi2\Tests\Expected\PaginationCursor
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi2\Tests\Expected\PaginationCursor\Model\ItemPage', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi2\Tests\Expected\PaginationCursor\Model\ItemPage', 'json');
         }
         throw new \Jane\Component\OpenApi2\Tests\Expected\PaginationCursor\Exception\BadResponseException($status, $body, $response);
     }

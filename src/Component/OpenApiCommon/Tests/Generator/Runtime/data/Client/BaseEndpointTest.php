@@ -4,10 +4,15 @@ declare(strict_types=1);
 
 namespace Jane\Component\OpenApiCommon\Tests\Generator\Runtime\data\Client;
 
+use Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\OptionsResolver\Exception\UndefinedOptionsException;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Serializer\Encoder\JsonEncoder;
+use Symfony\Component\Serializer\Exception\NotEncodableValueException;
+use Symfony\Component\Serializer\Normalizer\ArrayDenormalizer;
+use Symfony\Component\Serializer\Serializer;
 use Symfony\Component\Serializer\SerializerInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
@@ -499,6 +504,100 @@ final class BaseEndpointTest extends TestCase
         };
 
         self::assertSame(['first', 'second'], $endpoint->callDeserializeListResponse($serializer, 'body', 'Acme\Model\Item[]'));
+    }
+
+    /**
+     * A malformed JSON body read through the serializer throws the MalformedJsonException of a
+     * body decoded by the generated code, for a model and for a list.
+     */
+    public function testDeserializeResponseTurnsMalformedJsonIntoAMalformedJsonException(): void
+    {
+        $serializer = new Serializer([new ArrayDenormalizer()], [new JsonEncoder()]);
+        $endpoint = $this->getDeserializingEndpoint();
+
+        foreach (['deserializeResponse' => \stdClass::class, 'deserializeListResponse' => \stdClass::class . '[]'] as $method => $type) {
+            try {
+                $endpoint->deserialize($method, $serializer, '{"broken": ', $type, 'json');
+                self::fail($method . ' did not throw.');
+            } catch (MalformedJsonException $exception) {
+                self::assertSame('Malformed JSON response body.', $exception->getMessage());
+                self::assertInstanceOf(NotEncodableValueException::class, $exception->getPrevious());
+            }
+        }
+    }
+
+    /**
+     * Another format keeps the exception of the serializer: it may mean the serializer has no
+     * decoder for that format.
+     */
+    public function testDeserializeResponseKeepsTheExceptionOfAnotherFormat(): void
+    {
+        $serializer = new Serializer([], [new JsonEncoder()]);
+
+        $this->expectException(NotEncodableValueException::class);
+        $this->getDeserializingEndpoint()->deserialize('deserializeResponse', $serializer, 'a=b', \stdClass::class, 'form');
+    }
+
+    public function testDeserializeResponseReturnsTheDeserializedValue(): void
+    {
+        $serializer = $this->createStub(SerializerInterface::class);
+        $model = new \stdClass();
+        $serializer->method('deserialize')->willReturn($model);
+
+        self::assertSame($model, $this->getDeserializingEndpoint()->deserialize('deserializeResponse', $serializer, '{}', \stdClass::class, 'json'));
+    }
+
+    private function getDeserializingEndpoint(): object
+    {
+        return new class() extends \BaseEndpoint {
+            public function deserialize(string $method, SerializerInterface $serializer, string $body, string $type, string $format): mixed
+            {
+                return $this->{$method}($serializer, $body, $type, $format);
+            }
+
+            public function getMethod(): string
+            {
+                return 'GET';
+            }
+
+            public function getBody(SerializerInterface $serializer): array
+            {
+                return [[], null];
+            }
+
+            public function getUri(): string
+            {
+                return '/test';
+            }
+
+            public function getAuthenticationScopes(): array
+            {
+                return [];
+            }
+
+            protected function transformResponseBody(
+                ResponseInterface $response,
+                SerializerInterface $serializer,
+                ?string $contentType = null,
+            ) {
+                return null;
+            }
+
+            public function getFetchMode(): string
+            {
+                return 'lazy';
+            }
+
+            public function getTargetClass(): ?string
+            {
+                return null;
+            }
+
+            public function parseResponse(ResponseInterface $response, SerializerInterface $serializer)
+            {
+                return $response;
+            }
+        };
     }
 
     public function testDeserializeListResponsePreservesTraversableKeys(): void

@@ -6,14 +6,22 @@ class PortfolioUserPermissionsBadRequestException extends BadRequestException
 {
     public function __construct(
         /**
-         * @var \Symfony\Contracts\HttpClient\ResponseInterface|null
+         * @var mixed The decoded JSON body, or the raw body of another content type
          */
-        private readonly ?\Symfony\Contracts\HttpClient\ResponseInterface $response = null
+        private readonly mixed $body,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response
     )
     {
         parent::__construct('Bad Request');
     }
-    public function getResponse(): ?\Symfony\Contracts\HttpClient\ResponseInterface
+    public function getBody(): mixed
+    {
+        return $this->body;
+    }
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

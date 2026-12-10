@@ -75,14 +75,13 @@ class UndeclaredStatusResponseTest extends TestCase
     }
 
     /**
-     * When no declared response yields a value (here: a binary `default`
-     * response, only a 2xx response returns a raw body), the docblock falls
-     * back to the `mixed` of the abstract method instead of an empty
-     * `@return`.
+     * When no declared response yields a value (here: only error responses,
+     * which throw), the docblock falls back to the `mixed` of the abstract
+     * method instead of an empty `@return`.
      */
     public function testTheReturnTypeFallsBackToMixedWhenNoResponseYieldsAValue(): void
     {
-        [$fixtureDirectory, $generatedDirectory] = $this->generateClient([], false, 'image/png', 'default');
+        [$fixtureDirectory, $generatedDirectory] = $this->generateClient([], false, 'image/png', '500');
 
         try {
             $endpointContent = file_get_contents($generatedDirectory . '/Endpoint/GetPet.php');
@@ -95,8 +94,9 @@ class UndeclaredStatusResponseTest extends TestCase
     }
 
     /**
-     * A `default` response without content already closes the chain with an
-     * unconditional return: nothing is appended after it.
+     * A `default` response without content already closes the chain: a 2xx
+     * status returns null and any other one throws the `default` exception.
+     * Nothing is appended after it.
      */
     public function testNothingIsAppendedAfterAContentLessDefaultResponse(): void
     {
@@ -105,7 +105,7 @@ class UndeclaredStatusResponseTest extends TestCase
         try {
             $endpointContent = file_get_contents($generatedDirectory . '/Endpoint/GetPet.php');
             self::assertIsString($endpointContent);
-            self::assertStringContainsString("        return null;\n    }", $endpointContent);
+            self::assertStringContainsString("        if (\$status >= 200 && \$status < 300) {\n            return null;\n        } else {\n            throw new \\Jane\\Component\\OpenApi3\\Tests\\UndeclaredStatusExpected\\Exception\\GetPetDefaultException(\$body, \$response);\n        }\n    }", $endpointContent);
             self::assertStringNotContainsString('BadResponseException', $endpointContent);
         } finally {
             $this->removeDirectory($fixtureDirectory);

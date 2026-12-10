@@ -36,12 +36,12 @@ class ListOfCompanyPreDefinedSearches extends \CreditSafe\API\Runtime\Client\Bas
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'CreditSafe\API\Model\CompliancePreDefinedSearches', 'json');
+            return $this->deserializeResponse($serializer, $body, 'CreditSafe\API\Model\CompliancePreDefinedSearches', 'json');
         }
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\ListOfCompanyPreDefinedSearchesBadRequestException($response);
+                throw new \CreditSafe\API\Exception\ListOfCompanyPreDefinedSearchesBadRequestException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -49,7 +49,7 @@ class ListOfCompanyPreDefinedSearches extends \CreditSafe\API\Runtime\Client\Bas
         if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\ListOfCompanyPreDefinedSearchesUnauthorizedException($response);
+                throw new \CreditSafe\API\Exception\ListOfCompanyPreDefinedSearchesUnauthorizedException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -57,7 +57,7 @@ class ListOfCompanyPreDefinedSearches extends \CreditSafe\API\Runtime\Client\Bas
         if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\ListOfCompanyPreDefinedSearchesForbiddenException($response);
+                throw new \CreditSafe\API\Exception\ListOfCompanyPreDefinedSearchesForbiddenException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }

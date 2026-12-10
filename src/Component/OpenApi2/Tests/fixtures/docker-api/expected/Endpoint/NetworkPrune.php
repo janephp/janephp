@@ -57,10 +57,10 @@ class NetworkPrune extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Docker\Api\Model\NetworksPrunePostResponse200', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Docker\Api\Model\NetworksPrunePostResponse200', 'json');
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\NetworkPruneInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\NetworkPruneInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

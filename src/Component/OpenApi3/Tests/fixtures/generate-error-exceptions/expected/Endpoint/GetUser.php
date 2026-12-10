@@ -33,16 +33,16 @@ class GetUser extends \Jane\Component\OpenApi3\Tests\Expected\GenerateErrorExcep
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\GenerateErrorExceptions\Model\User', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\GenerateErrorExceptions\Model\User', 'json');
         }
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\GenerateErrorExceptions\Model\Error', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\GenerateErrorExceptions\Model\Error', 'json');
         }
         if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\GenerateErrorExceptions\Model\Error', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\GenerateErrorExceptions\Model\Error', 'json');
         }
         if ($contentType !== null && (201 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\GenerateErrorExceptions\Model\User', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\GenerateErrorExceptions\Model\User', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\GenerateErrorExceptions\Exception\BadResponseException($status, $body, $response);
     }

@@ -2,8 +2,10 @@
 
 namespace Jane\Component\OpenApi2\Tests\Expected\NullHandling\Runtime\Client;
 
+use Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException;
 use Jane\Component\OpenApiRuntime\Client\MultipartStreamBuilder;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Serializer\Exception\NotEncodableValueException;
 use Symfony\Component\Serializer\SerializerInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 abstract class BaseEndpoint implements Endpoint
@@ -11,7 +13,13 @@ abstract class BaseEndpoint implements Endpoint
     protected array $formParameters = [];
     protected array $queryParameters = [];
     protected array $headerParameters = [];
+    protected array $cookieParameters = [];
     protected mixed $body;
+    /**
+     * The request body media type the caller chose, without parameters and lowercased: null lets
+     * the body decide (the first declared media type its value matches).
+     */
+    protected ?string $requestContentType = null;
     abstract public function getMethod(): string;
     /**
      * File or binary content must be given as a resource (fopen(...)) or as the content string, never as a file path.
@@ -38,6 +46,10 @@ abstract class BaseEndpoint implements Endpoint
         foreach ($optionsResolved as $key => $value) {
             if (\array_key_exists($key, $styles)) {
                 if (null === $value) {
+                    continue;
+                }
+                if (isset($styles[$key]['contentType'])) {
+                    $queryParameters[] = sprintf('%s=%s', rawurlencode($styles[$key]['name'] ?? $key), rawurlencode($this->encodeContentValue($value, $styles[$key]['contentType'])));
                     continue;
                 }
                 foreach ($this->encodeStyledValue($styles[$key]['name'] ?? $key, $value, $styles[$key], \in_array($key, $allowReserved, true)) as $encodedValue) {
@@ -73,11 +85,61 @@ abstract class BaseEndpoint implements Endpoint
         $resolvedHeaders = $headersResolver->resolve($headerParameters);
         $headerStyles = $this->getHeaderStyles();
         foreach ($resolvedHeaders as $name => $value) {
-            if (\is_array($value) && \array_key_exists($name, $headerStyles)) {
-                $resolvedHeaders[$name] = implode($this->styleSeparator($headerStyles[$name]['style'] ?? 'simple', false), array_map($this->stringifyScalar(...), $value));
+            if (null === $value || !\array_key_exists($name, $headerStyles)) {
+                continue;
+            }
+            if (isset($headerStyles[$name]['contentType'])) {
+                $resolvedHeaders[$name] = $this->encodeContentValue($value, $headerStyles[$name]['contentType']);
+            } elseif (\is_array($value)) {
+                $resolvedHeaders[$name] = $this->encodeHeaderValue($value, $headerStyles[$name]['style'] ?? 'simple', $headerStyles[$name]['explode'] ?? false);
             }
         }
+        $cookie = $this->getCookieHeader();
+        if ('' !== $cookie) {
+            $resolvedHeaders['Cookie'] = $cookie;
+        }
         return array_merge($this->getExtraHeaders(), $baseHeaders, $resolvedHeaders);
+    }
+    /**
+     * Builds the `Cookie` header from the cookie parameters: `name=value; name2=value2`.
+     *
+     * Values are percent-encoded. Arrays and objects are joined with `,` (`a,b` for a list,
+     * `k1,v1,k2,v2` for an object): the exploded `form` style OpenAPI 3.0 and 3.1 default to
+     * would repeat the cookie name, which a `Cookie` header cannot carry. Null values are not sent.
+     */
+    protected function getCookieHeader(): string
+    {
+        $cookies = $this->getCookiesOptionsResolver()->resolve($this->cookieParameters);
+        $styles = $this->getCookieStyles();
+        $pairs = [];
+        foreach ($cookies as $name => $value) {
+            if (null === $value) {
+                continue;
+            }
+            if (isset($styles[$name]['contentType'])) {
+                $value = rawurlencode($this->encodeContentValue($value, $styles[$name]['contentType']));
+            } elseif (\is_array($value)) {
+                $value = implode(',', $this->encodeStyledPathParts($value, false));
+            } else {
+                $value = rawurlencode($this->stringifyScalar($value));
+            }
+            $pairs[] = sprintf('%s=%s', $name, $value);
+        }
+        return implode('; ', $pairs);
+    }
+    protected function getCookiesOptionsResolver(): OptionsResolver
+    {
+        return new OptionsResolver();
+    }
+    /**
+     * Declares how cookie parameters are serialized, with the shape of getQueryStyles():
+     * only `contentType` is read, the other cookies are joined as described in getCookieHeader().
+     *
+     * @return array<string, array{style?: string, explode?: bool, contentType?: string}>
+     */
+    protected function getCookieStyles(): array
+    {
+        return [];
     }
     protected function getQueryOptionsResolver(): OptionsResolver
     {
@@ -91,12 +153,14 @@ abstract class BaseEndpoint implements Endpoint
      * Declares the OpenAPI serialization style of query parameters.
      *
      * Keys are query parameter names, values follow the shape
-     * ['style' => string, 'explode' => bool, 'name' => string]. Parameters with an
-     * explicit `content` must not be declared here: content based
-     * serialization takes precedence over styles. `name` is the name sent on
-     * the wire when it differs from the option key (`tags[]` for the option `tags`).
+     * ['style' => string, 'explode' => bool, 'name' => string] or, for a
+     * parameter declaring a `content` instead of a schema,
+     * ['contentType' => string, 'name' => string]: the value is encoded with
+     * that media type (JSON for `application/json` and `+json` types) and sent
+     * percent-encoded as `name=value`. `name` is the name sent on the wire when
+     * it differs from the option key (`tags[]` for the option `tags`).
      *
-     * @return array<string, array{style?: string, explode?: bool, name?: string}>
+     * @return array<string, array{style?: string, explode?: bool, name?: string, contentType?: string}>
      */
     protected function getQueryStyles(): array
     {
@@ -113,10 +177,13 @@ abstract class BaseEndpoint implements Endpoint
         return [];
     }
     /**
-     * Declares the serialization style of array header parameters (OpenAPI 2 `collectionFormat`):
-     * the values are joined with the delimiter of the style.
+     * Declares the serialization of array and object header parameters: OpenAPI 3 `simple` style
+     * or OpenAPI 2 `collectionFormat`. A list joins its values with the delimiter of the style
+     * (`a,b`), an object its keys and values (`k1,v1,k2,v2`, or `k1=v1,k2=v2` when exploded).
+     * A parameter declaring a `content` is declared as ['contentType' => string]: its value is
+     * encoded with that media type (JSON for `application/json` and `+json` types).
      *
-     * @return array<string, array{style?: string, explode?: bool}>
+     * @return array<string, array{style?: string, explode?: bool, contentType?: string}>
      */
     protected function getHeaderStyles(): array
     {
@@ -130,11 +197,12 @@ abstract class BaseEndpoint implements Endpoint
      * Declares the OpenAPI serialization style of path parameters.
      *
      * Keys are path parameter names, values follow the shape
-     * ['style' => string, 'explode' => bool]. Parameters without a
-     * declaration are serialized with the OpenAPI defaults
-     * (`simple`, not exploded).
+     * ['style' => string, 'explode' => bool], or ['contentType' => string]
+     * for a parameter declaring a `content` (the value is encoded with that
+     * media type, then percent-encoded). Parameters without a declaration are
+     * serialized with the OpenAPI defaults (`simple`, not exploded).
      *
-     * @return array<string, array{style?: string, explode?: bool}>
+     * @return array<string, array{style?: string, explode?: bool, contentType?: string}>
      */
     protected function getPathStyles(): array
     {
@@ -152,6 +220,9 @@ abstract class BaseEndpoint implements Endpoint
     protected function encodePathStyledValue(string $name, mixed $value): string
     {
         $styleConfig = $this->getPathStyles()[$name] ?? [];
+        if (isset($styleConfig['contentType'])) {
+            return rawurlencode($this->encodeContentValue($value, $styleConfig['contentType']));
+        }
         $style = $styleConfig['style'] ?? 'simple';
         $explode = $styleConfig['explode'] ?? false;
         return match ($style) {
@@ -184,6 +255,10 @@ abstract class BaseEndpoint implements Endpoint
         $encodedName = rawurlencode($name);
         if (!$explode) {
             return sprintf(';%s=%s', $encodedName, implode(',', $parts));
+        }
+        // An exploded object drops the parameter name: each property is a `;key=value` pair.
+        if (\is_array($value) && !\array_is_list($value)) {
+            return ';' . implode(';', $parts);
         }
         return implode('', array_map(fn(string $part): string => sprintf(';%s=%s', $encodedName, $part), $parts));
     }
@@ -298,7 +373,24 @@ abstract class BaseEndpoint implements Endpoint
      */
     protected function deserializeListResponse(SerializerInterface $serializer, string $body, string $type, string $format = 'json'): array
     {
-        return \iterator_to_array($serializer->deserialize($body, $type, $format));
+        return \iterator_to_array($this->deserializeResponse($serializer, $body, $type, $format));
+    }
+    /**
+     * Deserialize a response body into a model.
+     *
+     * A JSON body that does not parse throws the same MalformedJsonException as a body the
+     * generated code decodes itself, instead of the NotEncodableValueException of the serializer.
+     */
+    protected function deserializeResponse(SerializerInterface $serializer, string $body, string $type, string $format = 'json'): mixed
+    {
+        try {
+            return $serializer->deserialize($body, $type, $format);
+        } catch (NotEncodableValueException $exception) {
+            if ('json' !== $format) {
+                throw $exception;
+            }
+            throw new MalformedJsonException('Malformed JSON response body.', 0, $exception);
+        }
     }
     /**
      * Normalize a form or multipart body.
@@ -334,29 +426,237 @@ abstract class BaseEndpoint implements Endpoint
     }
     /**
      * A body sent as is (text/plain, application/octet-stream...): a string or a resource.
-     * A scalar is sent as its string.
+     * A scalar is sent as its string, an array or an object as its JSON.
+     *
+     * A media type range (`*\/*`, `text/*`, `application/*`) is not a type a request can be
+     * sent with: a concrete one is picked from the body, `text/plain` for a `text/*` range,
+     * `application/json` for an array or an object, `application/octet-stream` otherwise.
      */
-    protected function getRawBody(string $contentType): array
+    protected function getRawBody(string $contentType, ?SerializerInterface $serializer = null): array
     {
         if (null === $this->body) {
             return [[], null];
         }
         $body = $this->body;
-        if (\is_bool($body) || \is_int($body) || \is_float($body)) {
+        if ($body instanceof \Psr\Http\Message\StreamInterface) {
+            $body = $this->streamToResource($body);
+        }
+        $structured = \is_array($body) || \is_object($body);
+        $scalar = \is_bool($body) || \is_int($body) || \is_float($body);
+        if ($structured) {
+            if (null !== $serializer) {
+                $body = \is_object($body) ? JsonPayload::encode($serializer, $body) : $serializer->serialize($body, 'json');
+            } else {
+                $body = json_encode($body, \JSON_THROW_ON_ERROR | \JSON_UNESCAPED_SLASHES);
+            }
+        } elseif ($scalar) {
             $body = $this->stringifyScalar($body);
+        }
+        $mediaType = strtolower(trim(explode(';', $contentType, 2)[0]));
+        if (str_contains($mediaType, '*')) {
+            $contentType = match (true) {
+                str_starts_with($mediaType, 'text/'), $scalar && '*/*' === $mediaType => 'text/plain',
+                $structured => 'application/json',
+                default => 'application/octet-stream',
+            };
         }
         return [['Content-Type' => [$contentType]], $body];
     }
     /**
-     * A body sent as application/x-www-form-urlencoded.
+     * A body encoded with a serializer format other than JSON (`xml` for `application/xml`).
+     * The serializer of the client must have an encoder for the format: the body is never sent
+     * unencoded. A string or a resource is the encoded document, and is sent as is.
      */
-    protected function getFormEncodedBody(SerializerInterface $serializer): array
+    protected function getEncodedBody(SerializerInterface $serializer, string $format, string $contentType): array
+    {
+        if (null === $this->body) {
+            return [[], null];
+        }
+        if (\is_string($this->body) || \is_resource($this->body)) {
+            return $this->getRawBody($contentType);
+        }
+        if (!$serializer instanceof \Symfony\Component\Serializer\Encoder\EncoderInterface || !$serializer->supportsEncoding($format)) {
+            throw new \LogicException(sprintf('The "%s" request body must be encoded as "%s", which the serializer of the client does not support: create the client with a serializer that has an encoder for it (for "xml", Symfony\'s XmlEncoder).', $contentType, $format));
+        }
+        return [['Content-Type' => [$contentType]], $serializer->serialize($this->body, $format)];
+    }
+    /**
+     * A body sent as application/x-www-form-urlencoded.
+     *
+     * $encoding holds the OpenAPI `encoding` of its properties: a property declaring a `style`
+     * (with `explode` and `allowReserved`) is sent with that style, as a query parameter is
+     * (`tags=a&tags=b` for an exploded `form`), one declaring a JSON `contentType` as its JSON.
+     * The other properties keep the PHP bracket notation (`tags[0]=a`).
+     *
+     * @param array<string, array{style?: string, explode?: bool, allowReserved?: bool, contentType?: string}> $encoding
+     */
+    protected function getFormEncodedBody(SerializerInterface $serializer, string $contentType = 'application/x-www-form-urlencoded', array $encoding = []): array
     {
         if (null === $this->body) {
             return [[], null];
         }
         $body = $this->normalizeBody($serializer, $this->body);
-        return [['Content-Type' => ['application/x-www-form-urlencoded']], \is_array($body) ? http_build_query($body) : $this->stringifyScalar($body)];
+        if ($body instanceof \stdClass) {
+            $body = get_object_vars($body);
+        }
+        if (!\is_array($body)) {
+            return [['Content-Type' => [$contentType]], $this->stringifyScalar($body)];
+        }
+        if ([] === $encoding) {
+            return [['Content-Type' => [$contentType]], http_build_query($body)];
+        }
+        $pairs = [];
+        foreach ($body as $key => $value) {
+            if (null === $value) {
+                continue;
+            }
+            $key = (string) $key;
+            $propertyEncoding = $encoding[$key] ?? [];
+            if (isset($propertyEncoding['contentType'])) {
+                $pairs[] = sprintf('%s=%s', rawurlencode($key), rawurlencode($this->encodeContentValue($value, $propertyEncoding['contentType'])));
+                continue;
+            }
+            if (isset($propertyEncoding['style'])) {
+                foreach ($this->encodeStyledValue($key, $this->objectsToArrays($value), $propertyEncoding, $propertyEncoding['allowReserved'] ?? false) as $encodedValue) {
+                    $pairs[] = $encodedValue;
+                }
+                continue;
+            }
+            $pair = http_build_query([$key => $value]);
+            if ('' !== $pair) {
+                $pairs[] = $pair;
+            }
+        }
+        return [['Content-Type' => [$contentType]], implode('&', $pairs)];
+    }
+    /**
+     * A body sent as multipart/form-data, one part per property:
+     *
+     * - a list of strings, numbers, booleans or files gives one part per item, under the name of the property;
+     * - an object, a map or a list of objects gives one JSON part (`Content-Type: application/json`);
+     * - an int or a float gives its string, a bool 'true' or 'false', a stream or a string is the part content.
+     *
+     * $partOptions holds the options of MultipartStreamBuilder::addResource() for each property:
+     * the headers of its `encoding` and a default filename for a binary property. The default
+     * filename is dropped for a resource backed by a real file, whose name is used instead.
+     *
+     * @param array<string, array{filename?: string, headers?: array<string, string>}> $partOptions
+     */
+    protected function getMultipartEncodedBody(SerializerInterface $serializer, array $partOptions = []): array
+    {
+        $bodyBuilder = new MultipartStreamBuilder();
+        $formParameters = $this->normalizeBody($serializer, $this->body);
+        if ($formParameters instanceof \stdClass) {
+            $formParameters = get_object_vars($formParameters);
+        }
+        foreach (\is_array($formParameters) ? $formParameters : [] as $key => $value) {
+            if (null === $value) {
+                continue;
+            }
+            $key = (string) $key;
+            $options = $partOptions[$key] ?? [];
+            if (\is_array($value) && $this->isListOfPartValues($value)) {
+                foreach ($value as $item) {
+                    if (null !== $item) {
+                        $this->addMultipartPart($bodyBuilder, $key, $item, $options);
+                    }
+                }
+                continue;
+            }
+            if ((\is_array($value) || $value instanceof \stdClass) && !$this->hasPartHeader($options, 'content-type')) {
+                $options['headers']['Content-Type'] = 'application/json';
+            }
+            $this->addMultipartPart($bodyBuilder, $key, $value, $options);
+        }
+        return [['Content-Type' => ['multipart/form-data; boundary="' . $bodyBuilder->getBoundary() . '"']], $bodyBuilder->build()];
+    }
+    /**
+     * Checks the request body media type a caller chose against the ones the operation declares.
+     *
+     * @param list<string> $declaredContentTypes the declared media types, without parameters and lowercased
+     */
+    protected function chooseRequestContentType(?string $contentType, array $declaredContentTypes): ?string
+    {
+        if (null === $contentType) {
+            return null;
+        }
+        $mediaType = strtolower(trim(explode(';', $contentType, 2)[0]));
+        if (!\in_array($mediaType, $declaredContentTypes, true)) {
+            throw new \InvalidArgumentException(sprintf('The request body content type "%s" is not declared by this operation, expected one of "%s".', $contentType, implode('", "', $declaredContentTypes)));
+        }
+        return $mediaType;
+    }
+    /**
+     * A normalized value with its objects (\stdClass) as arrays, for the style encoders.
+     */
+    private function objectsToArrays(mixed $value): mixed
+    {
+        if ($value instanceof \stdClass) {
+            $value = get_object_vars($value);
+        }
+        return \is_array($value) ? array_map($this->objectsToArrays(...), $value) : $value;
+    }
+    /**
+     * @param array{filename?: string, headers?: array<string, string>} $options
+     */
+    private function addMultipartPart(MultipartStreamBuilder $bodyBuilder, string $name, mixed $value, array $options): void
+    {
+        if ($value instanceof \Psr\Http\Message\StreamInterface) {
+            $value = $this->streamToResource($value);
+        }
+        // A resource backed by a real file keeps its own name (and the Content-Type guessed from it).
+        if (isset($options['filename']) && \is_resource($value)) {
+            if (is_file(stream_get_meta_data($value)['uri'])) {
+                unset($options['filename']);
+            }
+        }
+        $bodyBuilder->addResource($name, $this->multipartValue($value), $options);
+    }
+    /**
+     * A list whose items are each a part of their own: strings, numbers, booleans, files and streams, no array nor object.
+     */
+    private function isListOfPartValues(array $value): bool
+    {
+        if (!\array_is_list($value)) {
+            return false;
+        }
+        foreach ($value as $item) {
+            if (\is_array($item) || \is_object($item) && !$item instanceof \Psr\Http\Message\StreamInterface) {
+                return false;
+            }
+        }
+        return true;
+    }
+    /**
+     * @param array{filename?: string, headers?: array<string, string>} $options
+     */
+    private function hasPartHeader(array $options, string $header): bool
+    {
+        foreach (array_keys($options['headers'] ?? []) as $name) {
+            if (strtolower($name) === $header) {
+                return true;
+            }
+        }
+        return false;
+    }
+    /**
+     * A PSR-7 stream given for a binary value: its PHP resource when it wraps one, which is
+     * detached from the stream, and its contents otherwise.
+     *
+     * @return resource|string
+     */
+    private function streamToResource(\Psr\Http\Message\StreamInterface $stream): mixed
+    {
+        if (null !== $stream->getMetadata('stream_type')) {
+            if ($stream->isSeekable()) {
+                $stream->rewind();
+            }
+            $resource = $stream->detach();
+            if (\is_resource($resource)) {
+                return $resource;
+            }
+        }
+        return (string) $stream;
     }
     private function multipartValue(mixed $value): mixed
     {
@@ -394,12 +694,12 @@ abstract class BaseEndpoint implements Endpoint
     private function encodeIntValue(string $queryParamName, int $value, bool $allowReserved): string
     {
         $queryParamName = rawurlencode($queryParamName);
-        return sprintf('%s=%s', $queryParamName, $allowReserved ? $value : rawurlencode((string) $value));
+        return sprintf('%s=%s', $queryParamName, $allowReserved ? $this->encodeReserved((string) $value) : rawurlencode((string) $value));
     }
     private function encodeStringValue(string $queryParamName, string $value, bool $allowReserved): string
     {
         $queryParamName = rawurlencode($queryParamName);
-        return sprintf('%s=%s', $queryParamName, $allowReserved ? $value : rawurlencode($value));
+        return sprintf('%s=%s', $queryParamName, $allowReserved ? $this->encodeReserved($value) : rawurlencode($value));
     }
     private function encodeArrayValue(string $queryParamName, array $value, bool $allowReserved): string
     {
@@ -411,7 +711,7 @@ abstract class BaseEndpoint implements Endpoint
         return implode('&', $params);
     }
     /**
-     * @param array{style?: string, explode?: bool, name?: string} $styleConfig
+     * @param array{style?: string, explode?: bool, name?: string, allowReserved?: bool} $styleConfig
      *
      * @return string[]
      */
@@ -421,9 +721,7 @@ abstract class BaseEndpoint implements Endpoint
         $explode = $styleConfig['explode'] ?? false;
         return match ($style) {
             'form' => $this->encodeFormStyle($name, $value, $explode, $allowReserved),
-            'spaceDelimited' => $this->encodeDelimitedStyle($name, $value, 'spaceDelimited', $allowReserved),
-            'pipeDelimited' => $this->encodeDelimitedStyle($name, $value, 'pipeDelimited', $allowReserved),
-            'tabDelimited' => $this->encodeDelimitedStyle($name, $value, 'tabDelimited', $allowReserved),
+            'spaceDelimited', 'pipeDelimited', 'tabDelimited' => $this->encodeDelimitedStyle($name, $value, $style, $explode, $allowReserved),
             'deepObject' => $this->encodeDeepObjectStyle($name, $value, $allowReserved),
             default => throw new \InvalidArgumentException(sprintf('Unsupported query parameter style "%s" for parameter "%s".', $style, $name)),
         };
@@ -474,13 +772,17 @@ abstract class BaseEndpoint implements Endpoint
     /**
      * @return string[]
      */
-    private function encodeDelimitedStyle(string $name, mixed $value, string $style, bool $allowReserved): array
+    private function encodeDelimitedStyle(string $name, mixed $value, string $style, bool $explode, bool $allowReserved): array
     {
         if (!\is_array($value)) {
             return [$this->encodeValue($name, $value, $allowReserved)];
         }
         if ([] === $value) {
             return [];
+        }
+        // Exploded, a delimited style is serialized like an exploded form (`name=a&name=b`).
+        if ($explode) {
+            return $this->encodeFormStyle($name, $value, true, $allowReserved);
         }
         return [$this->implodeStyledValues($name, $value, $style, $allowReserved)];
     }
@@ -535,9 +837,60 @@ abstract class BaseEndpoint implements Endpoint
                 // Non exploded objects interleave keys and values.
                 $parts[] = rawurlencode((string) $subKey);
             }
-            $parts[] = $allowReserved ? $this->stringifyScalar($subValue) : rawurlencode($this->stringifyScalar($subValue));
+            $parts[] = $allowReserved ? $this->encodeReserved($this->stringifyScalar($subValue)) : rawurlencode($this->stringifyScalar($subValue));
         }
         return sprintf('%s=%s', rawurlencode($name), implode($separator, $parts));
+    }
+    /**
+     * Percent-encodes a value of a parameter with `allowReserved` (RFC 6570 reserved expansion): the
+     * RFC 3986 reserved characters `:/?@!$'()*,;=` and the percent-encoded triples stay as they are.
+     * `[`, `]` and `#`, not allowed in a query string, `&` and `+`, which have a meaning there, `%`
+     * outside of a triple, spaces and non-ASCII characters are still encoded.
+     */
+    private function encodeReserved(string $value): string
+    {
+        $parts = preg_split('/(%[0-9A-Fa-f]{2})/', $value, -1, \PREG_SPLIT_DELIM_CAPTURE) ?: [$value];
+        $encoded = '';
+        foreach ($parts as $index => $part) {
+            // odd indexes hold the percent-encoded triples
+            $encoded .= 1 === $index % 2 ? $part : strtr(rawurlencode($part), ['%3A' => ':', '%2F' => '/', '%3F' => '?', '%40' => '@', '%21' => '!', '%24' => '$', '%27' => "'", '%28' => '(', '%29' => ')', '%2A' => '*', '%2C' => ',', '%3B' => ';', '%3D' => '=']);
+        }
+        return $encoded;
+    }
+    /**
+     * Encodes the value of a parameter declaring a `content` with its media type: JSON for
+     * `application/json` and `+json` types, the value as a string for any other type.
+     */
+    private function encodeContentValue(mixed $value, string $contentType): string
+    {
+        $mediaType = strtolower(trim(explode(';', $contentType, 2)[0]));
+        if ('application/json' === $mediaType || str_ends_with($mediaType, '+json')) {
+            return json_encode($value, \JSON_THROW_ON_ERROR | \JSON_UNESCAPED_SLASHES);
+        }
+        return $this->stringifyScalar($value);
+    }
+    /**
+     * Joins an array header value: a list with the delimiter of the style (`a,b`), an object
+     * with its keys and values (`k1,v1,k2,v2`, or `k1=v1,k2=v2` when exploded). Null values are skipped.
+     */
+    private function encodeHeaderValue(array $value, string $style, bool $explode): string
+    {
+        $isList = \array_is_list($value);
+        $parts = [];
+        foreach ($value as $key => $item) {
+            if (null === $item) {
+                continue;
+            }
+            if ($isList) {
+                $parts[] = $this->stringifyScalar($item);
+            } elseif ($explode) {
+                $parts[] = sprintf('%s=%s', $key, $this->stringifyScalar($item));
+            } else {
+                $parts[] = (string) $key;
+                $parts[] = $this->stringifyScalar($item);
+            }
+        }
+        return implode($isList ? $this->styleSeparator($style, false) : ',', $parts);
     }
     private function stringifyScalar(mixed $value): string
     {

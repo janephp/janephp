@@ -100,7 +100,8 @@ EOD,
             // Scalars ('string', 'int', ...), keys 'myscalar' or explicit
             // arrays of a single class ('\Ns\Model[]') are not ghostable; a
             // single fully-qualified model class is required.
-            if (!str_starts_with($type, '\\') || str_contains($type, '[]') || str_contains($type, '|')) {
+            // The decoded JSON of an object schema without a model ('\stdClass') is no model either.
+            if (!str_starts_with($type, '\\') || str_contains($type, '[]') || str_contains($type, '|') || '\\stdClass' === $type) {
                 return null;
             }
 

@@ -29,7 +29,7 @@ class GetFlatItems extends \Jane\Component\OpenApi2\Tests\Expected\XNamespace\Ru
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi2\Tests\Expected\XNamespace\Model\FlatItem', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi2\Tests\Expected\XNamespace\Model\FlatItem', 'json');
         }
         throw new \Jane\Component\OpenApi2\Tests\Expected\XNamespace\Exception\BadResponseException($status, $body, $response);
     }

@@ -43,7 +43,7 @@ class PostEvent extends \Jane\Component\OpenApi31\Tests\Expected\LazyRuntime\Run
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi31\Tests\Expected\LazyRuntime\Model\Event', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi31\Tests\Expected\LazyRuntime\Model\Event', 'json');
         }
         throw new \Jane\Component\OpenApi31\Tests\Expected\LazyRuntime\Exception\BadResponseException($status, $body, $response);
     }

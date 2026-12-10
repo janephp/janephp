@@ -15,7 +15,8 @@ trait UnmatchedResponseStatementTrait
     /**
      * Append the statement handling an unmatched response, unless the chain
      * already ends unconditionally (a `default` response without content
-     * returns unconditionally): appending after that would be unreachable.
+     * returns for a 2xx status and throws for any other one): appending after
+     * that would be unreachable.
      *
      * @param Stmt[] $statements
      *
@@ -45,6 +46,11 @@ trait UnmatchedResponseStatementTrait
 
         if ($last instanceof Stmt\Expression && $last->expr instanceof Expr\Throw_) {
             return true;
+        }
+
+        // The `default` response: a 2xx status returns, any other one throws.
+        if ($last instanceof Stmt\If_ && null !== $last->else && [] === $last->elseifs) {
+            return $this->endsWithTerminalStatement($last->stmts) && $this->endsWithTerminalStatement($last->else->stmts);
         }
 
         if ($last instanceof Stmt\TryCatch) {

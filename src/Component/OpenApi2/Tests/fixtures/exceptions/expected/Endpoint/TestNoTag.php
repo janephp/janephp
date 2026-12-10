@@ -33,7 +33,7 @@ class TestNoTag extends \Jane\Component\OpenApi2\Tests\Expected\Exceptions\Runti
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (400 === $status) {
-            throw new \Jane\Component\OpenApi2\Tests\Expected\Exceptions\Exception\TestNoTagBadRequestException($serializer->deserialize($body, 'Jane\Component\OpenApi2\Tests\Expected\Exceptions\Model\Error', 'json'), $response);
+            throw new \Jane\Component\OpenApi2\Tests\Expected\Exceptions\Exception\TestNoTagBadRequestException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi2\Tests\Expected\Exceptions\Model\Error', 'json'), $response);
         }
         if (404 === $status) {
             throw new \Jane\Component\OpenApi2\Tests\Expected\Exceptions\Exception\TestNoTagNotFoundException($response);

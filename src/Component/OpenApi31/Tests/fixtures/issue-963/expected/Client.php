@@ -8,6 +8,7 @@ class Client extends \Jane\Component\OpenApi31\Tests\Expected\Issue963\Runtime\C
      * Obtenir la fiche d'un adhérent
      * @param string $selector
      * @param array $accept Accept content header application/json|application/json;schema=member-details
+     * @throws \Jane\Component\OpenApi31\Tests\Expected\Issue963\Exception\GetMemberBySelectorDefaultException
      * @throws \Jane\Component\OpenApi31\Tests\Expected\Issue963\Exception\BadResponseException
      *
      * @return \Jane\Component\OpenApi31\Tests\Expected\Issue963\Model\MemberDetails|\Jane\Component\OpenApi31\Tests\Expected\Issue963\Model\RequestError

@@ -7,7 +7,7 @@ class Client extends \Jane\Component\OpenApi31\Tests\Expected\OneOfObjectType\Ru
     /**
      * @throws \Jane\Component\OpenApi31\Tests\Expected\OneOfObjectType\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function getEntity()
     {

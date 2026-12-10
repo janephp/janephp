@@ -48,12 +48,12 @@ class RequestFreshInvestigation extends \CreditSafe\API\Runtime\Client\BaseEndpo
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'CreditSafe\API\Model\SubmittedFreshInvestigationRepsonse', 'json');
+            return $this->deserializeResponse($serializer, $body, 'CreditSafe\API\Model\SubmittedFreshInvestigationRepsonse', 'json');
         }
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\RequestFreshInvestigationBadRequestException($response);
+                throw new \CreditSafe\API\Exception\RequestFreshInvestigationBadRequestException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -61,7 +61,7 @@ class RequestFreshInvestigation extends \CreditSafe\API\Runtime\Client\BaseEndpo
         if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\RequestFreshInvestigationUnauthorizedException($response);
+                throw new \CreditSafe\API\Exception\RequestFreshInvestigationUnauthorizedException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -69,7 +69,7 @@ class RequestFreshInvestigation extends \CreditSafe\API\Runtime\Client\BaseEndpo
         if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\RequestFreshInvestigationForbiddenException($response);
+                throw new \CreditSafe\API\Exception\RequestFreshInvestigationForbiddenException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -77,7 +77,7 @@ class RequestFreshInvestigation extends \CreditSafe\API\Runtime\Client\BaseEndpo
         if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\RequestFreshInvestigationNotFoundException($response);
+                throw new \CreditSafe\API\Exception\RequestFreshInvestigationNotFoundException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }

@@ -40,6 +40,7 @@ class MimeTypeGeneratedValidDocBlock extends \Jane\Component\OpenApi3\Tests\Expe
     /**
      * {@inheritdoc}
      *
+     * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue810\Exception\MimeTypeGeneratedValidDocBlockNotFoundException
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue810\Exception\BadResponseException
      *
      * @return string
@@ -49,6 +50,7 @@ class MimeTypeGeneratedValidDocBlock extends \Jane\Component\OpenApi3\Tests\Expe
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (404 === $status) {
+            throw new \Jane\Component\OpenApi3\Tests\Expected\Issue810\Exception\MimeTypeGeneratedValidDocBlockNotFoundException($body, $response);
         }
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {

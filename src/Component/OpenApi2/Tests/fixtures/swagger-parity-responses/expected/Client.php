@@ -42,6 +42,7 @@ class Client extends \Jane\Component\OpenApi2\Tests\Expected\SwaggerParityRespon
         return $this->executeEndpoint(new \Jane\Component\OpenApi2\Tests\Expected\SwaggerParityResponses\Endpoint\GetError());
     }
     /**
+     * @throws \Jane\Component\OpenApi2\Tests\Expected\SwaggerParityResponses\Exception\GetDefaultFirstDefaultException
      *
      * @return \Jane\Component\OpenApi2\Tests\Expected\SwaggerParityResponses\Model\Pet|\Jane\Component\OpenApi2\Tests\Expected\SwaggerParityResponses\Model\Error
      */

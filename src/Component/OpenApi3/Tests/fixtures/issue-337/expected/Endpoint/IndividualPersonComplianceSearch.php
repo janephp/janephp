@@ -72,12 +72,12 @@ class IndividualPersonComplianceSearch extends \CreditSafe\API\Runtime\Client\Ba
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'CreditSafe\API\Model\ComplianceSearchResult', 'json');
+            return $this->deserializeResponse($serializer, $body, 'CreditSafe\API\Model\ComplianceSearchResult', 'json');
         }
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\IndividualPersonComplianceSearchBadRequestException($response);
+                throw new \CreditSafe\API\Exception\IndividualPersonComplianceSearchBadRequestException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -85,7 +85,7 @@ class IndividualPersonComplianceSearch extends \CreditSafe\API\Runtime\Client\Ba
         if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\IndividualPersonComplianceSearchUnauthorizedException($response);
+                throw new \CreditSafe\API\Exception\IndividualPersonComplianceSearchUnauthorizedException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -93,7 +93,7 @@ class IndividualPersonComplianceSearch extends \CreditSafe\API\Runtime\Client\Ba
         if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\IndividualPersonComplianceSearchForbiddenException($response);
+                throw new \CreditSafe\API\Exception\IndividualPersonComplianceSearchForbiddenException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }

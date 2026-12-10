@@ -64,7 +64,7 @@ class FindCertstoreCertificate extends \Jane\Component\OpenApi3\Tests\Expected\I
             throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindCertstoreCertificateInternalServerErrorException($response);
         }
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CertificateCertificateList', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CertificateCertificateList', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException($status, $body, $response);
     }

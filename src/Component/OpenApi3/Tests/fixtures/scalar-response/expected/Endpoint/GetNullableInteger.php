@@ -26,7 +26,7 @@ class GetNullableInteger extends \Jane\Component\OpenApi3\Tests\Expected\ScalarR
      *
      * @throws \Jane\Component\OpenApi3\Tests\Expected\ScalarResponse\Exception\BadResponseException
      *
-     * @return int
+     * @return int|null
      */
     protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
