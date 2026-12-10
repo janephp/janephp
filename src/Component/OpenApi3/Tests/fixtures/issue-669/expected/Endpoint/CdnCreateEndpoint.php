@@ -45,6 +45,7 @@ class CdnCreateEndpoint extends \Jane\Generated\DigitalOcean\Runtime\Client\Base
      * @throws \Jane\Generated\DigitalOcean\Exception\CdnCreateEndpointUnauthorizedException
      * @throws \Jane\Generated\DigitalOcean\Exception\CdnCreateEndpointTooManyRequestsException
      * @throws \Jane\Generated\DigitalOcean\Exception\CdnCreateEndpointInternalServerErrorException
+     * @throws \Jane\Generated\DigitalOcean\Exception\CdnCreateEndpointDefaultException
      * @throws \Jane\Generated\DigitalOcean\Exception\BadResponseException
      *
      * @return \Jane\Generated\DigitalOcean\Model\ResponseExistingEndpoint|\Jane\Generated\DigitalOcean\Model\Error
@@ -54,19 +55,26 @@ class CdnCreateEndpoint extends \Jane\Generated\DigitalOcean\Runtime\Client\Base
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (201 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Jane\Generated\DigitalOcean\Model\ResponseExistingEndpoint', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\ResponseExistingEndpoint', 'json');
         }
         if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Jane\Generated\DigitalOcean\Exception\CdnCreateEndpointUnauthorizedException($serializer->deserialize($body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
+            throw new \Jane\Generated\DigitalOcean\Exception\CdnCreateEndpointUnauthorizedException($this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
         }
         if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Jane\Generated\DigitalOcean\Exception\CdnCreateEndpointTooManyRequestsException($serializer->deserialize($body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
+            throw new \Jane\Generated\DigitalOcean\Exception\CdnCreateEndpointTooManyRequestsException($this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
         }
         if ($contentType !== null && (500 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Jane\Generated\DigitalOcean\Exception\CdnCreateEndpointInternalServerErrorException($serializer->deserialize($body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
+            throw new \Jane\Generated\DigitalOcean\Exception\CdnCreateEndpointInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
         }
-        if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-            return $serializer->deserialize($body, 'Jane\Generated\DigitalOcean\Model\Error', 'json');
+        if ($status >= 200 && $status < 300) {
+            if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                return $this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\Error', 'json');
+            }
+        } else {
+            if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Jane\Generated\DigitalOcean\Exception\CdnCreateEndpointDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
+            }
+            throw new \Jane\Generated\DigitalOcean\Exception\CdnCreateEndpointDefaultException(null, $response);
         }
         throw new \Jane\Generated\DigitalOcean\Exception\BadResponseException($status, $body, $response);
     }

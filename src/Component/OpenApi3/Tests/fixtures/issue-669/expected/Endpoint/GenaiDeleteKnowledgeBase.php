@@ -39,6 +39,7 @@ class GenaiDeleteKnowledgeBase extends \Jane\Generated\DigitalOcean\Runtime\Clie
      * @throws \Jane\Generated\DigitalOcean\Exception\GenaiDeleteKnowledgeBaseNotFoundException
      * @throws \Jane\Generated\DigitalOcean\Exception\GenaiDeleteKnowledgeBaseTooManyRequestsException
      * @throws \Jane\Generated\DigitalOcean\Exception\GenaiDeleteKnowledgeBaseInternalServerErrorException
+     * @throws \Jane\Generated\DigitalOcean\Exception\GenaiDeleteKnowledgeBaseDefaultException
      * @throws \Jane\Generated\DigitalOcean\Exception\BadResponseException
      *
      * @return \Jane\Generated\DigitalOcean\Model\ApiDeleteKnowledgeBaseOutput|\Jane\Generated\DigitalOcean\Model\Error
@@ -48,22 +49,29 @@ class GenaiDeleteKnowledgeBase extends \Jane\Generated\DigitalOcean\Runtime\Clie
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Jane\Generated\DigitalOcean\Model\ApiDeleteKnowledgeBaseOutput', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\ApiDeleteKnowledgeBaseOutput', 'json');
         }
         if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Jane\Generated\DigitalOcean\Exception\GenaiDeleteKnowledgeBaseUnauthorizedException($serializer->deserialize($body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
+            throw new \Jane\Generated\DigitalOcean\Exception\GenaiDeleteKnowledgeBaseUnauthorizedException($this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
         }
         if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Jane\Generated\DigitalOcean\Exception\GenaiDeleteKnowledgeBaseNotFoundException($serializer->deserialize($body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
+            throw new \Jane\Generated\DigitalOcean\Exception\GenaiDeleteKnowledgeBaseNotFoundException($this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
         }
         if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Jane\Generated\DigitalOcean\Exception\GenaiDeleteKnowledgeBaseTooManyRequestsException($serializer->deserialize($body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
+            throw new \Jane\Generated\DigitalOcean\Exception\GenaiDeleteKnowledgeBaseTooManyRequestsException($this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
         }
         if ($contentType !== null && (500 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Jane\Generated\DigitalOcean\Exception\GenaiDeleteKnowledgeBaseInternalServerErrorException($serializer->deserialize($body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
+            throw new \Jane\Generated\DigitalOcean\Exception\GenaiDeleteKnowledgeBaseInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
         }
-        if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-            return $serializer->deserialize($body, 'Jane\Generated\DigitalOcean\Model\Error', 'json');
+        if ($status >= 200 && $status < 300) {
+            if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                return $this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\Error', 'json');
+            }
+        } else {
+            if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Jane\Generated\DigitalOcean\Exception\GenaiDeleteKnowledgeBaseDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
+            }
+            throw new \Jane\Generated\DigitalOcean\Exception\GenaiDeleteKnowledgeBaseDefaultException(null, $response);
         }
         throw new \Jane\Generated\DigitalOcean\Exception\BadResponseException($status, $body, $response);
     }

@@ -51,6 +51,7 @@ class SizesList extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint
      * @throws \Jane\Generated\DigitalOcean\Exception\SizesListUnauthorizedException
      * @throws \Jane\Generated\DigitalOcean\Exception\SizesListTooManyRequestsException
      * @throws \Jane\Generated\DigitalOcean\Exception\SizesListInternalServerErrorException
+     * @throws \Jane\Generated\DigitalOcean\Exception\SizesListDefaultException
      * @throws \Jane\Generated\DigitalOcean\Exception\BadResponseException
      *
      * @return \Jane\Generated\DigitalOcean\Model\ResponseAllSizes|\Jane\Generated\DigitalOcean\Model\Error
@@ -60,19 +61,26 @@ class SizesList extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Jane\Generated\DigitalOcean\Model\ResponseAllSizes', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\ResponseAllSizes', 'json');
         }
         if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Jane\Generated\DigitalOcean\Exception\SizesListUnauthorizedException($serializer->deserialize($body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
+            throw new \Jane\Generated\DigitalOcean\Exception\SizesListUnauthorizedException($this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
         }
         if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Jane\Generated\DigitalOcean\Exception\SizesListTooManyRequestsException($serializer->deserialize($body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
+            throw new \Jane\Generated\DigitalOcean\Exception\SizesListTooManyRequestsException($this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
         }
         if ($contentType !== null && (500 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Jane\Generated\DigitalOcean\Exception\SizesListInternalServerErrorException($serializer->deserialize($body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
+            throw new \Jane\Generated\DigitalOcean\Exception\SizesListInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
         }
-        if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-            return $serializer->deserialize($body, 'Jane\Generated\DigitalOcean\Model\Error', 'json');
+        if ($status >= 200 && $status < 300) {
+            if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                return $this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\Error', 'json');
+            }
+        } else {
+            if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Jane\Generated\DigitalOcean\Exception\SizesListDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
+            }
+            throw new \Jane\Generated\DigitalOcean\Exception\SizesListDefaultException(null, $response);
         }
         throw new \Jane\Generated\DigitalOcean\Exception\BadResponseException($status, $body, $response);
     }

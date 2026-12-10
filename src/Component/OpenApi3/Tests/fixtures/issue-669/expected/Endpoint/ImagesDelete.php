@@ -39,6 +39,7 @@ class ImagesDelete extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpo
      * @throws \Jane\Generated\DigitalOcean\Exception\ImagesDeleteNotFoundException
      * @throws \Jane\Generated\DigitalOcean\Exception\ImagesDeleteTooManyRequestsException
      * @throws \Jane\Generated\DigitalOcean\Exception\ImagesDeleteInternalServerErrorException
+     * @throws \Jane\Generated\DigitalOcean\Exception\ImagesDeleteDefaultException
      * @throws \Jane\Generated\DigitalOcean\Exception\BadResponseException
      *
      * @return null|\Jane\Generated\DigitalOcean\Model\Error
@@ -51,19 +52,26 @@ class ImagesDelete extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpo
             return null;
         }
         if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Jane\Generated\DigitalOcean\Exception\ImagesDeleteUnauthorizedException($serializer->deserialize($body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
+            throw new \Jane\Generated\DigitalOcean\Exception\ImagesDeleteUnauthorizedException($this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
         }
         if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Jane\Generated\DigitalOcean\Exception\ImagesDeleteNotFoundException($serializer->deserialize($body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
+            throw new \Jane\Generated\DigitalOcean\Exception\ImagesDeleteNotFoundException($this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
         }
         if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Jane\Generated\DigitalOcean\Exception\ImagesDeleteTooManyRequestsException($serializer->deserialize($body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
+            throw new \Jane\Generated\DigitalOcean\Exception\ImagesDeleteTooManyRequestsException($this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
         }
         if ($contentType !== null && (500 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Jane\Generated\DigitalOcean\Exception\ImagesDeleteInternalServerErrorException($serializer->deserialize($body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
+            throw new \Jane\Generated\DigitalOcean\Exception\ImagesDeleteInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
         }
-        if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-            return $serializer->deserialize($body, 'Jane\Generated\DigitalOcean\Model\Error', 'json');
+        if ($status >= 200 && $status < 300) {
+            if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                return $this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\Error', 'json');
+            }
+        } else {
+            if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Jane\Generated\DigitalOcean\Exception\ImagesDeleteDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Generated\DigitalOcean\Model\Error', 'json'), $response);
+            }
+            throw new \Jane\Generated\DigitalOcean\Exception\ImagesDeleteDefaultException(null, $response);
         }
         throw new \Jane\Generated\DigitalOcean\Exception\BadResponseException($status, $body, $response);
     }

@@ -20,6 +20,7 @@ class GetTestComplexList extends \Jane\Component\OpenApi2\Tests\Expected\ModelIn
     /**
      * {@inheritdoc}
      *
+     * @throws \Jane\Component\OpenApi2\Tests\Expected\ModelInResponse\Exception\GetTestComplexListDefaultException
      *
      * @return array|\Jane\Component\OpenApi2\Tests\Expected\ModelInResponse\Model\TestComplexListGetResponsedefault
      */
@@ -35,7 +36,14 @@ class GetTestComplexList extends \Jane\Component\OpenApi2\Tests\Expected\ModelIn
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
         }
-        return $serializer->deserialize($body, 'Jane\Component\OpenApi2\Tests\Expected\ModelInResponse\Model\TestComplexListGetResponsedefault', 'json');
+        if ($status >= 200 && $status < 300) {
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi2\Tests\Expected\ModelInResponse\Model\TestComplexListGetResponsedefault', 'json');
+        } else {
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'json') !== false) {
+                throw new \Jane\Component\OpenApi2\Tests\Expected\ModelInResponse\Exception\GetTestComplexListDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi2\Tests\Expected\ModelInResponse\Model\TestComplexListGetResponsedefault', 'json'), $response);
+            }
+            throw new \Jane\Component\OpenApi2\Tests\Expected\ModelInResponse\Exception\GetTestComplexListDefaultException(null, $response);
+        }
     }
     public function getAuthenticationScopes(): array
     {

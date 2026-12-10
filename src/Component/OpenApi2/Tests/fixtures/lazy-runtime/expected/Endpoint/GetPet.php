@@ -41,7 +41,7 @@ class GetPet extends \Jane\Component\OpenApi2\Tests\Expected\LazyRuntime\Runtime
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi2\Tests\Expected\LazyRuntime\Model\Pet', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi2\Tests\Expected\LazyRuntime\Model\Pet', 'json');
         }
         throw new \Jane\Component\OpenApi2\Tests\Expected\LazyRuntime\Exception\BadResponseException($status, $body, $response);
     }

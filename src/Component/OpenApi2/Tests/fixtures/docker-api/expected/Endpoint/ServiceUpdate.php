@@ -89,19 +89,19 @@ class ServiceUpdate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Docker\Api\Model\ServiceUpdateResponse', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ServiceUpdateResponse', 'json');
         }
         if (400 === $status) {
-            throw new \Docker\Api\Exception\ServiceUpdateBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\ServiceUpdateBadRequestException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\ServiceUpdateNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\ServiceUpdateNotFoundException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\ServiceUpdateInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\ServiceUpdateInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         if (503 === $status) {
-            throw new \Docker\Api\Exception\ServiceUpdateServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\ServiceUpdateServiceUnavailableException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

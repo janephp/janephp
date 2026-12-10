@@ -6,6 +6,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\NoReferenceBody\Run
 {
     /**
      * @param \Jane\Component\OpenApi3\Tests\Expected\NoReferenceBody\Model\TestGetBody $requestBody
+     * @throws \Jane\Component\OpenApi3\Tests\Expected\NoReferenceBody\Exception\GetTestDefaultException
      *
      * @return null
      */
@@ -15,6 +16,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\NoReferenceBody\Run
     }
     /**
      * @param \Jane\Component\OpenApi3\Tests\Expected\NoReferenceBody\Model\TestPostBody $requestBody
+     * @throws \Jane\Component\OpenApi3\Tests\Expected\NoReferenceBody\Exception\TestDefaultException
      *
      * @return null
      */

@@ -53,28 +53,28 @@ class XmpMappingUpdateMany extends \PicturePark\API\Runtime\Client\BaseEndpoint 
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'PicturePark\API\Model\BusinessProcess', 'json');
+            return $this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\BusinessProcess', 'json');
         }
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \PicturePark\API\Exception\XmpMappingUpdateManyBadRequestException($serializer->deserialize($body, 'PicturePark\API\Model\PictureparkValidationException', 'json'), $response);
+            throw new \PicturePark\API\Exception\XmpMappingUpdateManyBadRequestException($this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\PictureparkValidationException', 'json'), $response);
         }
         if (401 === $status) {
             throw new \PicturePark\API\Exception\XmpMappingUpdateManyUnauthorizedException($response);
         }
         if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \PicturePark\API\Exception\XmpMappingUpdateManyNotFoundException($serializer->deserialize($body, 'PicturePark\API\Model\PictureparkNotFoundException', 'json'), $response);
+            throw new \PicturePark\API\Exception\XmpMappingUpdateManyNotFoundException($this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\PictureparkNotFoundException', 'json'), $response);
         }
         if (405 === $status) {
             throw new \PicturePark\API\Exception\XmpMappingUpdateManyMethodNotAllowedException($response);
         }
         if ($contentType !== null && (409 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \PicturePark\API\Exception\XmpMappingUpdateManyConflictException($serializer->deserialize($body, 'PicturePark\API\Model\PictureparkConflictException', 'json'), $response);
+            throw new \PicturePark\API\Exception\XmpMappingUpdateManyConflictException($this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\PictureparkConflictException', 'json'), $response);
         }
         if (429 === $status) {
             throw new \PicturePark\API\Exception\XmpMappingUpdateManyTooManyRequestsException($response);
         }
         if ($contentType !== null && (500 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \PicturePark\API\Exception\XmpMappingUpdateManyInternalServerErrorException($serializer->deserialize($body, 'PicturePark\API\Model\PictureparkException', 'json'), $response);
+            throw new \PicturePark\API\Exception\XmpMappingUpdateManyInternalServerErrorException($this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\PictureparkException', 'json'), $response);
         }
         throw new \PicturePark\API\Exception\BadResponseException($status, $body, $response);
     }

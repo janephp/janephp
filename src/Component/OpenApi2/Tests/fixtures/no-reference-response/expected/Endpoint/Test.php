@@ -29,7 +29,7 @@ class Test extends \Jane\Component\OpenApi2\Tests\Expected\NoReferenceResponse\R
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (201 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi2\Tests\Expected\NoReferenceResponse\Model\TestPostResponse201', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi2\Tests\Expected\NoReferenceResponse\Model\TestPostResponse201', 'json');
         }
         throw new \Jane\Component\OpenApi2\Tests\Expected\NoReferenceResponse\Exception\BadResponseException($status, $body, $response);
     }

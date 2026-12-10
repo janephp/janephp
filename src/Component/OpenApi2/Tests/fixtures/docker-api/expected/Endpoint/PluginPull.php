@@ -85,7 +85,7 @@ class PluginPull extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
             return null;
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\PluginPullInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\PluginPullInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

@@ -24,6 +24,7 @@ class CreatePets extends \Jane\Component\OpenApi2\Tests\Expected\FromUrl\Runtime
     /**
      * {@inheritdoc}
      *
+     * @throws \Jane\Component\OpenApi2\Tests\Expected\FromUrl\Exception\CreatePetsDefaultException
      *
      * @return null|\Jane\Component\OpenApi2\Tests\Expected\FromUrl\Model\Error
      */
@@ -34,7 +35,14 @@ class CreatePets extends \Jane\Component\OpenApi2\Tests\Expected\FromUrl\Runtime
         if (201 === $status) {
             return null;
         }
-        return $serializer->deserialize($body, 'Jane\Component\OpenApi2\Tests\Expected\FromUrl\Model\Error', 'json');
+        if ($status >= 200 && $status < 300) {
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi2\Tests\Expected\FromUrl\Model\Error', 'json');
+        } else {
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Jane\Component\OpenApi2\Tests\Expected\FromUrl\Exception\CreatePetsDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi2\Tests\Expected\FromUrl\Model\Error', 'json'), $response);
+            }
+            throw new \Jane\Component\OpenApi2\Tests\Expected\FromUrl\Exception\CreatePetsDefaultException(null, $response);
+        }
     }
     public function getAuthenticationScopes(): array
     {

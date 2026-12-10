@@ -91,7 +91,7 @@ class PostReserved extends \Jane\Component\OpenApi3\Tests\Expected\NamingCollisi
         $body = $response->getContent(false);
         if (200 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\NamingCollisions\Model\FooBar', 'json');
+                return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\NamingCollisions\Model\FooBar', 'json');
             }
             if (stripos(strtolower((string) $contentType), 'application/xml') !== false) {
                 return $body;

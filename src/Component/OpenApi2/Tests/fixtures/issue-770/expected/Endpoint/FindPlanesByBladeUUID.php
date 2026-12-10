@@ -63,7 +63,7 @@ class FindPlanesByBladeUUID extends \Jane\Component\OpenApi3\Tests\Expected\Issu
             throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindPlanesByBladeUUIDInternalServerErrorException($response);
         }
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemDataPlaneConfiguration', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemDataPlaneConfiguration', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException($status, $body, $response);
     }

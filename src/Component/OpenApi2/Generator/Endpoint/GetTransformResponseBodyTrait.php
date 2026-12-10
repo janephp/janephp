@@ -3,6 +3,7 @@
 namespace Jane\Component\OpenApi2\Generator\Endpoint;
 
 use Jane\Component\JsonSchema\Generator\Context\Context;
+use Jane\Component\JsonSchema\Guesser\Guess\CheckNullableTrait;
 use Jane\Component\JsonSchema\Guesser\Guess\EnumGuess;
 use Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException;
 use Jane\Component\JsonSchemaRuntime\Reference;
@@ -11,9 +12,10 @@ use Jane\Component\OpenApi2\JsonSchema\Model\FileSchema;
 use Jane\Component\OpenApi2\JsonSchema\Model\OpenApi;
 use Jane\Component\OpenApi2\JsonSchema\Model\Response;
 use Jane\Component\OpenApi2\JsonSchema\Model\Schema;
+use Jane\Component\OpenApiCommon\Generator\Endpoint\DefaultResponseTrait;
+use Jane\Component\OpenApiCommon\Generator\Endpoint\ResponseDocTypesTrait;
 use Jane\Component\OpenApiCommon\Generator\Endpoint\UnmatchedResponseStatementTrait;
 use Jane\Component\OpenApiCommon\Generator\ExceptionGenerator;
-use Jane\Component\OpenApiCommon\Generator\Traits\OpenApiNumberTypeResolverTrait;
 use Jane\Component\OpenApiCommon\Guesser\Guess\OperationGuess;
 use Jane\Component\OpenApiCommon\Guesser\Guess\ParentClass;
 use Jane\Component\OpenApiCommon\Naming\XNamespaceResolver;
@@ -30,8 +32,10 @@ use Symfony\Component\Serializer\SerializerInterface;
 
 trait GetTransformResponseBodyTrait
 {
+    use CheckNullableTrait;
+    use DefaultResponseTrait;
     use MediaTypesTrait;
-    use OpenApiNumberTypeResolverTrait;
+    use ResponseDocTypesTrait;
     use UnmatchedResponseStatementTrait;
 
     /**
@@ -91,7 +95,7 @@ trait GetTransformResponseBodyTrait
                     continue;
                 }
 
-                [$outputType, $throwType, $ifStatus] = $this->createResponseDenormalizationStatement(
+                $createStatements = fn (): array => $this->createResponseDenormalizationStatement(
                     $endpointName,
                     $status,
                     $response->schema ?? null,
@@ -100,10 +104,23 @@ trait GetTransformResponseBodyTrait
                     ($response->description ?? null) ?? '',
                     $produces
                 );
+                [$outputType, $throwType, $ifStatus] = $createStatements();
+
+                if ('default' === $status) {
+                    // The `default` response covers the statuses no other response declares: a
+                    // 2xx one returns its value, any other one throws the `default` exception.
+                    $errorStatements = [];
+
+                    if ($registry->getGenerateErrorExceptions()) {
+                        [, $throwType, $errorStatements] = $this->generateDefaultErrorStatements($createStatements);
+                    }
+
+                    $ifStatus = [$this->createDefaultResponseStatement($ifStatus, $errorStatements)];
+                }
 
                 if (null !== $outputType || null !== $throwType) {
-                    if (null !== $outputType && !\in_array($outputType, $outputTypes, true)) {
-                        $outputTypes[] = $outputType;
+                    if (null !== $outputType) {
+                        $outputTypes = self::uniqueDocTypes([...$outputTypes, $outputType]);
                     }
 
                     if (null !== $throwType && !\in_array($throwType, $throwTypes, true)) {
@@ -172,8 +189,26 @@ EOD
      */
     private function createResponseDenormalizationStatement(string $name, string $status, $schema, Context $context, string $reference, string $description, array $produces = [])
     {
+        /** @var Registry $registry */
+        $registry = $context->getRegistry();
+        $throwsError = $this->statusLowerBound($status) >= 400 && $registry->getGenerateErrorExceptions();
+        $isDefaultError = $this->isDefaultErrorPass($status);
+
+        $originalSchema = $schema;
         $array = false;
-        $classGuess = $this->guessClass->guessClass($schema, $reference, $context->getRegistry(), $array);
+        $classGuess = $this->guessClass->guessClass($schema, $reference, $registry, $array);
+        $listDepth = $array ? 1 : 0;
+        $map = false;
+
+        // A list of lists of models, or a map of models.
+        if (null === $classGuess) {
+            $collection = $this->guessClass->guessCollectionClass($originalSchema, $reference, $registry);
+
+            if (null !== $collection) {
+                [$classGuess, $listDepth, $map] = $collection;
+                $array = true;
+            }
+        }
 
         // guessClass() resolved a reference in $schema.
         $jsonTypes = array_values(array_filter($produces, $this->isJsonMediaType(...)));
@@ -191,30 +226,26 @@ EOD
         $serializeStmt = new Expr\ConstFetch(new Name('null'));
         $class = null;
         $isBareJsonDecode = false;
+        $decodeAssociative = false;
 
         // The denormalizer of an enum gives a case, and the one of a discriminator parent
         // may give a subclass: no lazy ghost proxy of that class can hold the result.
-        if ((int) $status < 400 && ($classGuess instanceof EnumGuess || ($classGuess instanceof ParentClass && [] !== $classGuess->getChildEntryKeys()))) {
+        if ($this->statusLowerBound($status) < 400 && ($classGuess instanceof EnumGuess || ($classGuess instanceof ParentClass && [] !== $classGuess->getChildEntryKeys()))) {
             $this->ghostableResponseBody = false;
         }
 
         if (null !== $classGuess) {
-            $class = $context->getRegistry()->getSchema($classGuess->getReference())->getNamespace() . '\\Model' . XNamespaceResolver::subNamespaceSuffix($classGuess) . '\\' . $classGuess->getName();
+            $modelClass = $registry->getSchema($classGuess->getReference())->getNamespace() . '\\Model' . XNamespaceResolver::subNamespaceSuffix($classGuess) . '\\' . $classGuess->getName();
+            $class = $modelClass;
 
+            // A list of lists of models gives one `[]` per list, and a map of models one: the
+            // array denormalizer keeps the keys of the map.
             if ($array) {
-                $class .= '[]';
+                $class .= str_repeat('[]', max(1, $listDepth));
             }
 
-            $returnType = '\\' . $class;
-            $serializeStmt = new Expr\MethodCall(
-                new Expr\Variable('serializer'),
-                'deserialize',
-                [
-                    new Arg(new Expr\Variable('body')),
-                    new Arg(new Scalar\String_($class)),
-                    new Arg(new Scalar\String_('json')),
-                ]
-            );
+            $returnType = $map ? 'array<string, \\' . $modelClass . '>' : '\\' . $class;
+            $serializeStmt = $this->createDeserializeCall($class);
 
             // An enum (enums-as-objects) is read from the decoded JSON value, like an enum
             // property of a model: the serializer may have no enum denormalizer.
@@ -225,12 +256,9 @@ EOD
         } elseif ($schema instanceof Schema) {
             $isBareJsonDecode = true;
             $serializeStmt = new Expr\Variable('decodedBody');
-
-            $scalarReturnType = $this->convertResponseType($schema);
-
-            if (null !== $scalarReturnType) {
-                $returnType = $scalarReturnType;
-            }
+            $returnType = $this->convertResponseType($schema) ?? 'mixed';
+            // A map of scalars is an array: a JSON object would decode to a \stdClass.
+            $decodeAssociative = str_starts_with($returnType, 'array<string, ');
         }
 
         // A list response is deserialized through a class-string with an
@@ -244,41 +272,51 @@ EOD
                 : [new Stmt\Return_($serializeStmt)])
             : [new Stmt\Return_($serializeStmt)];
 
-        /** @var Registry $registry */
-        $registry = $context->getRegistry();
-        $modelIsOptional = null !== $classGuess && $hasNonJsonType;
+        // A non-2xx status reaching `default` may carry any media type, or no body.
+        $modelIsOptional = null !== $classGuess && ($hasNonJsonType || $isDefaultError);
 
-        if ((int) $status >= 400 && $registry->getGenerateErrorExceptions()) {
+        if ($throwsError) {
+            $carriesBody = null === $classGuess && ($schema instanceof Schema || $isDefaultError);
             $exceptionName = $this->exceptionGenerator->generate(
                 $name,
-                (int) $status,
+                $status,
                 $context,
                 $classGuess,
                 $array,
                 $class,
                 $description,
-                $modelIsOptional
+                $modelIsOptional,
+                carriesBody: $carriesBody
             );
 
             $returnType = null;
             $throwType = '\\' . $context->getCurrentSchema()->getNamespace() . '\\Exception\\' . $exceptionName;
-            $returnStmt = [new Stmt\Expression(new Expr\Throw_(new Expr\New_(new Name($throwType), $classGuess ? [
-                new Arg($serializeStmt), new Arg(new Expr\Variable('response')),
-            ] : [new Arg(new Expr\Variable('response'))])))];
+            // With a model, the exception gets it; without one, the decoded JSON when there is a
+            // schema, the raw body for a non-2xx status reaching `default` without one.
+            $value = match (true) {
+                null !== $classGuess => $serializeStmt,
+                $schema instanceof Schema => new Expr\Variable('decodedBody'),
+                $carriesBody => new Expr\Variable('body'),
+                default => null,
+            };
+            $returnStmt = [new Stmt\Expression(new Expr\Throw_(new Expr\New_(new Name($throwType), null === $value
+                ? [new Arg(new Expr\Variable('response'))]
+                : [new Arg($value), new Arg(new Expr\Variable('response'))])))];
 
             // An operation that also produces a media type other than JSON can answer an error with
-            // a body that is not JSON, or with none: the exception then gets no model.
-            if ($modelIsOptional) {
+            // a body that is not JSON, or with none: the exception then gets no model, or the raw
+            // body when it has no model at all.
+            if ($modelIsOptional || ($carriesBody && $schema instanceof Schema && ($hasNonJsonType || $isDefaultError))) {
                 $returnStmt = [
                     new Stmt\If_(
                         new Expr\BinaryOp\BooleanAnd(
                             new Expr\BinaryOp\NotIdentical(new Scalar\String_(''), new Expr\Variable('body')),
                             $this->createJsonContentTypeCondition($jsonTypes)
                         ),
-                        ['stmts' => $isBareJsonDecode ? [$this->wrapInMalformedJsonHandling($returnStmt)] : $returnStmt]
+                        ['stmts' => $isBareJsonDecode ? [$this->wrapInMalformedJsonHandling($returnStmt, $decodeAssociative)] : $returnStmt]
                     ),
                     new Stmt\Expression(new Expr\Throw_(new Expr\New_(new Name($throwType), [
-                        new Arg(new Expr\ConstFetch(new Name('null'))), new Arg(new Expr\Variable('response')),
+                        new Arg($modelIsOptional ? new Expr\ConstFetch(new Name('null')) : new Expr\Variable('body')), new Arg(new Expr\Variable('response')),
                     ]))),
                 ];
                 $isBareJsonDecode = false;
@@ -297,7 +335,7 @@ EOD
         }
 
         if ($isBareJsonDecode) {
-            $returnStmt = [$this->wrapInMalformedJsonHandling($returnStmt)];
+            $returnStmt = [$this->wrapInMalformedJsonHandling($returnStmt, $decodeAssociative)];
         }
 
         if ('default' === $status) {
@@ -317,7 +355,7 @@ EOD
 
     /**
      * A raw body response: a success returns the body as a string, an error throws its exception
-     * without a model.
+     * with the raw body.
      *
      * @return array{string|null, string|null, Stmt[]}
      */
@@ -329,11 +367,14 @@ EOD
 
         /** @var Registry $registry */
         $registry = $context->getRegistry();
-        if ((int) $status >= 400 && $registry->getGenerateErrorExceptions()) {
-            $exceptionName = $this->exceptionGenerator->generate($name, (int) $status, $context, null, false, null, $description);
+        if ($this->statusLowerBound($status) >= 400 && $registry->getGenerateErrorExceptions()) {
+            $exceptionName = $this->exceptionGenerator->generate($name, $status, $context, null, false, null, $description, carriesBody: true);
             $returnType = null;
             $throwType = '\\' . $context->getCurrentSchema()->getNamespace() . '\\Exception\\' . $exceptionName;
-            $returnStmt = [new Stmt\Expression(new Expr\Throw_(new Expr\New_(new Name($throwType), [new Arg(new Expr\Variable('response'))])))];
+            $returnStmt = [new Stmt\Expression(new Expr\Throw_(new Expr\New_(new Name($throwType), [
+                new Arg(new Expr\Variable('body')),
+                new Arg(new Expr\Variable('response')),
+            ])))];
         }
 
         if ('default' === $status) {
@@ -377,9 +418,24 @@ EOD
      */
     private function createDeserializeListCall(string $class): Expr\MethodCall
     {
+        return $this->createRuntimeDeserializeCall('deserializeListResponse', $class);
+    }
+
+    /**
+     * Emit `$this->deserializeResponse($serializer, $body, $type)`: the runtime helper turns a
+     * malformed JSON body into a MalformedJsonException, like a body decoded with
+     * json_decode(), instead of the exception of the serializer.
+     */
+    private function createDeserializeCall(string $class): Expr\MethodCall
+    {
+        return $this->createRuntimeDeserializeCall('deserializeResponse', $class);
+    }
+
+    private function createRuntimeDeserializeCall(string $method, string $class): Expr\MethodCall
+    {
         return new Expr\MethodCall(
             new Expr\Variable('this'),
-            'deserializeListResponse',
+            $method,
             [
                 new Arg(new Expr\Variable('serializer')),
                 new Arg(new Expr\Variable('body')),
@@ -396,8 +452,9 @@ EOD
      * error exception when one is being built).
      *
      * @param Stmt[] $stmts
+     * @param bool   $associative Decode JSON objects into arrays (a map) instead of \stdClass
      */
-    private function wrapInMalformedJsonHandling(array $stmts): Stmt\TryCatch
+    private function wrapInMalformedJsonHandling(array $stmts, bool $associative = false): Stmt\TryCatch
     {
         return new Stmt\TryCatch(
             array_merge(
@@ -406,7 +463,7 @@ EOD
                         new Expr\Variable('decodedBody'),
                         new Expr\FuncCall(new Name('json_decode'), [
                             new Arg(new Expr\Variable('body')),
-                            new Arg(new Expr\ConstFetch(new Name('false'))),
+                            new Arg(new Expr\ConstFetch(new Name($associative ? 'true' : 'false'))),
                             new Arg(new Scalar\LNumber(512)),
                             new Arg(new Expr\ConstFetch(new Name('JSON_THROW_ON_ERROR'))),
                         ])
@@ -431,6 +488,13 @@ EOD
     }
 
     /**
+     * The docblock type of the decoded JSON of a schema without a model, or null when the
+     * schema does not tell (the value can be anything).
+     *
+     * A `number` decodes to an int or a float (`2` and `2.5`), an object to a \stdClass, and a
+     * map of scalars (decoded as an associative array) to `array<string, T>`. `x-nullable: true`
+     * adds `|null`.
+     *
      * The schema model only assigns the keywords the document declares, so
      * every keyword it leaves out stays uninitialized: each one is read
      * through the same `?? null` guard as the OpenAPI 3.x counterpart.
@@ -444,20 +508,28 @@ EOD
             $type = 'string';
         }
 
-        return match ($type) {
-            'string' => 'string',
-            'number' => $this->isNumberFloat(
-                $schema->format ?? null,
-                $schema->default ?? null,
-                $schema->minimum ?? null,
-                $schema->maximum ?? null,
-                $schema->multipleOf ?? null,
-                $enum
-            ) ? 'float' : 'int',
-            'boolean' => 'bool',
-            'integer' => 'int',
-            'array' => 'array',
-            default => null,
+        $docType = match ($type) {
+            'object' => $this->convertMapType($schema) ?? '\stdClass',
+            default => self::scalarDocType($type),
         };
+
+        return null === $docType ? null : $docType . ($this->isNullable($schema) ? '|null' : '');
+    }
+
+    /**
+     * `array<string, T>` for an object schema whose only keyword is an `additionalProperties`
+     * schema of a scalar type, or null.
+     */
+    private function convertMapType(Schema $schema): ?string
+    {
+        $values = $schema->additionalProperties ?? null;
+
+        if (!$values instanceof Schema || [] !== (array) (($schema->properties ?? null) ?? [])) {
+            return null;
+        }
+
+        $valueType = 'array' === ($values->type ?? null) ? null : self::scalarDocType($values->type ?? null);
+
+        return null === $valueType ? null : 'array<string, ' . $valueType . ($this->isNullable($values) ? '|null' : '') . '>';
     }
 }

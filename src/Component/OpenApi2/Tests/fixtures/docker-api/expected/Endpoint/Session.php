@@ -39,13 +39,13 @@ class Session extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker
         }
         if (400 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'json') !== false) {
-                throw new \Docker\Api\Exception\SessionBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\SessionBadRequestException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\SessionBadRequestException(null, $response);
         }
         if (500 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'json') !== false) {
-                throw new \Docker\Api\Exception\SessionInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\SessionInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\SessionInternalServerErrorException(null, $response);
         }

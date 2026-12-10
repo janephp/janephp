@@ -66,7 +66,7 @@ class AddMaps extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\C
             throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\AddMapsUnprocessableEntityException($response);
         }
         if (201 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IndoorMapIndooMapAuditId', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IndoorMapIndooMapAuditId', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException($status, $body, $response);
     }

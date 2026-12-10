@@ -55,10 +55,10 @@ class ContainerChanges extends \Docker\Api\Runtime\Client\BaseEndpoint implement
             return $this->deserializeListResponse($serializer, $body, 'Docker\Api\Model\ContainersIdChangesGetResponse200Item[]', 'json');
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\ContainerChangesNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\ContainerChangesNotFoundException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\ContainerChangesInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\ContainerChangesInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

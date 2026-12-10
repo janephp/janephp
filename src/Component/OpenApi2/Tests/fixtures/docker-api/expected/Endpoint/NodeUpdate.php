@@ -66,25 +66,25 @@ class NodeUpdate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
         }
         if (400 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Docker\Api\Exception\NodeUpdateBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\NodeUpdateBadRequestException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\NodeUpdateBadRequestException(null, $response);
         }
         if (404 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Docker\Api\Exception\NodeUpdateNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\NodeUpdateNotFoundException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\NodeUpdateNotFoundException(null, $response);
         }
         if (500 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Docker\Api\Exception\NodeUpdateInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\NodeUpdateInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\NodeUpdateInternalServerErrorException(null, $response);
         }
         if (503 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Docker\Api\Exception\NodeUpdateServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\NodeUpdateServiceUnavailableException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\NodeUpdateServiceUnavailableException(null, $response);
         }

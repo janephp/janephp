@@ -23,13 +23,12 @@ trait GetGetExtraHeadersTrait
             return null;
         }
 
-        // Add all content types except text/html as default Accept content types.
+        // Add all content types except text/html as default Accept content types, unless
+        // text/html is the only one: an empty Accept would refuse every content type.
+        $acceptable = array_values(array_filter($produces, static fn (string $contentType): bool => 'text/html' !== $contentType)) ?: $produces;
         $items = [];
         $accept = [];
-        foreach ($produces as $contentType) {
-            if ($contentType === 'text/html') {
-                continue;
-            }
+        foreach ($acceptable as $contentType) {
             $items[] = new Expr\ArrayItem(new Scalar\String_($contentType));
             $accept[] = $contentType;
         }

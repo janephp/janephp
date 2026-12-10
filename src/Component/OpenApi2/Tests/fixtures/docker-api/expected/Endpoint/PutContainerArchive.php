@@ -76,25 +76,25 @@ class PutContainerArchive extends \Docker\Api\Runtime\Client\BaseEndpoint implem
         }
         if (400 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Docker\Api\Exception\PutContainerArchiveBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\PutContainerArchiveBadRequestException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\PutContainerArchiveBadRequestException(null, $response);
         }
         if (403 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Docker\Api\Exception\PutContainerArchiveForbiddenException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\PutContainerArchiveForbiddenException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\PutContainerArchiveForbiddenException(null, $response);
         }
         if (404 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Docker\Api\Exception\PutContainerArchiveNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\PutContainerArchiveNotFoundException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\PutContainerArchiveNotFoundException(null, $response);
         }
         if (500 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Docker\Api\Exception\PutContainerArchiveInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\PutContainerArchiveInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\PutContainerArchiveInternalServerErrorException(null, $response);
         }

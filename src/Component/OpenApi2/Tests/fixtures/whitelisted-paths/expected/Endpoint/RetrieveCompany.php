@@ -20,6 +20,7 @@ class RetrieveCompany extends \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Run
     /**
      * {@inheritdoc}
      *
+     * @throws \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Exception\RetrieveCompanyDefaultException
      *
      * @return \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Company|\Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Error
      */
@@ -28,9 +29,16 @@ class RetrieveCompany extends \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Run
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Company', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Company', 'json');
         }
-        return $serializer->deserialize($body, 'Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Error', 'json');
+        if ($status >= 200 && $status < 300) {
+            return $this->deserializeResponse($serializer, $body, 'Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Error', 'json');
+        } else {
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'json') !== false) {
+                throw new \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Exception\RetrieveCompanyDefaultException($this->deserializeResponse($serializer, $body, 'Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Error', 'json'), $response);
+            }
+            throw new \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Exception\RetrieveCompanyDefaultException(null, $response);
+        }
     }
     public function getAuthenticationScopes(): array
     {

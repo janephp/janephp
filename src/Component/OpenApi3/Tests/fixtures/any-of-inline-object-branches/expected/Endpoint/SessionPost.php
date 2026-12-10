@@ -39,9 +39,9 @@ class SessionPost extends \Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObj
                 if (is_object($decodedBody)) {
                     switch ($decodedBody->status ?? null) {
                         case 'active':
-                            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\SessionPostResponse200OneOf0', 'json');
+                            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\SessionPostResponse200OneOf0', 'json');
                         case 'pending':
-                            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\SessionPostResponse200OneOf1', 'json');
+                            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\SessionPostResponse200OneOf1', 'json');
                     }
                 }
                 return $decodedBody;
@@ -55,12 +55,12 @@ class SessionPost extends \Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObj
                 if (is_object($decodedBody)) {
                     switch ($decodedBody->error ?? null) {
                         case 'expired_token':
-                            throw new \Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Exception\SessionPostBadRequestException($serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\SessionPostResponse400OneOf0', 'json'), $response);
+                            throw new \Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Exception\SessionPostBadRequestException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\SessionPostResponse400OneOf0', 'json'), $response);
                         case 'slow_down':
-                            throw new \Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Exception\SessionPostBadRequestException($serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\SessionPostResponse400OneOf1', 'json'), $response);
+                            throw new \Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Exception\SessionPostBadRequestException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\SessionPostResponse400OneOf1', 'json'), $response);
                     }
                 }
-                throw new \Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Exception\SessionPostBadRequestException($serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\SessionPostResponse400OneOf0', 'json'), $response);
+                throw new \Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Exception\SessionPostBadRequestException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\SessionPostResponse400OneOf0', 'json'), $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }

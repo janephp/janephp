@@ -50,7 +50,9 @@ class ExceptionNaming
 
     public function generateExceptionName(int|string $status, ?string $functionName = null): string
     {
-        if (\is_string($status) && 1 === preg_match('/^[1-5]XX$/', $status)) {
+        if ('default' === $status) {
+            $genericName = 'Default';
+        } elseif (\is_string($status) && 1 === preg_match('/^[1-5]XX$/', $status)) {
             $genericName = '5XX' === $status ? 'ServerError' : 'ClientError';
         } else {
             $genericName = (string) $status;

@@ -49,7 +49,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\CompanySearchForbiddenException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return mixed
      */
     public function companySearch(array $queryParameters)
     {
@@ -69,7 +69,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\CompanyCreditReportForbiddenException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return mixed
      */
     public function companyCreditReport(string $id, array $queryParameters = [])
     {
@@ -86,7 +86,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\CompanySearchCriteriaNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function companySearchCriteria(array $queryParameters = [])
     {
@@ -102,7 +102,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\CompanyReportJSONSchemaUnauthorizedException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function companyReportJSONSchema(string $countryCode, array $queryParameters = [])
     {
@@ -143,7 +143,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\PeopleDirectorSearchForbiddenException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return mixed
      */
     public function peopleDirectorSearch(array $queryParameters)
     {
@@ -176,7 +176,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\PeopleDirectorSearchCriteriaForbiddenException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function peopleDirectorSearchCriteria(array $queryParameters = [])
     {
@@ -283,7 +283,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\DeletePendingFreshInvesitgationForbiddenException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function deletePendingFreshInvesitgation(string $orderId)
     {
@@ -317,7 +317,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\EditPendingFreshInvestigationNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function editPendingFreshInvestigation(string $orderId)
     {
@@ -338,7 +338,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\BankMatchForbiddenException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return mixed
      */
     public function bankMatch(array $queryParameters)
     {
@@ -439,7 +439,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\ListAllPortfoliosNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function listAllPortfolios(array $queryParameters = [])
     {
@@ -454,7 +454,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\CreateMonitoringPortfolioNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function createMonitoringPortfolio(\CreditSafe\API\Model\MonitoringPortfoliosPostBody $requestBody)
     {
@@ -469,7 +469,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\DeleteMonitoringPortfolioByPortfolioIdNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function deleteMonitoringPortfolioByPortfolioId(string $portfolioId)
     {
@@ -484,7 +484,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\RetrievePortfolioByIdNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function retrievePortfolioById(string $portfolioId)
     {
@@ -545,7 +545,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\GetFilteredPortfolioEventRulesNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function getFilteredPortfolioEventRules(string $portfolioId, string $countryCode)
     {
@@ -593,7 +593,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\PostMonitoringPortfoliosByPortfolioIdImportNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function postMonitoringPortfoliosByPortfolioIdImport(string $portfolioId, \CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdImportPostBody $requestBody)
     {
@@ -609,7 +609,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\SyncPortfolioCompaniesToCSVRecordsNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function syncPortfolioCompaniesToCSVRecords(string $portfolioId, \CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdSyncPostBody $requestBody)
     {
@@ -624,7 +624,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\PortoflioRiskSummaryNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function portoflioRiskSummary(string $portfolioId)
     {
@@ -646,7 +646,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\ListNotificationEventsInAPortfolioFilteredNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function listNotificationEventsInAPortfolioFiltered(string $portfolioId, array $queryParameters = [])
     {
@@ -663,7 +663,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\UpdateIsProcessedFlagOnAnNotificationEventNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function updateIsProcessedFlagOnAnNotificationEvent(string $portfolioId, string $notificationEventId, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdNotificationEventsNotificationEventIdPatchBody $requestBody = null)
     {
@@ -685,7 +685,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\ListFilteredCompaniesInAPortfolioNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function listFilteredCompaniesInAPortfolio(string $portfolioId, array $queryParameters = [])
     {
@@ -701,7 +701,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\PostMonitoringPortfoliosByPortfolioIdCompanyNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function postMonitoringPortfoliosByPortfolioIdCompany(string $portfolioId, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdCompaniesPostBody $requestBody = null)
     {
@@ -720,7 +720,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\CopyCompaniesFromOneToAnotherPortfolioSNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function copyCompaniesFromOneToAnotherPortfolioS(string $portfolioId, \CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdCompaniesCopyPostBody $requestBody, array $queryParameters = [])
     {
@@ -739,7 +739,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\MoveCompaniesFromOneToAnotherPortfolioSNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function moveCompaniesFromOneToAnotherPortfolioS(string $portfolioId, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdCompaniesRemovePostBody $requestBody = null, array $queryParameters = [])
     {
@@ -758,7 +758,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\ClearCompaniesFromAPortfolioNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function clearCompaniesFromAPortfolio(string $portfolioId, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdCompaniesClearPatchBody $requestBody = null, array $queryParameters = [])
     {
@@ -774,7 +774,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\DeleteMonitoringPortfoliosByPortfolioIdCompanyByIdNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function deleteMonitoringPortfoliosByPortfolioIdCompanyById(string $portfolioId, string $id)
     {
@@ -790,7 +790,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\GetAMonitoredCompanyFromAPortfolioNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function getAMonitoredCompanyFromAPortfolio(string $portfolioId, string $id)
     {
@@ -831,7 +831,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\ListCompanySpecificNotificationEventsNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function listCompanySpecificNotificationEvents(string $portfolioId, string $id, array $queryParameters = [])
     {
@@ -846,7 +846,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\PortfolioUserPermissionsNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function portfolioUserPermissions(string $portfolioId)
     {
@@ -862,7 +862,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\SharePortfolioIdNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function sharePortfolioId(string $portfolioId, ?\CreditSafe\API\Model\MonitoringPortfoliosPortfolioIdSharingPermissionsPatchBody $requestBody = null)
     {
@@ -902,7 +902,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\RunDecisionTreeNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function runDecisionTree(string $provenirId, ?\stdClass $requestBody, array $queryParameters)
     {
@@ -916,7 +916,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\CompanyComplianceSearchCriteriaNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function companyComplianceSearchCriteria()
     {
@@ -967,7 +967,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\IndividualsComplianceSearchCriteriaNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function individualsComplianceSearchCriteria()
     {
@@ -1022,7 +1022,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
      * @throws \CreditSafe\API\Exception\CustomReportParametersNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function customReportParameters(string $country, array $queryParameters = [])
     {

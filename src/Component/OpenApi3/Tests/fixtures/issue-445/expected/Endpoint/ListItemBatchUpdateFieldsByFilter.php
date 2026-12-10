@@ -55,28 +55,28 @@ class ListItemBatchUpdateFieldsByFilter extends \PicturePark\API\Runtime\Client\
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'PicturePark\API\Model\BusinessProcess', 'json');
+            return $this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\BusinessProcess', 'json');
         }
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \PicturePark\API\Exception\ListItemBatchUpdateFieldsByFilterBadRequestException($serializer->deserialize($body, 'PicturePark\API\Model\PictureparkValidationException', 'json'), $response);
+            throw new \PicturePark\API\Exception\ListItemBatchUpdateFieldsByFilterBadRequestException($this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\PictureparkValidationException', 'json'), $response);
         }
         if (401 === $status) {
             throw new \PicturePark\API\Exception\ListItemBatchUpdateFieldsByFilterUnauthorizedException($response);
         }
         if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \PicturePark\API\Exception\ListItemBatchUpdateFieldsByFilterNotFoundException($serializer->deserialize($body, 'PicturePark\API\Model\PictureparkNotFoundException', 'json'), $response);
+            throw new \PicturePark\API\Exception\ListItemBatchUpdateFieldsByFilterNotFoundException($this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\PictureparkNotFoundException', 'json'), $response);
         }
         if (405 === $status) {
             throw new \PicturePark\API\Exception\ListItemBatchUpdateFieldsByFilterMethodNotAllowedException($response);
         }
         if ($contentType !== null && (409 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \PicturePark\API\Exception\ListItemBatchUpdateFieldsByFilterConflictException($serializer->deserialize($body, 'PicturePark\API\Model\PictureparkConflictException', 'json'), $response);
+            throw new \PicturePark\API\Exception\ListItemBatchUpdateFieldsByFilterConflictException($this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\PictureparkConflictException', 'json'), $response);
         }
         if (429 === $status) {
             throw new \PicturePark\API\Exception\ListItemBatchUpdateFieldsByFilterTooManyRequestsException($response);
         }
         if ($contentType !== null && (500 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \PicturePark\API\Exception\ListItemBatchUpdateFieldsByFilterInternalServerErrorException($serializer->deserialize($body, 'PicturePark\API\Model\PictureparkException', 'json'), $response);
+            throw new \PicturePark\API\Exception\ListItemBatchUpdateFieldsByFilterInternalServerErrorException($this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\PictureparkException', 'json'), $response);
         }
         throw new \PicturePark\API\Exception\BadResponseException($status, $body, $response);
     }

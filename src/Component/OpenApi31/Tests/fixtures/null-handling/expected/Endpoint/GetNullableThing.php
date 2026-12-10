@@ -33,7 +33,7 @@ class GetNullableThing extends \Jane\Component\OpenApi31\Tests\Expected\NullHand
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi31\Tests\Expected\NullHandling\Model\NullableChild', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi31\Tests\Expected\NullHandling\Model\NullableChild', 'json');
         }
         throw new \Jane\Component\OpenApi31\Tests\Expected\NullHandling\Exception\BadResponseException($status, $body, $response);
     }

@@ -34,10 +34,10 @@ class SystemInfo extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Docker\Api\Model\SystemInfo', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Docker\Api\Model\SystemInfo', 'json');
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\SystemInfoInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\SystemInfoInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

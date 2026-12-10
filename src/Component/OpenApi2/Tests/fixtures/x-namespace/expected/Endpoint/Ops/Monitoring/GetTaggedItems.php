@@ -29,7 +29,7 @@ class GetTaggedItems extends \Jane\Component\OpenApi2\Tests\Expected\XNamespace\
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi2\Tests\Expected\XNamespace\Model\Catalog\TaggedItem', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi2\Tests\Expected\XNamespace\Model\Catalog\TaggedItem', 'json');
         }
         throw new \Jane\Component\OpenApi2\Tests\Expected\XNamespace\Exception\BadResponseException($status, $body, $response);
     }

@@ -30,7 +30,7 @@ class CompanyComplianceSearchCriteria extends \CreditSafe\API\Runtime\Client\Bas
      * @throws \CreditSafe\API\Exception\CompanyComplianceSearchCriteriaNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
@@ -47,7 +47,7 @@ class CompanyComplianceSearchCriteria extends \CreditSafe\API\Runtime\Client\Bas
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\CompanyComplianceSearchCriteriaBadRequestException($response);
+                throw new \CreditSafe\API\Exception\CompanyComplianceSearchCriteriaBadRequestException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -55,7 +55,7 @@ class CompanyComplianceSearchCriteria extends \CreditSafe\API\Runtime\Client\Bas
         if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\CompanyComplianceSearchCriteriaUnauthorizedException($response);
+                throw new \CreditSafe\API\Exception\CompanyComplianceSearchCriteriaUnauthorizedException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -63,7 +63,7 @@ class CompanyComplianceSearchCriteria extends \CreditSafe\API\Runtime\Client\Bas
         if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\CompanyComplianceSearchCriteriaForbiddenException($response);
+                throw new \CreditSafe\API\Exception\CompanyComplianceSearchCriteriaForbiddenException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -71,7 +71,7 @@ class CompanyComplianceSearchCriteria extends \CreditSafe\API\Runtime\Client\Bas
         if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\CompanyComplianceSearchCriteriaNotFoundException($response);
+                throw new \CreditSafe\API\Exception\CompanyComplianceSearchCriteriaNotFoundException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }

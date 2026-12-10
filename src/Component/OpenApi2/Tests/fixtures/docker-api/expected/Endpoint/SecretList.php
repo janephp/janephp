@@ -65,10 +65,10 @@ class SecretList extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
             return $this->deserializeListResponse($serializer, $body, 'Docker\Api\Model\Secret[]', 'json');
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\SecretListInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\SecretListInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         if (503 === $status) {
-            throw new \Docker\Api\Exception\SecretListServiceUnavailableException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\SecretListServiceUnavailableException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

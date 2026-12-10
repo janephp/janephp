@@ -38,7 +38,7 @@ class GetShape extends \Jane\Component\OpenApi3\Tests\Expected\LazyRuntime\Runti
                 if (is_object($decodedBody)) {
                     switch ($decodedBody->kind ?? null) {
                         case 'circle':
-                            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\LazyRuntime\Model\Circle', 'json');
+                            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\LazyRuntime\Model\Circle', 'json');
                     }
                 }
                 return $decodedBody;

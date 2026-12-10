@@ -86,13 +86,13 @@ class ImagePush extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Dock
         }
         if (404 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Docker\Api\Exception\ImagePushNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\ImagePushNotFoundException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\ImagePushNotFoundException(null, $response);
         }
         if (500 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Docker\Api\Exception\ImagePushInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\ImagePushInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\ImagePushInternalServerErrorException(null, $response);
         }

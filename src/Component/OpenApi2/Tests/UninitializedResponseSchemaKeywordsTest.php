@@ -45,13 +45,13 @@ class UninitializedResponseSchemaKeywordsTest extends TestCase
     public static function responseSchemaProvider(): iterable
     {
         // Neither `type` nor `enum`: `$enum` is never assigned.
-        yield 'neither a type nor an enum' => [['description' => 'An untyped payload'], 'null'];
+        yield 'neither a type nor an enum' => [['description' => 'An untyped payload'], 'mixed'];
         // `number` without `format`: `$format` is never assigned.
-        yield 'a number without a format' => [['type' => 'number'], 'int'];
+        yield 'a number without a format' => [['type' => 'number'], 'float|int'];
         // `number` with a `format` but no bounds: `$minimum` is never assigned.
-        yield 'a number with a format' => [['type' => 'number', 'format' => 'double'], 'float'];
-        // The keywords that are declared still drive the type.
-        yield 'a number with a float bound' => [['type' => 'number', 'minimum' => 0.5], 'float'];
+        yield 'a number with a format' => [['type' => 'number', 'format' => 'double'], 'float|int'];
+        // json_decode() gives an int for `2` whatever the keywords: a number is both.
+        yield 'a number with a float bound' => [['type' => 'number', 'minimum' => 0.5], 'float|int'];
         yield 'an enum without a type' => [['enum' => ['alpha', 'beta']], 'string'];
         yield 'a plain string' => [['type' => 'string'], 'string'];
     }

@@ -45,15 +45,15 @@ class FilteredEventRules extends \CreditSafe\API\Runtime\Client\BaseEndpoint imp
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'CreditSafe\API\Model\EventRulesResponse', 'json');
+            return $this->deserializeResponse($serializer, $body, 'CreditSafe\API\Model\EventRulesResponse', 'json');
         }
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \CreditSafe\API\Exception\FilteredEventRulesBadRequestException($serializer->deserialize($body, 'CreditSafe\API\Model\BadRequestError', 'json'), $response);
+            throw new \CreditSafe\API\Exception\FilteredEventRulesBadRequestException($this->deserializeResponse($serializer, $body, 'CreditSafe\API\Model\BadRequestError', 'json'), $response);
         }
         if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\FilteredEventRulesForbiddenException($response);
+                throw new \CreditSafe\API\Exception\FilteredEventRulesForbiddenException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -61,7 +61,7 @@ class FilteredEventRules extends \CreditSafe\API\Runtime\Client\BaseEndpoint imp
         if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\FilteredEventRulesNotFoundException($response);
+                throw new \CreditSafe\API\Exception\FilteredEventRulesNotFoundException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }

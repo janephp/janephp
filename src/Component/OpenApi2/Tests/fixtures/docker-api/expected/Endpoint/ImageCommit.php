@@ -68,13 +68,13 @@ class ImageCommit extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Do
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (201 === $status) {
-            return $serializer->deserialize($body, 'Docker\Api\Model\IdResponse', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Docker\Api\Model\IdResponse', 'json');
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\ImageCommitNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\ImageCommitNotFoundException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\ImageCommitInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\ImageCommitInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

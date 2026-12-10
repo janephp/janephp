@@ -33,7 +33,7 @@ class GetMessage extends \Jane\Component\OpenApi31\Tests\Expected\Issue869\Runti
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi31\Tests\Expected\Issue869\Model\Message', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi31\Tests\Expected\Issue869\Model\Message', 'json');
         }
         throw new \Jane\Component\OpenApi31\Tests\Expected\Issue869\Exception\BadResponseException($status, $body, $response);
     }

@@ -6,9 +6,9 @@ class UpdatePlanetBadRequestException extends BadRequestException
 {
     public function __construct(
         /**
-         * @var \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\BadRequestError
+         * @var \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\BadRequestError|null
          */
-        private readonly \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\BadRequestError $badRequestError,
+        private readonly ?\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\BadRequestError $badRequestError,
         /**
          * @var \Symfony\Contracts\HttpClient\ResponseInterface
          */
@@ -17,7 +17,7 @@ class UpdatePlanetBadRequestException extends BadRequestException
     {
         parent::__construct('Bad Request');
     }
-    public function getBadRequestError(): \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\BadRequestError
+    public function getBadRequestError(): ?\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\BadRequestError
     {
         return $this->badRequestError;
     }

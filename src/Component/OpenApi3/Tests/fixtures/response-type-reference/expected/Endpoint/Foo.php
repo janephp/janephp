@@ -33,7 +33,7 @@ class Foo extends \Jane\Component\OpenApi3\Tests\Expected\ResponseTypeReference\
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\ResponseTypeReference\Model\FooGetResponse200', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\ResponseTypeReference\Model\FooGetResponse200', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\ResponseTypeReference\Exception\BadResponseException($status, $body, $response);
     }

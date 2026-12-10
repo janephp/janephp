@@ -33,7 +33,7 @@ class GetFoo extends \Jane\Component\OpenApi3\Tests\Expected\ExternalFileInnerRe
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\ExternalFileInnerRef\Model\FoosGetResponse200', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\ExternalFileInnerRef\Model\FoosGetResponse200', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\ExternalFileInnerRef\Exception\BadResponseException($status, $body, $response);
     }

@@ -68,26 +68,51 @@ class GetBookings extends \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\R
         $body = $response->getContent(false);
         if (200 === $status) {
             if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                return $serializer->deserialize($body, 'Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingsGetJsonResponse200', 'json');
+                return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingsGetJsonResponse200', 'json');
             }
             if (stripos(strtolower((string) $contentType), 'application/xml') !== false) {
                 return $body;
             }
         }
-        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/problem+json') !== false)) {
-            throw new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Exception\GetBookingsBadRequestException($serializer->deserialize($body, 'Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Problem', 'json'), $response);
+        if (400 === $status) {
+            if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
+                throw new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Exception\GetBookingsBadRequestException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Problem', 'json'), $response);
+            }
+            if (stripos(strtolower((string) $contentType), 'application/problem+xml') !== false) {
+                throw new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Exception\GetBookingsBadRequestException(null, $response);
+            }
         }
-        if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/problem+json') !== false)) {
-            throw new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Exception\GetBookingsUnauthorizedException($serializer->deserialize($body, 'Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Problem', 'json'), $response);
+        if (401 === $status) {
+            if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
+                throw new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Exception\GetBookingsUnauthorizedException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Problem', 'json'), $response);
+            }
+            if (stripos(strtolower((string) $contentType), 'application/problem+xml') !== false) {
+                throw new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Exception\GetBookingsUnauthorizedException(null, $response);
+            }
         }
-        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/problem+json') !== false)) {
-            throw new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Exception\GetBookingsForbiddenException($serializer->deserialize($body, 'Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Problem', 'json'), $response);
+        if (403 === $status) {
+            if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
+                throw new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Exception\GetBookingsForbiddenException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Problem', 'json'), $response);
+            }
+            if (stripos(strtolower((string) $contentType), 'application/problem+xml') !== false) {
+                throw new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Exception\GetBookingsForbiddenException(null, $response);
+            }
         }
-        if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/problem+json') !== false)) {
-            throw new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Exception\GetBookingsTooManyRequestsException($serializer->deserialize($body, 'Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Problem', 'json'), $response);
+        if (429 === $status) {
+            if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
+                throw new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Exception\GetBookingsTooManyRequestsException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Problem', 'json'), $response);
+            }
+            if (stripos(strtolower((string) $contentType), 'application/problem+xml') !== false) {
+                throw new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Exception\GetBookingsTooManyRequestsException(null, $response);
+            }
         }
-        if ($contentType !== null && (500 === $status && stripos(strtolower($contentType), 'application/problem+json') !== false)) {
-            throw new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Exception\GetBookingsInternalServerErrorException($serializer->deserialize($body, 'Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Problem', 'json'), $response);
+        if (500 === $status) {
+            if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
+                throw new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Exception\GetBookingsInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Problem', 'json'), $response);
+            }
+            if (stripos(strtolower((string) $contentType), 'application/problem+xml') !== false) {
+                throw new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Exception\GetBookingsInternalServerErrorException(null, $response);
+            }
         }
         throw new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Exception\BadResponseException($status, $body, $response);
     }

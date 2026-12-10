@@ -65,7 +65,7 @@ class FindUserGroupsRolesPermissionsByRole extends \Jane\Component\OpenApi3\Test
             throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindUserGroupsRolesPermissionsByRoleInternalServerErrorException($response);
         }
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ScguserScgUserGroupPermissionList', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ScguserScgUserGroupPermissionList', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException($status, $body, $response);
     }

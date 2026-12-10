@@ -66,7 +66,7 @@ class FindApSnmpAgentProfiles extends \Jane\Component\OpenApi3\Tests\Expected\Is
             throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindApSnmpAgentProfilesInternalServerErrorException($response);
         }
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSnmpAgentProfileApSnmpAgentProfileList', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSnmpAgentProfileApSnmpAgentProfileList', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException($status, $body, $response);
     }

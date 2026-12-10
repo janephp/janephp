@@ -66,7 +66,7 @@ class FindRkszonesWlansById extends \Jane\Component\OpenApi3\Tests\Expected\Issu
             throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindRkszonesWlansByIdInternalServerErrorException($response);
         }
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanWlanConfiguration', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanWlanConfiguration', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException($status, $body, $response);
     }

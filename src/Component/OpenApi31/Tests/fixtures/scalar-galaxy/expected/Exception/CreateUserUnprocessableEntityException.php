@@ -6,9 +6,9 @@ class CreateUserUnprocessableEntityException extends UnprocessableEntityExceptio
 {
     public function __construct(
         /**
-         * @var \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\UnprocessableEntity
+         * @var \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\UnprocessableEntity|null
          */
-        private readonly \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\UnprocessableEntity $unprocessableEntity,
+        private readonly ?\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\UnprocessableEntity $unprocessableEntity,
         /**
          * @var \Symfony\Contracts\HttpClient\ResponseInterface
          */
@@ -17,7 +17,7 @@ class CreateUserUnprocessableEntityException extends UnprocessableEntityExceptio
     {
         parent::__construct('Unprocessable Entity');
     }
-    public function getUnprocessableEntity(): \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\UnprocessableEntity
+    public function getUnprocessableEntity(): ?\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\UnprocessableEntity
     {
         return $this->unprocessableEntity;
     }

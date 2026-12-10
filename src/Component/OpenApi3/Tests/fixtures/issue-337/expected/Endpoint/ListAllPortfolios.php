@@ -53,7 +53,7 @@ class ListAllPortfolios extends \CreditSafe\API\Runtime\Client\BaseEndpoint impl
      * @throws \CreditSafe\API\Exception\ListAllPortfoliosNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
@@ -70,7 +70,7 @@ class ListAllPortfolios extends \CreditSafe\API\Runtime\Client\BaseEndpoint impl
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\ListAllPortfoliosBadRequestException($response);
+                throw new \CreditSafe\API\Exception\ListAllPortfoliosBadRequestException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -78,7 +78,7 @@ class ListAllPortfolios extends \CreditSafe\API\Runtime\Client\BaseEndpoint impl
         if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\ListAllPortfoliosUnauthorizedException($response);
+                throw new \CreditSafe\API\Exception\ListAllPortfoliosUnauthorizedException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -86,7 +86,7 @@ class ListAllPortfolios extends \CreditSafe\API\Runtime\Client\BaseEndpoint impl
         if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\ListAllPortfoliosForbiddenException($response);
+                throw new \CreditSafe\API\Exception\ListAllPortfoliosForbiddenException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -94,7 +94,7 @@ class ListAllPortfolios extends \CreditSafe\API\Runtime\Client\BaseEndpoint impl
         if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\ListAllPortfoliosNotFoundException($response);
+                throw new \CreditSafe\API\Exception\ListAllPortfoliosNotFoundException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }

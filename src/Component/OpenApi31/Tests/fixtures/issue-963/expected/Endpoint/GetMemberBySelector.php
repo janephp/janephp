@@ -39,6 +39,7 @@ class GetMemberBySelector extends \Jane\Component\OpenApi31\Tests\Expected\Issue
     /**
      * {@inheritdoc}
      *
+     * @throws \Jane\Component\OpenApi31\Tests\Expected\Issue963\Exception\GetMemberBySelectorDefaultException
      * @throws \Jane\Component\OpenApi31\Tests\Expected\Issue963\Exception\BadResponseException
      *
      * @return \Jane\Component\OpenApi31\Tests\Expected\Issue963\Model\MemberDetails|\Jane\Component\OpenApi31\Tests\Expected\Issue963\Model\RequestError
@@ -48,10 +49,17 @@ class GetMemberBySelector extends \Jane\Component\OpenApi31\Tests\Expected\Issue
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi31\Tests\Expected\Issue963\Model\MemberDetails', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi31\Tests\Expected\Issue963\Model\MemberDetails', 'json');
         }
-        if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi31\Tests\Expected\Issue963\Model\RequestError', 'json');
+        if ($status >= 200 && $status < 300) {
+            if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi31\Tests\Expected\Issue963\Model\RequestError', 'json');
+            }
+        } else {
+            if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Jane\Component\OpenApi31\Tests\Expected\Issue963\Exception\GetMemberBySelectorDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi31\Tests\Expected\Issue963\Model\RequestError', 'json'), $response);
+            }
+            throw new \Jane\Component\OpenApi31\Tests\Expected\Issue963\Exception\GetMemberBySelectorDefaultException(null, $response);
         }
         throw new \Jane\Component\OpenApi31\Tests\Expected\Issue963\Exception\BadResponseException($status, $body, $response);
     }

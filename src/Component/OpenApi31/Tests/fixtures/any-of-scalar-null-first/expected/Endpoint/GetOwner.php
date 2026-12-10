@@ -33,7 +33,7 @@ class GetOwner extends \Jane\Component\OpenApi31\Tests\Expected\AnyOfScalarNullF
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi31\Tests\Expected\AnyOfScalarNullFirst\Model\Owner', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi31\Tests\Expected\AnyOfScalarNullFirst\Model\Owner', 'json');
         }
         throw new \Jane\Component\OpenApi31\Tests\Expected\AnyOfScalarNullFirst\Exception\BadResponseException($status, $body, $response);
     }

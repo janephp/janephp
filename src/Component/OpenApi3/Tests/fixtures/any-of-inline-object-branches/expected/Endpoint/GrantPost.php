@@ -38,9 +38,9 @@ class GrantPost extends \Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjec
                 if (is_object($decodedBody)) {
                     switch ($decodedBody->token_type ?? null) {
                         case 'bearer':
-                            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\GrantPostResponse200AnyOf0', 'json');
+                            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\GrantPostResponse200AnyOf0', 'json');
                         case 'mac':
-                            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\GrantPostResponse200AnyOf1', 'json');
+                            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\GrantPostResponse200AnyOf1', 'json');
                     }
                 }
                 return $decodedBody;

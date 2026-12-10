@@ -34,10 +34,10 @@ class GetPets extends \Jane\Component\OpenApi3\Tests\FetchModeEager\Runtime\Clie
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\FetchModeEager\Model\PetsGetResponse200', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\FetchModeEager\Model\PetsGetResponse200', 'json');
         }
         if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Jane\Component\OpenApi3\Tests\FetchModeEager\Exception\GetPetsNotFoundException($serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\FetchModeEager\Model\PetsGetResponse404', 'json'), $response);
+            throw new \Jane\Component\OpenApi3\Tests\FetchModeEager\Exception\GetPetsNotFoundException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\FetchModeEager\Model\PetsGetResponse404', 'json'), $response);
         }
         throw new \Jane\Component\OpenApi3\Tests\FetchModeEager\Exception\BadResponseException($status, $body, $response);
     }

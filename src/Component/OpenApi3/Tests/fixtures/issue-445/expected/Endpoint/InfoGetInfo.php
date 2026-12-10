@@ -33,7 +33,7 @@ class InfoGetInfo extends \PicturePark\API\Runtime\Client\BaseEndpoint implement
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'PicturePark\API\Model\CustomerInfo', 'json');
+            return $this->deserializeResponse($serializer, $body, 'PicturePark\API\Model\CustomerInfo', 'json');
         }
         throw new \PicturePark\API\Exception\BadResponseException($status, $body, $response);
     }

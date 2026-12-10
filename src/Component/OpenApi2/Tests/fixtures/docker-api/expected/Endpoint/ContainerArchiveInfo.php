@@ -67,19 +67,19 @@ class ContainerArchiveInfo extends \Docker\Api\Runtime\Client\BaseEndpoint imple
         }
         if (400 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Docker\Api\Exception\ContainerArchiveInfoBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ContainersIdArchiveHeadResponse400', 'json'), $response);
+                throw new \Docker\Api\Exception\ContainerArchiveInfoBadRequestException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ContainersIdArchiveHeadResponse400', 'json'), $response);
             }
             throw new \Docker\Api\Exception\ContainerArchiveInfoBadRequestException(null, $response);
         }
         if (404 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Docker\Api\Exception\ContainerArchiveInfoNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\ContainerArchiveInfoNotFoundException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\ContainerArchiveInfoNotFoundException(null, $response);
         }
         if (500 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Docker\Api\Exception\ContainerArchiveInfoInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\ContainerArchiveInfoInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\ContainerArchiveInfoInternalServerErrorException(null, $response);
         }

@@ -1,0 +1,179 @@
+openapi: 3.0.3
+info:
+  title: Response handling
+  version: 1.0.0
+servers:
+  - url: https://api.example.com
+paths:
+  /default-model:
+    get:
+      operationId: getDefaultModel
+      responses:
+        '200':
+          description: The pet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pet'
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /default-only:
+    get:
+      operationId: getDefaultOnly
+      responses:
+        default:
+          description: The pet, or an error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pet'
+  /default-empty:
+    delete:
+      operationId: deleteDefaultEmpty
+      responses:
+        default:
+          description: Done
+  /text-error:
+    get:
+      operationId: getTextError
+      responses:
+        '200':
+          description: The pet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pet'
+        '400':
+          description: Bad request
+          content:
+            text/plain:
+              schema:
+                type: string
+        '422':
+          description: Invalid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /schemaless:
+    get:
+      operationId: getSchemaless
+      responses:
+        '200':
+          description: Any JSON
+          content:
+            application/json: {}
+  /scalar-error:
+    get:
+      operationId: getScalarError
+      responses:
+        '200':
+          description: The pet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pet'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                type: string
+  /map:
+    get:
+      operationId: getMap
+      responses:
+        '200':
+          description: The pets by name
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  $ref: '#/components/schemas/Pet'
+  /scalar-map:
+    get:
+      operationId: getScalarMap
+      responses:
+        '200':
+          description: The counts by name
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: integer
+  /nested-list:
+    get:
+      operationId: getNestedList
+      responses:
+        '200':
+          description: The pets by page
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Pet'
+  /list:
+    get:
+      operationId: getList
+      responses:
+        '200':
+          description: The pets
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Pet'
+        '400':
+          description: The errors
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Error'
+  /number:
+    get:
+      operationId: getNumber
+      responses:
+        '200':
+          description: A nullable number
+          content:
+            application/json:
+              schema:
+                type: number
+                nullable: true
+  /html:
+    get:
+      operationId: getHtml
+      responses:
+        '200':
+          description: A page
+          content:
+            text/html:
+              schema:
+                type: string
+components:
+  schemas:
+    Pet:
+      type: object
+      properties:
+        name:
+          type: string
+    Error:
+      type: object
+      properties:
+        message:
+          type: string

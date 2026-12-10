@@ -6,6 +6,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\NoOperationIdWithDo
 {
     /**
      * @param \Jane\Component\OpenApi3\Tests\Expected\NoOperationIdWithDotPath\Model\MessageM700PostBody $requestBody
+     * @throws \Jane\Component\OpenApi3\Tests\Expected\NoOperationIdWithDotPath\Exception\PostMessageM700DefaultException
      *
      * @return null
      */
@@ -15,6 +16,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\NoOperationIdWithDo
     }
     /**
      * @param \Jane\Component\OpenApi3\Tests\Expected\NoOperationIdWithDotPath\Model\MessageM70047PostBody $requestBody
+     * @throws \Jane\Component\OpenApi3\Tests\Expected\NoOperationIdWithDotPath\Exception\PostMessageM70047DefaultException
      *
      * @return null
      */

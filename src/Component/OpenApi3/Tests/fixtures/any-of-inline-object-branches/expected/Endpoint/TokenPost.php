@@ -34,7 +34,7 @@ class TokenPost extends \Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjec
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\TokenPostResponse200', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\TokenPostResponse200', 'json');
         }
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
@@ -42,12 +42,12 @@ class TokenPost extends \Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjec
                 if (is_object($decodedBody)) {
                     switch ($decodedBody->error ?? null) {
                         case 'invalid_code':
-                            throw new \Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Exception\TokenPostBadRequestException($serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\TokenPostResponse400AnyOf0', 'json'), $response);
+                            throw new \Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Exception\TokenPostBadRequestException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\TokenPostResponse400AnyOf0', 'json'), $response);
                         case 'invalid_grant':
-                            throw new \Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Exception\TokenPostBadRequestException($serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\TokenPostResponse400AnyOf1', 'json'), $response);
+                            throw new \Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Exception\TokenPostBadRequestException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\TokenPostResponse400AnyOf1', 'json'), $response);
                     }
                 }
-                throw new \Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Exception\TokenPostBadRequestException($serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\TokenPostResponse400AnyOf0', 'json'), $response);
+                throw new \Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Exception\TokenPostBadRequestException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\AnyOfInlineObjectBranches\Model\TokenPostResponse400AnyOf0', 'json'), $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }

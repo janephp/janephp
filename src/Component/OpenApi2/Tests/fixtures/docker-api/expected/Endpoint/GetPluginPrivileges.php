@@ -58,7 +58,7 @@ class GetPluginPrivileges extends \Docker\Api\Runtime\Client\BaseEndpoint implem
         }
         if (500 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Docker\Api\Exception\GetPluginPrivilegesInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\GetPluginPrivilegesInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\GetPluginPrivilegesInternalServerErrorException(null, $response);
         }

@@ -42,7 +42,7 @@ class GetAMonitoredCompanyFromAPortfolio extends \CreditSafe\API\Runtime\Client\
      * @throws \CreditSafe\API\Exception\GetAMonitoredCompanyFromAPortfolioNotFoundException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
@@ -59,7 +59,7 @@ class GetAMonitoredCompanyFromAPortfolio extends \CreditSafe\API\Runtime\Client\
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\GetAMonitoredCompanyFromAPortfolioBadRequestException($response);
+                throw new \CreditSafe\API\Exception\GetAMonitoredCompanyFromAPortfolioBadRequestException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -67,7 +67,7 @@ class GetAMonitoredCompanyFromAPortfolio extends \CreditSafe\API\Runtime\Client\
         if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\GetAMonitoredCompanyFromAPortfolioUnauthorizedException($response);
+                throw new \CreditSafe\API\Exception\GetAMonitoredCompanyFromAPortfolioUnauthorizedException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -75,7 +75,7 @@ class GetAMonitoredCompanyFromAPortfolio extends \CreditSafe\API\Runtime\Client\
         if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\GetAMonitoredCompanyFromAPortfolioForbiddenException($response);
+                throw new \CreditSafe\API\Exception\GetAMonitoredCompanyFromAPortfolioForbiddenException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -83,7 +83,7 @@ class GetAMonitoredCompanyFromAPortfolio extends \CreditSafe\API\Runtime\Client\
         if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\GetAMonitoredCompanyFromAPortfolioNotFoundException($response);
+                throw new \CreditSafe\API\Exception\GetAMonitoredCompanyFromAPortfolioNotFoundException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }

@@ -33,7 +33,7 @@ class GetPet extends \Jane\Component\OpenApi3\Tests\Expected\OneOfExternalBranch
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\OneOfExternalBranch\Model\Pet', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\OneOfExternalBranch\Model\Pet', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\OneOfExternalBranch\Exception\BadResponseException($status, $body, $response);
     }

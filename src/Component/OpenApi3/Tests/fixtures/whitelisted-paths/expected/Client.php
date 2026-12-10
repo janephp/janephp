@@ -17,6 +17,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Ru
      *    "expansions"?: array, //A comma separated list of fields to expand.
      * } $queryParameters
      * @param array $accept Accept content header application/json|application/problem+json
+     * @throws \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Exception\FindTweetsByIdDefaultException
      * @throws \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Exception\BadResponseException
      *
      * @return \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\TweetLookupResponse|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\Error|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\GenericProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\InvalidRequestProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ClientForbiddenProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ResourceNotFoundProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ResourceUnauthorizedProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\DisallowedResourceProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\UnsupportedAuthenticationProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\UsageCapExceededProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ConnectionExceptionProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ClientDisconnectedProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\OperationalDisconnectProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\RulesCapProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\InvalidRuleProblem
@@ -34,9 +35,10 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Ru
      *    "dry_run"?: bool, //Dry Run can be used with both the add and delete action, with the expected result given, but without actually taking any action in the system (meaning the end state will always be as it was when the request was submitted). This is particularly useful to validate rule changes.
      * } $queryParameters
      * @param array $accept Accept content header application/json|application/problem+json
+     * @throws \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Exception\AddOrDeleteRulesDefaultException
      * @throws \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Exception\BadResponseException
      *
-     * @return null|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\Error|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\GenericProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\InvalidRequestProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ClientForbiddenProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ResourceNotFoundProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ResourceUnauthorizedProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\DisallowedResourceProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\UnsupportedAuthenticationProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\UsageCapExceededProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ConnectionExceptionProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ClientDisconnectedProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\OperationalDisconnectProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\RulesCapProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\InvalidRuleProblem
+     * @return mixed
      */
     public function addOrDeleteRules($requestBody, array $queryParameters = [], array $accept = [])
     {

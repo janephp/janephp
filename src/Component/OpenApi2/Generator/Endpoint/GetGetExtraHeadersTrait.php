@@ -16,16 +16,17 @@ trait GetGetExtraHeadersTrait
 
     /**
      * It's a server side specification: what the operation produces is what the client accepts. The
-     * operation's `produces` overrides the global one, and every media type but text/html is accepted.
+     * operation's `produces` overrides the global one, and every media type but text/html is accepted
+     * (text/html too when it is the only one).
      */
     public function getExtraHeadersMethod(OpenApi $openApi, OperationGuess $operation): ?Stmt\ClassMethod
     {
+        $produces = $this->effectiveProduces($openApi, $operation);
+        // text/html is accepted only when it is the only media type: an operation producing
+        // only text/html still asks for it.
+        $acceptable = array_values(array_filter($produces, static fn (string $mediaType): bool => 'text/html' !== $mediaType)) ?: $produces;
         $items = [];
-        foreach ($this->effectiveProduces($openApi, $operation) as $mediaType) {
-            if ('text/html' === $mediaType) {
-                continue;
-            }
-
+        foreach ($acceptable as $mediaType) {
             $items[] = new Expr\ArrayItem(new Scalar\String_($mediaType));
         }
 

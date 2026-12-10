@@ -9,6 +9,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\ParameterTypeRefere
      * @param array{
      *    "bar": string,
      * } $queryParameters
+     * @throws \Jane\Component\OpenApi3\Tests\Expected\ParameterTypeReference\Exception\FooDefaultException
      *
      * @return null
      */

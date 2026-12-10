@@ -64,7 +64,7 @@ class FindMaps extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\
             throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindMapsInternalServerErrorException($response);
         }
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IndoorMapIndoorMapList', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IndoorMapIndoorMapList', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException($status, $body, $response);
     }

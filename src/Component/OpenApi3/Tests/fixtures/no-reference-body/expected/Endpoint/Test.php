@@ -30,6 +30,7 @@ class Test extends \Jane\Component\OpenApi3\Tests\Expected\NoReferenceBody\Runti
     /**
      * {@inheritdoc}
      *
+     * @throws \Jane\Component\OpenApi3\Tests\Expected\NoReferenceBody\Exception\TestDefaultException
      *
      * @return null
      */
@@ -37,7 +38,11 @@ class Test extends \Jane\Component\OpenApi3\Tests\Expected\NoReferenceBody\Runti
     {
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
-        return null;
+        if ($status >= 200 && $status < 300) {
+            return null;
+        } else {
+            throw new \Jane\Component\OpenApi3\Tests\Expected\NoReferenceBody\Exception\TestDefaultException($body, $response);
+        }
     }
     public function getAuthenticationScopes(): array
     {

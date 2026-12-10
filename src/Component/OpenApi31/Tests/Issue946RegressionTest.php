@@ -119,7 +119,7 @@ class Issue946RegressionTest extends TestCase
             self::assertIsString($getEndpointContent);
             self::assertStringNotContainsString('return json_decode($body);', $getEndpointContent);
             self::assertStringContainsString(
-                '$serializer->deserialize($body, \'Jane\Component\OpenApi31\Tests\Issue946Expected\Model\MyApiEndpointIdGetResponse200\', \'json\')',
+                '$this->deserializeResponse($serializer, $body, \'Jane\Component\OpenApi31\Tests\Issue946Expected\Model\MyApiEndpointIdGetResponse200\', \'json\')',
                 $getEndpointContent
             );
             self::assertStringContainsString(

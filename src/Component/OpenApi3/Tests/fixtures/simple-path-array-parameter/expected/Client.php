@@ -9,6 +9,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\SimplePathArrayPara
      * @param array $array
      * @param string $stringRef
      * @param array $arrayRef
+     * @throws \Jane\Component\OpenApi3\Tests\Expected\SimplePathArrayParameter\Exception\TestSimplePathArrayParametersDefaultException
      *
      * @return null
      */

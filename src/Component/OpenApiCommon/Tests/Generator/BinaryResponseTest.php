@@ -94,6 +94,8 @@ class BinaryResponseTest extends TestCase
                 ['getMixed', 200, 'application/pdf', $bytes, '@return \\' . $namespace . '\Model\Message|string'],
                 ['getText', 200, 'text/plain; charset=utf-8', 'hello', '@return string'],
                 ['getRange', 206, 'application/pdf', $bytes, '@return string'],
+                // A 2xx status reaching a binary `default` response returns the raw body.
+                ['getDefault', 200, 'application/pdf', $bytes, '@return string'],
             ] as [$operation, $status, $contentType, $body, $returnDoc]) {
                 $client = $clientClass::create(new MockHttpClient(new MockResponse($body, [
                     'http_code' => $status,
@@ -121,11 +123,11 @@ class BinaryResponseTest extends TestCase
                 ['getPdf', 201, 'application/pdf', $bytes, 'BadResponseException'],
                 ['getPdf', 200, null, $bytes, 'BadResponseException'],
                 ['getMixed', 200, null, $bytes, 'BadResponseException'],
-                ['getError', 400, 'application/pdf', $bytes, 'BadResponseException'],
-                // Only a 2xx response of a status the generator does not
-                // deserialize returns a raw body: a binary `default` response
-                // yields no value.
-                ['getDefault', 200, 'application/pdf', $bytes, 'BadResponseException'],
+                // An error response of a content type the generator does not
+                // deserialize throws its exception, with the raw body.
+                ['getError', 400, 'application/pdf', $bytes, $hasErrorExceptions ? 'GetErrorBadRequestException' : 'BadResponseException'],
+                // A non-2xx status reaching the `default` response throws.
+                ['getDefault', 500, 'application/pdf', $bytes, $hasErrorExceptions ? 'GetDefaultDefaultException' : 'BadResponseException'],
             ] as [$operation, $status, $contentType, $body, $exception]) {
                 $client = $clientClass::create(new MockHttpClient(new MockResponse($body, [
                     'http_code' => $status,
@@ -140,6 +142,11 @@ class BinaryResponseTest extends TestCase
                 }
                 if (null !== $exception) {
                     self::assertInstanceOf(self::className($namespace . '\\Exception\\' . $exception), $thrown);
+
+                    if (\in_array($operation, ['getError', 'getDefault'], true) && !str_ends_with($exception, 'BadResponseException')) {
+                        self::assertTrue(method_exists($thrown, 'getBody'));
+                        self::assertSame($body, $thrown->getBody());
+                    }
                 } else {
                     self::assertNull($thrown);
                     self::assertInstanceOf(self::className($namespace . '\\Model\\Message'), $result);

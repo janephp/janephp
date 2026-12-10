@@ -33,7 +33,7 @@ class GetEndpoint1 extends \Jane\Component\OpenApi3\Tests\Expected\Issue670\Runt
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\Issue670\Model\Endpoint1GetResponse', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\Issue670\Model\Endpoint1GetResponse', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\Issue670\Exception\BadResponseException($status, $body, $response);
     }

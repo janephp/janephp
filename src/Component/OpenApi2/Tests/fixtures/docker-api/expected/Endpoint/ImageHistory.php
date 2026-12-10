@@ -49,10 +49,10 @@ class ImageHistory extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
             return $this->deserializeListResponse($serializer, $body, 'Docker\Api\Model\ImagesNameHistoryGetResponse200Item[]', 'json');
         }
         if (404 === $status) {
-            throw new \Docker\Api\Exception\ImageHistoryNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\ImageHistoryNotFoundException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\ImageHistoryInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\ImageHistoryInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

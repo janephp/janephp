@@ -63,7 +63,7 @@ class FindApsByApMac extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Ru
             throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindApsByApMacInternalServerErrorException($response);
         }
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApApConfiguration', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApApConfiguration', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException($status, $body, $response);
     }

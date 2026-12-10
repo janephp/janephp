@@ -19,7 +19,7 @@ class Authorize extends \Jane\Component\OpenApi31\Tests\Expected\CorpusMagoFindi
     }
     public function getExtraHeaders(): array
     {
-        return ['Accept' => []];
+        return ['Accept' => ['text/html']];
     }
     /**
      * {@inheritdoc}

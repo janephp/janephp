@@ -66,7 +66,7 @@ class FindProfilesAuthByQueryCriteria extends \Jane\Component\OpenApi3\Tests\Exp
             throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\FindProfilesAuthByQueryCriteriaUnprocessableEntityException($response);
         }
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileAuthenticationProfileList', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileAuthenticationProfileList', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException($status, $body, $response);
     }

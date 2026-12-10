@@ -24,6 +24,7 @@ class GetDefaultFirst extends \Jane\Component\OpenApi2\Tests\Expected\SwaggerPar
     /**
      * {@inheritdoc}
      *
+     * @throws \Jane\Component\OpenApi2\Tests\Expected\SwaggerParityResponses\Exception\GetDefaultFirstDefaultException
      *
      * @return \Jane\Component\OpenApi2\Tests\Expected\SwaggerParityResponses\Model\Pet|\Jane\Component\OpenApi2\Tests\Expected\SwaggerParityResponses\Model\Error
      */
@@ -32,9 +33,16 @@ class GetDefaultFirst extends \Jane\Component\OpenApi2\Tests\Expected\SwaggerPar
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi2\Tests\Expected\SwaggerParityResponses\Model\Pet', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi2\Tests\Expected\SwaggerParityResponses\Model\Pet', 'json');
         }
-        return $serializer->deserialize($body, 'Jane\Component\OpenApi2\Tests\Expected\SwaggerParityResponses\Model\Error', 'json');
+        if ($status >= 200 && $status < 300) {
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi2\Tests\Expected\SwaggerParityResponses\Model\Error', 'json');
+        } else {
+            if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Jane\Component\OpenApi2\Tests\Expected\SwaggerParityResponses\Exception\GetDefaultFirstDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi2\Tests\Expected\SwaggerParityResponses\Model\Error', 'json'), $response);
+            }
+            throw new \Jane\Component\OpenApi2\Tests\Expected\SwaggerParityResponses\Exception\GetDefaultFirstDefaultException(null, $response);
+        }
     }
     public function getAuthenticationScopes(): array
     {

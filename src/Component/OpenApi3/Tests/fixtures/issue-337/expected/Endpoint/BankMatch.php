@@ -57,7 +57,7 @@ class BankMatch extends \CreditSafe\API\Runtime\Client\BaseEndpoint implements \
      * @throws \CreditSafe\API\Exception\BankMatchForbiddenException
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
-     * @return null
+     * @return mixed
      */
     protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
@@ -74,7 +74,7 @@ class BankMatch extends \CreditSafe\API\Runtime\Client\BaseEndpoint implements \
         if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\BankMatchBadRequestException($response);
+                throw new \CreditSafe\API\Exception\BankMatchBadRequestException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -82,7 +82,7 @@ class BankMatch extends \CreditSafe\API\Runtime\Client\BaseEndpoint implements \
         if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\BankMatchUnauthorizedException($response);
+                throw new \CreditSafe\API\Exception\BankMatchUnauthorizedException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
@@ -90,7 +90,7 @@ class BankMatch extends \CreditSafe\API\Runtime\Client\BaseEndpoint implements \
         if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             try {
                 $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                throw new \CreditSafe\API\Exception\BankMatchForbiddenException($response);
+                throw new \CreditSafe\API\Exception\BankMatchForbiddenException($decodedBody, $response);
             } catch (\JsonException $jsonException) {
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }

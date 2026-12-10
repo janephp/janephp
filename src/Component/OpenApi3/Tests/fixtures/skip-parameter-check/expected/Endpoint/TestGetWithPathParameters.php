@@ -56,6 +56,7 @@ class TestGetWithPathParameters extends \Jane\OpenApi3\Tests\Expected\SkipParame
     /**
      * {@inheritdoc}
      *
+     * @throws \Jane\OpenApi3\Tests\Expected\SkipParameterCheck\Exception\TestGetWithPathParametersDefaultException
      *
      * @return null
      */
@@ -63,7 +64,11 @@ class TestGetWithPathParameters extends \Jane\OpenApi3\Tests\Expected\SkipParame
     {
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
-        return null;
+        if ($status >= 200 && $status < 300) {
+            return null;
+        } else {
+            throw new \Jane\OpenApi3\Tests\Expected\SkipParameterCheck\Exception\TestGetWithPathParametersDefaultException($body, $response);
+        }
     }
     public function getAuthenticationScopes(): array
     {

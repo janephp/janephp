@@ -20,6 +20,7 @@ class TestHost extends \Jane\Component\OpenApi3\Tests\Expected\HostWithPortAndBa
     /**
      * {@inheritdoc}
      *
+     * @throws \Jane\Component\OpenApi3\Tests\Expected\HostWithPortAndBasePath\Exception\TestHostDefaultException
      *
      * @return null
      */
@@ -27,7 +28,11 @@ class TestHost extends \Jane\Component\OpenApi3\Tests\Expected\HostWithPortAndBa
     {
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
-        return null;
+        if ($status >= 200 && $status < 300) {
+            return null;
+        } else {
+            throw new \Jane\Component\OpenApi3\Tests\Expected\HostWithPortAndBasePath\Exception\TestHostDefaultException($body, $response);
+        }
     }
     public function getAuthenticationScopes(): array
     {

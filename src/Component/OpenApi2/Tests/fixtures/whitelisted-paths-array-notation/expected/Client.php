@@ -9,6 +9,7 @@ class Client extends \Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation
      *
      * Retrieves the company for the currently authenticated user. Returns a
      * company object and a 200 OK response code.
+     * @throws \Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation\Exception\RetrieveCompanyDefaultException
      *
      * @return \Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation\Model\Company|\Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation\Model\Error
      */
@@ -21,6 +22,7 @@ class Client extends \Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation
      *
      * Updates the company setting the values of the parameters passed. Any parameters not provided will be left unchanged. Returns a company object and a 200 OK response code if the call succeeded.
      * @param \Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation\Model\CompanyPatchBody $payload json payload
+     * @throws \Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation\Exception\UpdateCompanyDefaultException
      *
      * @return \Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation\Model\Company|\Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation\Model\Error
      */
@@ -41,6 +43,7 @@ class Client extends \Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation
      *    "page"?: int, //The page number to use in pagination. For instance, if you make a list request and receive 100 records, your subsequent call can include page=2 to retrieve the next page of the list. (Default: 1)
      *    "per_page"?: int, //The number of records to return per page. Can range between 1 and 100.  (Default: 100)
      * } $queryParameters
+     * @throws \Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation\Exception\ListProjectsDefaultException
      *
      * @return \Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation\Model\Projects|\Jane\OpenApi2\Tests\Expected\WhitelistedPathsArrayNotation\Model\Error
      */

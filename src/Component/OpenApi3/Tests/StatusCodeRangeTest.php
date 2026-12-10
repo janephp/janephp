@@ -6,6 +6,7 @@ use Jane\Component\OpenApi3\Tests\StatusCodeRange\Endpoint\GetFoo;
 use Jane\Component\OpenApi3\Tests\StatusCodeRange\Exception\ClientErrorException;
 use Jane\Component\OpenApi3\Tests\StatusCodeRange\Exception\ClientException;
 use Jane\Component\OpenApi3\Tests\StatusCodeRange\Exception\GetFooClientErrorException;
+use Jane\Component\OpenApi3\Tests\StatusCodeRange\Exception\GetFooDefaultException;
 use Jane\Component\OpenApi3\Tests\StatusCodeRange\Exception\GetFooNotFoundException;
 use Jane\Component\OpenApi3\Tests\StatusCodeRange\Exception\GetFooServerErrorException;
 use Jane\Component\OpenApi3\Tests\StatusCodeRange\Exception\ServerErrorException;
@@ -45,6 +46,8 @@ class StatusCodeRangeTest extends TestCase
             'Exception/GetFooNotFoundException',
             'Exception/GetFooClientErrorException',
             'Exception/GetFooServerErrorException',
+            'Exception/DefaultException',
+            'Exception/GetFooDefaultException',
         ] as $file) {
             require_once self::FIXTURE_DIR . '/' . $file . '.php';
         }
@@ -118,6 +121,22 @@ class StatusCodeRangeTest extends TestCase
 
     public function testUndocumentedStatusFallsBackToDefaultResponse(): void
     {
-        self::assertNull($this->parse(self::response(302)));
+        self::assertNull($this->parse(self::response(204)));
+    }
+
+    /**
+     * The `default` response covers the undocumented statuses: any other one than a 2xx throws.
+     */
+    public function testUndocumentedNon2xxStatusThrowsTheDefaultException(): void
+    {
+        try {
+            $this->parse(self::response(302, 'Moved'));
+            self::fail('A 302 reaching the `default` response throws.');
+        } catch (GetFooDefaultException $e) {
+            self::assertSame(302, [$e, 'getStatusCode']());
+            self::assertSame('Moved', [$e, 'getBody']());
+            self::assertNotInstanceOf(ClientException::class, $e);
+            self::assertNotInstanceOf(ServerException::class, $e);
+        }
     }
 }

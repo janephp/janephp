@@ -34,10 +34,10 @@ class SystemVersion extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Docker\Api\Model\SystemVersion', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Docker\Api\Model\SystemVersion', 'json');
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\SystemVersionInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\SystemVersionInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

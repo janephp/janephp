@@ -69,7 +69,7 @@ class AddRkszonesBonjourGatewayPoliciesByZoneId extends \Jane\Component\OpenApi3
             throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\AddRkszonesBonjourGatewayPoliciesByZoneIdUnprocessableEntityException($response);
         }
         if (201 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonCreateResult', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonCreateResult', 'json');
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\BadResponseException($status, $body, $response);
     }

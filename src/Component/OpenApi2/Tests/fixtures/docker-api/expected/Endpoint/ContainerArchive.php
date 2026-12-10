@@ -64,19 +64,19 @@ class ContainerArchive extends \Docker\Api\Runtime\Client\BaseEndpoint implement
         }
         if (400 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'json') !== false) {
-                throw new \Docker\Api\Exception\ContainerArchiveBadRequestException($serializer->deserialize($body, 'Docker\Api\Model\ContainersIdArchiveGetResponse400', 'json'), $response);
+                throw new \Docker\Api\Exception\ContainerArchiveBadRequestException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ContainersIdArchiveGetResponse400', 'json'), $response);
             }
             throw new \Docker\Api\Exception\ContainerArchiveBadRequestException(null, $response);
         }
         if (404 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'json') !== false) {
-                throw new \Docker\Api\Exception\ContainerArchiveNotFoundException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\ContainerArchiveNotFoundException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\ContainerArchiveNotFoundException(null, $response);
         }
         if (500 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'json') !== false) {
-                throw new \Docker\Api\Exception\ContainerArchiveInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\ContainerArchiveInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\ContainerArchiveInternalServerErrorException(null, $response);
         }

@@ -33,7 +33,7 @@ class MonitoringUserDetails extends \CreditSafe\API\Runtime\Client\BaseEndpoint 
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'CreditSafe\API\Model\UserDetails', 'json');
+            return $this->deserializeResponse($serializer, $body, 'CreditSafe\API\Model\UserDetails', 'json');
         }
         throw new \CreditSafe\API\Exception\BadResponseException($status, $body, $response);
     }

@@ -8,6 +8,7 @@ class Client extends \Jane\Component\OpenApi31\Tests\StatusCodeRange\Runtime\Cli
      * @throws \Jane\Component\OpenApi31\Tests\StatusCodeRange\Exception\GetFooNotFoundException
      * @throws \Jane\Component\OpenApi31\Tests\StatusCodeRange\Exception\GetFooClientErrorException
      * @throws \Jane\Component\OpenApi31\Tests\StatusCodeRange\Exception\GetFooServerErrorException
+     * @throws \Jane\Component\OpenApi31\Tests\StatusCodeRange\Exception\GetFooDefaultException
      *
      * @return \Jane\Component\OpenApi31\Tests\StatusCodeRange\Model\Message|null
      */

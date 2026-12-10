@@ -214,7 +214,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
      * @throws \Docker\Api\Exception\ContainerStatsInternalServerErrorException
      * @throws \Docker\Api\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     public function containerStats(string $id, array $queryParameters = [])
     {

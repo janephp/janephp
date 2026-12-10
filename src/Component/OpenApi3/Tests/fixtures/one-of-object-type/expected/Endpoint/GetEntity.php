@@ -26,7 +26,7 @@ class GetEntity extends \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\
      *
      * @throws \Jane\Component\OpenApi3\Tests\Expected\OneOfObjectType\Exception\BadResponseException
      *
-     * @return null
+     * @return \stdClass
      */
     protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {

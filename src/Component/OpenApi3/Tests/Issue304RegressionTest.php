@@ -81,7 +81,7 @@ class Issue304RegressionTest extends TestCase
             // instead of the historical bare `throw new ...Exception($response);`.
             self::assertStringContainsString(
                 'throw new \Jane\Component\OpenApi3\Tests\Issue304Expected\Exception\GetTestBadRequestException('
-                . "\$serializer->deserialize(\$body, 'Jane\Component\OpenApi3\Tests\Issue304Expected\Model\ErrorMessageOne', 'json'), \$response);",
+                . "\$this->deserializeResponse(\$serializer, \$body, 'Jane\Component\OpenApi3\Tests\Issue304Expected\Model\ErrorMessageOne', 'json'), \$response);",
                 $endpointContent
             );
             self::assertStringNotContainsString('GetTestBadRequestException($response)', $endpointContent);
@@ -150,7 +150,7 @@ class Issue304RegressionTest extends TestCase
             self::assertSame(
                 1,
                 preg_match(
-                    '/TestInlineBadRequestException\(\$serializer->deserialize\(\$body, \'([^\']+)\', \'json\'\), \$response\)/',
+                    '/TestInlineBadRequestException\(\$this->deserializeResponse\(\$serializer, \$body, \'([^\']+)\', \'json\'\), \$response\)/',
                     $endpointContent,
                     $matches
                 )

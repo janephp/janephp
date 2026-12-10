@@ -34,11 +34,11 @@ class SystemDataUsage extends \Docker\Api\Runtime\Client\BaseEndpoint implements
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Docker\Api\Model\SystemDfGetResponse200', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Docker\Api\Model\SystemDfGetResponse200', 'json');
         }
         if (500 === $status) {
             if ('' !== $body && stripos(strtolower((string) $contentType), 'application/json') !== false) {
-                throw new \Docker\Api\Exception\SystemDataUsageInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+                throw new \Docker\Api\Exception\SystemDataUsageInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
             }
             throw new \Docker\Api\Exception\SystemDataUsageInternalServerErrorException(null, $response);
         }

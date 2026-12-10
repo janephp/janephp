@@ -56,9 +56,10 @@ class AddOrDeleteRules extends \Jane\Component\OpenApi3\Tests\Expected\Whitelist
     /**
      * {@inheritdoc}
      *
+     * @throws \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Exception\AddOrDeleteRulesDefaultException
      * @throws \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Exception\BadResponseException
      *
-     * @return null|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\Error|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\GenericProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\InvalidRequestProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ClientForbiddenProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ResourceNotFoundProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ResourceUnauthorizedProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\DisallowedResourceProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\UnsupportedAuthenticationProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\UsageCapExceededProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ConnectionExceptionProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ClientDisconnectedProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\OperationalDisconnectProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\RulesCapProblem|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\InvalidRuleProblem
+     * @return mixed
      */
     protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
@@ -72,46 +73,91 @@ class AddOrDeleteRules extends \Jane\Component\OpenApi3\Tests\Expected\Whitelist
                 throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
             }
         }
-        if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\Error', 'json');
-        }
-        if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
-            try {
-                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
-                if (is_object($decodedBody)) {
-                    switch ($decodedBody->type ?? null) {
-                        case 'about:blank':
-                            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\GenericProblem', 'json');
-                        case 'https://api.twitter.com/labs/1/problems/invalid-request':
-                            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\InvalidRequestProblem', 'json');
-                        case 'https://api.twitter.com/labs/1/problems/client-forbidden':
-                            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ClientForbiddenProblem', 'json');
-                        case 'https://api.twitter.com/labs/1/problems/resource-not-found':
-                            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ResourceNotFoundProblem', 'json');
-                        case 'https://api.twitter.com/labs/1/problems/not-authorized-for-resource':
-                            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ResourceUnauthorizedProblem', 'json');
-                        case 'https://api.twitter.com/labs/1/problems/disallowed-resource':
-                            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\DisallowedResourceProblem', 'json');
-                        case 'https://api.twitter.com/labs/1/problems/unsupported-authentication':
-                            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\UnsupportedAuthenticationProblem', 'json');
-                        case 'https://api.twitter.com/labs/1/problems/usage-capped':
-                            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\UsageCapExceededProblem', 'json');
-                        case 'https://api.twitter.com/labs/1/problems/streaming-connection':
-                            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ConnectionExceptionProblem', 'json');
-                        case 'https://api.twitter.com/labs/1/problems/client-disconnected':
-                            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ClientDisconnectedProblem', 'json');
-                        case 'https://api.twitter.com/labs/1/problems/operational-disconnect':
-                            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\OperationalDisconnectProblem', 'json');
-                        case 'https://api.twitter.com/labs/1/problems/rule-cap':
-                            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\RulesCapProblem', 'json');
-                        case 'https://api.twitter.com/labs/1/problems/invalid-rules':
-                            return $serializer->deserialize($body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\InvalidRuleProblem', 'json');
-                    }
-                }
-                return $decodedBody;
-            } catch (\JsonException $jsonException) {
-                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+        if ($status >= 200 && $status < 300) {
+            if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\Error', 'json');
             }
+            if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
+                try {
+                    $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+                    if (is_object($decodedBody)) {
+                        switch ($decodedBody->type ?? null) {
+                            case 'about:blank':
+                                return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\GenericProblem', 'json');
+                            case 'https://api.twitter.com/labs/1/problems/invalid-request':
+                                return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\InvalidRequestProblem', 'json');
+                            case 'https://api.twitter.com/labs/1/problems/client-forbidden':
+                                return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ClientForbiddenProblem', 'json');
+                            case 'https://api.twitter.com/labs/1/problems/resource-not-found':
+                                return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ResourceNotFoundProblem', 'json');
+                            case 'https://api.twitter.com/labs/1/problems/not-authorized-for-resource':
+                                return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ResourceUnauthorizedProblem', 'json');
+                            case 'https://api.twitter.com/labs/1/problems/disallowed-resource':
+                                return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\DisallowedResourceProblem', 'json');
+                            case 'https://api.twitter.com/labs/1/problems/unsupported-authentication':
+                                return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\UnsupportedAuthenticationProblem', 'json');
+                            case 'https://api.twitter.com/labs/1/problems/usage-capped':
+                                return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\UsageCapExceededProblem', 'json');
+                            case 'https://api.twitter.com/labs/1/problems/streaming-connection':
+                                return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ConnectionExceptionProblem', 'json');
+                            case 'https://api.twitter.com/labs/1/problems/client-disconnected':
+                                return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ClientDisconnectedProblem', 'json');
+                            case 'https://api.twitter.com/labs/1/problems/operational-disconnect':
+                                return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\OperationalDisconnectProblem', 'json');
+                            case 'https://api.twitter.com/labs/1/problems/rule-cap':
+                                return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\RulesCapProblem', 'json');
+                            case 'https://api.twitter.com/labs/1/problems/invalid-rules':
+                                return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\InvalidRuleProblem', 'json');
+                        }
+                    }
+                    return $decodedBody;
+                } catch (\JsonException $jsonException) {
+                    throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+                }
+            }
+        } else {
+            if (stripos(strtolower((string) $contentType), 'application/json') !== false) {
+                throw new \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Exception\AddOrDeleteRulesDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\Error', 'json'), $response);
+            }
+            if (stripos(strtolower((string) $contentType), 'application/problem+json') !== false) {
+                try {
+                    $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+                    if (is_object($decodedBody)) {
+                        switch ($decodedBody->type ?? null) {
+                            case 'about:blank':
+                                throw new \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Exception\AddOrDeleteRulesDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\GenericProblem', 'json'), $response);
+                            case 'https://api.twitter.com/labs/1/problems/invalid-request':
+                                throw new \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Exception\AddOrDeleteRulesDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\InvalidRequestProblem', 'json'), $response);
+                            case 'https://api.twitter.com/labs/1/problems/client-forbidden':
+                                throw new \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Exception\AddOrDeleteRulesDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ClientForbiddenProblem', 'json'), $response);
+                            case 'https://api.twitter.com/labs/1/problems/resource-not-found':
+                                throw new \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Exception\AddOrDeleteRulesDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ResourceNotFoundProblem', 'json'), $response);
+                            case 'https://api.twitter.com/labs/1/problems/not-authorized-for-resource':
+                                throw new \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Exception\AddOrDeleteRulesDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ResourceUnauthorizedProblem', 'json'), $response);
+                            case 'https://api.twitter.com/labs/1/problems/disallowed-resource':
+                                throw new \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Exception\AddOrDeleteRulesDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\DisallowedResourceProblem', 'json'), $response);
+                            case 'https://api.twitter.com/labs/1/problems/unsupported-authentication':
+                                throw new \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Exception\AddOrDeleteRulesDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\UnsupportedAuthenticationProblem', 'json'), $response);
+                            case 'https://api.twitter.com/labs/1/problems/usage-capped':
+                                throw new \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Exception\AddOrDeleteRulesDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\UsageCapExceededProblem', 'json'), $response);
+                            case 'https://api.twitter.com/labs/1/problems/streaming-connection':
+                                throw new \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Exception\AddOrDeleteRulesDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ConnectionExceptionProblem', 'json'), $response);
+                            case 'https://api.twitter.com/labs/1/problems/client-disconnected':
+                                throw new \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Exception\AddOrDeleteRulesDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\ClientDisconnectedProblem', 'json'), $response);
+                            case 'https://api.twitter.com/labs/1/problems/operational-disconnect':
+                                throw new \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Exception\AddOrDeleteRulesDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\OperationalDisconnectProblem', 'json'), $response);
+                            case 'https://api.twitter.com/labs/1/problems/rule-cap':
+                                throw new \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Exception\AddOrDeleteRulesDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\RulesCapProblem', 'json'), $response);
+                            case 'https://api.twitter.com/labs/1/problems/invalid-rules':
+                                throw new \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Exception\AddOrDeleteRulesDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\InvalidRuleProblem', 'json'), $response);
+                        }
+                    }
+                    throw new \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Exception\AddOrDeleteRulesDefaultException($this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Model\GenericProblem', 'json'), $response);
+                } catch (\JsonException $jsonException) {
+                    throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+                }
+            }
+            throw new \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Exception\AddOrDeleteRulesDefaultException(null, $response);
         }
         throw new \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPaths\Exception\BadResponseException($status, $body, $response);
     }

@@ -32,7 +32,7 @@ class GetPet extends \Jane\Component\OpenApi2\Tests\Expected\LazyRuntimeLenient\
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Jane\Component\OpenApi2\Tests\Expected\LazyRuntimeLenient\Model\Pet', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Jane\Component\OpenApi2\Tests\Expected\LazyRuntimeLenient\Model\Pet', 'json');
         }
         return null;
     }

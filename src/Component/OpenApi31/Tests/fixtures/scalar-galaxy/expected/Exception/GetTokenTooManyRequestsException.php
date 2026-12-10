@@ -6,9 +6,9 @@ class GetTokenTooManyRequestsException extends TooManyRequestsException
 {
     public function __construct(
         /**
-         * @var \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\TooManyRequestsError
+         * @var \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\TooManyRequestsError|null
          */
-        private readonly \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\TooManyRequestsError $tooManyRequestsError,
+        private readonly ?\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\TooManyRequestsError $tooManyRequestsError,
         /**
          * @var \Symfony\Contracts\HttpClient\ResponseInterface
          */
@@ -17,7 +17,7 @@ class GetTokenTooManyRequestsException extends TooManyRequestsException
     {
         parent::__construct('Too Many Requests');
     }
-    public function getTooManyRequestsError(): \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\TooManyRequestsError
+    public function getTooManyRequestsError(): ?\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\TooManyRequestsError
     {
         return $this->tooManyRequestsError;
     }

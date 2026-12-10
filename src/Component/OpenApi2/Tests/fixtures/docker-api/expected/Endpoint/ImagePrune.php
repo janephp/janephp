@@ -59,10 +59,10 @@ class ImagePrune extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
         if (200 === $status) {
-            return $serializer->deserialize($body, 'Docker\Api\Model\ImagesPrunePostResponse200', 'json');
+            return $this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ImagesPrunePostResponse200', 'json');
         }
         if (500 === $status) {
-            throw new \Docker\Api\Exception\ImagePruneInternalServerErrorException($serializer->deserialize($body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
+            throw new \Docker\Api\Exception\ImagePruneInternalServerErrorException($this->deserializeResponse($serializer, $body, 'Docker\Api\Model\ErrorResponse', 'json'), $response);
         }
         throw new \Docker\Api\Exception\BadResponseException($status, $body, $response);
     }

@@ -54,6 +54,7 @@ class TestPostWithPathParameters extends \Jane\Component\OpenApi3\Tests\Expected
     /**
      * {@inheritdoc}
      *
+     * @throws \Jane\Component\OpenApi3\Tests\Expected\Parameters\Exception\TestPostWithPathParametersDefaultException
      *
      * @return null
      */
@@ -61,7 +62,11 @@ class TestPostWithPathParameters extends \Jane\Component\OpenApi3\Tests\Expected
     {
         $status = $response->getStatusCode();
         $body = $response->getContent(false);
-        return null;
+        if ($status >= 200 && $status < 300) {
+            return null;
+        } else {
+            throw new \Jane\Component\OpenApi3\Tests\Expected\Parameters\Exception\TestPostWithPathParametersDefaultException($body, $response);
+        }
     }
     public function getAuthenticationScopes(): array
     {
