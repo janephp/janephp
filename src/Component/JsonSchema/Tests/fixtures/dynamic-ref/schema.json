@@ -1,0 +1,45 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+        "tree": {
+            "$ref": "#/$defs/Node"
+        },
+        "recursiveTree": {
+            "$ref": "#/$defs/RecursiveNode"
+        }
+    },
+    "$defs": {
+        "Node": {
+            "$dynamicAnchor": "node",
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "children": {
+                    "type": "array",
+                    "items": {
+                        "$dynamicRef": "#node"
+                    }
+                }
+            }
+        },
+        "RecursiveNode": {
+            "$id": "https://example.com/schemas/recursive-node",
+            "$recursiveAnchor": true,
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "children": {
+                    "type": "array",
+                    "items": {
+                        "$recursiveRef": "#"
+                    }
+                }
+            }
+        }
+    }
+}

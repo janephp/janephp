@@ -4,6 +4,8 @@ namespace Jane\Component\OpenApiCommon\SchemaParser;
 
 use Jane\Component\JsonSchema\Exception\CouldNotParseSchemaException;
 use Jane\Component\JsonSchema\Exception\InvalidSchemaException;
+use Jane\Component\JsonSchemaRuntime\ReferenceResolver;
+use Jane\Component\JsonSchemaRuntime\SchemaIdentifiers;
 use Jane\Component\OpenApiCommon\Exception\CouldNotParseException;
 use Jane\Component\OpenApiCommon\Exception\OpenApiVersionSupportException;
 use Jane\Component\OpenApiCommon\Exception\UnsupportedOpenApiVersionException;
@@ -106,6 +108,12 @@ abstract class SchemaParser
     {
         if (!$this->validSchema($openApiSpecData)) {
             throw new OpenApiVersionSupportException(\sprintf('Only OpenAPI v%s specifications and up are supported, use an external tool to convert your api files', static::OPEN_API_VERSION_MAJOR));
+        }
+
+        // "$id", "$anchor" and "$dynamicRef" references are rewritten to the location they designate
+        if (\is_array($openApiSpecData)) {
+            $identifiers = new SchemaIdentifiers(ReferenceResolver::default());
+            $openApiSpecData = $identifiers->process($openApiSpecData, $identifiers->documentKey($openApiSpecPath));
         }
 
         $errors = $this->validateSchema($openApiSpecData);

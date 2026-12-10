@@ -24,6 +24,7 @@ use Jane\Component\JsonSchema\Registry\Registry;
 use Jane\Component\JsonSchema\Registry\Schema;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use Jane\Component\JsonSchemaRuntime\ReferenceResolver;
+use Jane\Component\JsonSchemaRuntime\SchemaIdentifiers;
 use PhpParser\ParserFactory;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
@@ -56,9 +57,19 @@ class Jane extends ChainGenerator
 
         $registry->startDeferringMappedReferences();
 
+        // Every mapped document declares its "$id"s and anchors before any reference is resolved, so a reference
+        // to one declared in another mapped document reaches it
+        $identifiers = new SchemaIdentifiers(ReferenceResolver::default());
+        $documents = [];
+
+        foreach ($schemas as $index => $schema) {
+            $documents[$index] = $this->readSchema($schema->getOrigin());
+            $identifiers->index(json_decode($documents[$index], false), $identifiers->documentKey($schema->getOrigin()));
+        }
+
         /** @var Schema $schema */
-        foreach ($schemas as $schema) {
-            $contents = $this->readSchema($schema->getOrigin());
+        foreach ($schemas as $index => $schema) {
+            $contents = $identifiers->processJson($documents[$index], $identifiers->documentKey($schema->getOrigin()));
             $jsonSchema = $this->serializer->deserialize($contents, 'Jane\Component\JsonSchema\JsonSchema\Model\JsonSchema', 'json', [
                 'document-origin' => $schema->getOrigin(),
             ]);

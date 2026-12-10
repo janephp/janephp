@@ -1,0 +1,58 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://example.com/schemas/root.json",
+    "type": "object",
+    "properties": {
+        "relative": {
+            "$ref": "item.json"
+        },
+        "absolute": {
+            "$ref": "https://example.com/schemas/item.json"
+        },
+        "scoped": {
+            "$ref": "https://example.com/schemas/nested/scope.json"
+        }
+    },
+    "$defs": {
+        "Item": {
+            "$id": "item.json",
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "Scope": {
+            "$id": "nested/scope.json",
+            "type": "object",
+            "properties": {
+                "local": {
+                    "$ref": "#/$defs/Local"
+                },
+                "sibling": {
+                    "$ref": "sibling.json"
+                }
+            },
+            "$defs": {
+                "Local": {
+                    "type": "object",
+                    "properties": {
+                        "size": {
+                            "type": "integer"
+                        }
+                    }
+                },
+                "Sibling": {
+                    "$id": "sibling.json",
+                    "type": "object",
+                    "properties": {
+                        "enabled": {
+                            "type": "boolean"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

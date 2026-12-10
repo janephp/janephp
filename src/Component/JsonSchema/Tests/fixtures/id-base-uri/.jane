@@ -1,0 +1,9 @@
+<?php
+
+// A $ref resolves against the enclosing $id: to an $id (absolute or relative), or inside a nested $id scope.
+return [
+    'json-schema-file' => __DIR__ . '/schema.json',
+    'root-class' => 'Root',
+    'namespace' => 'Jane\Component\JsonSchema\Tests\Expected\IdBaseUri',
+    'directory' => __DIR__ . '/generated',
+];

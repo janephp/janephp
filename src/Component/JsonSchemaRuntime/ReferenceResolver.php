@@ -27,6 +27,12 @@ final class ReferenceResolver
     /** @var array<string, mixed> */
     private array $arrayCache = [];
 
+    /** @var array<string, string> identifier URI => "document#/json/pointer" (see {@see SchemaIdentifiers}) */
+    private array $identifiers = [];
+
+    /** @var array<string, true> documents whose identifiers are indexed */
+    private array $indexedDocuments = [];
+
     private bool $allowExternalRefs = false;
 
     /** @var array<string> */
@@ -58,6 +64,7 @@ final class ReferenceResolver
     public function applyOptions(array $options): void
     {
         $this->resetConfiguration();
+        $this->clearCaches();
         $this->setAllowExternalRefs((bool) ($options['allow-external-refs'] ?? false));
         $this->setAllowedExternalHosts($options['external-ref-allowed-hosts'] ?? []);
         $this->setFollowRedirects((bool) ($options['external-ref-follow-redirects'] ?? false));
@@ -166,5 +173,56 @@ final class ReferenceResolver
     public function setPointer(string $fragment, \Rs\Json\Pointer $pointer): void
     {
         $this->pointerCache[$fragment] = $pointer;
+    }
+
+    /**
+     * Forget the fetched documents and the identifiers they declare: a new build must not resolve a `$id` or an
+     * anchor to a document of a previous one.
+     */
+    public function clearCaches(): void
+    {
+        $this->fileCache = [];
+        $this->pointerCache = [];
+        $this->arrayCache = [];
+        $this->identifiers = [];
+        $this->indexedDocuments = [];
+    }
+
+    /**
+     * Record that an identifier (a `$id` URI, or a URI and a plain-name fragment for an anchor) designates the
+     * location "document#/json/pointer". The first declaration wins.
+     */
+    public function registerIdentifier(string $uri, string $target): void
+    {
+        $this->identifiers[$uri] ??= $target;
+    }
+
+    public function resolveIdentifier(string $uri): ?string
+    {
+        return $this->identifiers[$uri] ?? null;
+    }
+
+    public function hasIdentifiers(): bool
+    {
+        return [] !== $this->identifiers;
+    }
+
+    /**
+     * @return bool false when the identifiers of the document were indexed already
+     */
+    public function markIdentifiersIndexed(string $document): bool
+    {
+        if (isset($this->indexedDocuments[$document])) {
+            return false;
+        }
+
+        $this->indexedDocuments[$document] = true;
+
+        return true;
+    }
+
+    public function hasIndexedIdentifiers(string $document): bool
+    {
+        return isset($this->indexedDocuments[$document]);
     }
 }

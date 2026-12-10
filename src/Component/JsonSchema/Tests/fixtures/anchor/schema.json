@@ -1,0 +1,35 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+        "pet": {
+            "$ref": "#pet"
+        },
+        "owner": {
+            "$ref": "other.json#owner"
+        },
+        "legacy": {
+            "$ref": "#legacy"
+        }
+    },
+    "$defs": {
+        "Pet": {
+            "$anchor": "pet",
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                }
+            }
+        },
+        "Legacy": {
+            "$id": "#legacy",
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

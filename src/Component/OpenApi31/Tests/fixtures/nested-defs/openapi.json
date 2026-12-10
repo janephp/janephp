@@ -1,0 +1,98 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Nested $defs",
+        "version": "1.0.0"
+    },
+    "paths": [],
+    "components": {
+        "schemas": {
+            "Foo": {
+                "type": "object",
+                "$defs": {
+                    "Bar": {
+                        "type": "object",
+                        "properties": {
+                            "label": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "Pet": {
+                        "type": "object",
+                        "properties": {
+                            "nickname": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "properties": {
+                    "bar": {
+                        "$ref": "#/components/schemas/Foo/$defs/Bar"
+                    },
+                    "bars": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Foo/$defs/Bar"
+                        }
+                    },
+                    "localPet": {
+                        "$ref": "#/components/schemas/Foo/$defs/Pet"
+                    }
+                }
+            },
+            "Scoped": {
+                "$id": "https://example.com/schemas/scoped",
+                "type": "object",
+                "$defs": {
+                    "Baz": {
+                        "type": "object",
+                        "properties": {
+                            "size": {
+                                "type": "integer"
+                            }
+                        }
+                    }
+                },
+                "properties": {
+                    "baz": {
+                        "$ref": "#/$defs/Baz"
+                    }
+                }
+            },
+            "Node": {
+                "$dynamicAnchor": "node",
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "children": {
+                        "type": "array",
+                        "items": {
+                            "$dynamicRef": "#node"
+                        }
+                    }
+                }
+            },
+            "Pet": {
+                "$anchor": "pet",
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    }
+                }
+            },
+            "Owner": {
+                "type": "object",
+                "properties": {
+                    "pet": {
+                        "$ref": "#pet"
+                    }
+                }
+            }
+        }
+    }
+}

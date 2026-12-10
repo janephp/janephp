@@ -543,6 +543,15 @@ composes it with `allOf: [{$ref: '#/definitions/Pet'}, …]`. Such a child is to
 `x-discriminator-value` extension when it has one, and its class extends the parent class. The undocumented form, an
 `enum` of child definition names on the parent, is still read.
 
+### Nested `$defs`, `$id`, `$anchor` and `$dynamicRef` (OpenAPI 3.1)
+
+The `$defs` of an OpenAPI 3.1 schema generate their models, named after their key, and a `$ref` to them
+(`#/components/schemas/Foo/$defs/Bar`) is typed with that model. The component schemas are named first: a nested
+definition sharing the name of a component is the one renamed (`Pet2`).
+
+A `$ref` resolves against the `$id` of its schema, and reaches an `$id`, an `$anchor` (`#pet`) or, statically, the
+`$dynamicAnchor` of a `$dynamicRef`, as described for [JSON Schema](../json_schema/component.md).
+
 ### A single `$ref` in `allOf`
 
 A schema nested in another one (a property, an item, a union branch) that only wraps one `$ref` in `allOf`, to add

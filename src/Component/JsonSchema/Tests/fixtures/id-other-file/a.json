@@ -1,0 +1,13 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://example.com/schemas/a.json",
+    "type": "object",
+    "properties": {
+        "b": {
+            "$ref": "b.json"
+        },
+        "address": {
+            "$ref": "https://example.com/schemas/address.json"
+        }
+    }
+}

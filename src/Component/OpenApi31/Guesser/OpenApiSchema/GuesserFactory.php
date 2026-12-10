@@ -37,6 +37,9 @@ class GuesserFactory
         $defaultFetchMode = $options->defaultFetchMode;
 
         $chainGuesser = new ChainGuesser();
+        // "$defs" nested in a schema (#/components/schemas/Foo/$defs/Bar) are named after the components
+        $nestedDefinitionGuesser = new NestedDefinitionGuesser();
+        $chainGuesser->addGuesser(new NestedDefinitionDeferralGuesser($nestedDefinitionGuesser, true));
         if ($options->enumsAsObjects) {
             $chainGuesser->addGuesser(new EnumGuesser(Schema::class, $naming, $options->enumsUnknownValue));
         }
@@ -48,7 +51,9 @@ class GuesserFactory
         $chainGuesser->addGuesser(new ReferenceGuesser($denormalizer, Schema::class));
         $chainGuesser->addGuesser(new DollarRefGuesser($denormalizer, Schema::class));
         $chainGuesser->addGuesser(new OpenApiGuesser($denormalizer, $operationNaming, $defaultFetchMode));
+        $chainGuesser->addGuesser(new NestedDefinitionDeferralGuesser($nestedDefinitionGuesser, false));
         $chainGuesser->addGuesser(new SchemaGuesser($denormalizer, $naming, $defaultAdditionalProperties, $chainValidatorFactory));
+        $chainGuesser->addGuesser($nestedDefinitionGuesser);
         $chainGuesser->addGuesser(new AdditionalPropertiesGuesser(Schema::class, $defaultAdditionalProperties));
         $chainGuesser->addGuesser(new AllOfGuesser($denormalizer, $naming, Schema::class, $defaultAdditionalProperties));
         $chainGuesser->addGuesser(new AnyOfReferenceGuesser($denormalizer, $naming, Schema::class));

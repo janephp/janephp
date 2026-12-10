@@ -1,0 +1,14 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$defs": {
+        "Owner": {
+            "$anchor": "owner",
+            "type": "object",
+            "properties": {
+                "fullName": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

@@ -22,10 +22,12 @@ the generated code. The keywords that differ between drafts are handled as follo
 - `definitions` (draft-04 to draft-07) and `$defs` (2019-09 and 2020-12) both generate models.
 - Tuples: `prefixItems` (2020-12) and an `items` list with `additionalItems` (draft-04 to 2019-09) are both
   supported, see [Composition and other keywords](#composition-and-other-keywords).
-- `$ref` resolves against the location of the file it is written in. Neither `$id` nor the draft-04 `id` keyword
-  changes the base URI of references.
-- `$recursiveRef` (2019-09) is resolved like a `$ref`, without dynamic scope. `$dynamicRef` (2020-12) is not resolved:
-  write a plain `$ref` instead.
+- `$id` (draft-06 and later) changes the base URI of the references it encloses, and `$anchor` (2019-09, 2020-12) or
+  a draft-07 `$id: "#name"` can be referenced, see
+  [References](#references-ref-id-anchor-and-dynamicref). The draft-04 `id` keyword is not read: there, `$ref`
+  resolves against the location of the file it is written in.
+- `$recursiveRef` (2019-09) and `$dynamicRef` (2020-12) are resolved like a `$ref` to their `$recursiveAnchor` /
+  `$dynamicAnchor`, without dynamic scope.
 - The draft-04 boolean form of `exclusiveMinimum` / `exclusiveMaximum` is read as the bound `1`: use the numeric form
   of later drafts (see [what is not validated](../guides/validation.md#not-validated)).
 - `dependencies` (draft-04 to draft-07) is ignored. Write its schema form as `dependentSchemas` (2019-09), whose
@@ -256,6 +258,23 @@ return [
   rejected. A relative path is resolved against the working directory, like the specification path itself. A
   document fetched over HTTP(S) has no directory on your machine, so a local reference found in it is only
   accepted inside one of these roots.
+
+## References: `$ref`, `$id`, `$anchor` and `$dynamicRef`
+
+A `$ref` reaches the model of its target in the same document, another file or another mapped document:
+
+- a JSON pointer: `#/$defs/Pet`, `other.json#/definitions/Pet`;
+- a schema `$id`, absolute (`https://example.com/schemas/pet.json`) or relative to the enclosing `$id`
+  (`pet.json`), declared in the same document or in another mapped one. A `$ref` inside a schema with its own `$id`
+  resolves against that `$id`: `#/$defs/Bar` points into that schema, not into the document root;
+- an `$anchor` (2019-09, 2020-12) or a draft-07 `$id: "#name"`: `#pet`, `other.json#pet`;
+- `$recursiveRef` (2019-09) and `$dynamicRef` (2020-12) are resolved statically, to the schema carrying the
+  `$recursiveAnchor` / `$dynamicAnchor`: the usual recursive schema (a tree whose `children` are `Node[]`) gets its
+  model. The dynamic scope, an anchor overridden by the schema referencing it, is not followed.
+
+A relative `$ref` matching no known `$id` resolves against the file of its document. An `$id` is only known once its
+document is read: map the documents declaring the `$id`s that other documents reference. The draft-04 `id` keyword
+is not supported.
 
 ## `anyOf` and `oneOf`
 
