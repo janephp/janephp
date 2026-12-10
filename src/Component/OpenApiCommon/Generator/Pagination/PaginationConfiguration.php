@@ -3,14 +3,15 @@
 namespace Jane\Component\OpenApiCommon\Generator\Pagination;
 
 use Jane\Component\OpenApiCommon\Guesser\Guess\OperationGuess;
+use Jane\Component\OpenApiCommon\Guesser\WhitelistedPaths;
 
 /**
  * The `pagination` generation option, normalized.
  *
  * Each entry is `[path regex, method, config]` (or `[path regex, config]`,
  * the method then defaults to GET). The path regex follows the
- * `whitelisted-paths` semantics: it is matched with `#<regex>#` against the
- * specification path of each operation.
+ * `whitelisted-paths` semantics: it is matched, without delimiters (a `#` in
+ * it needs no escaping), against the specification path of each operation.
  *
  * Structural problems are collected instead of thrown, so they can be
  * reported together with the problems found against the specification.
@@ -94,7 +95,7 @@ final class PaginationConfiguration
                 continue;
             }
 
-            if (preg_match(\sprintf('#%s#', $entry['regex']), $operation->getPath())) {
+            if (preg_match(WhitelistedPaths::regex($entry['regex']), $operation->getPath())) {
                 return ['index' => $index, 'config' => $entry['config']];
             }
         }
@@ -136,8 +137,8 @@ final class PaginationConfiguration
 
         if (!\is_string($regex) || '' === $regex) {
             $errors[] = \sprintf('%s: the path regex must be a non-empty string.', $prefix);
-        } elseif (false === @preg_match(\sprintf('#%s#', $regex), '')) {
-            $errors[] = \sprintf('%s: "%s" is not a valid path regex.', $prefix, $regex);
+        } elseif (null !== $error = WhitelistedPaths::compileError($regex)) {
+            $errors[] = \sprintf('%s: "%s" is not a valid path regex: %s.', $prefix, $regex, $error);
         }
 
         if (!\is_string($method) || OperationGuess::GET !== strtoupper($method)) {

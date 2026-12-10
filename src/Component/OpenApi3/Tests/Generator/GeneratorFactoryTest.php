@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace Jane\Component\OpenApi3\Tests\Generator;
 
+use Jane\Component\JsonSchema\Exception\InvalidOptionException;
+use Jane\Component\JsonSchema\Generator\ChainGenerator;
 use Jane\Component\JsonSchema\Generator\Context\Context;
+use Jane\Component\OpenApi2\Generator\EndpointGenerator as OpenApi2EndpointGenerator;
 use Jane\Component\OpenApi3\Generator\ClientGenerator;
 use Jane\Component\OpenApi3\Generator\EndpointGenerator;
 use Jane\Component\OpenApi3\Generator\GeneratorFactory;
@@ -53,6 +56,31 @@ final class GeneratorFactoryTest extends TestCase
         $this->expectExceptionMessage('does not implement');
 
         GeneratorFactory::build(JaneOpenApi::buildSerializer(), \stdClass::class);
+    }
+
+    public function testBuildAcceptsAnEndpointGeneratorInstanceAsOption(): void
+    {
+        $endpointGenerator = new class() implements EndpointGeneratorInterface {
+            public function createEndpointClass(OperationGuess $operation, Context $context): array
+            {
+                return [];
+            }
+        };
+
+        $janeOpenApi = JaneOpenApi::build(['endpoint-generator' => $endpointGenerator]);
+        $generators = (new \ReflectionProperty(ChainGenerator::class, 'generators'))->getValue($janeOpenApi);
+        $clientGenerators = array_values(array_filter($generators, static fn (object $generator): bool => $generator instanceof ClientGenerator));
+
+        self::assertCount(1, $clientGenerators);
+        self::assertSame($endpointGenerator, $this->getEmbeddedEndpointGenerator($clientGenerators[0]));
+    }
+
+    public function testBuildRejectsAnEndpointGeneratorOfAnotherOpenApiVersion(): void
+    {
+        $this->expectException(InvalidOptionException::class);
+        $this->expectExceptionMessage(\sprintf('Endpoint generator %s is built for OpenAPI 2.0, not OpenAPI 3.0: extend %s.', OpenApi2EndpointGenerator::class, EndpointGenerator::class));
+
+        GeneratorFactory::build(JaneOpenApi::buildSerializer(), OpenApi2EndpointGenerator::class);
     }
 
     private function getEmbeddedEndpointGenerator(ClientGenerator $clientGenerator): EndpointGeneratorInterface

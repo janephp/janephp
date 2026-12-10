@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Jane\Component\OpenApiCommon\Naming;
 
+use Jane\Component\JsonSchema\Exception\InvalidOptionException;
+use Jane\Component\JsonSchema\Generator\Options;
 use Jane\Component\OpenApiRuntime\Client\FetchMode;
 
 /**
@@ -19,15 +21,11 @@ class FetchModeResolver
 {
     public const ATTRIBUTE_NAME = 'x-fetch-mode';
 
-    /**
-     * Plain string literals rather than `FetchMode::Xxx->value`: an enum
-     * property fetch is not a valid constant expression on PHP 8.1 (the
-     * supported floor). Kept in sync with the FetchMode enum.
-     */
-    private const VALID_MODES = ['lazy', 'eager', 'preload'];
-
     public function __construct(private readonly ?string $defaultFetchMode = null)
     {
+        if (null !== $defaultFetchMode && !\in_array($defaultFetchMode, Options::FETCH_MODES, true)) {
+            throw new InvalidOptionException(\sprintf('The "default-fetch-mode" option must be one of "%s"; "%s" given.', implode('", "', Options::FETCH_MODES), $defaultFetchMode));
+        }
     }
 
     /**
@@ -44,12 +42,12 @@ class FetchModeResolver
         if ($operation instanceof \ArrayAccess) {
             $value = $operation[self::ATTRIBUTE_NAME] ?? null;
 
-            if (\is_string($value) && \in_array($value, self::VALID_MODES, true)) {
+            if (\is_string($value) && \in_array($value, Options::FETCH_MODES, true)) {
                 return $value;
             }
         }
 
-        if (null !== $this->defaultFetchMode && \in_array($this->defaultFetchMode, self::VALID_MODES, true)) {
+        if (null !== $this->defaultFetchMode) {
             return $this->defaultFetchMode;
         }
 

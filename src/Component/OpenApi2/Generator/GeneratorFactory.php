@@ -6,6 +6,7 @@ use Jane\Component\JsonSchema\Generator\GeneratorInterface;
 use Jane\Component\OpenApi2\Generator\Parameter\BodyParameterGenerator;
 use Jane\Component\OpenApi2\Generator\Parameter\NonBodyParameterGenerator;
 use Jane\Component\OpenApiCommon\Generator\EndpointGeneratorInterface;
+use Jane\Component\OpenApiCommon\Generator\EndpointGeneratorResolver;
 use Jane\Component\OpenApiCommon\Generator\ExceptionGenerator;
 use Jane\Component\OpenApiCommon\Generator\OperationGenerator;
 use Jane\Component\OpenApiCommon\Naming\OperationNamingFactory;
@@ -26,17 +27,7 @@ class GeneratorFactory
         $operationNaming ??= OperationNamingFactory::create();
         $operationNaming = new UniqueOperationNaming($operationNaming);
 
-        if (!$endpointGenerator instanceof EndpointGeneratorInterface) {
-            if (!class_exists($endpointGenerator)) {
-                throw new \InvalidArgumentException(\sprintf('Unknown generator class %s', $endpointGenerator));
-            }
-
-            if (!is_a($endpointGenerator, EndpointGeneratorInterface::class, true)) {
-                throw new \InvalidArgumentException(\sprintf('Class %s does not implement %s', $endpointGenerator, EndpointGeneratorInterface::class));
-            }
-
-            $endpointGenerator = new $endpointGenerator($operationNaming, $bodyParameter, $nonBodyParameter, $serializer, $exceptionGenerator);
-        }
+        $endpointGenerator = EndpointGeneratorResolver::resolve($endpointGenerator, EndpointGenerator::class, [$operationNaming, $bodyParameter, $nonBodyParameter, $serializer, $exceptionGenerator]);
 
         $operationGenerator = new OperationGenerator($endpointGenerator);
 

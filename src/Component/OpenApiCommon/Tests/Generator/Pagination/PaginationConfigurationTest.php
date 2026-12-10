@@ -75,7 +75,7 @@ final class PaginationConfigurationTest extends TestCase
         yield 'invalid regex, method and strategy' => [
             [['^/items($', 'POST', ['strategy' => 'offset']]],
             [
-                'pagination[0]: "^/items($" is not a valid path regex.',
+                'pagination[0]: "^/items($" is not a valid path regex: Compilation failed: missing closing parenthesis at offset 9.',
                 'pagination[0]: only GET operations can be paginated, "POST" given.',
                 'pagination[0]: the "strategy" key must be one of "cursor", "page", "link-header", "next-link".',
             ],

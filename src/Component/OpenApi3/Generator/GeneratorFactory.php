@@ -7,6 +7,7 @@ use Jane\Component\OpenApi3\Generator\Parameter\NonBodyParameterGenerator;
 use Jane\Component\OpenApi3\Generator\RequestBodyContent\FormBodyContentGenerator;
 use Jane\Component\OpenApi3\JsonSchema\Model\Schema;
 use Jane\Component\OpenApiCommon\Generator\EndpointGeneratorInterface;
+use Jane\Component\OpenApiCommon\Generator\EndpointGeneratorResolver;
 use Jane\Component\OpenApiCommon\Generator\ExceptionGenerator;
 use Jane\Component\OpenApiCommon\Generator\OperationGenerator;
 use Jane\Component\OpenApiCommon\Generator\RequestBodyContent\DefaultBodyContentGenerator;
@@ -39,17 +40,7 @@ class GeneratorFactory
         $requestBodyGenerator->addRequestBodyGenerator(XmlBodyContentGenerator::XML_TYPES, new XmlBodyContentGenerator($serializer, Schema::class, $dateFormat, $fullDateFormat));
         $requestBodyGenerator->addRequestBodyGenerator(['application/x-www-form-urlencoded', 'multipart/form-data'], new FormBodyContentGenerator($serializer, $dateFormat, $fullDateFormat));
 
-        if (!$endpointGenerator instanceof EndpointGeneratorInterface) {
-            if (!class_exists($endpointGenerator)) {
-                throw new \InvalidArgumentException(\sprintf('Unknown generator class %s', $endpointGenerator));
-            }
-
-            if (!is_a($endpointGenerator, EndpointGeneratorInterface::class, true)) {
-                throw new \InvalidArgumentException(\sprintf('Class %s does not implement %s', $endpointGenerator, EndpointGeneratorInterface::class));
-            }
-
-            $endpointGenerator = new $endpointGenerator($operationNaming, $nonBodyParameter, $serializer, $exceptionGenerator, $requestBodyGenerator);
-        }
+        $endpointGenerator = EndpointGeneratorResolver::resolve($endpointGenerator, EndpointGenerator::class, [$operationNaming, $nonBodyParameter, $serializer, $exceptionGenerator, $requestBodyGenerator]);
 
         $operationGenerator = new OperationGenerator($endpointGenerator);
 

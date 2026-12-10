@@ -32,6 +32,7 @@ class ConfigLoader extends BaseConfigLoader implements ConfigLoaderInterface
             'generate-error-exceptions' => true,
             'pagination' => [],
             'enums-as-objects' => false,
+            'custom-string-format-mapping' => [],
             'default-fetch-mode' => null,
         ]);
     }

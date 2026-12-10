@@ -237,7 +237,7 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 $dispatcher = new EventDispatcher();
 $dispatcher->addSubscriber(new class implements EventSubscriberInterface {
-    public function getSubscribedEvents(): array
+    public static function getSubscribedEvents(): array
     {
         // symfony subscriber map: event class => method name(s) on the subscriber
         // (arbitrary callables can be attached with EventDispatcher::addListener())
@@ -267,7 +267,32 @@ Two families of events exist:
 
 Guidance: change **types** through `PropertyGuessedEvent` so models and normalizers stay consistent; the AST events
 are model-file decoration only. Normalizer, endpoint and exception mutation is out of scope. A throwing listener
-aborts generation (wrapped in Jane's `GenerationFailedException`).
+aborts generation: wrapped in Jane's `GenerationListenerException` (naming the class and property) for
+`PropertyGuessedEvent`, in `GenerationFailedException` for the other events.
+
+## Generation warnings
+
+The generation reports what it ignores or cannot do, without stopping: the console prints each warning, and a
+programmatic caller can listen to the experimental `Jane\Component\JsonSchema\Event\GenerationWarningEvent`
+(`getMessage()`), or read `Registry::getWarnings()` once the generation is done:
+
+```php
+use Jane\Component\JsonSchema\Event\GenerationWarningEvent;
+
+$dispatcher->addListener(GenerationWarningEvent::class, static function (GenerationWarningEvent $event): void {
+    $logger->warning($event->getMessage());
+});
+```
+
+An OpenAPI document gets a warning for:
+
+- a security scheme that no authentication class supports: OpenAPI 2.0 `oauth2`, OpenAPI 3.x `oauth2`,
+  `openIdConnect` and `mutualTLS`, and the HTTP schemes other than `bearer` and `basic` (their authentication class
+  sends no credentials). Authenticate these requests yourself, with a plugin in the `$additionalPlugins` of
+  `Client::create()` for example;
+- a server variable without a `default`;
+- an OpenAPI 3.2 document, generated as OpenAPI 3.1: the features added in 3.2 are ignored. An OpenAPI 4.0 or later
+  document is rejected.
 
 > [!NOTE]
 > The events API is experimental: shipped event constructor signatures are frozen, but the event set may grow. The

@@ -3,6 +3,7 @@
 namespace Jane\Component\OpenApiCommon;
 
 use Jane\Component\JsonSchema\Event\PropertyGuessedEvent;
+use Jane\Component\JsonSchema\Exception\GenerationListenerException;
 use Jane\Component\JsonSchema\Generator\ChainGenerator;
 use Jane\Component\JsonSchema\Generator\Context\Context;
 use Jane\Component\JsonSchema\Generator\Naming;
@@ -128,7 +129,12 @@ abstract class JaneOpenApi extends ChainGenerator
                     $chainValidator->guess($class->getObject(), $class->getName(), $class);
 
                     foreach ($properties as $property) {
-                        $this->dispatcher->dispatch(new PropertyGuessedEvent($schema, $class, $property));
+                        try {
+                            $this->dispatcher->dispatch(new PropertyGuessedEvent($schema, $class, $property));
+                        } catch (\Throwable $exception) {
+                            // not a \RuntimeException: a listener failure is never deferred by the whitelist below
+                            throw GenerationListenerException::forPropertyGuessed($class, $property, $exception);
+                        }
                     }
                 } catch (\RuntimeException $exception) {
                     if (!$checkWhitelistedPaths) {

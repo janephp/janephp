@@ -2,9 +2,11 @@
 
 namespace Jane\Component\OpenApiCommon\SchemaParser;
 
+use Jane\Component\JsonSchema\Exception\CouldNotParseSchemaException;
 use Jane\Component\JsonSchema\Exception\InvalidSchemaException;
 use Jane\Component\OpenApiCommon\Exception\CouldNotParseException;
 use Jane\Component\OpenApiCommon\Exception\OpenApiVersionSupportException;
+use Jane\Component\OpenApiCommon\Exception\UnsupportedOpenApiVersionException;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 use Symfony\Component\Yaml\Exception\ExceptionInterface as YamlException;
 use Symfony\Component\Yaml\Yaml;
@@ -25,9 +27,13 @@ abstract class SchemaParser
     public function parseSchema(string $openApiSpecPath)
     {
         if (!\array_key_exists($openApiSpecPath, $this->parsed)) {
-            $openApiSpecContents = file_get_contents($openApiSpecPath);
+            $openApiSpecContents = @file_get_contents($openApiSpecPath);
+
+            if (false === $openApiSpecContents) {
+                throw new CouldNotParseException(\sprintf('Could not read schema "%s".', $openApiSpecPath));
+            }
+
             $jsonException = null;
-            $yamlException = null;
 
             try {
                 return $this->parsed[$openApiSpecPath] = $this->deserialize($openApiSpecContents, $openApiSpecPath);
@@ -41,6 +47,12 @@ abstract class SchemaParser
                 $jsonException = $exception;
             }
 
+            // A document that is not valid JSON but starts like JSON is read as YAML (whose flow
+            // syntax accepts a trailing comma, for instance); when that does not give an OpenAPI
+            // document either, the JSON error is the one to report.
+            $invalidJson = $jsonException instanceof \JsonException && \in_array(ltrim($openApiSpecContents)[0] ?? '', ['{', '['], true);
+            $jsonError = static fn (): string => $jsonException instanceof \JsonException ? CouldNotParseSchemaException::describeJsonError($openApiSpecContents, $jsonException) : $jsonException->getMessage();
+
             try {
                 $content = Yaml::parse(
                     $openApiSpecContents,
@@ -48,12 +60,20 @@ abstract class SchemaParser
                 );
 
                 return $this->parsed[$openApiSpecPath] = $this->denormalize($content, $openApiSpecPath);
-            } catch (InvalidSchemaException $exception) {
+            } catch (InvalidSchemaException|UnsupportedOpenApiVersionException $exception) {
                 throw $exception;
+            } catch (OpenApiVersionSupportException|YamlException $yamlException) {
+                if ($invalidJson) {
+                    throw new CouldNotParseException(\sprintf('Could not parse schema "%s" as JSON: %s', $openApiSpecPath, $jsonError()), 0, $yamlException);
+                }
+
+                if ($yamlException instanceof OpenApiVersionSupportException) {
+                    throw $yamlException;
+                }
+
+                throw new CouldNotParseException(\sprintf("Could not parse schema \"%s\" in JSON nor YAML format:\n- JSON error: \"%s\"\n- YAML error: \"%s\"\n", $openApiSpecPath, $jsonError(), $yamlException->getMessage()));
             } catch (\TypeError $exception) {
                 throw new CouldNotParseException(\sprintf('Could not parse schema "%s": "%s"', $openApiSpecPath, $exception->getMessage()));
-            } catch (YamlException $yamlException) {
-                throw new CouldNotParseException(\sprintf("Could not parse schema in JSON nor YAML format:\n- JSON error: \"%s\"\n- YAML error: \"%s\"\n", $jsonException->getMessage(), $yamlException->getMessage()));
             }
         }
 
@@ -62,7 +82,7 @@ abstract class SchemaParser
 
     protected function deserialize($openApiSpecContents, $openApiSpecPath)
     {
-        $openApiData = json_decode($openApiSpecContents, true);
+        $openApiData = json_decode($openApiSpecContents, true, 512, \JSON_THROW_ON_ERROR);
 
         return $this->denormalize($openApiData, $openApiSpecPath);
     }
