@@ -5,7 +5,7 @@ This page summarizes which specification versions are supported by Jane componen
 ## At a glance
 
 - OpenAPI generation supports 2.0, 3.0.x and 3.1.x.
-- JSON Schema generation supports draft 2019-09 and 2020-12.
+- JSON Schema generation supports draft-04, draft-06, draft-07, 2019-09 and 2020-12.
 - Validation support follows JSON Schema validation draft 2020-12.
 
 ## Support matrix
@@ -13,7 +13,7 @@ This page summarizes which specification versions are supported by Jane componen
 | Area | Supported versions | Notes |
 |---|---|---|
 | OpenAPI client generation | 2.0, 3.0.x, 3.1.x | See detailed mapping below to pick the right component |
-| JSON Schema model generation | 2019-09, 2020-12 | Applies to generated models and normalizers |
+| JSON Schema model generation | draft-04, draft-06, draft-07, 2019-09, 2020-12 | Applies to generated models and normalizers, see [Draft-specific behaviour](../json_schema/component.md#draft-specific-behaviour) |
 | JSON Schema validation | 2020-12 | See [Validation guide](validation.md) for currently unsupported keywords |
 | Nullability behavior | OpenAPI 2, 3.0.x, 3.1.x and JSON Schema | See [Nullability guide](nullable.md) for syntax per spec |
 

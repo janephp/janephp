@@ -1,16 +1,16 @@
 # Getting started: using JSON Schema
 
-Jane JSON Schema is a library to generate models and serializers in PHP from [JSON Schema](http://json-schema.org/) specifications (draft 2019-09 and 2020-12).
+Jane JSON Schema is a library to generate models and serializers in PHP from [JSON Schema](http://json-schema.org/) specifications (draft-04, draft-06, draft-07, 2019-09 and 2020-12).
 
 ## At a glance
 
 - Generate typed models and normalizers from JSON Schema files.
-- Supports JSON Schema drafts 2019-09 and 2020-12 for generation.
+- Supports JSON Schema draft-04, draft-06, draft-07, 2019-09 and 2020-12 for generation.
 - Supports JSON Schema 2020-12 validation rules via the `validation` option.
 
 ## Supported versions
 
-- JSON Schema generation: draft 2019-09 and draft 2020-12
+- JSON Schema generation: draft-04, draft-06, draft-07, 2019-09 and 2020-12 (see [Draft-specific behaviour](component.md#draft-specific-behaviour))
 - JSON Schema validation: draft 2020-12
 
 ## Jump to

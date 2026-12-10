@@ -1,18 +1,35 @@
 # Component: JSON Schema
 
 Jane JsonSchema is a library to generate models and serializers in PHP from a [JSON Schema](http://json-schema.org/)
-specification (draft [2019-09](https://json-schema.org/specification.html) and 2020-12).
+specification ([draft-04, draft-06, draft-07, 2019-09 and 2020-12](https://json-schema.org/specification-links)).
 
 ## At a glance
 
 - Generate models and normalizers from JSON Schema files.
-- Supports generation from draft 2019-09 and 2020-12 schemas.
+- Supports generation from draft-04, draft-06, draft-07, 2019-09 and 2020-12 schemas.
 - Supports JSON Schema 2020-12 validation via the `validation` option.
 
 ## Supported versions
 
-- JSON Schema generation: draft 2019-09 and 2020-12
+- JSON Schema generation: draft-04, draft-06, draft-07, 2019-09 and 2020-12
 - JSON Schema validation: draft 2020-12
+
+### Draft-specific behaviour
+
+Jane reads every draft with the same set of keywords and does not read `$schema`, so the declared draft does not change
+the generated code. The keywords that differ between drafts are handled as follows:
+
+- `definitions` (draft-04 to draft-07) and `$defs` (2019-09 and 2020-12) both generate models.
+- Tuples: `prefixItems` (2020-12) and an `items` list with `additionalItems` (draft-04 to 2019-09) are both
+  supported, see [Composition and other keywords](#composition-and-other-keywords).
+- `$ref` resolves against the location of the file it is written in. Neither `$id` nor the draft-04 `id` keyword
+  changes the base URI of references.
+- `$recursiveRef` (2019-09) is resolved like a `$ref`, without dynamic scope. `$dynamicRef` (2020-12) is not resolved:
+  write a plain `$ref` instead.
+- The draft-04 boolean form of `exclusiveMinimum` / `exclusiveMaximum` is read as the bound `1`: use the numeric form
+  of later drafts (see [what is not validated](../guides/validation.md#not-validated)).
+- `dependencies` (draft-04 to draft-07) is ignored. Write its schema form as `dependentSchemas` (2019-09), whose
+  properties become optional properties of the model.
 
 ## Jump to
 
@@ -270,7 +287,7 @@ A list of a union is documented `list<A|B>`.
   properties of the model. They are kept, not validated: whether they apply depends on the data.
 - `unevaluatedProperties: true` (or a schema) keeps the properties the schema does not declare, like
   `additionalProperties`, when `additionalProperties` is not set.
-- Tuples, `prefixItems` (2020-12) or an `items` list (up to 2019-09), are typed by position
+- Tuples, `prefixItems` (2020-12) or an `items` list (draft-04 to 2019-09), are typed by position
   (`array{0?: string, 1?: Cat, ...<int, int>}`): each item is read with the type of its position, and the items after
   them with `items` (next to `prefixItems`) or `additionalItems` (next to an `items` list). Each object position gets
   its model, named by its position (`…Item0`, `…Item1`).

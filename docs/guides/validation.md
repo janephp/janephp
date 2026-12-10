@@ -63,7 +63,7 @@ in either direction.
   `maxContains` and `dependentRequired`;
 - `const: null`, which the specification models cannot tell from a missing
   `const`;
-- in a JSON Schema document, the draft 4 boolean form of
+- in a JSON Schema document, the draft-04 boolean form of
   `exclusiveMinimum` / `exclusiveMaximum`: the JSON Schema model reads
   `true` as the bound `1`. Use the numeric form of later drafts. OpenAPI
   2.0 and 3.0 documents support the boolean form.
