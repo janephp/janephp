@@ -6,6 +6,7 @@ use Jane\Component\OpenApiCommon\Tests\GeneratedFixtureClientTrait;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
+use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 use Symfony\Component\OptionsResolver\Exception\UndefinedOptionsException;
 
 /**
@@ -64,6 +65,65 @@ class ParameterSerializationRuntimeTest extends TestCase
         self::assertSame('https://api.example.com/content/%7B%22a%22%3A1%7D?q=%7B%22b%22%3A%5B1%2C2%5D%7D', $this->requests[0]['url']);
         self::assertSame('{"c":true}', $this->requests[0]['headers']['x-filter']);
         self::assertSame('pref=%5B%22x%22%2C%22y%22%5D', $this->requests[0]['headers']['cookie']);
+    }
+
+    public function testContentParameterModelsAreSerialized(): void
+    {
+        $this->createClient()->getContentModels(
+            $this->filter(1, ['x', 'y']),
+            ['f' => $this->filter(2), 'fs' => [$this->filter(3), $this->filter(4, ['z'])]],
+            ['X-Filter-Model' => $this->filter(5, ['a/b'])],
+            ['saved' => $this->filter(6)]
+        );
+
+        self::assertSame('https://api.example.com/content-models/' . rawurlencode('{"a":1,"tags":["x","y"]}') . '?f=' . rawurlencode('{"a":2}') . '&fs=' . rawurlencode('[{"a":3},{"a":4,"tags":["z"]}]'), $this->requests[0]['url']);
+        self::assertSame('{"a":5,"tags":["a\/b"]}', $this->requests[0]['headers']['x-filter-model']);
+        self::assertSame('saved=' . rawurlencode('{"a":6}'), $this->requests[0]['headers']['cookie']);
+    }
+
+    public function testEmptyModelIsSentAsJsonObject(): void
+    {
+        $filterClass = static::NAMESPACE . '\Model\Filter';
+        $this->createClient()->getContentModels(new $filterClass(), ['f' => new $filterClass(), 'fs' => [new $filterClass()]]);
+
+        self::assertSame('https://api.example.com/content-models/%7B%7D?f=%7B%7D&fs=%5B%7B%7D%5D', $this->requests[0]['url']);
+    }
+
+    public function testContentParameterModelArgumentIsTyped(): void
+    {
+        $filterClass = static::NAMESPACE . '\Model\Filter';
+        foreach ([[static::NAMESPACE . '\Endpoint\GetContentModels', '__construct'], [static::NAMESPACE . '\Client', 'getContentModels']] as [$class, $method]) {
+            self::assertSame($filterClass, (string) (new \ReflectionMethod($class, $method))->getParameters()[0]->getType());
+        }
+
+        $this->expectException(InvalidOptionsException::class);
+        $this->createClient()->getContentModels($this->filter(1), ['f' => ['a' => 2]]);
+    }
+
+    public function testModelWithoutSerializerThrows(): void
+    {
+        $endpointClass = static::NAMESPACE . '\Endpoint\GetContentModels';
+        $endpoint = new $endpointClass($this->filter(1), ['f' => $this->filter(2)]);
+
+        $this->expectException(\LogicException::class);
+        $this->expectExceptionMessage('The "f" parameter holds a model');
+        $endpoint->getQueryString();
+    }
+
+    public function testNonJsonContentParameterRejectsModel(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->createClient()->getContentModels($this->filter(1), [], ['X-Problem' => $this->filter(2)]);
+    }
+
+    public function testWhitelistedPathsKeepTheModelsOfContentParameters(): void
+    {
+        $namespace = static::NAMESPACE . 'Whitelisted';
+        self::generateFixtureClient(static::FIXTURE, $namespace, ['whitelisted-paths' => ['^/content-models/']]);
+
+        // the model is only referenced by the content parameters of the whitelisted operation
+        self::assertTrue(class_exists($namespace . '\Model\Filter'));
+        self::assertFalse(class_exists($namespace . '\Endpoint\GetCookies'));
     }
 
     public function testArrayAndObjectHeadersUseTheSimpleStyle(): void
@@ -152,6 +212,21 @@ class ParameterSerializationRuntimeTest extends TestCase
 
         self::assertSame('https://api.example.com/override/abc?limit=ten&q=x', $this->requests[0]['url']);
         self::assertSame('5', $this->requests[0]['headers']['limit']);
+    }
+
+    /**
+     * @param list<string>|null $tags
+     */
+    private function filter(int $a, ?array $tags = null): object
+    {
+        $filterClass = static::NAMESPACE . '\Model\Filter';
+        $filter = new $filterClass();
+        $filter->a = $a;
+        if (null !== $tags) {
+            $filter->tags = $tags;
+        }
+
+        return $filter;
     }
 
     private function createClient(): object

@@ -81,16 +81,16 @@ trait GetConstructorTrait
             }
 
             if ($parameter instanceof Parameter && EndpointGenerator::IN_QUERY === ($parameter->in ?? null)) {
-                $queryParamsDoc[] = $nonBodyParameterGenerator->generateOptionDocParameter($parameter);
-                $queryParamsInfo[$parameter->name ?? ''] = ['default' => $parameter->schema?->default ?? null, 'types' => $nonBodyParameterGenerator->getOptionAllowedTypes($parameter)];
+                $queryParamsDoc[] = $nonBodyParameterGenerator->generateOptionDocParameter($parameter, $context);
+                $queryParamsInfo[$parameter->name ?? ''] = ['default' => $parameter->schema?->default ?? null, 'types' => $nonBodyParameterGenerator->getOptionAllowedTypes($parameter, $context)];
                 $queryParamsRequired = $queryParamsRequired || $nonBodyParameterGenerator->isOptionRequired($parameter);
             }
             if ($parameter instanceof Parameter && EndpointGenerator::IN_HEADER === ($parameter->in ?? null)) {
-                $headerParamsDoc[] = $nonBodyParameterGenerator->generateOptionDocParameter($parameter);
+                $headerParamsDoc[] = $nonBodyParameterGenerator->generateOptionDocParameter($parameter, $context);
                 $headerParamsRequired = $headerParamsRequired || $nonBodyParameterGenerator->isOptionRequired($parameter);
             }
             if ($parameter instanceof Parameter && EndpointGenerator::IN_COOKIE === ($parameter->in ?? null)) {
-                $cookieParamsDoc[] = $nonBodyParameterGenerator->generateOptionDocParameter($parameter);
+                $cookieParamsDoc[] = $nonBodyParameterGenerator->generateOptionDocParameter($parameter, $context);
                 $cookieParamsRequired = $cookieParamsRequired || $nonBodyParameterGenerator->isOptionRequired($parameter);
             }
         }

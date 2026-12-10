@@ -6,7 +6,7 @@ use Jane\Component\JsonSchema\Generator\Context\Context;
 use Jane\Component\JsonSchema\Guesser\Guess\ClassGuess;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use Jane\Component\OpenApiCommon\Guesser\GuessClass;
-use Jane\Component\OpenApiCommon\Naming\XNamespaceResolver;
+use Jane\Component\OpenApiCommon\Naming\ModelClassName;
 use PhpParser\Node;
 use PhpParser\Node\Arg;
 use PhpParser\Node\Expr;
@@ -255,7 +255,7 @@ abstract class AbstractBodyContentGenerator implements RequestBodyContentGenerat
 
     private function classGuessToClass(ClassGuess $classGuess, Context $context): string
     {
-        return $context->getRegistry()->getSchema($classGuess->getReference())->getNamespace() . '\\Model' . XNamespaceResolver::subNamespaceSuffix($classGuess) . '\\' . $classGuess->getName();
+        return ModelClassName::fromGuess($classGuess, $context->getRegistry());
     }
 
     private function schemaTypeToPHP(?string $type, ?string $format = null): array

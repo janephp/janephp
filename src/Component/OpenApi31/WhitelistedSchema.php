@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi31;
 use Jane\Component\JsonSchema\JsonSchema\Model\JsonSchema;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use Jane\Component\OpenApi31\JsonSchema\Model\MediaType;
+use Jane\Component\OpenApi31\JsonSchema\Model\Parameter;
 use Jane\Component\OpenApi31\JsonSchema\Model\RequestBody;
 use Jane\Component\OpenApi31\JsonSchema\Model\Response;
 use Jane\Component\OpenApi31\JsonSchema\Model\Responses;
@@ -69,6 +70,38 @@ class WhitelistedSchema implements WhitelistFetchInterface
             $defaultResponse = ($responses->default ?? null);
             if (null !== $defaultResponse) {
                 $this->addResponseRelations($operationGuess, $baseOperation, $defaultResponse, $registry);
+            }
+        }
+
+        $this->addContentParameterRelations($operationGuess, $baseOperation, $registry);
+    }
+
+    /**
+     * The models of the parameters declaring a `content` (query, header, path or cookie), the
+     * path item ones included.
+     */
+    private function addContentParameterRelations(OperationGuess $operationGuess, string $baseOperation, Registry $registry): void
+    {
+        foreach ($operationGuess->getParameters() as $key => $parameter) {
+            $reference = $operationGuess->getReference() . '/parameters/' . $key;
+            if (\is_array($parameter) && isset($parameter['$ref'])) {
+                $parameter = new Reference($parameter['$ref'], $reference);
+            }
+
+            if ($parameter instanceof Reference) {
+                [, $parameter] = $this->guessClass->resolve($parameter, Parameter::class);
+            }
+
+            if (!$parameter instanceof Parameter || !is_iterable($parameter->content ?? null)) {
+                continue;
+            }
+
+            foreach ($parameter->content as $contentType => $mediaType) {
+                $schema = $mediaType->schema ?? null;
+                $classGuess = $this->guessClass->guessClass($schema, $reference . '/content/' . $contentType . '/schema', $registry);
+                if (null !== $classGuess) {
+                    $this->schema->addOperationRelation($baseOperation, $classGuess->getName());
+                }
             }
         }
     }

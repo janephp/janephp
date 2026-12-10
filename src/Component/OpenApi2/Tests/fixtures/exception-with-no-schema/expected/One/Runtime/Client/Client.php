@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi2\Tests\Expected\One\Runtime\Client;
 use Jane\Component\OpenApiRuntime\Client\FetchMode;
 use Jane\Component\OpenApiRuntime\Client\GhostFactory;
 use Jane\Component\OpenApiRuntime\Client\Plugin\AuthenticationRegistry;
+use Symfony\Component\Serializer\SerializerAwareInterface;
 use Symfony\Component\Serializer\SerializerInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
@@ -82,6 +83,10 @@ abstract class Client
     }
     private function processEndpoint(Endpoint $endpoint): ResponseInterface
     {
+        // The `content` parameters holding models are encoded with the serializer of the client.
+        if ($endpoint instanceof SerializerAwareInterface) {
+            $endpoint->setSerializer($this->serializer);
+        }
         [$bodyHeaders, $body] = $endpoint->getBody($this->serializer);
         $queryString = $endpoint->getQueryString();
         $uriGlue = !str_contains($endpoint->getUri(), '?') ? '?' : '&';

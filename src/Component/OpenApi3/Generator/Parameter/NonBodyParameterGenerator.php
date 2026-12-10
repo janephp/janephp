@@ -4,6 +4,8 @@ namespace Jane\Component\OpenApi3\Generator\Parameter;
 
 use Jane\Component\JsonSchema\Exception\InvalidSchemaException;
 use Jane\Component\JsonSchema\Generator\Context\Context;
+use Jane\Component\JsonSchema\Guesser\Guess\NonObjectGuessInterface;
+use Jane\Component\JsonSchema\Registry\Registry;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use Jane\Component\OpenApi3\Guesser\GuessClass;
 use Jane\Component\OpenApi3\JsonSchema\Model\Parameter;
@@ -11,6 +13,7 @@ use Jane\Component\OpenApi3\JsonSchema\Model\Schema;
 use Jane\Component\OpenApiCommon\Generator\Endpoint\PathParameterNameTrait;
 use Jane\Component\OpenApiCommon\Generator\Parameter\ParameterGenerator;
 use Jane\Component\OpenApiCommon\Generator\Traits\OptionResolverNormalizationTrait;
+use Jane\Component\OpenApiCommon\Naming\ModelClassName;
 use PhpParser\Node;
 use PhpParser\Node\Expr;
 use PhpParser\Node\Scalar;
@@ -50,6 +53,17 @@ class NonBodyParameterGenerator extends ParameterGenerator
             $methodParameter->default = $this->getDefaultAsExpr($schema);
         }
 
+        $model = $this->getContentParameterModel($parameter, $context->getRegistry());
+        if (null !== $model) {
+            $methodParameter->type = $model['array'] ? new Node\Name('array') : new Node\Name\FullyQualified($model['class']);
+
+            if ($this->defaultsToNull($parameter)) {
+                $methodParameter->type = new Node\NullableType($methodParameter->type);
+            }
+
+            return $methodParameter;
+        }
+
         if (null !== ($schema->anyOf ?? null) && \count($schema->anyOf ?? null) > 0) {
             return $methodParameter;
         }
@@ -69,9 +83,10 @@ class NonBodyParameterGenerator extends ParameterGenerator
     }
 
     /**
-     * @param Parameter[] $parameters
+     * @param Parameter[]  $parameters
+     * @param Context|null $context    types the `content` parameters holding a model with its class
      */
-    public function generateOptionsResolverStatements(Expr\Variable $optionsResolverVariable, array $parameters, array $genericResolver = []): array
+    public function generateOptionsResolverStatements(Expr\Variable $optionsResolverVariable, array $parameters, array $genericResolver = [], ?Context $context = null): array
     {
         $required = $allowedTypes = $defined = $defaults = [];
         $genericResolverKeys = array_keys($genericResolver);
@@ -98,10 +113,11 @@ class NonBodyParameterGenerator extends ParameterGenerator
             }
 
             $matchGenericResolver = null;
-            if (null !== $schema && ($schema->type ?? null)) {
+            $modelTypes = $this->getContentModelTypes($parameter, $context, false);
+            if (null !== $schema && (null !== $modelTypes || ($schema->type ?? null))) {
                 $types = [];
 
-                foreach ($this->convertParameterType($schema, true) as $typeString) {
+                foreach ($modelTypes ?? $this->convertParameterType($schema, true) as $typeString) {
                     if (\in_array($typeString, $genericResolverKeys)) {
                         $matchGenericResolver = $typeString;
                     }
@@ -151,9 +167,10 @@ class NonBodyParameterGenerator extends ParameterGenerator
     {
         $type = 'mixed';
         $schema = $this->getParameterSchema($parameter);
+        $modelTypes = $this->getContentModelTypes($parameter, $context, true);
 
-        if ($schema instanceof Schema && (null === ($schema->anyOf ?? null) || \count($schema->anyOf ?? null) === 0)) {
-            $type = implode('|', $this->convertParameterType($schema));
+        if ($schema instanceof Schema && (null !== $modelTypes || null === ($schema->anyOf ?? null) || \count($schema->anyOf ?? null) === 0)) {
+            $type = implode('|', $modelTypes ?? $this->convertParameterType($schema));
 
             if ($this->defaultsToNull($parameter)) {
                 $type .= '|null';
@@ -163,16 +180,20 @@ class NonBodyParameterGenerator extends ParameterGenerator
         return rtrim(\sprintf(' * @param %s $%s %s', $type, str_replace('*/', '*\\/', $variableName ?? $this->normalizePathVariableName(($parameter->name ?? null) ?? null)), str_replace('*/', '*\\/', (($parameter->description ?? null) ?? null) ?: '')));
     }
 
-    public function generateOptionDocParameter(Parameter $parameter): string
+    /**
+     * @param Context|null $context types a `content` parameter holding a model with its class
+     */
+    public function generateOptionDocParameter(Parameter $parameter, ?Context $context = null): string
     {
         $type = 'mixed';
         $schema = $this->getParameterSchema($parameter);
+        $modelTypes = $this->getContentModelTypes($parameter, $context, true);
 
         // anyOf parameters are short-circuited by the generators (see
         // generateMethodDocParameter): their scalar branches stay 'mixed'.
         // A parameter skipping validation accepts any value.
-        if (!$this->isValidationSkipped($parameter) && $schema instanceof Schema && (null === ($schema->anyOf ?? null) || \count($schema->anyOf ?? null) === 0)) {
-            $type = implode('|', $this->convertParameterType($schema, true));
+        if (!$this->isValidationSkipped($parameter) && $schema instanceof Schema && (null !== $modelTypes || null === ($schema->anyOf ?? null) || \count($schema->anyOf ?? null) === 0)) {
+            $type = implode('|', $modelTypes ?? $this->convertParameterType($schema, true));
         }
 
         // The option key, like in the options resolver: without the `[]` suffix of the name sent on the wire.
@@ -227,13 +248,24 @@ class NonBodyParameterGenerator extends ParameterGenerator
     /**
      * The types allowed by the OptionsResolver for an option parameter ("null" excluded).
      *
+     * @param Context|null $context types a `content` parameter holding a model with its class
+     *
      * @return list<string>
      */
-    public function getOptionAllowedTypes(Parameter $parameter): array
+    public function getOptionAllowedTypes(Parameter $parameter, ?Context $context = null): array
     {
         $schema = $this->getParameterSchema($parameter);
 
-        if ($this->isValidationSkipped($parameter) || !$schema instanceof Schema || !($schema->type ?? null)) {
+        if ($this->isValidationSkipped($parameter) || !$schema instanceof Schema) {
+            return [];
+        }
+
+        $modelTypes = $this->getContentModelTypes($parameter, $context, false);
+        if (null !== $modelTypes) {
+            return $modelTypes;
+        }
+
+        if (!($schema->type ?? null)) {
             return [];
         }
 
@@ -247,6 +279,53 @@ class NonBodyParameterGenerator extends ParameterGenerator
     public function isValidationSkipped(Parameter $parameter): bool
     {
         return $parameter->offsetExists('x-jane-skip-validation') && (bool) $parameter->offsetGet('x-jane-skip-validation');
+    }
+
+    /**
+     * The model a parameter declaring a `content` holds: a reference to a model schema, or a list
+     * of them (`array`). Inline schemas have no model: they stay arrays.
+     *
+     * @return array{class: string, array: bool}|null the class, without the leading `\`
+     */
+    public function getContentParameterModel(Parameter $parameter, Registry $registry): ?array
+    {
+        if (null !== ($parameter->schema ?? null) || !is_iterable($parameter->content ?? null)) {
+            return null;
+        }
+
+        $schema = null;
+        foreach ($parameter->content as $mediaType) {
+            $schema = $mediaType->schema ?? null;
+            break;
+        }
+
+        // Only a reference names a model: the reference given to guessClass() is replaced by the one of the schema.
+        $items = $schema instanceof Schema && 'array' === ($schema->type ?? null) ? ($schema->items ?? null) : null;
+        if (!$schema instanceof Reference && !$items instanceof Reference) {
+            return null;
+        }
+
+        $classGuess = $this->guessClass->guessClass($schema, '#', $registry, $array);
+        if (null === $classGuess || $classGuess instanceof NonObjectGuessInterface) {
+            return null;
+        }
+
+        return ['class' => ModelClassName::fromGuess($classGuess, $registry), 'array' => (bool) $array];
+    }
+
+    /**
+     * The types of a `content` parameter holding a model: `Model` or `Model[]`.
+     *
+     * @return list<string>|null
+     */
+    private function getContentModelTypes(Parameter $parameter, ?Context $context, bool $leadingBackslash): ?array
+    {
+        $model = null !== $context ? $this->getContentParameterModel($parameter, $context->getRegistry()) : null;
+        if (null === $model) {
+            return null;
+        }
+
+        return [($leadingBackslash ? '\\' : '') . $model['class'] . ($model['array'] ? '[]' : '')];
     }
 
     /**

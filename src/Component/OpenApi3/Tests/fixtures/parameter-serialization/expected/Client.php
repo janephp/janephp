@@ -52,6 +52,27 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\ParameterSerializat
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\ParameterSerialization\Endpoint\GetContent($filter, $queryParameters, $headerParameters, $cookieParameters));
     }
     /**
+     * @param \Jane\Component\OpenApi3\Tests\Expected\ParameterSerialization\Model\Filter $filter
+     * @param array{
+     *    "f"?: \Jane\Component\OpenApi3\Tests\Expected\ParameterSerialization\Model\Filter,
+     *    "fs"?: \Jane\Component\OpenApi3\Tests\Expected\ParameterSerialization\Model\Filter[],
+     * } $queryParameters
+     * @param array{
+     *    "X-Filter-Model"?: \Jane\Component\OpenApi3\Tests\Expected\ParameterSerialization\Model\Filter,
+     *    "X-Problem"?: \Jane\Component\OpenApi3\Tests\Expected\ParameterSerialization\Model\Filter,
+     * } $headerParameters
+     * @param array{
+     *    "saved"?: \Jane\Component\OpenApi3\Tests\Expected\ParameterSerialization\Model\Filter,
+     * } $cookieParameters
+     * @throws \Jane\Component\OpenApi3\Tests\Expected\ParameterSerialization\Exception\BadResponseException
+     *
+     * @return null
+     */
+    public function getContentModels(\Jane\Component\OpenApi3\Tests\Expected\ParameterSerialization\Model\Filter $filter, array $queryParameters = [], array $headerParameters = [], array $cookieParameters = [])
+    {
+        return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\ParameterSerialization\Endpoint\GetContentModels($filter, $queryParameters, $headerParameters, $cookieParameters));
+    }
+    /**
      * @param array{
      *    "X-List"?: array,
      *    "X-Object"?: array,
