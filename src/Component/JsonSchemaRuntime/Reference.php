@@ -90,12 +90,18 @@ class Reference
         $location = $this->validateReference($fragment);
 
         if (!$this->resolver->hasFile($fragment)) {
-            $this->resolver->setFile($fragment, $this->fetchAndNormalizeContents($fragment, $location));
+            $this->resolver->setFile($fragment, (new SchemaIdentifiers($this->resolver))->processJson($this->fetchAndNormalizeContents($fragment, $location), $fragment));
         }
 
         if (!$this->resolver->hasArray($reference)) {
             if ('' === $this->mergedUri->getFragment()) {
                 $array = json_decode($this->resolver->getFile($fragment), true);
+            } elseif (!str_starts_with($this->mergedUri->getFragment(), '/')) {
+                // a plain-name fragment designates an anchor (see SchemaIdentifiers)
+                $target = $this->resolver->resolveIdentifier($fragment . '#' . $this->mergedUri->getFragment())
+                    ?? throw new ReferencePointerException(\sprintf('Unable to resolve anchor "%s" in reference document "%s": no "$anchor", "$dynamicAnchor" or "$id" declares it.', $this->mergedUri->getFragment(), $fragment));
+
+                $array = (new self(str_starts_with($target, $fragment . '#') ? substr($target, \strlen($fragment)) : $target, $fragment, $this->resolver))->resolve();
             } else {
                 try {
                     if (!$this->resolver->hasPointer($fragment)) {

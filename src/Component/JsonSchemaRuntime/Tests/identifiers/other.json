@@ -1,0 +1,8 @@
+{
+    "$defs": {
+        "Owner": {
+            "$anchor": "owner",
+            "properties": {"fullName": {"type": "string"}}
+        }
+    }
+}

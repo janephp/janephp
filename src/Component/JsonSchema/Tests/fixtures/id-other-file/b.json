@@ -1,0 +1,21 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://example.com/schemas/b.json",
+    "type": "object",
+    "properties": {
+        "label": {
+            "type": "string"
+        }
+    },
+    "$defs": {
+        "Address": {
+            "$id": "address.json",
+            "type": "object",
+            "properties": {
+                "street": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

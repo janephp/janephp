@@ -1,0 +1,9 @@
+<?php
+
+// A plain-name fragment reaches its $anchor or draft-07 "$id": "#name", in the same document or another one.
+return [
+    'json-schema-file' => __DIR__ . '/schema.json',
+    'root-class' => 'Root',
+    'namespace' => 'Jane\Component\JsonSchema\Tests\Expected\Anchor',
+    'directory' => __DIR__ . '/generated',
+];

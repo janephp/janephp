@@ -1,0 +1,21 @@
+{
+    "$id": "https://example.com/schemas/root.json",
+    "properties": {
+        "relative": {"$ref": "item.json"},
+        "absolute": {"$ref": "https://example.com/schemas/item.json#/properties/name"},
+        "anchored": {"$ref": "#pet"},
+        "external": {"$ref": "other.json#owner"},
+        "unknownId": {"$ref": "plain.json"},
+        "unknownAnchor": {"$ref": "#missing"}
+    },
+    "$defs": {
+        "Item": {
+            "$id": "item.json",
+            "properties": {"name": {"type": "string"}}
+        },
+        "Pet": {
+            "$anchor": "pet",
+            "properties": {"nickname": {"type": "string"}}
+        }
+    }
+}

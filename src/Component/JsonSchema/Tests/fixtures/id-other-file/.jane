@@ -1,0 +1,17 @@
+<?php
+
+// A $ref to the $id declared in another mapped document reaches its model.
+return [
+    'mapping' => [
+        __DIR__ . '/a.json' => [
+            'root-class' => 'A',
+            'namespace' => 'Jane\Component\JsonSchema\Tests\Expected\IdOtherFile\A',
+            'directory' => __DIR__ . '/generated/A',
+        ],
+        __DIR__ . '/b.json' => [
+            'root-class' => 'B',
+            'namespace' => 'Jane\Component\JsonSchema\Tests\Expected\IdOtherFile\B',
+            'directory' => __DIR__ . '/generated/B',
+        ],
+    ],
+];
