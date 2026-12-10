@@ -6,6 +6,7 @@ class ContainerRename extends \Docker\Api\Runtime\Client\BaseEndpoint implements
 {
     protected $id;
     /**
+     * Rename a container
      * @param string $id ID or name of the container
      * @param array{
      *    "name": string, //New name for the container

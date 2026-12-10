@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class PartnerAttachmentsCreate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create a new partner attachment
+     *
      * To create a new partner attachment, send a `POST` request to
      * `/v2/partner_network_connect/attachments` with a JSON object containing the
      * required configuration details.

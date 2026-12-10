@@ -6,6 +6,8 @@ class DatabasesListOpeasearchIndexes extends \Jane\Generated\DigitalOcean\Runtim
 {
     protected $database_cluster_uuid;
     /**
+     * List Indexes for a OpenSearch Cluster
+     *
      * To list all of a OpenSearch cluster's indexes, send a GET request to
      * `/v2/databases/$DATABASE_ID/indexes`.
      * The result will be a JSON object with a `indexes` key.

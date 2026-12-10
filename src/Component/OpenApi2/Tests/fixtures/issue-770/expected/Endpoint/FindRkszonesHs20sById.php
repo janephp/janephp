@@ -7,6 +7,7 @@ class FindRkszonesHs20sById extends \Jane\Component\OpenApi3\Tests\Expected\Issu
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to retrieve a Hotspot 2.0 WLAN profile of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{

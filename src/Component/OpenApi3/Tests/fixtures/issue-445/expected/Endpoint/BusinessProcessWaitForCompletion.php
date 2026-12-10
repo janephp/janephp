@@ -6,6 +6,8 @@ class BusinessProcessWaitForCompletion extends \PicturePark\API\Runtime\Client\B
 {
     protected $id;
     /**
+     * Wait for completion
+     *
      * Shortcut to wait for the business process to hit one of the finished life cycles.
      * Finished life cycles are:
      * - Succeeded

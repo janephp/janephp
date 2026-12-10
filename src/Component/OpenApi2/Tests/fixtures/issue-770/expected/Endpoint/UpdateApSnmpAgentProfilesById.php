@@ -6,6 +6,7 @@ class UpdateApSnmpAgentProfilesById extends \Jane\Component\OpenApi3\Tests\Expec
 {
     protected $id;
     /**
+     * Use this API command to modify AP SNMP Agent Profile by profile's ID.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSnmpAgentProfileUpdateApSnmpAgentProfile $body
      * @param array{

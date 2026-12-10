@@ -7,6 +7,7 @@ class DeleteDpDhcpProfilesDpDhcpProfilePoolsByPoolId extends \Jane\Component\Ope
     protected $id;
     protected $poolId;
     /**
+     * Use this API command to delete DP DHCP profile - pool.
      * @param string $id
      * @param string $poolId
      * @param array{

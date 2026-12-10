@@ -6,6 +6,7 @@ class AddRkszonesHs20sByZoneId extends \Jane\Component\OpenApi3\Tests\Expected\I
 {
     protected $zoneId;
     /**
+     * Use this API command to create a new Hotspot 2.0 WLAN profile of a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateHotspot20WlanProfile $body
      * @param array{

@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class MonitoringGetLbDropletsConnections extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Get Load Balancer Droplets Active Connections Metrics
+     *
      * To retrieve Droplets active connections for a given load balancer, send a GET request to `/v2/monitoring/metrics/load_balancer/droplets_connections`.
      * @param array{
      *    "lb_id": string, //A unique identifier for a load balancer.

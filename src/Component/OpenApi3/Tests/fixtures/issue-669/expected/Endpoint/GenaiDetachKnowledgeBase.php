@@ -7,6 +7,8 @@ class GenaiDetachKnowledgeBase extends \Jane\Generated\DigitalOcean\Runtime\Clie
     protected $agent_uuid;
     protected $knowledge_base_uuid;
     /**
+     * Detach Knowledge Base from an Agent
+     *
      * To detach a knowledge base from an agent, send a DELETE request to `/v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid}`.
      * @param string $agentUuid Agent id
      * @param string $knowledgeBaseUuid Knowledge base id

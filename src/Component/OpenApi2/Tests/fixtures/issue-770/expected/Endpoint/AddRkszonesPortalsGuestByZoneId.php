@@ -6,6 +6,7 @@ class AddRkszonesPortalsGuestByZoneId extends \Jane\Component\OpenApi3\Tests\Exp
 {
     protected $zoneId;
     /**
+     * Use this API command to create new guest access of a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateGuestAccess $body
      * @param array{

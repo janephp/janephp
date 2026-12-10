@@ -6,6 +6,8 @@ class ProjectsUpdate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEnd
 {
     protected $project_id;
     /**
+     * Update a Project
+     *
      * To update a project, send a PUT request to `/v2/projects/$PROJECT_ID`. All of the following attributes must be sent.
      * @param string $projectId A unique identifier for a project.
      * @param mixed $requestBody

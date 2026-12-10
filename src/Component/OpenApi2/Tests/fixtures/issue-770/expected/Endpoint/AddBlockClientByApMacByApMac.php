@@ -6,6 +6,7 @@ class AddBlockClientByApMacByApMac extends \Jane\Component\OpenApi3\Tests\Expect
 {
     protected $apMac;
     /**
+     * Create a new Block Client by AP MAC.
      * @param string $apMac
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileBlockClient $body
      * @param array{

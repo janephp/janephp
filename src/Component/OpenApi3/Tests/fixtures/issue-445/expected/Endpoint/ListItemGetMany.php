@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ListItemGetMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Get multiple list items
+     *
      * Gets multiple list item details by IDs.
      * Can fetch 100 list items at most.
      * @param array{

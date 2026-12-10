@@ -7,6 +7,8 @@ class DatabasesUpdateLogsink extends \Jane\Generated\DigitalOcean\Runtime\Client
     protected $database_cluster_uuid;
     protected $logsink_id;
     /**
+     * Update Logsink for a Database Cluster
+     *
      * To update a logsink for a database cluster, send a PUT request to
      * `/v2/databases/$DATABASE_ID/logsink/$LOGSINK_ID`.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.

@@ -6,6 +6,8 @@ class FirewallsUpdate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEn
 {
     protected $firewall_id;
     /**
+     * Update a Firewall
+     *
      * To update the configuration of an existing firewall, send a PUT request to
      * `/v2/firewalls/$FIREWALL_ID`. The request should contain a full representation
      * of the firewall including existing attributes. **Note that any attributes that

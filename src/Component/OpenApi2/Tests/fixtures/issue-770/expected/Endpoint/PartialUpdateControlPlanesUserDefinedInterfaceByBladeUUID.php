@@ -6,6 +6,7 @@ class PartialUpdateControlPlanesUserDefinedInterfaceByBladeUUID extends \Jane\Co
 {
     protected $bladeUUID;
     /**
+     * Use this API command to modify user defined interface of control plane.
      * @param string $bladeUUID
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemModifyCPUserDefinedInterface $body
      * @param array{

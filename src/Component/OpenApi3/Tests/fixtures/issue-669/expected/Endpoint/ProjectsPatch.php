@@ -6,6 +6,8 @@ class ProjectsPatch extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndp
 {
     protected $project_id;
     /**
+     * Patch a Project
+     *
      * To update only specific attributes of a project, send a PATCH request to `/v2/projects/$PROJECT_ID`. At least one of the following attributes needs to be sent.
      * @param string $projectId A unique identifier for a project.
      * @param \Jane\Generated\DigitalOcean\Model\Project $requestBody

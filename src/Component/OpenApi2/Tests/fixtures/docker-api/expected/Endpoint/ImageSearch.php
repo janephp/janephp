@@ -5,6 +5,8 @@ namespace Docker\Api\Endpoint;
 class ImageSearch extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * Search images
+     *
      * Search for an image on Docker Hub.
      * @param array{
      *    "term": string, //Term to search

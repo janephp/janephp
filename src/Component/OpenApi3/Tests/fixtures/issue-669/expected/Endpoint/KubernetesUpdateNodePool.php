@@ -7,6 +7,8 @@ class KubernetesUpdateNodePool extends \Jane\Generated\DigitalOcean\Runtime\Clie
     protected $cluster_id;
     protected $node_pool_id;
     /**
+     * Update a Node Pool in a Kubernetes Cluster
+     *
      * To update the name of a node pool, edit the tags applied to it, or adjust its
      * number of nodes, send a PUT request to
      * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID` with the

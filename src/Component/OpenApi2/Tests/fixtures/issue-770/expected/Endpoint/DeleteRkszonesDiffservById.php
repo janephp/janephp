@@ -7,6 +7,7 @@ class DeleteRkszonesDiffservById extends \Jane\Component\OpenApi3\Tests\Expected
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to delete DiffServ profile.
      * @param string $zoneId
      * @param string $id
      * @param array{

@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class OutputFormatSetDownloadFileNamePatternsMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Sets the download file name patterns for multiple output formats
+     *
      * This is allowed for both static and dynamic formats. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\OutputFormatDownloadFileNamePatternUpdateManyRequest $requestBody
      */

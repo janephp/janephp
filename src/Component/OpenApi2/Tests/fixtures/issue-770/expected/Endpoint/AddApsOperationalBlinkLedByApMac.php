@@ -6,6 +6,7 @@ class AddApsOperationalBlinkLedByApMac extends \Jane\Component\OpenApi3\Tests\Ex
 {
     protected $apMac;
     /**
+     * use this API to make ap blink its led to show its position.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

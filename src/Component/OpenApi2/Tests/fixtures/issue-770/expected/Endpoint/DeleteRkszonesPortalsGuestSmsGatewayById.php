@@ -7,6 +7,7 @@ class DeleteRkszonesPortalsGuestSmsGatewayById extends \Jane\Component\OpenApi3\
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to disable SMS gateway on guest access of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{

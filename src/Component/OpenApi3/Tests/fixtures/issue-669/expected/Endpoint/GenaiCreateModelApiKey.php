@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class GenaiCreateModelApiKey extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create a Model API Key
+     *
      * To create a model API key, send a POST request to `/v2/gen-ai/models/api_keys`.
      * @param null|\Jane\Generated\DigitalOcean\Model\ApiCreateModelAPIKeyInputPublic $requestBody
      */

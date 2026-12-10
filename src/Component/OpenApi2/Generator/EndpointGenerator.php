@@ -26,6 +26,7 @@ use Jane\Component\OpenApiCommon\Generator\ExceptionGenerator;
 use Jane\Component\OpenApiCommon\Generator\Traits\OptionResolverNormalizationTrait;
 use Jane\Component\OpenApiCommon\Guesser\Guess\OperationGuess;
 use Jane\Component\OpenApiCommon\Naming\OperationNamingInterface;
+use PhpParser\Comment\Doc;
 use PhpParser\Node\Name;
 use PhpParser\Node\Stmt;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -113,6 +114,10 @@ class EndpointGenerator implements EndpointGeneratorInterface
         $class->stmts[] = $this->getAuthenticationScopesMethod($operation);
         $class->stmts[] = $this->getFetchModeMethod($operation);
         $class->stmts[] = $this->getTargetClassMethod($operation, $outputTypes, $ghostableResponses);
+
+        if (true === ($operation->getOperation()->deprecated ?? null)) {
+            $class->setDocComment(new Doc("/**\n * @deprecated\n */"));
+        }
 
         $subNamespace = $operation->getSubNamespace();
         $endpointPath = $naming->getArtifactPath($schema->getDirectory(), 'Endpoint', $subNamespace);

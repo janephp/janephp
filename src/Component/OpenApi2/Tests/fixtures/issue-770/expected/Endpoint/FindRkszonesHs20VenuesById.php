@@ -7,6 +7,7 @@ class FindRkszonesHs20VenuesById extends \Jane\Component\OpenApi3\Tests\Expected
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to retrieve a Hotspot 2.0 venue profile of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{

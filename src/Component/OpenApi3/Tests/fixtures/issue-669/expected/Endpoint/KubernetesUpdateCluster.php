@@ -6,6 +6,8 @@ class KubernetesUpdateCluster extends \Jane\Generated\DigitalOcean\Runtime\Clien
 {
     protected $cluster_id;
     /**
+     * Update a Kubernetes Cluster
+     *
      * To update a Kubernetes cluster, send a PUT request to
      * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID` and specify one or more of the
      * attributes below.

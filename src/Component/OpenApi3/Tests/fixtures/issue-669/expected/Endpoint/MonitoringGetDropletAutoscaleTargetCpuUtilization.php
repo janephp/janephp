@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class MonitoringGetDropletAutoscaleTargetCpuUtilization extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Get Droplet Autoscale Pool Target Average CPU utilization
+     *
      * To retrieve the target average CPU utilization for a given Droplet Autoscale Pool, send a GET request to `/v2/monitoring/metrics/droplet_autoscale/target_cpu_utilization`.
      * @param array{
      *    "autoscale_pool_id": string, //A unique identifier for an autoscale pool.

@@ -6,6 +6,7 @@ class ContentGetDownloadLink extends \PicturePark\API\Runtime\Client\BaseEndpoin
 {
     protected $token;
     /**
+     * Resolve download token to Url
      * @param string $token Token
      */
     public function __construct(string $token)

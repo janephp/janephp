@@ -5,6 +5,7 @@ namespace Docker\Api\Endpoint;
 class ConfigCreate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * Create a config
      * @param \Docker\Api\Model\ConfigsCreatePostBody|null $body
      */
     public function __construct(?\Docker\Api\Model\ConfigsCreatePostBody $body = null)

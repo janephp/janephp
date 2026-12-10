@@ -5,6 +5,7 @@ namespace Docker\Api\Endpoint;
 class SwarmInit extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * Initialize a new swarm
      * @param \Docker\Api\Model\SwarmInitPostBody $body
      */
     public function __construct(\Docker\Api\Model\SwarmInitPostBody $body)

@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ContentPermissionSetSearch extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Search content permission set
+     *
      * Searches content permission sets as specified in the search request.
      * @param \PicturePark\API\Model\PermissionSetSearchRequest $requestBody
      */

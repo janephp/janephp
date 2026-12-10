@@ -6,6 +6,7 @@ class FindPlanesByBladeUUID extends \Jane\Component\OpenApi3\Tests\Expected\Issu
 {
     protected $bladeUUID;
     /**
+     * Use this API command to retrieve data plane by id.
      * @param string $bladeUUID
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

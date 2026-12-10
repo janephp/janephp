@@ -6,6 +6,8 @@ class DatabasesUpdateMaintenanceWindow extends \Jane\Generated\DigitalOcean\Runt
 {
     protected $database_cluster_uuid;
     /**
+     * Configure a Database Cluster's Maintenance Window
+     *
      * To configure the window when automatic maintenance should be performed for a database cluster, send a PUT request to `/v2/databases/$DATABASE_ID/maintenance`.
      * A successful request will receive a 204 No Content status code with no body in response.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.

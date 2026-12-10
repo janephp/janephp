@@ -6,6 +6,8 @@ class ContentUpdateMetadata extends \PicturePark\API\Runtime\Client\BaseEndpoint
 {
     protected $id;
     /**
+     * Update content metadata
+     *
      * Updates metadata layers of a specified content. For file-less contents, the content itself can be updated as well.
      * The update is flexible enough to allow the update of only the fields that are specified in the request (leaving untouched the other existing ones) or to allow
      * the entire replacement of all the values of a schema or even of all the schemas.

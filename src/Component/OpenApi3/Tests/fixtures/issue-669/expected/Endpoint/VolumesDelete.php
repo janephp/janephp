@@ -6,6 +6,8 @@ class VolumesDelete extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndp
 {
     protected $volume_id;
     /**
+     * Delete a Block Storage Volume
+     *
      * To delete a block storage volume, destroying all data and removing it from your account, send a DELETE request to `/v2/volumes/$VOLUME_ID`.
      * No response body will be sent back, but the response code will indicate success. Specifically, the response code will be a 204, which means that the action was successful with no returned body data.
      * @param string $volumeId The ID of the block storage volume.

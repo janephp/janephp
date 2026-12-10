@@ -5,6 +5,7 @@ namespace Docker\Api\Endpoint;
 class SecretCreate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * Create a secret
      * @param \Docker\Api\Model\SecretsCreatePostBody|null $body
      */
     public function __construct(?\Docker\Api\Model\SecretsCreatePostBody $body = null)

@@ -6,6 +6,7 @@ class PartialUpdatePlaneStatesByBladeUUID extends \Jane\Component\OpenApi3\Tests
 {
     protected $bladeUUID;
     /**
+     * Use this API command to update DP state profile.
      * @param string $bladeUUID
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemModifyDataPlaneState $body
      * @param array{

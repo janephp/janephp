@@ -7,6 +7,7 @@ class UpdateDpNatProfilesDpNatPoolsByPoolId extends \Jane\Component\OpenApi3\Tes
     protected $id;
     protected $poolId;
     /**
+     * Use this API command to modify DHCP NAT profile - pool.
      * @param string $id
      * @param string $poolId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileDpNatProfilePoolBO $body

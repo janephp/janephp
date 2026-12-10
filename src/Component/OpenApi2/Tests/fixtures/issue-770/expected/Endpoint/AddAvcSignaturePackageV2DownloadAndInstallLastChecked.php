@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint;
 class AddAvcSignaturePackageV2DownloadAndInstallLastChecked extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Client\BaseEndpoint implements \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Client\Endpoint
 {
     /**
+     * Download Signature Package from Ruckus support site and install.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters

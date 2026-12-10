@@ -7,6 +7,7 @@ class UpdateRkszonesDnsSpoofingProfilesById extends \Jane\Component\OpenApi3\Tes
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to update DNS Spoofing profile.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DnsSpoofingProfileDnsSpoofingProfile $body

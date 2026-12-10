@@ -6,6 +6,7 @@ class UpdateRkszonesById extends \Jane\Component\OpenApi3\Tests\Expected\Issue77
 {
     protected $id;
     /**
+     * Use this API command to modify entire information of a zone.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneModifyZone $body
      * @param array{

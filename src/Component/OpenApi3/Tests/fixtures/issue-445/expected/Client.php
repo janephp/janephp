@@ -5,6 +5,7 @@ namespace PicturePark\API;
 class Client extends \PicturePark\API\Runtime\Client\Client
 {
     /**
+     * Get business process
      * @param string $id The business process id.
      * @throws \PicturePark\API\Exception\BusinessProcessGetBadRequestException
      * @throws \PicturePark\API\Exception\BusinessProcessGetUnauthorizedException
@@ -22,6 +23,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\BusinessProcessGet($id));
     }
     /**
+     * Create business process
      * @param \PicturePark\API\Model\BusinessProcessCreateRequest $requestBody
      * @throws \PicturePark\API\Exception\BusinessProcessCreateBadRequestException
      * @throws \PicturePark\API\Exception\BusinessProcessCreateUnauthorizedException
@@ -39,6 +41,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\BusinessProcessCreate($requestBody));
     }
     /**
+     * Change business process state
+     *
      * Only available for business processes created through BusinessProcessCreateRequest). The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param string $id The business process id.
      * @param \PicturePark\API\Model\BusinessProcessStateChangeRequest $requestBody
@@ -58,6 +62,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\BusinessProcessChangeState($id, $requestBody));
     }
     /**
+     * Update business process notification
+     *
      * Only available for business processes created through BusinessProcessCreateRequest).
      * @param string $id The business process id.
      * @param \PicturePark\API\Model\BusinessProcessNotificationUpdateRequest $requestBody
@@ -77,6 +83,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\BusinessProcessUpdateNotification($id, $requestBody));
     }
     /**
+     * Cancel business process
+     *
      * Only available if the business process indicates support for cancellation in SupportsCancellation.
      * @param string $id The business process id.
      * @throws \PicturePark\API\Exception\BusinessProcessCancelBadRequestException
@@ -95,6 +103,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\BusinessProcessCancel($id));
     }
     /**
+     * Wait for states
+     *
      * Wait for the business process to hit one of the given states.
      * @param string $id The business process id.
      * @param array{
@@ -117,6 +127,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\BusinessProcessWaitForStates($id, $queryParameters));
     }
     /**
+     * Wait for life cycles
+     *
      * Wait for the business process to hit one of the given life cycles.
      * @param string $id The business process id.
      * @param array{
@@ -139,6 +151,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\BusinessProcessWaitForLifeCycles($id, $queryParameters));
     }
     /**
+     * Wait for completion
+     *
      * Shortcut to wait for the business process to hit one of the finished life cycles.
      * Finished life cycles are:
      * - Succeeded
@@ -166,6 +180,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\BusinessProcessWaitForCompletion($id, $queryParameters));
     }
     /**
+     * Get details
+     *
      * Gets details of the given business process.
      * @param string $id The business process id.
      * @throws \PicturePark\API\Exception\BusinessProcessGetDetailsBadRequestException
@@ -184,6 +200,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\BusinessProcessGetDetails($id));
     }
     /**
+     * Search
+     *
      * Search for business processes.
      * @param \PicturePark\API\Model\BusinessProcessSearchRequest $requestBody
      * @throws \PicturePark\API\Exception\BusinessProcessSearchBadRequestException
@@ -202,6 +220,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\BusinessProcessSearch($requestBody));
     }
     /**
+     * Get the current business rule configuration
      * @throws \PicturePark\API\Exception\BusinessRuleGetConfigurationBadRequestException
      * @throws \PicturePark\API\Exception\BusinessRuleGetConfigurationUnauthorizedException
      * @throws \PicturePark\API\Exception\BusinessRuleGetConfigurationNotFoundException
@@ -218,6 +237,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\BusinessRuleGetConfiguration());
     }
     /**
+     * Updates the business rule configuration.
      * @param \PicturePark\API\Model\BusinessRuleConfigurationUpdateRequest $requestBody
      * @throws \PicturePark\API\Exception\BusinessRuleUpdateConfigurationBadRequestException
      * @throws \PicturePark\API\Exception\BusinessRuleUpdateConfigurationUnauthorizedException
@@ -235,6 +255,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\BusinessRuleUpdateConfiguration($requestBody));
     }
     /**
+     * Searches for trace logs produces by business rule execution.
      * @param \PicturePark\API\Model\BusinessRuleTraceLogSearchRequest $requestBody
      * @throws \PicturePark\API\Exception\BusinessRuleSearchTracesBadRequestException
      * @throws \PicturePark\API\Exception\BusinessRuleSearchTracesUnauthorizedException
@@ -252,6 +273,9 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\BusinessRuleSearchTraces($requestBody));
     }
     /**
+     * Get all channels
+     *
+     * Get all channels available for the current user.
      * @throws \PicturePark\API\Exception\ChannelGetAllBadRequestException
      * @throws \PicturePark\API\Exception\ChannelGetAllUnauthorizedException
      * @throws \PicturePark\API\Exception\ChannelGetAllNotFoundException
@@ -268,6 +292,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ChannelGetAll());
     }
     /**
+     * Create channel
+     *
      * Creates new channel based on supplied request.
      * @param \PicturePark\API\Model\ChannelCreateRequest $requestBody
      * @throws \PicturePark\API\Exception\ChannelCreateBadRequestException
@@ -286,6 +312,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ChannelCreate($requestBody));
     }
     /**
+     * Delete channel
+     *
      * Deletes the channel specified by the ID.
      * @param string $id ID of the channel that should be deleted.
      * @throws \PicturePark\API\Exception\ChannelDeleteBadRequestException
@@ -304,6 +332,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ChannelDelete($id));
     }
     /**
+     * Get channel
+     *
      * Gets the channel information by the output format ID.
      * @param string $id The channel ID.
      * @throws \PicturePark\API\Exception\ChannelGetBadRequestException
@@ -322,6 +352,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ChannelGet($id));
     }
     /**
+     * Update channel
+     *
      * Updates the channel specified by the ID and based on supplied request.
      * @param string $id ID of channel to update
      * @param \PicturePark\API\Model\ChannelUpdateRequest $requestBody
@@ -341,6 +373,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ChannelUpdate($id, $requestBody));
     }
     /**
+     * Delete content permission set
+     *
      * Deletes the content permission set specified by the ID.
      * @param string $id Content permission set ID.
      * @throws \PicturePark\API\Exception\ContentPermissionSetDeleteBadRequestException
@@ -359,6 +393,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentPermissionSetDelete($id));
     }
     /**
+     * Get content permission set
+     *
      * Gets the content permission set detail information by the content permission set ID.
      * @param string $id Content permission set ID.
      * @throws \PicturePark\API\Exception\ContentPermissionSetGetBadRequestException
@@ -377,6 +413,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentPermissionSetGet($id));
     }
     /**
+     * Update content permission set
+     *
      * Updates the content permission set specified by the ID and based on supplied request.
      * @param string $id Content permission set ID.
      * @param \PicturePark\API\Model\ContentPermissionSetUpdateRequest $requestBody
@@ -396,6 +434,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentPermissionSetUpdate($id, $requestBody));
     }
     /**
+     * Get multiple content permission sets
+     *
      * Gets multiple content permission set details by the content permission set IDs.
      * @param array{
      *    "ids"?: array, //Ids
@@ -416,6 +456,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentPermissionSetGetMany($queryParameters));
     }
     /**
+     * Create content permission set
+     *
      * Creates new content permission set based on supplied request.
      * @param \PicturePark\API\Model\ContentPermissionSetCreateRequest $requestBody
      * @throws \PicturePark\API\Exception\ContentPermissionSetCreateBadRequestException
@@ -434,6 +476,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentPermissionSetCreate($requestBody));
     }
     /**
+     * Transfer ownership of content permission set
+     *
      * Transfers ownership of content permission set to supplied user.
      * @param string $id Content permission set ID.
      * @param \PicturePark\API\Model\PermissionSetOwnershipTransferRequest $requestBody
@@ -453,6 +497,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentPermissionSetTransferOwnership($id, $requestBody));
     }
     /**
+     * Get permissions for content permission set
+     *
      * Returns permissions for the content permission set for the current user.
      * @param string $id Content permission set ID.
      * @throws \PicturePark\API\Exception\ContentPermissionSetGetPermissionsBadRequestException
@@ -471,6 +517,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentPermissionSetGetPermissions($id));
     }
     /**
+     * Create multiple content permission sets
+     *
      * Creates new content permission sets based on supplied requests.
      * @param \PicturePark\API\Model\ContentPermissionSetCreateManyRequest $requestBody
      * @throws \PicturePark\API\Exception\ContentPermissionSetCreateManyBadRequestException
@@ -489,6 +537,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentPermissionSetCreateMany($requestBody));
     }
     /**
+     * Update multiple content permission sets
+     *
      * Updates the content permission sets specified by the IDs and based on supplied request.
      * @param \PicturePark\API\Model\ContentPermissionSetUpdateManyRequest $requestBody
      * @throws \PicturePark\API\Exception\ContentPermissionSetUpdateManyBadRequestException
@@ -507,6 +557,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentPermissionSetUpdateMany($requestBody));
     }
     /**
+     * Delete multiple content permission sets
+     *
      * Deletes the content permission sets specified by the IDs.
      * @param \PicturePark\API\Model\PermissionSetDeleteManyRequest $requestBody
      * @throws \PicturePark\API\Exception\ContentPermissionSetDeleteManyBadRequestException
@@ -525,6 +577,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentPermissionSetDeleteMany($requestBody));
     }
     /**
+     * Transfer ownership of multiple content permission sets
+     *
      * Transfers ownership of multiple content permission sets to respective supplied users.
      * @param \PicturePark\API\Model\PermissionSetOwnershipTransferManyRequest $requestBody
      * @throws \PicturePark\API\Exception\ContentPermissionSetTransferOwnershipManyBadRequestException
@@ -543,6 +597,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentPermissionSetTransferOwnershipMany($requestBody));
     }
     /**
+     * Get permissions for multiple content permission sets
+     *
      * Returns permissions for multiple content permission sets for the current user.
      * @param array{
      *    "ids"?: array, //Ids
@@ -563,6 +619,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentPermissionSetGetPermissionsMany($queryParameters));
     }
     /**
+     * Search content permission set
+     *
      * Searches content permission sets as specified in the search request.
      * @param \PicturePark\API\Model\PermissionSetSearchRequest $requestBody
      * @throws \PicturePark\API\Exception\ContentPermissionSetSearchBadRequestException
@@ -581,6 +639,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentPermissionSetSearch($requestBody));
     }
     /**
+     * Delete content
+     *
      * Deletes a single content. The lifecycle is changed to Inactive. After a customer instance specified time (default 30 days), the content and all files will be hard deleted.
      * @param string $id The ID of the content to delete.
      * @param array{
@@ -606,6 +666,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentDelete($id, $queryParameters));
     }
     /**
+     * Get content
+     *
      * Gets the content detail by ID.
      * @param string $id The content ID.
      * @param array{
@@ -627,6 +689,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentGet($id, $queryParameters));
     }
     /**
+     * Download content
+     *
      * Download a single content in a specific output format. To resize images on download specify target width &amp; height. To download only a portion of the file, specify the range parameter.
      * @param string $contentId The content ID.
      * @param string $outputFormatId The output format ID.
@@ -655,6 +719,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentDownload($contentId, $outputFormatId, $queryParameters, $headerParameters, $accept));
     }
     /**
+     * Download thumbnail
+     *
      * Provides a lightweight endpoint to download content thumbnails.
      * @param string $id The content ID.
      * @param string $size Thumbnail size. Either small, medium or large.
@@ -680,6 +746,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentDownloadThumbnail($id, $size, $queryParameters, $accept));
     }
     /**
+     * Get multiple contents
+     *
      * Gets multiple content details by IDs.
      * Can fetch 100 contents at most.
      * @param array{
@@ -702,6 +770,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentGetMany($queryParameters));
     }
     /**
+     * Create content
+     *
      * Create a single file-less content item. To import files, see [Transfer](#tag/Transfer).
      * @param \PicturePark\API\Model\ContentCreateRequest $requestBody
      * @param array{
@@ -728,6 +798,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentCreate($requestBody, $queryParameters));
     }
     /**
+     * Update content metadata
+     *
      * Updates metadata layers of a specified content. For file-less contents, the content itself can be updated as well.
      * The update is flexible enough to allow the update of only the fields that are specified in the request (leaving untouched the other existing ones) or to allow
      * the entire replacement of all the values of a schema or even of all the schemas.
@@ -758,6 +830,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentUpdateMetadata($id, $requestBody, $queryParameters));
     }
     /**
+     * Update content permissions
+     *
      * Updates the content permission sets of a single content. To get a list of available content permission sets, see [Permissions](operation/Permission_SearchContentPermissions)
      * @param string $id The content ID.
      * @param \PicturePark\API\Model\ContentPermissionsUpdateRequest $requestBody
@@ -784,6 +858,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentUpdatePermissions($id, $requestBody, $queryParameters));
     }
     /**
+     * Restore content
+     *
      * Restores a previously deleted content.
      * @param string $id The content ID.
      * @param array{
@@ -809,6 +885,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentRestore($id, $queryParameters));
     }
     /**
+     * Transfer content ownership
+     *
      * Transfers ownership of a content to another user. The target user must have the ManageContent UserRight.
      * @param string $id The content ID.
      * @param \PicturePark\API\Model\ContentOwnershipTransferRequest $requestBody
@@ -834,6 +912,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentTransferOwnership($id, $requestBody, $queryParameters));
     }
     /**
+     * Update content file
+     *
      * Updates binary file of existing content. The file must already be uploaded before calling this endpoint. See [Transfer](#tag/Transfer).
      * The operation is executed asynchronous and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param string $id The ID of the content to replace.
@@ -854,6 +934,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentUpdateFile($id, $requestBody));
     }
     /**
+     * Get content references
+     *
      * Gets the references (list items, contents, shares) to a single content.
      * @param string $id The content ID whose references to retrieve.
      * @param \PicturePark\API\Model\ContentReferencesRequest $requestBody
@@ -873,6 +955,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentGetReferences($id, $requestBody));
     }
     /**
+     * Get outputs
+     *
      * Retrieves all outputs available for content, also dynamic rendered outputs are returned, if requested.
      * @param string $id ID of content.
      * @throws \PicturePark\API\Exception\ContentGetOutputsBadRequestException
@@ -891,6 +975,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentGetOutputs($id));
     }
     /**
+     * Create download link
+     *
      * Creates a download link for one or more contents. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\ContentDownloadLinkCreateRequest $requestBody
      * @throws \PicturePark\API\Exception\ContentCreateDownloadLinkBadRequestException
@@ -909,6 +995,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentCreateDownloadLink($requestBody));
     }
     /**
+     * Resolve download token to Url
      * @param string $token Token
      * @throws \PicturePark\API\Exception\ContentGetDownloadLinkBadRequestException
      * @throws \PicturePark\API\Exception\ContentGetDownloadLinkUnauthorizedException
@@ -926,6 +1013,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentGetDownloadLink($token));
     }
     /**
+     * Create multiple contents
+     *
      * Create multiple file-less content items. To import files, see [Transfer](#tag/Transfer).
      * The operation is executed asynchronous and it's not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\ContentCreateManyRequest $requestBody
@@ -945,6 +1034,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentCreateMany($requestBody));
     }
     /**
+     * Update multiple content metadata
+     *
      * Updates metadata layers of multiple contents. For file-less contents, the contents itself can be updated a swell.
      * See [ShouldUpdateMetadata](https://github.com/Picturepark/Picturepark.SDK.DotNet/blob/master/src/Picturepark.SDK.V1.Tests/Clients/ContentTests.cs) tests.
      * The operation is executed asynchronous and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
@@ -965,6 +1056,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentUpdateMetadataMany($requestBody));
     }
     /**
+     * Update multiple contents permissions
+     *
      * Updates the content permission sets of multiple contents. To get a list of available content permission sets, see [Permissions](#operation/Permission_SearchContentPermissions)
      * The operation is executed asynchronous and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\ContentPermissionsUpdateManyRequest $requestBody
@@ -984,6 +1077,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentUpdatePermissionsMany($requestBody));
     }
     /**
+     * Transfer multiple contents ownerships
+     *
      * Transfers ownerships of multiple contents to specified users. The target users must have the ManageContent UserRight.
      * The operation is executed asynchronous and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\ContentOwnershipTransferManyRequest $requestBody
@@ -1003,6 +1098,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentTransferOwnershipMany($requestBody));
     }
     /**
+     * Delete multiple contents
+     *
      * Deletes multiple contents. The lifecycle is changed to Inactive. After a customer instance specified time (default 30 days), the content and all files will be hard deleted.
      * The operation is executed asynchronous and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\ContentDeleteManyRequest $requestBody
@@ -1022,6 +1119,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentDeleteMany($requestBody));
     }
     /**
+     * Delete multiple contents - by filter
+     *
      * Deletes multiple contents. A filter must be provided to limit the deletion to specific contents.
      * The lifecycle is changed to Inactive. After a customer instance specified time (default 30 days), the content and all files will be hard deleted.
      * The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
@@ -1042,6 +1141,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentDeleteManyByFilter($requestBody));
     }
     /**
+     * Restore multiple contents
+     *
      * Restores previously deleted contents.
      * The operation is executed asynchronous and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\ContentRestoreManyRequest $requestBody
@@ -1061,6 +1162,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentRestoreMany($requestBody));
     }
     /**
+     * Get many content references
+     *
      * Gets references (list items, contents, shares) to content documents defined by IDs.
      * @param \PicturePark\API\Model\ContentManyReferencesRequest $requestBody
      * @throws \PicturePark\API\Exception\ContentGetReferencesManyBadRequestException
@@ -1079,6 +1182,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentGetReferencesMany($requestBody));
     }
     /**
+     * Get outputs
+     *
      * Retrieves all outputs available for contents, also dynamic rendered outputs are returned, if requested.
      * A maximum of 1000 content ids can be specified.
      * @param \PicturePark\API\Model\OutputResolveManyRequest $requestBody
@@ -1098,6 +1203,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentGetOutputsMany($requestBody));
     }
     /**
+     * Batch update content fields - by IDs
+     *
      * Updates metadata layers' fields of multiple contents. For file-less contents, the content's fields themselves can be updated as well.
      * A list of content IDs must be provided to limit the update to specific contents. The same set of changes is applied to all the contents.
      * See [ShouldUpdateMetadataMany](https://github.com/Picturepark/Picturepark.SDK.DotNet/blob/master/src/Picturepark.SDK.V1.Tests/Clients/ContentTests.cs) tests.
@@ -1119,6 +1226,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentBatchUpdateFieldsByIds($requestBody));
     }
     /**
+     * Batch update fields - by filter
+     *
      * Updates metadata layers' fields of multiple contents. For file-less contents, the content's fields themselves can be updated as well.
      * A filter must be provided to limit the update to specific contents. The same set of changes is applied to all the contents.
      * The operation is executed asynchronous and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
@@ -1139,6 +1248,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentBatchUpdateFieldsByFilter($requestBody));
     }
     /**
+     * Search contents
+     *
      * Searches contents as specified in the search request.
      * @param \PicturePark\API\Model\ContentSearchRequest $requestBody
      * @throws \PicturePark\API\Exception\ContentSearchBadRequestException
@@ -1157,6 +1268,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentSearch($requestBody));
     }
     /**
+     * Aggregate contents on channel
+     *
      * Aggregates content by content fields values as specified in the aggregators saved on a channel.
      * @param \PicturePark\API\Model\ContentAggregationOnChannelRequest $requestBody
      * @throws \PicturePark\API\Exception\ContentAggregateOnChannelBadRequestException
@@ -1175,6 +1288,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentAggregateOnChannel($requestBody));
     }
     /**
+     * Aggregate contents
+     *
      * Aggregates content by content fields values as specified in the aggregation request.
      * @param \PicturePark\API\Model\ContentAggregationRequest $requestBody
      * @throws \PicturePark\API\Exception\ContentAggregateBadRequestException
@@ -1193,6 +1308,9 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ContentAggregate($requestBody));
     }
     /**
+     * Get status
+     *
+     * Get the status of the display values compared to the schema model.
      * @throws \PicturePark\API\Exception\DisplayValueGetStatusBadRequestException
      * @throws \PicturePark\API\Exception\DisplayValueGetStatusUnauthorizedException
      * @throws \PicturePark\API\Exception\DisplayValueGetStatusNotFoundException
@@ -1209,6 +1327,11 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\DisplayValueGetStatus());
     }
     /**
+     * Re-render the display values
+     *
+     * The re-rendering only work on those display values that are out of date or not created yet. The process is therefore based on the information returned by the "status" endpoint: if the status is red, the display values of the data
+     * corresponding to the ContentOrLayerSchemaIds and ListSchemaIds are recalculated.
+     * The operation is executed asynchronously and it is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @throws \PicturePark\API\Exception\DisplayValueRerenderBadRequestException
      * @throws \PicturePark\API\Exception\DisplayValueRerenderUnauthorizedException
      * @throws \PicturePark\API\Exception\DisplayValueRerenderNotFoundException
@@ -1225,6 +1348,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\DisplayValueRerender());
     }
     /**
+     * Get current
+     *
      * Gets the current version of a document.
      * @param string $documentType The type of the document (e.g. Content).
      * @param string $documentId The ID of the document (e.g. contentId).
@@ -1244,6 +1369,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\DocumentHistoryGetCurrent($documentType, $documentId));
     }
     /**
+     * Get version
+     *
      * Gets a specific version of a document.
      * @param string $documentType The type of the document (e.g. Content).
      * @param string $documentId The ID of the document (e.g. contentId).
@@ -1264,6 +1391,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\DocumentHistoryGetVersion($documentType, $documentId, $documentVersion));
     }
     /**
+     * Compare with current
+     *
      * Compare the current version of a document with the requested version and get the differences.
      * @param string $documentType The type of the document (e.g. Content).
      * @param string $documentId The ID of the document (e.g. contentId).
@@ -1286,6 +1415,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\DocumentHistoryCompareWithCurrent($documentType, $documentId, $queryParameters));
     }
     /**
+     * Compare with version
+     *
      * Compare a specific version of a document with another version and get the differences.
      * @param string $documentType The type of the document (e.g. Content).
      * @param string $documentId The ID of the document (e.g. contentId).
@@ -1309,6 +1440,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\DocumentHistoryCompareWithVersion($documentType, $documentId, $documentVersion, $queryParameters));
     }
     /**
+     * Search
+     *
      * Search the document history as specified in the search request.
      * @param \PicturePark\API\Model\DocumentHistorySearchRequest $requestBody
      * @throws \PicturePark\API\Exception\DocumentHistorySearchBadRequestException
@@ -1327,6 +1460,9 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\DocumentHistorySearch($requestBody));
     }
     /**
+     * Get all identity providers
+     *
+     * Gets all identity providers configured
      * @throws \PicturePark\API\Exception\IdentityProviderGetAllBadRequestException
      * @throws \PicturePark\API\Exception\IdentityProviderGetAllUnauthorizedException
      * @throws \PicturePark\API\Exception\IdentityProviderGetAllNotFoundException
@@ -1343,6 +1479,9 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\IdentityProviderGetAll());
     }
     /**
+     * Get basic info for all providers
+     *
+     * Gets basic information for all identity providers configured
      * @throws \PicturePark\API\Exception\IdentityProviderGetAllBasicInfosBadRequestException
      * @throws \PicturePark\API\Exception\IdentityProviderGetAllBasicInfosUnauthorizedException
      * @throws \PicturePark\API\Exception\IdentityProviderGetAllBasicInfosNotFoundException
@@ -1359,6 +1498,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\IdentityProviderGetAllBasicInfos());
     }
     /**
+     * Get identity provider
      * @param string $id Identity provider ID.
      * @throws \PicturePark\API\Exception\IdentityProviderGetBadRequestException
      * @throws \PicturePark\API\Exception\IdentityProviderGetUnauthorizedException
@@ -1376,6 +1516,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\IdentityProviderGet($id));
     }
     /**
+     * Update identity provider
+     *
      * Identity provider has to be already created via UI
      * @param string $id Identity provider ID.
      * @param \PicturePark\API\Model\IdentityProviderEditable $requestBody
@@ -1395,6 +1537,9 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\IdentityProviderUpdate($id, $requestBody));
     }
     /**
+     * Get synchronizable attributes
+     *
+     * Returns names of user attributes that can be synchronized from identity provider claims and therefore can be used in ClaimMapping.
      * @throws \PicturePark\API\Exception\IdentityProviderGetSynchronizableAttributesBadRequestException
      * @throws \PicturePark\API\Exception\IdentityProviderGetSynchronizableAttributesUnauthorizedException
      * @throws \PicturePark\API\Exception\IdentityProviderGetSynchronizableAttributesNotFoundException
@@ -1411,6 +1556,9 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\IdentityProviderGetSynchronizableAttributes());
     }
     /**
+     * Get version
+     *
+     * Get the version information of the deployed application.
      * @throws \PicturePark\API\Exception\BadResponseException
      *
      * @return \PicturePark\API\Model\VersionInfo
@@ -1420,6 +1568,9 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\InfoGetVersion());
     }
     /**
+     * Get info
+     *
+     * Get the customer specific configuration infos.
      * @throws \PicturePark\API\Exception\BadResponseException
      *
      * @return \PicturePark\API\Model\CustomerInfo
@@ -1429,6 +1580,9 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\InfoGetInfo());
     }
     /**
+     * Get status
+     *
+     * Get the status of the system data compared to the schema model.
      * @throws \PicturePark\API\Exception\BadResponseException
      *
      * @return \PicturePark\API\Model\SystemStatus
@@ -1438,6 +1592,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\InfoGetStatus());
     }
     /**
+     * Get json schema
+     *
      * Gets the json schema for the specified schema.
      * @param string $id The ID of the schema whose json schema to retrieve.
      * @throws \PicturePark\API\Exception\JsonSchemaGetBadRequestException
@@ -1456,6 +1612,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\JsonSchemaGet($id));
     }
     /**
+     * Delete list item
+     *
      * Deletes a list item. The lifecycle is changed to Inactive. After a customer instance specified time (default 30 days), the list item and all related files will be deleted.
      * @param string $id The ID of the list item to delete.
      * @param array{
@@ -1481,6 +1639,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ListItemDelete($id, $queryParameters));
     }
     /**
+     * Get list item
+     *
      * Gets the list item detail by ID.
      * @param string $id The list item ID.
      * @param array{
@@ -1502,6 +1662,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ListItemGet($id, $queryParameters));
     }
     /**
+     * Update list item
+     *
      * Updates a single list item.
      * @param string $id The list item ID.
      * @param \PicturePark\API\Model\ListItemUpdateRequest $requestBody
@@ -1529,6 +1691,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ListItemUpdate($id, $requestBody, $queryParameters));
     }
     /**
+     * Restore list item
+     *
      * Restores a previously deleted list item.
      * @param string $id The list item ID.
      * @param array{
@@ -1554,6 +1718,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ListItemRestore($id, $queryParameters));
     }
     /**
+     * Get list item references
+     *
      * Gets the references (list items, contents) to a single list item.
      * @param string $id The ID of the list item.
      * @param \PicturePark\API\Model\ListItemReferencesRequest $requestBody
@@ -1573,6 +1739,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ListItemGetReferences($id, $requestBody));
     }
     /**
+     * Get multiple list items
+     *
      * Gets multiple list item details by IDs.
      * Can fetch 100 list items at most.
      * @param array{
@@ -1595,6 +1763,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ListItemGetMany($queryParameters));
     }
     /**
+     * Create list item
+     *
      * Create a new list item.
      * @param \PicturePark\API\Model\ListItemCreateRequest $requestBody
      * @param array{
@@ -1621,6 +1791,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ListItemCreate($requestBody, $queryParameters));
     }
     /**
+     * Create multiple list items
+     *
      * The operation is executed asynchronous and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\ListItemCreateManyRequest $requestBody
      * @throws \PicturePark\API\Exception\ListItemCreateManyBadRequestException
@@ -1639,6 +1811,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ListItemCreateMany($requestBody));
     }
     /**
+     * Update multiple list items
+     *
      * The operation is executed asynchronous and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\ListItemUpdateManyRequest $requestBody
      * @throws \PicturePark\API\Exception\ListItemUpdateManyBadRequestException
@@ -1657,6 +1831,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ListItemUpdateMany($requestBody));
     }
     /**
+     * Delete multiple list items
+     *
      * The lifecycle is changed to Inactive. After a customer instance specified time (default 30 days), the list item and all files will be deleted.
      * The operation is executed asynchronous and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\ListItemDeleteManyRequest $requestBody
@@ -1676,6 +1852,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ListItemDeleteMany($requestBody));
     }
     /**
+     * Delete multiple list items - by filter
+     *
      * Deletes multiple list items. A filter must be provided to limit the deletion to specific list items.
      * The lifecycle is changed to Inactive. After a customer instance specified time (default 30 days), the list item and all files will be hard deleted.
      * The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
@@ -1696,6 +1874,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ListItemDeleteManyByFilter($requestBody));
     }
     /**
+     * Restore multiple list items
+     *
      * Restores previously deleted list items.
      * The operation is executed asynchronous and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\ListItemRestoreManyRequest $requestBody
@@ -1715,6 +1895,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ListItemRestoreMany($requestBody));
     }
     /**
+     * Get multiple list items references
+     *
      * Gets the references (list items, contents) to multiple list items.
      * @param \PicturePark\API\Model\ListItemManyReferencesRequest $requestBody
      * @throws \PicturePark\API\Exception\ListItemGetReferencesManyBadRequestException
@@ -1733,6 +1915,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ListItemGetReferencesMany($requestBody));
     }
     /**
+     * Batch update fields - by IDs
+     *
      * Updates fields of multiple list items. A list of list item IDs must be provided to limit the update to specific list items.
      * The same set of changes is applied to all the list items.
      * The operation is executed asynchronous and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
@@ -1753,6 +1937,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ListItemBatchUpdateFieldsByIds($requestBody));
     }
     /**
+     * Batch update fields - by filter
+     *
      * Updates fields of multiple list items. A filter must be provided to limit the update to specific list items.
      * The same set of changes is applied to all the list items.
      * The operation is executed asynchronous and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
@@ -1773,6 +1959,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ListItemBatchUpdateFieldsByFilter($requestBody));
     }
     /**
+     * Search list items
+     *
      * Searches list items as specified in the search request.
      * @param \PicturePark\API\Model\ListItemSearchRequest $requestBody
      * @throws \PicturePark\API\Exception\ListItemSearchBadRequestException
@@ -1791,6 +1979,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ListItemSearch($requestBody));
     }
     /**
+     * Aggregate list items
+     *
      * Aggregates list items as specified in the aggregation request.
      * @param \PicturePark\API\Model\ListItemAggregationRequest $requestBody
      * @throws \PicturePark\API\Exception\ListItemAggregateBadRequestException
@@ -1809,6 +1999,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ListItemAggregate($requestBody));
     }
     /**
+     * Search
+     *
      * Search for live stream events with optional parameters to limit time, document type or use more complex filtering.
      * @param \PicturePark\API\Model\LiveStreamSearchRequest $requestBody
      * @throws \PicturePark\API\Exception\LiveStreamSearchBadRequestException
@@ -1827,6 +2019,9 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\LiveStreamSearch($requestBody));
     }
     /**
+     * Get status
+     *
+     * Get the status of the metadata items (contents and list items) compared to the schema model.
      * @throws \PicturePark\API\Exception\MetadataGetStatusBadRequestException
      * @throws \PicturePark\API\Exception\MetadataGetStatusUnauthorizedException
      * @throws \PicturePark\API\Exception\MetadataGetStatusNotFoundException
@@ -1843,6 +2038,11 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\MetadataGetStatus());
     }
     /**
+     * Update outdated
+     *
+     * Update outdated metadata items (contents and list items). The changes to the schemas are enforced: data related to removed fields are deleted; eventual references to removed fields are dropped; calculated values are recalculated;
+     * the ids of the schemas' fields the could not be reused become available again.
+     * The operation can take a long time and it is therefore executed asynchronously and not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @throws \PicturePark\API\Exception\MetadataUpdateOutdatedBadRequestException
      * @throws \PicturePark\API\Exception\MetadataUpdateOutdatedUnauthorizedException
      * @throws \PicturePark\API\Exception\MetadataUpdateOutdatedNotFoundException
@@ -1859,6 +2059,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\MetadataUpdateOutdated());
     }
     /**
+     * Sets the download file name patterns for an output format
+     *
      * This is allowed for both static and dynamic formats. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param string $id ID of the output format.
      * @param \stdClass $requestBody
@@ -1878,6 +2080,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\OutputFormatSetDownloadFileNamePatterns($id, $requestBody));
     }
     /**
+     * Sets the download file name patterns for multiple output formats
+     *
      * This is allowed for both static and dynamic formats. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\OutputFormatDownloadFileNamePatternUpdateManyRequest $requestBody
      * @throws \PicturePark\API\Exception\OutputFormatSetDownloadFileNamePatternsManyBadRequestException
@@ -1896,6 +2100,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\OutputFormatSetDownloadFileNamePatternsMany($requestBody));
     }
     /**
+     * Enables or disables XMP writeback for an output format
+     *
      * This is allowed for both static and dynamic formats.
      * However, enabling XMP writeback for Thumbnail formats or temporary formats is not allowed. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param string $id ID of the output format.
@@ -1916,6 +2122,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\OutputFormatSetXmpWritebackState($id, $requestBody));
     }
     /**
+     * Enables or disables XMP writeback for multiple output formats
+     *
      * This is allowed for both static and dynamic formats.
      * However, enabling XMP writeback for Thumbnail formats or temporary formats is not allowed. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\OutputFormatSetXmpWritebackStateManyRequest $requestBody
@@ -1935,6 +2143,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\OutputFormatSetXmpWritebackState2($requestBody));
     }
     /**
+     * Render output format preview
+     *
      * Request rendering of the given OutputFormat for a given content.
      * @param \PicturePark\API\Model\OutputFormatRenderPreviewRequest $requestBody
      * @param array $accept Accept content header application/octet-stream|application/json
@@ -1955,6 +2165,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\OutputFormatRenderFormatPreview($requestBody, $accept));
     }
     /**
+     * Get multiple output formats
+     *
      * Gets multiple output format details by the output format IDs. Can fetch maximum of 100 output formats at once.
      * @param array{
      *    "ids"?: array, //Output format IDs to get information about. If this is omitted, all output formats in the system will be returned.
@@ -1975,6 +2187,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\OutputFormatGetMany($queryParameters));
     }
     /**
+     * Create output format
+     *
      * Creates new output format based on the supplied request. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\OutputFormat $requestBody
      * @throws \PicturePark\API\Exception\OutputFormatCreateBadRequestException
@@ -1993,6 +2207,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\OutputFormatCreate($requestBody));
     }
     /**
+     * Delete output format
+     *
      * Deletes the output format specified by the ID. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param string $id Output format ID.
      * @throws \PicturePark\API\Exception\OutputFormatDeleteBadRequestException
@@ -2011,6 +2227,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\OutputFormatDelete($id));
     }
     /**
+     * Get output format
+     *
      * Gets the output format by the output format ID.
      * @param string $id Output format ID.
      * @throws \PicturePark\API\Exception\OutputFormatGetBadRequestException
@@ -2029,6 +2247,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\OutputFormatGet($id));
     }
     /**
+     * Update output format
+     *
      * Updates the output format specified by the ID and based on supplied request. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param string $id Output format ID.
      * @param \PicturePark\API\Model\OutputFormatEditable $requestBody
@@ -2048,6 +2268,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\OutputFormatUpdate($id, $requestBody));
     }
     /**
+     * Create multiple output formats
+     *
      * Creates new output formats based on supplied requests. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\OutputFormatCreateManyRequest $requestBody
      * @throws \PicturePark\API\Exception\OutputFormatCreateManyBadRequestException
@@ -2066,6 +2288,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\OutputFormatCreateMany($requestBody));
     }
     /**
+     * Update multiple output formats
+     *
      * Updates the output formats specified by the IDs and based on supplied requests. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\OutputFormatUpdateManyRequest $requestBody
      * @throws \PicturePark\API\Exception\OutputFormatUpdateManyBadRequestException
@@ -2084,6 +2308,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\OutputFormatUpdateMany($requestBody));
     }
     /**
+     * Delete multiple output formats
+     *
      * Deletes the output formats specified by the IDs. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\OutputFormatDeleteManyRequest $requestBody
      * @throws \PicturePark\API\Exception\OutputFormatDeleteManyBadRequestException
@@ -2102,6 +2328,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\OutputFormatDeleteMany($requestBody));
     }
     /**
+     * Get output
+     *
      * Gets a output document by id.
      * @param string $id Output ID.
      * @throws \PicturePark\API\Exception\OutputGetBadRequestException
@@ -2120,6 +2348,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\OutputGet($id));
     }
     /**
+     * Search output documents
+     *
      * ContentIds must be mandatory filled.
      * @param \PicturePark\API\Model\OutputSearchRequest $requestBody
      * @throws \PicturePark\API\Exception\OutputSearchBadRequestException
@@ -2138,6 +2368,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\OutputSearch($requestBody));
     }
     /**
+     * Resets retry attempt counters.
+     *
      * Resets retry attempt counters on failed (optionally also completed) outputs and they will be subsequently picked up for re-rendering.
      * The number the counters are reset to is determined by a global configuration value. If OutputIds are specified, the rest of the fields are ignored.
      * Can reset 100 outputs at most. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
@@ -2158,6 +2390,9 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\OutputResetRetryAttempts($requestBody));
     }
     /**
+     * Get
+     *
+     * Get profile of currently logged in user.
      * @throws \PicturePark\API\Exception\ProfileGetBadRequestException
      * @throws \PicturePark\API\Exception\ProfileGetUnauthorizedException
      * @throws \PicturePark\API\Exception\ProfileGetNotFoundException
@@ -2174,6 +2409,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ProfileGet());
     }
     /**
+     * Update
+     *
      * Updates profile of currently logged in user.
      * @param \PicturePark\API\Model\UserProfileUpdateRequest $requestBody
      * @throws \PicturePark\API\Exception\ProfileUpdateBadRequestException
@@ -2192,6 +2429,9 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ProfileUpdate($requestBody));
     }
     /**
+     * Request deletion
+     *
+     * Requests deletion of the current user profile.
      * @throws \PicturePark\API\Exception\ProfileRequestDeletionBadRequestException
      * @throws \PicturePark\API\Exception\ProfileRequestDeletionUnauthorizedException
      * @throws \PicturePark\API\Exception\ProfileRequestDeletionNotFoundException
@@ -2208,6 +2448,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ProfileRequestDeletion());
     }
     /**
+     * Delete schema permission set
+     *
      * Deletes the schema permission set specified by the ID.
      * @param string $id Schema permission set ID.
      * @throws \PicturePark\API\Exception\SchemaPermissionSetDeleteBadRequestException
@@ -2226,6 +2468,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaPermissionSetDelete($id));
     }
     /**
+     * Get schema permission set
+     *
      * Gets the schema permission set detail information by the schema permission set ID.
      * @param string $id Schema permission set ID.
      * @throws \PicturePark\API\Exception\SchemaPermissionSetGetBadRequestException
@@ -2244,6 +2488,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaPermissionSetGet($id));
     }
     /**
+     * Update schema permission set
+     *
      * Updates the schema permission set specified by the ID and based on supplied request.
      * @param string $id Schema permission set ID.
      * @param \PicturePark\API\Model\SchemaPermissionSetUpdateRequest $requestBody
@@ -2263,6 +2509,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaPermissionSetUpdate($id, $requestBody));
     }
     /**
+     * Get multiple schema permission sets
+     *
      * Gets multiple schema permission set details by the schema permission set IDs.
      * @param array{
      *    "ids"?: array, //Ids
@@ -2283,6 +2531,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaPermissionSetGetMany($queryParameters));
     }
     /**
+     * Create schema permission set
+     *
      * Creates new schema permission set based on supplied request.
      * @param \PicturePark\API\Model\SchemaPermissionSetCreateRequest $requestBody
      * @throws \PicturePark\API\Exception\SchemaPermissionSetCreateBadRequestException
@@ -2301,6 +2551,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaPermissionSetCreate($requestBody));
     }
     /**
+     * Transfer ownership of schema permission set
+     *
      * Transfers ownership of schema permission set to supplied user.
      * @param string $id Schema permission set ID.
      * @param \PicturePark\API\Model\PermissionSetOwnershipTransferRequest $requestBody
@@ -2320,6 +2572,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaPermissionSetTransferOwnership($id, $requestBody));
     }
     /**
+     * Get permissions for schema permission set
+     *
      * Returns permissions for the schema permission set for the current user.
      * @param string $id Schema permission set ID.
      * @throws \PicturePark\API\Exception\SchemaPermissionSetGetPermissionsBadRequestException
@@ -2338,6 +2592,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaPermissionSetGetPermissions($id));
     }
     /**
+     * Create multiple schema permission sets
+     *
      * Creates new schema permission sets based on supplied requests.
      * @param \PicturePark\API\Model\SchemaPermissionSetCreateManyRequest $requestBody
      * @throws \PicturePark\API\Exception\SchemaPermissionSetCreateManyBadRequestException
@@ -2356,6 +2612,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaPermissionSetCreateMany($requestBody));
     }
     /**
+     * Update multiple schema permission sets
+     *
      * Updates the schema permission sets specified by the IDs and based on supplied request.
      * @param \PicturePark\API\Model\SchemaPermissionSetUpdateManyRequest $requestBody
      * @throws \PicturePark\API\Exception\SchemaPermissionSetUpdateManyBadRequestException
@@ -2374,6 +2632,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaPermissionSetUpdateMany($requestBody));
     }
     /**
+     * Delete multiple schema permission sets
+     *
      * Deletes the schema permission sets specified by the IDs.
      * @param \PicturePark\API\Model\PermissionSetDeleteManyRequest $requestBody
      * @throws \PicturePark\API\Exception\SchemaPermissionSetDeleteManyBadRequestException
@@ -2392,6 +2652,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaPermissionSetDeleteMany($requestBody));
     }
     /**
+     * Transfer ownership of multiple schema permission sets
+     *
      * Transfers ownership of multiple schema permission sets to respective supplied users.
      * @param \PicturePark\API\Model\PermissionSetOwnershipTransferManyRequest $requestBody
      * @throws \PicturePark\API\Exception\SchemaPermissionSetTransferOwnershipManyBadRequestException
@@ -2410,6 +2672,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaPermissionSetTransferOwnershipMany($requestBody));
     }
     /**
+     * Get permissions for multiple schema permission sets
+     *
      * Returns permissions for multiple schema permission sets for the current user.
      * @param array{
      *    "ids"?: array, //Ids
@@ -2430,6 +2694,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaPermissionSetGetPermissionsMany($queryParameters));
     }
     /**
+     * Search schema permission set
+     *
      * Searches schema permission sets as specified in the search request.
      * @param \PicturePark\API\Model\PermissionSetSearchRequest $requestBody
      * @throws \PicturePark\API\Exception\SchemaPermissionSetSearchBadRequestException
@@ -2448,6 +2714,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaPermissionSetSearch($requestBody));
     }
     /**
+     * Delete schema
+     *
      * Deletes an existing schema.
      * Depending on how much the schema is referenced, the operation can take a lot of time.
      * @param string $id The schema ID.
@@ -2471,6 +2739,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaDelete($id, $queryParameters));
     }
     /**
+     * Get schema
+     *
      * Gets the schema detail by schema ID.
      * @param string $id The schema ID.
      * @throws \PicturePark\API\Exception\SchemaGetBadRequestException
@@ -2489,6 +2759,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaGet($id));
     }
     /**
+     * Update schema
+     *
      * Updates an existing schema.
      * Depending on how much the schema is referenced by existing data, the operation can take a lot of time.
      * @param string $id The schema ID.
@@ -2513,6 +2785,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaUpdate($id, $requestBody, $queryParameters));
     }
     /**
+     * Exists schema
+     *
      * Checks if the schema already exists.
      * @param string $id The schema ID.
      * @throws \PicturePark\API\Exception\SchemaExistsBadRequestException
@@ -2531,6 +2805,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaExists($id));
     }
     /**
+     * Exists field in schema
+     *
      * Checks if the field in the specified schema already exists.
      * Also returns a flag indicating if the field was previously deleted and the ID can therefore not be reused.
      * @param string $schemaId The schema ID.
@@ -2551,6 +2827,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaFieldExists($schemaId, $fieldId));
     }
     /**
+     * Gets all schemas referenced by the schema specified in
+     *
      * Can fetch referencing schemas for 100 schemas at most.
      * @param string $id The schema ID.
      * @throws \PicturePark\API\Exception\SchemaGetReferencedBadRequestException
@@ -2569,6 +2847,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaGetReferenced($id));
     }
     /**
+     * Transfer ownership
+     *
      * Transfer ownership of the schema specified in
      * @param string $id The schema ID.
      * @param \PicturePark\API\Model\SchemaOwnershipTransferRequest $requestBody
@@ -2592,6 +2872,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaTransferOwnership($id, $requestBody, $queryParameters));
     }
     /**
+     * Get multiple schemas
+     *
      * Gets multiple schema details by given schema IDs.
      * Can fetch 100 schema details at most.
      * @param array{
@@ -2613,6 +2895,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaGetMany($queryParameters));
     }
     /**
+     * Create schema
+     *
      * Create a new schema.
      * @param \PicturePark\API\Model\SchemaCreateRequest $requestBody
      * @param array{
@@ -2635,6 +2919,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaCreate($requestBody, $queryParameters));
     }
     /**
+     * Create multiple schemas
+     *
      * Creates new schemas. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\SchemaCreateManyRequest $requestBody
      * @throws \PicturePark\API\Exception\SchemaCreateManyBadRequestException
@@ -2653,6 +2939,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaCreateMany($requestBody));
     }
     /**
+     * Update multiple schema
+     *
      * Updates multiple existing schemas.
      * Prefer this whenever you have updates for multiple schemas. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\SchemaUpdateManyRequest $requestBody
@@ -2672,6 +2960,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaUpdateMany($requestBody));
     }
     /**
+     * Gets all schemas referenced by the schemas specified in
      * @param array{
      *    "ids"?: array, //The schema IDs.
      * } $queryParameters
@@ -2691,6 +2980,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaGetManyReferenced($queryParameters));
     }
     /**
+     * Transfer ownership of multiple schemas
+     *
      * Transfers ownership of multiple schemas to specified user. The target user must have the ManageSchemas user right.
      * The operation is executed asynchronous and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\SchemaOwnershipTransferManyRequest $requestBody
@@ -2710,6 +3001,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaTransferOwnershipMany($requestBody));
     }
     /**
+     * Search schemas
+     *
      * Searches schemas as specified in the search request.
      * @param \PicturePark\API\Model\SchemaSearchRequest $requestBody
      * @throws \PicturePark\API\Exception\SchemaSearchBadRequestException
@@ -2728,6 +3021,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaSearch($requestBody));
     }
     /**
+     * Search index fields
+     *
      * Search the indexed fields based on the search request.
      * An indexed field object is created for a schema field only if that field has one of the following properties set to true: Index,
      * SimpleSearch or Sortable.
@@ -2749,6 +3044,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaGetIndexFields($requestBody));
     }
     /**
+     * Import schemas
+     *
      * Imports schemas and list items. The file must already be uploaded before calling this endpoint. See [Transfer](#tag/Transfer).
      * The operation is executed asynchronous and it is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\SchemaImportRequest $requestBody
@@ -2768,6 +3065,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\SchemaTransferImport($requestBody));
     }
     /**
+     * Get share json
      * @param string $token Share token
      * @param array{
      *    "lang"?: string, //Language code
@@ -2789,6 +3087,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ShareGetShareJson($token, $queryParameters));
     }
     /**
+     * Download shared outputs
      * @param string $token Share token
      * @param array{
      *    "width"?: int, //Optional width in pixels to resize image
@@ -2815,6 +3114,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ShareDownload($token, $queryParameters, $headerParameters, $accept));
     }
     /**
+     * Download shared output
+     *
      * Download single content in a specific output format (or automatically determined format if none is specified). To resize images on download specify target width &amp; height. To download only a portion of the file, specify the range parameter.
      * @param string $token Share token
      * @param string $contentId The content id
@@ -2844,6 +3145,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ShareDownloadSingleContent($token, $contentId, $outputFormatId, $queryParameters, $headerParameters, $accept));
     }
     /**
+     * Get
+     *
      * Get share by id (basic or embed).
      * @param string $id Share Id (not token, use [GetShareJson](#operation/Share_GetShareJson) to get share by token)
      * @param array{
@@ -2865,6 +3168,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ShareGet($id, $queryParameters));
     }
     /**
+     * Update
+     *
      * Updates a single share. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param string $id The share id.
      * @param \PicturePark\API\Model\ShareBaseUpdateRequest $requestBody
@@ -2884,6 +3189,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ShareUpdate($id, $requestBody));
     }
     /**
+     * Create
+     *
      * Create a new share (basic or embed). The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\ShareBaseCreateRequest $requestBody
      * @throws \PicturePark\API\Exception\ShareCreateBadRequestException
@@ -2902,6 +3209,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ShareCreate($requestBody));
     }
     /**
+     * Delete multiple shares
+     *
      * Deletes multiple shares. Returns a business process which will hold a batch response detail containing information about successful and failed rows. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\ShareDeleteManyRequest $requestBody
      * @throws \PicturePark\API\Exception\ShareDeleteManyBadRequestException
@@ -2920,6 +3229,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ShareDeleteMany($requestBody));
     }
     /**
+     * Revokes multiple shares
      * @param \PicturePark\API\Model\ShareRevokeManyRequest $requestBody
      * @throws \PicturePark\API\Exception\ShareRevokeBadRequestException
      * @throws \PicturePark\API\Exception\ShareRevokeUnauthorizedException
@@ -2937,6 +3247,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ShareRevoke($requestBody));
     }
     /**
+     * Aggregate
+     *
      * Aggregates shares either created by or sent to current user.
      * @param \PicturePark\API\Model\ShareAggregationRequest $requestBody
      * @throws \PicturePark\API\Exception\ShareAggregateBadRequestException
@@ -2955,6 +3267,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ShareAggregate($requestBody));
     }
     /**
+     * Search
+     *
      * Search shares either created by or sent to current user.
      * @param \PicturePark\API\Model\ShareSearchRequest $requestBody
      * @throws \PicturePark\API\Exception\ShareSearchBadRequestException
@@ -2973,6 +3287,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\ShareSearch($requestBody));
     }
     /**
+     * Create transfer
+     *
      * For transfers of type FileUpload or FileUploadAutoImport, after creating the transfer, wait for the returned BusinessProcess to hit the "Created" state before attempting to upload files.
      * @param \PicturePark\API\Model\CreateTransferRequest $requestBody
      * @throws \PicturePark\API\Exception\TransferCreateBadRequestException
@@ -2991,6 +3307,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\TransferCreate($requestBody));
     }
     /**
+     * Delete transfer
+     *
      * A transfer cannot be deleted if it's currently in the UploadInProgress or ImportInProgress state.
      * @param string $id ID of transfer.
      * @throws \PicturePark\API\Exception\TransferDeleteBadRequestException
@@ -3009,6 +3327,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\TransferDelete($id));
     }
     /**
+     * Get transfer details
      * @param string $id ID of transfer.
      * @throws \PicturePark\API\Exception\TransferGetBadRequestException
      * @throws \PicturePark\API\Exception\TransferGetUnauthorizedException
@@ -3026,6 +3345,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\TransferGet($id));
     }
     /**
+     * Import transfer
+     *
      * This triggers the import of a Transfer, creating Contents. All items in the Transfer will be enqueued for rendering.
      * Wait for completion on the Business process ID that is returned to wait for import completion.
      * Note: Before attempting to import a Transfer, the transfer has to be in the TransferReady state.
@@ -3047,6 +3368,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\TransferImport($id, $requestBody));
     }
     /**
+     * Import transfer partially
+     *
      * This triggers the import of selected items in a Transfer, creating contents. All imported items will be enqueued for rendering.
      * Wait for completion on the Business process ID that is returned to wait for import completion.
      * Transfer will transition to state ImportDone if no files of the transfer remain for import.
@@ -3069,6 +3392,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\TransferPartialImport($id, $requestBody));
     }
     /**
+     * Cancel transfer
+     *
      * Requests cancellation of transfer.
      * Note: Transfers can only be cancelled when state is UploadInProgress.
      * @param string $id ID of transfer.
@@ -3088,6 +3413,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\TransferCancel($id));
     }
     /**
+     * Search
      * @param \PicturePark\API\Model\TransferSearchRequest $requestBody
      * @throws \PicturePark\API\Exception\TransferSearchBadRequestException
      * @throws \PicturePark\API\Exception\TransferSearchUnauthorizedException
@@ -3105,6 +3431,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\TransferSearch($requestBody));
     }
     /**
+     * Get file
      * @param string $id ID of file transfer.
      * @throws \PicturePark\API\Exception\TransferGetFileBadRequestException
      * @throws \PicturePark\API\Exception\TransferGetFileUnauthorizedException
@@ -3122,6 +3449,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\TransferGetFile($id));
     }
     /**
+     * Search for files
      * @param \PicturePark\API\Model\FileTransferSearchRequest $requestBody
      * @throws \PicturePark\API\Exception\TransferSearchFilesBadRequestException
      * @throws \PicturePark\API\Exception\TransferSearchFilesUnauthorizedException
@@ -3139,6 +3467,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\TransferSearchFiles($requestBody));
     }
     /**
+     * Delete files
      * @param \PicturePark\API\Model\FileTransferDeleteRequest $requestBody
      * @throws \PicturePark\API\Exception\TransferDeleteFilesBadRequestException
      * @throws \PicturePark\API\Exception\TransferDeleteFilesUnauthorizedException
@@ -3156,6 +3485,13 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\TransferDeleteFiles($requestBody));
     }
     /**
+     * Get blacklist
+     *
+     * The blacklist is a list of patterns that a filename must not match.
+     * A filename matching an item on the blacklist will be skipped during uploading.
+     * The client is responsibly for matching uploaded files against the blacklist
+     * when creating the transfer. Otherwise, during transfer creation some items might get skipped
+     * causing issues when uploading later on.
      * @throws \PicturePark\API\Exception\TransferGetBlacklistBadRequestException
      * @throws \PicturePark\API\Exception\TransferGetBlacklistUnauthorizedException
      * @throws \PicturePark\API\Exception\TransferGetBlacklistNotFoundException
@@ -3172,6 +3508,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\TransferGetBlacklist());
     }
     /**
+     * Upload file
+     *
      * Uploads the specified chunk data.
      * Use `Content-Type: application/octet-stream` for uploading chunked data.
      * The chunk data should be contained in the body of your request.
@@ -3201,6 +3539,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\TransferUploadFile($transferId, $requestId, $requestBody, $queryParameters));
     }
     /**
+     * Search user roles
      * @param \PicturePark\API\Model\UserRoleSearchRequest $requestBody
      * @throws \PicturePark\API\Exception\UserRoleSearchBadRequestException
      * @throws \PicturePark\API\Exception\UserRoleSearchUnauthorizedException
@@ -3218,6 +3557,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserRoleSearch($requestBody));
     }
     /**
+     * Get multiple user roles
+     *
      * Gets multiple user role details by the user role IDs. Can fetch maximum of 100 user roles at once.
      * @param array{
      *    "ids"?: array, //User role IDs to get information about.
@@ -3238,6 +3579,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserRoleGetMany($queryParameters));
     }
     /**
+     * Create user role
+     *
      * Creates new user role based on the supplied request.
      * @param \PicturePark\API\Model\UserRoleCreateRequest $requestBody
      * @throws \PicturePark\API\Exception\UserRoleCreateBadRequestException
@@ -3256,6 +3599,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserRoleCreate($requestBody));
     }
     /**
+     * Create multiple user roles
+     *
      * Creates new user roles based on supplied requests.
      * @param \PicturePark\API\Model\UserRoleCreateManyRequest $requestBody
      * @throws \PicturePark\API\Exception\UserRoleCreateManyBadRequestException
@@ -3274,6 +3619,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserRoleCreateMany($requestBody));
     }
     /**
+     * Update multiple user roles
+     *
      * Updates the user roles specified by the IDs and based on supplied requests.
      * @param \PicturePark\API\Model\UserRoleUpdateManyRequest $requestBody
      * @throws \PicturePark\API\Exception\UserRoleUpdateManyBadRequestException
@@ -3292,6 +3639,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserRoleUpdateMany($requestBody));
     }
     /**
+     * Delete multiple user roles
+     *
      * Deletes the user roles specified by the IDs.
      * @param \PicturePark\API\Model\UserRoleDeleteManyRequest $requestBody
      * @throws \PicturePark\API\Exception\UserRoleDeleteManyBadRequestException
@@ -3310,6 +3659,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserRoleDeleteMany($requestBody));
     }
     /**
+     * Delete user role
+     *
      * Deletes the user role specified by the ID.
      * @param string $id User role ID.
      * @throws \PicturePark\API\Exception\UserRoleDeleteBadRequestException
@@ -3328,6 +3679,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserRoleDelete($id));
     }
     /**
+     * Get user role
+     *
      * Gets the user role by the user role ID.
      * @param string $id User role ID.
      * @throws \PicturePark\API\Exception\UserRoleGetBadRequestException
@@ -3346,6 +3699,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserRoleGet($id));
     }
     /**
+     * Update user role
+     *
      * Updates the user role specified by the ID and based on supplied request.
      * @param string $id User role ID.
      * @param \PicturePark\API\Model\UserRoleEditable $requestBody
@@ -3365,6 +3720,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserRoleUpdate($id, $requestBody));
     }
     /**
+     * Get user
      * @param string $id User ID to search for.
      * @throws \PicturePark\API\Exception\UserGetBadRequestException
      * @throws \PicturePark\API\Exception\UserGetUnauthorizedException
@@ -3382,6 +3738,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserGet($id));
     }
     /**
+     * Update user
      * @param string $id User ID to action on.
      * @param \PicturePark\API\Model\UserUpdateRequest $requestBody
      * @throws \PicturePark\API\Exception\UserUpdateBadRequestException
@@ -3400,6 +3757,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserUpdate($id, $requestBody));
     }
     /**
+     * Lock / unlock user
+     *
      * Does not affect AuthorizationState of user.
      * If User is already in desired state, this will be returned as error.
      * @param string $id User ID to action on.
@@ -3420,6 +3779,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserLock($id, $requestBody));
     }
     /**
+     * Change lock state of multiple users
+     *
      * Does not affect AuthorizationState of users
      * Users which are already in desired state will be returned as errors. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\UserLockManyRequest $requestBody
@@ -3439,6 +3800,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserLockMany($requestBody));
     }
     /**
+     * Change user's review state
+     *
      * Users with AuthorizationState != ToBeReviewed are considered reviewed.
      * @param string $id User ID to action on.
      * @param \PicturePark\API\Model\UserReviewRequest $requestBody
@@ -3458,6 +3821,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserReview($id, $requestBody));
     }
     /**
+     * Change Review state of multiple users
+     *
      * Users with AuthorizationState != ToBeReviewed are considered reviewed. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\UserReviewManyRequest $requestBody
      * @throws \PicturePark\API\Exception\UserReviewManyBadRequestException
@@ -3476,6 +3841,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserReviewMany($requestBody));
     }
     /**
+     * Invite user
+     *
      * Formally invites a user, e.g. sends an invitation email. Transitions AuthorizationState to Invited, implicitly reviews user.
      * @param string $id User ID to action on.
      * @throws \PicturePark\API\Exception\UserInviteBadRequestException
@@ -3494,6 +3861,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserInvite($id));
     }
     /**
+     * Invite multiple users
+     *
      * Formally invites users, e.g. sends an invitation email. Transitions to Invited, implicitly reviews user. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\UserInviteManyRequest $requestBody
      * @throws \PicturePark\API\Exception\UserInviteManyBadRequestException
@@ -3512,6 +3881,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserInviteMany($requestBody));
     }
     /**
+     * Reinvite user
+     *
      * Formally re-invites a user, e.g. sends an invitation email.
      * @param string $id User ID to action on.
      * @throws \PicturePark\API\Exception\UserReinviteBadRequestException
@@ -3530,6 +3901,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserReinvite($id));
     }
     /**
+     * Reinvite users
+     *
      * Formally re-invites users, e.g. sends an invitation email. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\UserReinviteManyRequest $requestBody
      * @throws \PicturePark\API\Exception\UserReInviteManyBadRequestException
@@ -3548,6 +3921,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserReInviteMany($requestBody));
     }
     /**
+     * Assign or unassign userRoles
      * @param \PicturePark\API\Model\UserRoleAssignManyRequest $requestBody
      * @throws \PicturePark\API\Exception\UserAssignUserRolesBadRequestException
      * @throws \PicturePark\API\Exception\UserAssignUserRolesUnauthorizedException
@@ -3565,6 +3939,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserAssignUserRoles($requestBody));
     }
     /**
+     * Delete user
      * @param string $id User ID
      * @param \PicturePark\API\Model\UserDeleteRequest $requestBody
      * @throws \PicturePark\API\Exception\UserDeleteBadRequestException
@@ -3583,6 +3958,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserDelete($id, $requestBody));
     }
     /**
+     * Restore user
+     *
      * Restores previously deleted user, who was not cleaned up yet.
      * @param string $id User ID to action on.
      * @throws \PicturePark\API\Exception\UserRestoreBadRequestException
@@ -3601,6 +3978,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserRestore($id));
     }
     /**
+     * Cancels a user triggered deletion request and returns user to _Reviewed_ state.
      * @param string $id User ID to action on.
      * @throws \PicturePark\API\Exception\UserCancelDeletionRequestBadRequestException
      * @throws \PicturePark\API\Exception\UserCancelDeletionRequestUnauthorizedException
@@ -3618,6 +3996,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserCancelDeletionRequest($id));
     }
     /**
+     * Get user by owner token
      * @param string $tokenId ID of the owner token.
      * @throws \PicturePark\API\Exception\UserGetByOwnerTokenBadRequestException
      * @throws \PicturePark\API\Exception\UserGetByOwnerTokenUnauthorizedException
@@ -3635,6 +4014,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserGetByOwnerToken($tokenId));
     }
     /**
+     * Create user
+     *
      * User will not be invited.
      * @param \PicturePark\API\Model\UserCreateRequest $requestBody
      * @throws \PicturePark\API\Exception\UserCreateBadRequestException
@@ -3653,6 +4034,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserCreate($requestBody));
     }
     /**
+     * Get multiple users
+     *
      * Can fetch 100 users at most.
      * @param array{
      *    "ids"?: array, //User IDs.
@@ -3673,6 +4056,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserGetMany($queryParameters));
     }
     /**
+     * Search users
      * @param \PicturePark\API\Model\UserSearchRequest $requestBody
      * @throws \PicturePark\API\Exception\UserSearchBadRequestException
      * @throws \PicturePark\API\Exception\UserSearchUnauthorizedException
@@ -3690,6 +4074,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserSearch($requestBody));
     }
     /**
+     * Aggregate users
      * @param \PicturePark\API\Model\UserAggregationRequest $requestBody
      * @throws \PicturePark\API\Exception\UserAggregateBadRequestException
      * @throws \PicturePark\API\Exception\UserAggregateUnauthorizedException
@@ -3707,6 +4092,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserAggregate($requestBody));
     }
     /**
+     * Update identity provider on multiple users
      * @param \PicturePark\API\Model\UserUpdateIdentityProviderManyRequest $requestBody
      * @throws \PicturePark\API\Exception\UserUpdateIdentityProviderManyBadRequestException
      * @throws \PicturePark\API\Exception\UserUpdateIdentityProviderManyUnauthorizedException
@@ -3724,6 +4110,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\UserUpdateIdentityProviderMany($requestBody));
     }
     /**
+     * Gets fields available for XMP mapping.
      * @throws \PicturePark\API\Exception\XmpMappingGetAvailableTargetsBadRequestException
      * @throws \PicturePark\API\Exception\XmpMappingGetAvailableTargetsUnauthorizedException
      * @throws \PicturePark\API\Exception\XmpMappingGetAvailableTargetsNotFoundException
@@ -3740,6 +4127,7 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\XmpMappingGetAvailableTargets());
     }
     /**
+     * Searches for XMP mappings
      * @param \PicturePark\API\Model\XmpMappingEntrySearchRequest $requestBody
      * @throws \PicturePark\API\Exception\XmpMappingSearchBadRequestException
      * @throws \PicturePark\API\Exception\XmpMappingSearchUnauthorizedException
@@ -3757,6 +4145,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\XmpMappingSearch($requestBody));
     }
     /**
+     * Delete xmp mapping
+     *
      * Deletes the xmp mapping specified by the ID. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param string $id Xmp mapping ID.
      * @throws \PicturePark\API\Exception\XmpMappingDeleteBadRequestException
@@ -3775,6 +4165,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\XmpMappingDelete($id));
     }
     /**
+     * Get xmp mapping
+     *
      * Gets the xmp mapping by the xmp mapping ID.
      * @param string $id Xmp mapping ID.
      * @throws \PicturePark\API\Exception\XmpMappingGetBadRequestException
@@ -3793,6 +4185,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\XmpMappingGet($id));
     }
     /**
+     * Update xmp mapping
+     *
      * Updates the xmp mapping specified by the ID and based on supplied request. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param string $id Xmp mapping ID.
      * @param \PicturePark\API\Model\XmpMappingEntry $requestBody
@@ -3812,6 +4206,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\XmpMappingUpdate($id, $requestBody));
     }
     /**
+     * Get multiple xmp mappings
+     *
      * Gets multiple xmp mapping details by the xmp mapping IDs. Can fetch maximum of 100 xmp mappings at once.
      * @param array{
      *    "ids"?: array, //Xmp mapping IDs to get information about.
@@ -3832,6 +4228,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\XmpMappingGetMany($queryParameters));
     }
     /**
+     * Create xmp mapping
+     *
      * Creates new xmp mapping based on the supplied request. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\XmpMappingEntryCreateRequest $requestBody
      * @throws \PicturePark\API\Exception\XmpMappingCreateBadRequestException
@@ -3850,6 +4248,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\XmpMappingCreate($requestBody));
     }
     /**
+     * Create multiple xmp mappings
+     *
      * Creates new xmp mappings based on supplied requests. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\XmpMappingEntryCreateManyRequest $requestBody
      * @throws \PicturePark\API\Exception\XmpMappingCreateManyBadRequestException
@@ -3868,6 +4268,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\XmpMappingCreateMany($requestBody));
     }
     /**
+     * Update multiple xmp mappings
+     *
      * Updates the xmp mappings specified by the IDs and based on supplied requests. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\XmpMappingEntryUpdateManyRequest $requestBody
      * @throws \PicturePark\API\Exception\XmpMappingUpdateManyBadRequestException
@@ -3886,6 +4288,8 @@ class Client extends \PicturePark\API\Runtime\Client\Client
         return $this->executeEndpoint(new \PicturePark\API\Endpoint\XmpMappingUpdateMany($requestBody));
     }
     /**
+     * Delete multiple xmp mappings
+     *
      * Deletes the xmp mappings specified by the IDs. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\XmpMappingEntryDeleteManyRequest $requestBody
      * @throws \PicturePark\API\Exception\XmpMappingDeleteManyBadRequestException

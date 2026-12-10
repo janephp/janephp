@@ -6,6 +6,8 @@ class DatabasesListLogsink extends \Jane\Generated\DigitalOcean\Runtime\Client\B
 {
     protected $database_cluster_uuid;
     /**
+     * List Logsinks for a Database Cluster
+     *
      * To list logsinks for a database cluster, send a GET request to
      * `/v2/databases/$DATABASE_ID/logsink`.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.

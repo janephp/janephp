@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class MonitoringGetLbDropletsHttpResponseTime50p extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Get Load Balancer Droplets 50th Percentile HTTP Response Time Metrics
+     *
      * To retrieve Droplets 50th percentile HTTP response time in seconds for a given load balancer, send a GET request to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_50p`.
      * @param array{
      *    "lb_id": string, //A unique identifier for a load balancer.

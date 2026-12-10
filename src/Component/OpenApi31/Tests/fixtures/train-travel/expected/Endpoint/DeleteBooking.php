@@ -7,6 +7,8 @@ class DeleteBooking extends \Jane\Component\OpenApi31\Tests\Expected\TrainTravel
     protected $bookingId;
     protected $accept;
     /**
+     * Delete a booking
+     *
      * Deletes a booking, cancelling the hold on the trip.
      * @param string $bookingId The ID of the booking to retrieve.
      * @param array $accept Accept content header application/problem+json|application/problem+xml

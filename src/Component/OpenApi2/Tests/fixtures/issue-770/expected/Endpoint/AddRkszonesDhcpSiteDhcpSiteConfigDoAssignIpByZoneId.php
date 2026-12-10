@@ -6,6 +6,7 @@ class AddRkszonesDhcpSiteDhcpSiteConfigDoAssignIpByZoneId extends \Jane\Componen
 {
     protected $zoneId;
     /**
+     * Use this API command to get the DHCP/NAT service IP assignment when selecting with "Enable on Multiple APs". In the Manually Select AP mode (the manualSelect is true), the body should contain the selected APs (include the siteAps array). Otherwise, there is no need to include the selected APs in the Auto Select AP mode (see samples).
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonDoAssignIp $body
      * @param array{

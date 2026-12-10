@@ -6,6 +6,8 @@ class ContentPermissionSetTransferOwnership extends \PicturePark\API\Runtime\Cli
 {
     protected $id;
     /**
+     * Transfer ownership of content permission set
+     *
      * Transfers ownership of content permission set to supplied user.
      * @param string $id Content permission set ID.
      * @param \PicturePark\API\Model\PermissionSetOwnershipTransferRequest $requestBody

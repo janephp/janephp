@@ -6,6 +6,7 @@ class DeleteRkszonesClientAdmissionControl50ById extends \Jane\Component\OpenApi
 {
     protected $id;
     /**
+     * Use this API command to disable client admission control 5GHz radio configuration for APs that belong to a zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

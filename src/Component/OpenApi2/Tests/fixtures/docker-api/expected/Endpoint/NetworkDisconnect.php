@@ -6,6 +6,7 @@ class NetworkDisconnect extends \Docker\Api\Runtime\Client\BaseEndpoint implemen
 {
     protected $id;
     /**
+     * Disconnect a container from a network
      * @param string $id Network ID or name
      * @param \Docker\Api\Model\NetworksIdDisconnectPostBody $container
      */

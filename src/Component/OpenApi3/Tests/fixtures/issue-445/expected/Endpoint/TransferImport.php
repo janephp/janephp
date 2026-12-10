@@ -6,6 +6,8 @@ class TransferImport extends \PicturePark\API\Runtime\Client\BaseEndpoint implem
 {
     protected $id;
     /**
+     * Import transfer
+     *
      * This triggers the import of a Transfer, creating Contents. All items in the Transfer will be enqueued for rendering.
      * Wait for completion on the Business process ID that is returned to wait for import completion.
      * Note: Before attempting to import a Transfer, the transfer has to be in the TransferReady state.

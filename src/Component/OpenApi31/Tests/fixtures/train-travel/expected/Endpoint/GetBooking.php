@@ -7,6 +7,8 @@ class GetBooking extends \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Ru
     protected $bookingId;
     protected $accept;
     /**
+     * Get a booking
+     *
      * Returns the details of a specific booking.
      * @param string $bookingId The ID of the booking to retrieve.
      * @param array $accept Accept content header application/json|application/xml|application/problem+json|application/problem+xml

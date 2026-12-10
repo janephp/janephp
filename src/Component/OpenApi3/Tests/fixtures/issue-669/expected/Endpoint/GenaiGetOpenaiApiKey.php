@@ -6,6 +6,8 @@ class GenaiGetOpenaiApiKey extends \Jane\Generated\DigitalOcean\Runtime\Client\B
 {
     protected $api_key_uuid;
     /**
+     * Get OpenAI API Key
+     *
      * To retrieve details of an OpenAI API key, send a GET request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
      * @param string $apiKeyUuid API key ID
      */

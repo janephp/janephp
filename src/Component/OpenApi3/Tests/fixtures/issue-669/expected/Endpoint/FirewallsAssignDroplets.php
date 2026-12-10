@@ -6,6 +6,8 @@ class FirewallsAssignDroplets extends \Jane\Generated\DigitalOcean\Runtime\Clien
 {
     protected $firewall_id;
     /**
+     * Add Droplets to a Firewall
+     *
      * To assign a Droplet to a firewall, send a POST request to
      * `/v2/firewalls/$FIREWALL_ID/droplets`. In the body of the request, there
      * should be a `droplet_ids` attribute containing a list of Droplet IDs.

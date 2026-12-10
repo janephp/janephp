@@ -7,6 +7,8 @@ class FunctionsGetTrigger extends \Jane\Generated\DigitalOcean\Runtime\Client\Ba
     protected $namespace_id;
     protected $trigger_name;
     /**
+     * Get Trigger
+     *
      * Gets the trigger details. To get the trigger details, send a GET request to `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME`.
      * @param string $namespaceId The ID of the namespace to be managed.
      * @param string $triggerName The name of the trigger to be managed.

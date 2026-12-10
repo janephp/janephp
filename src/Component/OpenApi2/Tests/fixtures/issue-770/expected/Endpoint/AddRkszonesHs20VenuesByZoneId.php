@@ -6,6 +6,7 @@ class AddRkszonesHs20VenuesByZoneId extends \Jane\Component\OpenApi3\Tests\Expec
 {
     protected $zoneId;
     /**
+     * Use this API command to create a new Hotspot 2.0 venue profile of a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateHotspot20VenueProfile $body
      * @param array{

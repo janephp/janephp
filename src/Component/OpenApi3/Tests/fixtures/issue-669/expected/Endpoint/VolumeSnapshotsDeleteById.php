@@ -6,6 +6,8 @@ class VolumeSnapshotsDeleteById extends \Jane\Generated\DigitalOcean\Runtime\Cli
 {
     protected $snapshot_id;
     /**
+     * Delete a Volume Snapshot
+     *
      * To delete a volume snapshot, send a DELETE request to
      * `/v2/volumes/snapshots/$VOLUME_SNAPSHOT_ID`.
      * A status of 204 will be given. This indicates that the request was processed

@@ -6,6 +6,8 @@ class FunctionsCreateTrigger extends \Jane\Generated\DigitalOcean\Runtime\Client
 {
     protected $namespace_id;
     /**
+     * Create Trigger
+     *
      * Creates a new trigger for a given function in a namespace. To create a trigger, send a POST request to `/v2/functions/namespaces/$NAMESPACE_ID/triggers` with the `name`, `function`, `type`, `is_enabled` and `scheduled_details` properties.
      * @param string $namespaceId The ID of the namespace to be managed.
      * @param \Jane\Generated\DigitalOcean\Model\CreateTrigger $requestBody

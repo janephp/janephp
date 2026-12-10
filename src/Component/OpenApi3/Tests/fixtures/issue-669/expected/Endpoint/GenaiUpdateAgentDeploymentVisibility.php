@@ -6,6 +6,8 @@ class GenaiUpdateAgentDeploymentVisibility extends \Jane\Generated\DigitalOcean\
 {
     protected $uuid;
     /**
+     * Update Agent Status
+     *
      * Check whether an agent is public or private. To update the agent status, send a PUT request to `/v2/gen-ai/agents/{uuid}/deployment_visibility`.
      * @param string $uuid Unique id
      * @param null|\Jane\Generated\DigitalOcean\Model\ApiUpdateAgentDeploymentVisibilityInputPublic $requestBody

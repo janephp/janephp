@@ -6,6 +6,8 @@ class InvoicesGetSummaryByUUID extends \Jane\Generated\DigitalOcean\Runtime\Clie
 {
     protected $invoice_uuid;
     /**
+     * Retrieve an Invoice Summary by UUID
+     *
      * To retrieve a summary for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/summary`.
      * @param string $invoiceUuid UUID of the invoice
      */

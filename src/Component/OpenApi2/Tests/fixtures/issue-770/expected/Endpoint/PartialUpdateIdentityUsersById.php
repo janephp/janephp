@@ -6,6 +6,7 @@ class PartialUpdateIdentityUsersById extends \Jane\Component\OpenApi3\Tests\Expe
 {
     protected $id;
     /**
+     * Use this API command to modify the configuration of identity user.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityModifyUser $body
      * @param array{

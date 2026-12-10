@@ -7,6 +7,7 @@ class DeleteRkszonesProfileBondPortById extends \Jane\Component\OpenApi3\Tests\E
     protected $zoneId;
     protected $id;
     /**
+     * Delete Bond Port Profile.
      * @param string $zoneId
      * @param string $id
      * @param array{

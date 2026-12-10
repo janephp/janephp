@@ -6,6 +6,8 @@ class VolumeDelete extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
 {
     protected $name;
     /**
+     * Remove a volume
+     *
      * Instruct the driver to remove the volume.
      * @param string $name Volume name or ID
      * @param array{

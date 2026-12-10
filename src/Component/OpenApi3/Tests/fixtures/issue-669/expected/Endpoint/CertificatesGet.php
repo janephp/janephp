@@ -6,6 +6,8 @@ class CertificatesGet extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEn
 {
     protected $certificate_id;
     /**
+     * Retrieve an Existing Certificate
+     *
      * To show information about an existing certificate, send a GET request to `/v2/certificates/$CERTIFICATE_ID`.
      * @param string $certificateId A unique identifier for a certificate.
      */

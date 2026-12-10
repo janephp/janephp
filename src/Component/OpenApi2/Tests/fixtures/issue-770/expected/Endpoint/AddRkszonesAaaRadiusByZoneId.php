@@ -6,6 +6,7 @@ class AddRkszonesAaaRadiusByZoneId extends \Jane\Component\OpenApi3\Tests\Expect
 {
     protected $zoneId;
     /**
+     * Use this API command to create a new radius server of a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AaaCreateAuthenticationServer $body
      * @param array{

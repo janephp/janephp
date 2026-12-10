@@ -6,6 +6,7 @@ class PartialUpdateServicesAuthLocalDbById extends \Jane\Component\OpenApi3\Test
 {
     protected $id;
     /**
+     * Use this API command to update LocalDB authentication service.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceModifyLocalDbAuthentication $body
      * @param array{

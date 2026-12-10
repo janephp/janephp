@@ -6,6 +6,8 @@ class GenaiDeleteAnthropicApiKey extends \Jane\Generated\DigitalOcean\Runtime\Cl
 {
     protected $api_key_uuid;
     /**
+     * Delete Anthropic API Key
+     *
      * To delete an Anthropic API key, send a DELETE request to `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
      * @param string $apiKeyUuid API key ID
      */

@@ -11,18 +11,19 @@ use PhpParser\Node\Stmt;
 trait ServerPluginGenerator
 {
     /**
-     * @param object $openApi
+     * @param object      $openApi
+     * @param string|null $origin  where the document was loaded from, to resolve a relative server URL
      *
-     * @return array{0: string|null}
+     * @return array{0: string|null} the absolute server URL, or null when there is none
      */
-    abstract protected function discoverServer(mixed $openApi): array;
+    abstract protected function discoverServer(mixed $openApi, ?string $origin = null): array;
 
     /**
      * @param object $openApi
      */
-    protected function needsServerPlugins(mixed $openApi): bool
+    protected function needsServerPlugins(mixed $openApi, ?string $origin = null): bool
     {
-        [$baseUri] = $this->discoverServer($openApi);
+        [$baseUri] = $this->discoverServer($openApi, $origin);
 
         return !(empty($baseUri) || $baseUri === '/');
     }
@@ -33,9 +34,9 @@ trait ServerPluginGenerator
      *
      * @param object $openApi
      */
-    protected function getServerPluginsStatements(mixed $openApi): array
+    protected function getServerPluginsStatements(mixed $openApi, ?string $origin = null): array
     {
-        [$baseUri] = $this->discoverServer($openApi);
+        [$baseUri] = $this->discoverServer($openApi, $origin);
 
         return [
             new Stmt\Expression(new Expr\Assign(

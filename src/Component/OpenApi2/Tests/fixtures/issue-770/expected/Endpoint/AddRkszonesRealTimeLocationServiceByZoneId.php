@@ -6,6 +6,7 @@ class AddRkszonesRealTimeLocationServiceByZoneId extends \Jane\Component\OpenApi
 {
     protected $zoneId;
     /**
+     * Use this API command to create RTLS Profile.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateRtlsProfile $body
      * @param array{

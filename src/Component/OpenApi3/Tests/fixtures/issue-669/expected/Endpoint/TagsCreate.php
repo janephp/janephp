@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class TagsCreate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create a New Tag
+     *
      * To create a tag you can send a POST request to `/v2/tags` with a `name` attribute.
      * @param \Jane\Generated\DigitalOcean\Model\Tags $requestBody
      */

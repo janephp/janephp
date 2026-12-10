@@ -6,6 +6,8 @@ class DropletsListKernels extends \Jane\Generated\DigitalOcean\Runtime\Client\Ba
 {
     protected $droplet_id;
     /**
+     * List All Available Kernels for a Droplet
+     *
      * To retrieve a list of all kernels available to a Droplet, send a GET request
      * to `/v2/droplets/$DROPLET_ID/kernels`
      * The response will be a JSON object that has a key called `kernels`. This will

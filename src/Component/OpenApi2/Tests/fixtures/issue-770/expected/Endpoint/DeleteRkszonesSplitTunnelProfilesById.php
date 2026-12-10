@@ -7,6 +7,7 @@ class DeleteRkszonesSplitTunnelProfilesById extends \Jane\Component\OpenApi3\Tes
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to delete a split tunnel profile by ID.
      * @param string $zoneId
      * @param string $id
      * @param array{

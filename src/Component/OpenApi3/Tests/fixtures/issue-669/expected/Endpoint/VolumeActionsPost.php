@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class VolumeActionsPost extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Initiate A Block Storage Action By Volume Name
+     *
      * To initiate an action on a block storage volume by Name, send a POST request to
      * `~/v2/volumes/actions`. The body should contain the appropriate
      * attributes for the respective action.

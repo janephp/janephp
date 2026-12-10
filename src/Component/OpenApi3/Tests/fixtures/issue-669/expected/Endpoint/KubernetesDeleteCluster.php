@@ -6,6 +6,8 @@ class KubernetesDeleteCluster extends \Jane\Generated\DigitalOcean\Runtime\Clien
 {
     protected $cluster_id;
     /**
+     * Delete a Kubernetes Cluster
+     *
      * To delete a Kubernetes cluster and all services deployed to it, send a DELETE
      * request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID`.
      * A 204 status code with no body will be returned in response to a successful

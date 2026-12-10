@@ -7,6 +7,7 @@ class FindDpDhcpProfilesDpDhcpProfileHostsByHostId extends \Jane\Component\OpenA
     protected $id;
     protected $hostId;
     /**
+     * Use this API command to retrieve DP DHCP profile - host.
      * @param string $id
      * @param string $hostId
      * @param array{

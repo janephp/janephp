@@ -6,6 +6,7 @@ class UserGet extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \P
 {
     protected $id;
     /**
+     * Get user
      * @param string $id User ID to search for.
      */
     public function __construct(string $id)

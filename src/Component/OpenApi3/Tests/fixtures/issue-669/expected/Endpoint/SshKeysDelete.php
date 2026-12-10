@@ -6,6 +6,8 @@ class SshKeysDelete extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndp
 {
     protected $ssh_key_identifier;
     /**
+     * Delete an SSH Key
+     *
      * To destroy a public SSH key that you have in your account, send a DELETE request to `/v2/account/keys/$KEY_ID` or `/v2/account/keys/$KEY_FINGERPRINT`.
      * A 204 status will be returned, indicating that the action was successful and that the response body is empty.
      * @param mixed $sshKeyIdentifier Either the ID or the fingerprint of an existing SSH key.

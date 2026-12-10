@@ -6,6 +6,7 @@ class DeleteRkszonesClientIsolationWhitelistById extends \Jane\Component\OpenApi
 {
     protected $id;
     /**
+     * Delete a Client Isolation Whitelist.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

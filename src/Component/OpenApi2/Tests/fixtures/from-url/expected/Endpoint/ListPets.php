@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi2\Tests\Expected\FromUrl\Endpoint;
 class ListPets extends \Jane\Component\OpenApi2\Tests\Expected\FromUrl\Runtime\Client\BaseEndpoint implements \Jane\Component\OpenApi2\Tests\Expected\FromUrl\Runtime\Client\Endpoint
 {
     /**
+     * List all pets
      * @param array{
      *    "limit"?: int, //How many items to return at one time (max 100)
      * } $queryParameters

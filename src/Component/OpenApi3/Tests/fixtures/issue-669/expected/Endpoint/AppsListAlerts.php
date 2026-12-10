@@ -6,6 +6,8 @@ class AppsListAlerts extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEnd
 {
     protected $app_id;
     /**
+     * List all app alerts
+     *
      * List alerts associated to the app and any components. This includes configuration information about the alerts including emails, slack webhooks, and triggering events or conditions.
      * @param string $appId The app ID
      */

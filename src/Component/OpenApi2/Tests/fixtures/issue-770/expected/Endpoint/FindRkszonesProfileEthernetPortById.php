@@ -7,6 +7,7 @@ class FindRkszonesProfileEthernetPortById extends \Jane\Component\OpenApi3\Tests
     protected $zoneId;
     protected $id;
     /**
+     * Retrieve a Ethernet Port Porfile.
      * @param string $zoneId
      * @param string $id
      * @param array{

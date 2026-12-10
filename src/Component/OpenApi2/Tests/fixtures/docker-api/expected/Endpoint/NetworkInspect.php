@@ -6,6 +6,7 @@ class NetworkInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implements 
 {
     protected $id;
     /**
+     * Inspect a network
      * @param string $id Network ID or name
      * @param array{
      *    "verbose"?: bool, //Detailed inspect output for troubleshooting

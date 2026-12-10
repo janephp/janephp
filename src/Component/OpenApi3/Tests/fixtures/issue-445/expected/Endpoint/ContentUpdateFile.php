@@ -6,6 +6,8 @@ class ContentUpdateFile extends \PicturePark\API\Runtime\Client\BaseEndpoint imp
 {
     protected $id;
     /**
+     * Update content file
+     *
      * Updates binary file of existing content. The file must already be uploaded before calling this endpoint. See [Transfer](#tag/Transfer).
      * The operation is executed asynchronous and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param string $id The ID of the content to replace.

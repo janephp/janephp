@@ -6,6 +6,7 @@ class ConfigDelete extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
 {
     protected $id;
     /**
+     * Delete a config
      * @param string $id ID of the config
      */
     public function __construct(string $id)

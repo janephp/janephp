@@ -7,6 +7,7 @@ class FindRkszonesAaaLdapById extends \Jane\Component\OpenApi3\Tests\Expected\Is
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to retrieve a LDAP server of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{

@@ -6,6 +6,7 @@ class FindDhcpDataDhcpPoolsByApMac extends \Jane\Component\OpenApi3\Tests\Expect
 {
     protected $apMac;
     /**
+     * Use this API command to get AP DHCP Pools Usage.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

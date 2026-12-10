@@ -6,6 +6,8 @@ class DatabasesUpdateEvictionPolicy extends \Jane\Generated\DigitalOcean\Runtime
 {
     protected $database_cluster_uuid;
     /**
+     * Configure the Eviction Policy for a Caching or Valkey Cluster
+     *
      * To configure an eviction policy for an existing Caching or Valkey cluster, send a PUT request to `/v2/databases/$DATABASE_ID/eviction_policy` specifying the desired policy.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.
      * @param \Jane\Generated\DigitalOcean\Model\V2DatabasesDatabaseClusterUuidEvictionPolicyPutBody $requestBody

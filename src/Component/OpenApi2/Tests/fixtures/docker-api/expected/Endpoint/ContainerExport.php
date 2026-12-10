@@ -6,6 +6,8 @@ class ContainerExport extends \Docker\Api\Runtime\Client\BaseEndpoint implements
 {
     protected $id;
     /**
+     * Export a container
+     *
      * Export the contents of a container as a tarball.
      * @param string $id ID or name of the container
      */

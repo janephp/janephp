@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class TransferCreate extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Create transfer
+     *
      * For transfers of type FileUpload or FileUploadAutoImport, after creating the transfer, wait for the returned BusinessProcess to hit the "Created" state before attempting to upload files.
      * @param \PicturePark\API\Model\CreateTransferRequest $requestBody
      */

@@ -6,6 +6,8 @@ class ReservedIPv6Delete extends \Jane\Generated\DigitalOcean\Runtime\Client\Bas
 {
     protected $reserved_ipv6;
     /**
+     * Delete a Reserved IPv6
+     *
      * To delete a reserved IP and remove it from your account, send a DELETE request
      * to `/v2/reserved_ipv6/$RESERVED_IPV6`.
      * A successful request will receive a 204 status code with no body in response.

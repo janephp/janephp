@@ -5,6 +5,7 @@ namespace Docker\Api\Endpoint;
 class VolumeList extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * List volumes
      * @param array{
      *    "filters"?: string, //JSON encoded value of the filters (a `map[string][]string`) to
      *                        //process on the volumes list. Available filters:

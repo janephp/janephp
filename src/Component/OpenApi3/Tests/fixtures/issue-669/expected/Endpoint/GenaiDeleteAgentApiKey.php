@@ -7,6 +7,8 @@ class GenaiDeleteAgentApiKey extends \Jane\Generated\DigitalOcean\Runtime\Client
     protected $agent_uuid;
     protected $api_key_uuid;
     /**
+     * Delete API Key for an Agent
+     *
      * To delete an API key for an agent, send a DELETE request to `/v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}`.
      * @param string $agentUuid A unique identifier for your agent.
      * @param string $apiKeyUuid API key for an agent.

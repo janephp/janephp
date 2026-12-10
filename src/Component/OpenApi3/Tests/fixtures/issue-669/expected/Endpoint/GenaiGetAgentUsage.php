@@ -6,6 +6,8 @@ class GenaiGetAgentUsage extends \Jane\Generated\DigitalOcean\Runtime\Client\Bas
 {
     protected $uuid;
     /**
+     * Get Agent Usage
+     *
      * To get agent usage, send a GET request to `/v2/gen-ai/agents/{uuid}/usage`. Returns usage metrics for the specified agent within the provided time range.
      * @param string $uuid Agent id
      * @param array{

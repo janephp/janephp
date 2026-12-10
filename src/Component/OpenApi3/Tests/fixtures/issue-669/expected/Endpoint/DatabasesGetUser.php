@@ -7,6 +7,8 @@ class DatabasesGetUser extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseE
     protected $database_cluster_uuid;
     protected $username;
     /**
+     * Retrieve an Existing Database User
+     *
      * To show information about an existing database user, send a GET request to
      * `/v2/databases/$DATABASE_ID/users/$USERNAME`.
      * Note: User management is not supported for Caching or Valkey clusters.

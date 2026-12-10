@@ -6,6 +6,8 @@ class DropletActionsPost extends \Jane\Generated\DigitalOcean\Runtime\Client\Bas
 {
     protected $droplet_id;
     /**
+     * Initiate a Droplet Action
+     *
      * To initiate an action on a Droplet send a POST request to
      * `/v2/droplets/$DROPLET_ID/actions`. In the JSON body to the request,
      * set the `type` attribute to on of the supported action types:

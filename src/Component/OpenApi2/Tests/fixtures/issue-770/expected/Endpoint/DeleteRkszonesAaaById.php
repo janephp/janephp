@@ -7,6 +7,7 @@ class DeleteRkszonesAaaById extends \Jane\Component\OpenApi3\Tests\Expected\Issu
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to delete an AAA server.
      * @param string $zoneId
      * @param string $id
      * @param array{

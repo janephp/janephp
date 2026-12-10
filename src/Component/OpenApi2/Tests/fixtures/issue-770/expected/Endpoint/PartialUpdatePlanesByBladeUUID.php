@@ -6,6 +6,7 @@ class PartialUpdatePlanesByBladeUUID extends \Jane\Component\OpenApi3\Tests\Expe
 {
     protected $bladeUUID;
     /**
+     * Use this API command to modify the configuration of data plane.
      * @param string $bladeUUID
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemModifyDataPlane $body
      * @param array{

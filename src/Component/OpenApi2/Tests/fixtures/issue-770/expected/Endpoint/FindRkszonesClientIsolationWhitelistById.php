@@ -7,6 +7,7 @@ class FindRkszonesClientIsolationWhitelistById extends \Jane\Component\OpenApi3\
     protected $zoneId;
     protected $id;
     /**
+     * Retrieve an Client Isolation Whitelist.
      * @param string $zoneId
      * @param string $id
      * @param array{

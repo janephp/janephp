@@ -6,6 +6,8 @@ class NfsCreateAction extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEn
 {
     protected $nfs_id;
     /**
+     * Initiate an NFS action
+     *
      * To execute an action (such as resize) on a specified NFS share,
      * send a POST request to `/v2/nfs/{nfs_id}/actions`. In the JSON body
      * to the request, set the `type` attribute to on of the supported action types:

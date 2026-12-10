@@ -6,6 +6,8 @@ class ReservedIPsActionsPost extends \Jane\Generated\DigitalOcean\Runtime\Client
 {
     protected $reserved_ip;
     /**
+     * Initiate a Reserved IP Action
+     *
      * To initiate an action on a reserved IP send a POST request to
      * `/v2/reserved_ips/$RESERVED_IP/actions`. In the JSON body to the request,
      * set the `type` attribute to on of the supported action types:

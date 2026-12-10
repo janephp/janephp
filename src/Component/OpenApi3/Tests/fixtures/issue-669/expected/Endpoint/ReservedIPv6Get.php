@@ -6,6 +6,8 @@ class ReservedIPv6Get extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEn
 {
     protected $reserved_ipv6;
     /**
+     * Retrieve an Existing Reserved IPv6
+     *
      * To show information about a reserved IPv6, send a GET request to `/v2/reserved_ipv6/$RESERVED_IPV6`.
      * @param string $reservedIpv6 A reserved IPv6 address.
      */

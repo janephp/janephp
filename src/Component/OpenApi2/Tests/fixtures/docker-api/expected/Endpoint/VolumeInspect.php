@@ -6,6 +6,7 @@ class VolumeInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
 {
     protected $name;
     /**
+     * Inspect a volume
      * @param string $name Volume name or ID
      */
     public function __construct(string $name)

@@ -7,6 +7,7 @@ class DeleteRkszonesWlansL2ACLById extends \Jane\Component\OpenApi3\Tests\Expect
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to disable the layer 2 access control list (ACL) configuration of a WLAN.
      * @param string $zoneId
      * @param string $id
      * @param array{

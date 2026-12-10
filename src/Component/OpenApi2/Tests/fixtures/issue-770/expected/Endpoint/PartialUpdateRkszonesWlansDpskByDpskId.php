@@ -8,6 +8,7 @@ class PartialUpdateRkszonesWlansDpskByDpskId extends \Jane\Component\OpenApi3\Te
     protected $id;
     protected $dpskId;
     /**
+     * Use this API command to update DPSK info.
      * @param string $zoneId
      * @param string $id
      * @param string $dpskId

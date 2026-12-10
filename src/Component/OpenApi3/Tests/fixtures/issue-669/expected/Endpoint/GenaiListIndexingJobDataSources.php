@@ -6,6 +6,8 @@ class GenaiListIndexingJobDataSources extends \Jane\Generated\DigitalOcean\Runti
 {
     protected $indexing_job_uuid;
     /**
+     * List Data Sources for Indexing Job for a Knowledge Base
+     *
      * To list all datasources for an indexing job, send a GET request to `/v2/gen-ai/indexing_jobs/{indexing_job_uuid}/data_sources`.
      * @param string $indexingJobUuid Uuid of the indexing job
      */

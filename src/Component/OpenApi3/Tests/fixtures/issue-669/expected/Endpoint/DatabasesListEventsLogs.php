@@ -6,6 +6,8 @@ class DatabasesListEventsLogs extends \Jane\Generated\DigitalOcean\Runtime\Clien
 {
     protected $database_cluster_uuid;
     /**
+     * List all Events Logs
+     *
      * To list all of the cluster events, send a GET request to
      * `/v2/databases/$DATABASE_ID/events`.
      * The result will be a JSON object with a `events` key.

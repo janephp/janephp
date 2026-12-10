@@ -5,6 +5,8 @@ namespace Docker\Api\Endpoint;
 class SystemEvents extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * Monitor events
+     *
      * Stream real-time events from the server.
      *
      * Various objects within Docker report events when something happens to them.

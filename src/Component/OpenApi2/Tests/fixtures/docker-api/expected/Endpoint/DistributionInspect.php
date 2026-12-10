@@ -6,6 +6,8 @@ class DistributionInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implem
 {
     protected $name;
     /**
+     * Get image information from the registry
+     *
      * Return image digest and platform information by contacting the registry.
      *
      * @param string $name Image name or id

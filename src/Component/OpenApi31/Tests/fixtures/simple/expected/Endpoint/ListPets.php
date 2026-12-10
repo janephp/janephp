@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi31\Tests\Expected\Simple\Endpoint;
 class ListPets extends \Jane\Component\OpenApi31\Tests\Expected\Simple\Runtime\Client\BaseEndpoint implements \Jane\Component\OpenApi31\Tests\Expected\Simple\Runtime\Client\Endpoint
 {
     /**
+     * List all pets
      * @param array{
      *    "limit"?: int,
      * } $queryParameters

@@ -6,6 +6,8 @@ class GenaiGetAnthropicApiKey extends \Jane\Generated\DigitalOcean\Runtime\Clien
 {
     protected $api_key_uuid;
     /**
+     * Get Anthropic API Key
+     *
      * To retrieve details of an Anthropic API key, send a GET request to `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
      * @param string $apiKeyUuid API key ID
      */

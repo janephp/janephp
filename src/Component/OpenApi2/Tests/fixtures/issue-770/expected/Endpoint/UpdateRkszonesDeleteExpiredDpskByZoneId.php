@@ -6,6 +6,7 @@ class UpdateRkszonesDeleteExpiredDpskByZoneId extends \Jane\Component\OpenApi3\T
 {
     protected $zoneId;
     /**
+     * Use this API command to modify interval of delete expired DPSK of a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpskModifyDeleteExpiredDpsk $body
      * @param array{

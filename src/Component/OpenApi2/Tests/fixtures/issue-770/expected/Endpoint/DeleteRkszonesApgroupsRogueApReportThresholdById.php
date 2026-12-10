@@ -7,6 +7,7 @@ class DeleteRkszonesApgroupsRogueApReportThresholdById extends \Jane\Component\O
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to disable rogue AP report threshold override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{

@@ -6,6 +6,8 @@ class GenaiListAgentsByAnthropicKey extends \Jane\Generated\DigitalOcean\Runtime
 {
     protected $uuid;
     /**
+     * List agents by Anthropic key
+     *
      * List Agents by Anthropic Key.
      * @param string $uuid Unique ID of Anthropic key
      * @param array{

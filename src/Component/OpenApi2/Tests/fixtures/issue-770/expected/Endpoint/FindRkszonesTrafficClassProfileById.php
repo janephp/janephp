@@ -7,6 +7,7 @@ class FindRkszonesTrafficClassProfileById extends \Jane\Component\OpenApi3\Tests
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to retrieve a Traffic Class Profile of zone.
      * @param string $zoneId
      * @param string $id
      * @param array{

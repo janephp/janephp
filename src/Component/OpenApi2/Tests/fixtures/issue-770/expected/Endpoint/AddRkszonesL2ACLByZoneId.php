@@ -6,6 +6,7 @@ class AddRkszonesL2ACLByZoneId extends \Jane\Component\OpenApi3\Tests\Expected\I
 {
     protected $zoneId;
     /**
+     * Create a new L2 Access Control (for Firmware Versions less than 5.2).
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateL2ACL $body
      * @param array{

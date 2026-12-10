@@ -6,6 +6,8 @@ class SchemaUpdate extends \PicturePark\API\Runtime\Client\BaseEndpoint implemen
 {
     protected $id;
     /**
+     * Update schema
+     *
      * Updates an existing schema.
      * Depending on how much the schema is referenced by existing data, the operation can take a lot of time.
      * @param string $id The schema ID.

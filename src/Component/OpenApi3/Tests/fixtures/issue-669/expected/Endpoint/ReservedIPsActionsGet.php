@@ -7,6 +7,8 @@ class ReservedIPsActionsGet extends \Jane\Generated\DigitalOcean\Runtime\Client\
     protected $reserved_ip;
     protected $action_id;
     /**
+     * Retrieve an Existing Reserved IP Action
+     *
      * To retrieve the status of a reserved IP action, send a GET request to `/v2/reserved_ips/$RESERVED_IP/actions/$ACTION_ID`.
      * @param string $reservedIp A reserved IP address.
      * @param int $actionId A unique numeric ID that can be used to identify and reference an action.

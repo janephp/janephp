@@ -6,6 +6,8 @@ class ContentRestore extends \PicturePark\API\Runtime\Client\BaseEndpoint implem
 {
     protected $id;
     /**
+     * Restore content
+     *
      * Restores a previously deleted content.
      * @param string $id The content ID.
      * @param array{

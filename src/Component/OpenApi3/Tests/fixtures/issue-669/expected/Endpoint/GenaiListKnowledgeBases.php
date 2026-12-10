@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class GenaiListKnowledgeBases extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List Knowledge Bases
+     *
      * To list all knowledge bases, send a GET request to `/v2/gen-ai/knowledge_bases`.
      * @param array{
      *    "page"?: int, //Page number.

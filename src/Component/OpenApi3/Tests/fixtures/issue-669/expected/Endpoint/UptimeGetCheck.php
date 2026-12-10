@@ -6,6 +6,8 @@ class UptimeGetCheck extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEnd
 {
     protected $check_id;
     /**
+     * Retrieve an Existing Check
+     *
      * To show information about an existing check, send a GET request to `/v2/uptime/checks/$CHECK_ID`.
      * @param string $checkId A unique identifier for a check.
      */

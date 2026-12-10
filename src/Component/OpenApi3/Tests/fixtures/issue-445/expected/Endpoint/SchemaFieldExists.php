@@ -7,6 +7,8 @@ class SchemaFieldExists extends \PicturePark\API\Runtime\Client\BaseEndpoint imp
     protected $schemaId;
     protected $fieldId;
     /**
+     * Exists field in schema
+     *
      * Checks if the field in the specified schema already exists.
      * Also returns a flag indicating if the field was previously deleted and the ID can therefore not be reused.
      * @param string $schemaId The schema ID.

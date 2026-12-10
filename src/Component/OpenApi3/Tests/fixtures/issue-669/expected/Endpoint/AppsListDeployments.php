@@ -6,6 +6,8 @@ class AppsListDeployments extends \Jane\Generated\DigitalOcean\Runtime\Client\Ba
 {
     protected $app_id;
     /**
+     * List App Deployments
+     *
      * List all deployments of an app.
      * @param string $appId The app ID
      * @param array{

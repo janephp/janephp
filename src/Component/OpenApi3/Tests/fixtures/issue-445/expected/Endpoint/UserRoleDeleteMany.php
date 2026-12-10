@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class UserRoleDeleteMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Delete multiple user roles
+     *
      * Deletes the user roles specified by the IDs.
      * @param \PicturePark\API\Model\UserRoleDeleteManyRequest $requestBody
      */

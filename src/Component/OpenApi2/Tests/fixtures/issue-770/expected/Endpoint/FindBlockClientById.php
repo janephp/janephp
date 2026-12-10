@@ -6,6 +6,7 @@ class FindBlockClientById extends \Jane\Component\OpenApi3\Tests\Expected\Issue7
 {
     protected $id;
     /**
+     * Retrieve a Block Client.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

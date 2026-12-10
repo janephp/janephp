@@ -7,6 +7,7 @@ class DeleteRkszonesVendorSpecificAttributeProfilesById extends \Jane\Component\
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to delete a vendor specific attribute profile by ID.
      * @param string $zoneId
      * @param string $id
      * @param array{

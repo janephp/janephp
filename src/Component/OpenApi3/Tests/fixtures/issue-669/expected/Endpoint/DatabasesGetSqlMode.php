@@ -6,6 +6,8 @@ class DatabasesGetSqlMode extends \Jane\Generated\DigitalOcean\Runtime\Client\Ba
 {
     protected $database_cluster_uuid;
     /**
+     * Retrieve the SQL Modes for a MySQL Cluster
+     *
      * To retrieve the configured SQL modes for an existing MySQL cluster, send a GET request to `/v2/databases/$DATABASE_ID/sql_mode`.
      * The response will be a JSON object with a `sql_mode` key. This will be set to a string representing the configured SQL modes.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.

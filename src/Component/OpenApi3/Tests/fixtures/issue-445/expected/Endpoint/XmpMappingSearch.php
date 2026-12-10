@@ -5,6 +5,7 @@ namespace PicturePark\API\Endpoint;
 class XmpMappingSearch extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Searches for XMP mappings
      * @param \PicturePark\API\Model\XmpMappingEntrySearchRequest $requestBody
      */
     public function __construct(\PicturePark\API\Model\XmpMappingEntrySearchRequest $requestBody)

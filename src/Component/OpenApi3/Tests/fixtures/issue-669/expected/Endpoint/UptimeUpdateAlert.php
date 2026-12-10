@@ -7,6 +7,8 @@ class UptimeUpdateAlert extends \Jane\Generated\DigitalOcean\Runtime\Client\Base
     protected $check_id;
     protected $alert_id;
     /**
+     * Update an Alert
+     *
      * To update the settings of an Uptime alert, send a PUT request to `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`.
      * @param string $checkId A unique identifier for a check.
      * @param string $alertId A unique identifier for an alert.

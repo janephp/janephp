@@ -6,6 +6,8 @@ class UptimeListAlerts extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseE
 {
     protected $check_id;
     /**
+     * List All Alerts
+     *
      * To list all of the alerts for an Uptime check, send a GET request to `/v2/uptime/checks/$CHECK_ID/alerts`.
      * @param string $checkId A unique identifier for a check.
      * @param array{

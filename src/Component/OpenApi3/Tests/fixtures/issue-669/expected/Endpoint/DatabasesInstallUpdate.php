@@ -6,6 +6,8 @@ class DatabasesInstallUpdate extends \Jane\Generated\DigitalOcean\Runtime\Client
 {
     protected $database_cluster_uuid;
     /**
+     * Start Database Maintenance
+     *
      * To start the installation of updates for a database cluster, send a PUT request to `/v2/databases/$DATABASE_ID/install_update`.
      * A successful request will receive a 204 No Content status code with no body in response.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.

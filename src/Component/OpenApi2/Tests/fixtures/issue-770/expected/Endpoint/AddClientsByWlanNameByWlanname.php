@@ -6,6 +6,7 @@ class AddClientsByWlanNameByWlanname extends \Jane\Component\OpenApi3\Tests\Expe
 {
     protected $wlanname;
     /**
+     * Use this API command to query client by wlan name.
      * @param string $wlanname
      * @param mixed $body
      * @param array{

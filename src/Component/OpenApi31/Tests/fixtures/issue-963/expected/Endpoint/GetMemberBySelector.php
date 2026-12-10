@@ -7,6 +7,7 @@ class GetMemberBySelector extends \Jane\Component\OpenApi31\Tests\Expected\Issue
     protected $selector;
     protected $accept;
     /**
+     * Obtenir la fiche d'un adhérent
      * @param string $selector
      * @param array $accept Accept content header application/json|application/json;schema=member-details
      */

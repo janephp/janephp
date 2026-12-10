@@ -17,6 +17,9 @@ your dependencies.
 - OpenAPI 3.0.x
 - OpenAPI 3.1.x
 
+An OpenAPI 3.2.x document is generated as OpenAPI 3.1, with a warning: its 3.2 features are ignored. OpenAPI 4.0 and
+later are rejected.
+
 ## Installation
 
 Jane supports OpenAPI v2, v3.0 and v3.1. Depending on your OpenAPI version, the command line will detect which version to use
@@ -847,6 +850,22 @@ $apiClient = Vendor\Library\Generated\Client::create($myHttpClient, [], [], fals
 The parameter only exists on generated clients whose specification declares a server URL (OpenAPI 3 `servers`, OpenAPI 2
 `host` / `basePath`).
 
+For OpenAPI 3, the first server of the document is used:
+
+- each `{variable}` of its URL is replaced by the `default` of the variable. A variable without a `default` makes the
+  generation ignore the server, with a warning;
+- a relative URL (`/v1`) is resolved against the location of the document when it was loaded from an http(s) URL.
+  Otherwise, no server URL decorator is generated: the path of the server prefixes the URI of each endpoint
+  (`/v1/pets`), and the host comes from the `base_uri` of the HTTP client you give to `create`:
+
+```php
+$apiClient = Vendor\Library\Generated\Client::create(HttpClient::create(['base_uri' => 'https://api.example.com']));
+```
+
+The `servers` of a path item or an operation are used too: the URI of such an endpoint is absolute
+(`https://uploads.example.com/files`) and is sent as is, so it goes neither through the server URL of the document nor
+through the `base_uri` of your HTTP client.
+
 ### Having custom decorators
 
 The historical HTTPlug plugin system is replaced by plain **HTTP client decorator factories**. The second argument of
@@ -870,8 +889,12 @@ the ghost proxy for lazy ones.
 
 We do generate a plugin for each authentication method declared in your scheme. It does support:
 
-- `apiKey` in header & query for both OpenAPI v2 and v3.x
-- HTTP Basic & Bearer for OpenAPI v3.x
+- `apiKey` in header & query for both OpenAPI v2 and v3.x, and in cookie for OpenAPI v3.x
+- HTTP Basic for both OpenAPI v2 (`type: basic`) and v3.x, and HTTP Bearer for OpenAPI v3.x
+
+Other schemes (`oauth2`, `openIdConnect`, `mutualTLS`) generate no class, and other HTTP schemes (`digest`, ...) a class
+that sends no credentials: the generation prints a warning for each of them. Authenticate those requests with your own
+decorator, given in the second argument of the static `create` method.
 
 Quick example of how your authentication definition could look (OpenAPI v3):
 
@@ -894,7 +917,8 @@ When your OpenAPI definition contains it, Jane will generate an Authentication n
 authentication classes you need for your API. Each generated class implements
 `Jane\Component\OpenApiRuntime\Client\AuthenticationPlugin`: its `decorate(string $method, string $url, array &$options): void`
 method receives the Symfony HttpClient request options by reference — header based authentication adds data to the
-`headers` option, query parameter based authentication to the `query` option.
+`headers` option, query parameter based authentication to the `query` option, and cookie based authentication adds its
+`name=value` pair to the `Cookie` header, after the cookie parameters of the endpoint.
 
 Then you give all your authentication classes to
 `Jane\Component\OpenApiRuntime\Client\Plugin\AuthenticationRegistry` (a decorator factory), and pass it through the

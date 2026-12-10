@@ -19,6 +19,9 @@ class Registry implements RegistryInterface
     /** @var array<string, true> References whose target the class guessing already walked */
     private array $guessedReferences = [];
 
+    /** @var array<string, true> Messages about what the generation ignores or cannot do, without duplicates */
+    private array $warnings = [];
+
     public function addOutputDirectory(string $outputDirectory): void
     {
         $this->outputDirectories[] = $outputDirectory;
@@ -140,6 +143,27 @@ class Registry implements RegistryInterface
         }
 
         return false;
+    }
+
+    /**
+     * Reports something the generation ignores or cannot do: a GenerationWarningEvent
+     * is dispatched for it, and the console prints it.
+     *
+     * @experimental Part of the experimental generation events API (see ADR 0013)
+     */
+    public function addWarning(string $message): void
+    {
+        $this->warnings[$message] = true;
+    }
+
+    /**
+     * @experimental Part of the experimental generation events API (see ADR 0013)
+     *
+     * @return list<string> the warnings, in the order they were reported
+     */
+    public function getWarnings(): array
+    {
+        return array_keys($this->warnings);
     }
 
     public function getFirstSchema(): Schema

@@ -5,6 +5,7 @@ namespace Docker\Api\Endpoint;
 class BuildPrune extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * Delete builder cache
      * @param array{
      *    "keep-storage"?: int, //Amount of disk space in bytes to keep for cache
      *    "all"?: bool, //Remove all types of build cache

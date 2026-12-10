@@ -6,6 +6,7 @@ class DeleteL3AccessControlPoliciesById extends \Jane\Component\OpenApi3\Tests\E
 {
     protected $id;
     /**
+     * Delete a L3 Access Control Policy.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

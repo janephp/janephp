@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\Expected\ThrowUnexceptedStatusCode;
 class Client extends \Jane\Component\OpenApi3\Tests\Expected\ThrowUnexceptedStatusCode\Runtime\Client\Client
 {
     /**
+     * Add foo entity
      * @param null|\Jane\Component\OpenApi3\Tests\Expected\ThrowUnexceptedStatusCode\Model\FooPayload $requestBody
      * @throws \Jane\Component\OpenApi3\Tests\Expected\ThrowUnexceptedStatusCode\Exception\BadResponseException
      *

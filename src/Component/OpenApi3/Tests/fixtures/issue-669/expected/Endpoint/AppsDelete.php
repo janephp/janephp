@@ -6,6 +6,8 @@ class AppsDelete extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoin
 {
     protected $id;
     /**
+     * Delete an App
+     *
      * Delete an existing app. Once deleted, all active deployments will be permanently shut down and the app deleted. If needed, be sure to back up your app specification so that you may re-create it at a later time.
      * @param string $id The ID of the app
      */

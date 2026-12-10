@@ -2,11 +2,16 @@
 
 namespace Jane\Generated\DigitalOcean\Endpoint;
 
+/**
+ * @deprecated
+ */
 class KubernetesRecycleNodePool extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     protected $cluster_id;
     protected $node_pool_id;
     /**
+     * Recycle a Kubernetes Node Pool
+     *
      * The endpoint has been deprecated. Please use the DELETE
      * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID/nodes/$NODE_ID`
      * method instead.

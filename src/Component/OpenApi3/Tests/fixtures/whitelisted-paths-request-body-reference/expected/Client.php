@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\Expected\WhitelistedPathsRequestBodyRefe
 class Client extends \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPathsRequestBodyReference\Runtime\Client\Client
 {
     /**
+     * Add foo entity
      * @param null|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPathsRequestBodyReference\Model\FooPayload $requestBody
      * @throws \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPathsRequestBodyReference\Exception\BadResponseException
      *

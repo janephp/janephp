@@ -6,6 +6,7 @@ class UpdateProfilesHs20OperatorsById extends \Jane\Component\OpenApi3\Tests\Exp
 {
     protected $id;
     /**
+     * Use this API command to modify entire configuration of a Hotspot 2.0 Wi-Fi operator.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileHs20Operator $body
      * @param array{

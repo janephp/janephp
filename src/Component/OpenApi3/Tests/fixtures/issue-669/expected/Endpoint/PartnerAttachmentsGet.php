@@ -6,6 +6,8 @@ class PartnerAttachmentsGet extends \Jane\Generated\DigitalOcean\Runtime\Client\
 {
     protected $pa_id;
     /**
+     * Retrieve an existing partner attachment
+     *
      * To get the details of a partner attachment, send a `GET` request to
      * `/v2/partner_network_connect/attachments/{pa_id}`.
      * @param string $paId A unique identifier for a partner attachment.

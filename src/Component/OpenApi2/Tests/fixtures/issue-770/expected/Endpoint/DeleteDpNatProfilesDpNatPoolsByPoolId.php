@@ -7,6 +7,7 @@ class DeleteDpNatProfilesDpNatPoolsByPoolId extends \Jane\Component\OpenApi3\Tes
     protected $id;
     protected $poolId;
     /**
+     * Use this API command to delete DP NAT profile - pool.
      * @param string $id
      * @param string $poolId
      * @param array{

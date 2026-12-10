@@ -7,6 +7,7 @@ class FindRkszonesDhcpSiteDhcpProfileById extends \Jane\Component\OpenApi3\Tests
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to get DHCP Pool by pool's ID.
      * @param string $zoneId
      * @param string $id
      * @param array{

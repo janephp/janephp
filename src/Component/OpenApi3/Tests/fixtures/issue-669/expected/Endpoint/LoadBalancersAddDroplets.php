@@ -6,6 +6,8 @@ class LoadBalancersAddDroplets extends \Jane\Generated\DigitalOcean\Runtime\Clie
 {
     protected $lb_id;
     /**
+     * Add Droplets to a Load Balancer
+     *
      * To assign a Droplet to a load balancer instance, send a POST request to
      * `/v2/load_balancers/$LOAD_BALANCER_ID/droplets`. In the body of the request,
      * there should be a `droplet_ids` attribute containing a list of Droplet IDs.

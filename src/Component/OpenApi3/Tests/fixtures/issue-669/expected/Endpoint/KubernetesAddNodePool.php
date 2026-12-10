@@ -6,6 +6,8 @@ class KubernetesAddNodePool extends \Jane\Generated\DigitalOcean\Runtime\Client\
 {
     protected $cluster_id;
     /**
+     * Add a Node Pool to a Kubernetes Cluster
+     *
      * To add an additional node pool to a Kubernetes clusters, send a POST request
      * to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools` with the following
      * attributes.

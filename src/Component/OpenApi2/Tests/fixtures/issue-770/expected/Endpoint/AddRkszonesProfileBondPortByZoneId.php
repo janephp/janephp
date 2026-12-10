@@ -6,6 +6,7 @@ class AddRkszonesProfileBondPortByZoneId extends \Jane\Component\OpenApi3\Tests\
 {
     protected $zoneId;
     /**
+     * Create a new Bond Port Profile.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\BondPortCreateBondPortProfile $body
      * @param array{

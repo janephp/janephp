@@ -6,6 +6,7 @@ class ConfigUpdate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
 {
     protected $id;
     /**
+    * Update a Config
     * @param string $id The ID or name of the config
     * @param \Docker\Api\Model\ConfigSpec|null $body The spec of the config to update. Currently, only the Labels field
     can be updated. All other fields must remain unchanged from the

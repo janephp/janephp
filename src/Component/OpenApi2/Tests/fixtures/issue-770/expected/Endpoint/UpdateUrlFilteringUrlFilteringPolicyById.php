@@ -6,6 +6,7 @@ class UpdateUrlFilteringUrlFilteringPolicyById extends \Jane\Component\OpenApi3\
 {
     protected $id;
     /**
+     * Use this API command to modify a URL Filtering policy.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\UrlFilteringModifyUrlFilteringPolicy $body
      * @param array{

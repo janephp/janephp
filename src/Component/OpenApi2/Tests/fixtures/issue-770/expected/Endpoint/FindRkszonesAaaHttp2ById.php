@@ -7,6 +7,7 @@ class FindRkszonesAaaHttp2ById extends \Jane\Component\OpenApi3\Tests\Expected\I
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to retrieve an HTTP2 server of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{

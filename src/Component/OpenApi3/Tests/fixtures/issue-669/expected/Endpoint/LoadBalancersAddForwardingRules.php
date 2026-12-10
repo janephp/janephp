@@ -6,6 +6,8 @@ class LoadBalancersAddForwardingRules extends \Jane\Generated\DigitalOcean\Runti
 {
     protected $lb_id;
     /**
+     * Add Forwarding Rules to a Load Balancer
+     *
      * To add an additional forwarding rule to a load balancer instance, send a POST
      * request to `/v2/load_balancers/$LOAD_BALANCER_ID/forwarding_rules`. In the body
      * of the request, there should be a `forwarding_rules` attribute containing an

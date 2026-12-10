@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ContentCreate extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Create content
+     *
      * Create a single file-less content item. To import files, see [Transfer](#tag/Transfer).
      * @param \PicturePark\API\Model\ContentCreateRequest $requestBody
      * @param array{

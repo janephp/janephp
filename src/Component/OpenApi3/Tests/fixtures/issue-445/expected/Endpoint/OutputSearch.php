@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class OutputSearch extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Search output documents
+     *
      * ContentIds must be mandatory filled.
      * @param \PicturePark\API\Model\OutputSearchRequest $requestBody
      */

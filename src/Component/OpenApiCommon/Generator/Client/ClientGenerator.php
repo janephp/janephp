@@ -78,7 +78,7 @@ trait ClientGenerator
             new Node\Param(new Expr\Variable('additionalNormalizers'), new Expr\Array_(), new Node\Identifier('array')),
         ];
 
-        if ($this->needsServerPlugins($context->getCurrentSchema()->getParsed())) {
+        if ($this->needsServerPlugins($context->getCurrentSchema()->getParsed(), $context->getCurrentSchema()->getOrigin())) {
             $params[] = new Node\Param(
                 new Expr\Variable('applyServerPlugins'),
                 new Expr\ConstFetch(new Name('true')),

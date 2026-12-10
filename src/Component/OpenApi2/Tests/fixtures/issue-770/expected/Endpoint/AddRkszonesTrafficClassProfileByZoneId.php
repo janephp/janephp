@@ -6,6 +6,7 @@ class AddRkszonesTrafficClassProfileByZoneId extends \Jane\Component\OpenApi3\Te
 {
     protected $zoneId;
     /**
+     * Use this API command to create a new Traffic Class Profile of a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateTrafficClassProfile $body
      * @param array{

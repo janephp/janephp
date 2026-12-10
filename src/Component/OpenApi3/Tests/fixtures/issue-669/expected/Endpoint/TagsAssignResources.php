@@ -6,6 +6,8 @@ class TagsAssignResources extends \Jane\Generated\DigitalOcean\Runtime\Client\Ba
 {
     protected $tag_id;
     /**
+     * Tag a Resource
+     *
      * Resources can be tagged by sending a POST request to
      * `/v2/tags/$TAG_NAME/resources` with an array of json objects containing
      * `resource_id` and `resource_type` attributes.

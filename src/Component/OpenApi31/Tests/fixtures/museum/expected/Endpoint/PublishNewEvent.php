@@ -5,6 +5,8 @@ namespace Jane\Component\OpenApi31\Tests\Expected\Museum\Endpoint;
 class PublishNewEvent extends \Jane\Component\OpenApi31\Tests\Expected\Museum\Runtime\Client\BaseEndpoint implements \Jane\Component\OpenApi31\Tests\Expected\Museum\Runtime\Client\Endpoint
 {
     /**
+     * New special event added
+     *
      * Publish details of a new or updated event.
      * @param null|\Jane\Component\OpenApi31\Tests\Expected\Museum\Model\SpecialEvent $requestBody
      */

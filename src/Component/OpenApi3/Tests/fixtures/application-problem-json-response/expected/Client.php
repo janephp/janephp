@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\Expected\ApplicationProblemJsonResponse;
 class Client extends \Jane\Component\OpenApi3\Tests\Expected\ApplicationProblemJsonResponse\Runtime\Client\Client
 {
     /**
+     * Add foo entity
      * @param null|\Jane\Component\OpenApi3\Tests\Expected\ApplicationProblemJsonResponse\Model\FooPayload $requestBody
      * @throws \Jane\Component\OpenApi3\Tests\Expected\ApplicationProblemJsonResponse\Exception\PostFooBadRequestException
      * @throws \Jane\Component\OpenApi3\Tests\Expected\ApplicationProblemJsonResponse\Exception\PostFooInternalServerErrorException

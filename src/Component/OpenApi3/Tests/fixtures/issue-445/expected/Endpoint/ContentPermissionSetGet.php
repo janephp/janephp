@@ -6,6 +6,8 @@ class ContentPermissionSetGet extends \PicturePark\API\Runtime\Client\BaseEndpoi
 {
     protected $id;
     /**
+     * Get content permission set
+     *
      * Gets the content permission set detail information by the content permission set ID.
      * @param string $id Content permission set ID.
      */

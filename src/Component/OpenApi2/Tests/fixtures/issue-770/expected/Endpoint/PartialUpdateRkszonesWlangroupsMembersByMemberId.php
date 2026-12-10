@@ -8,6 +8,7 @@ class PartialUpdateRkszonesWlangroupsMembersByMemberId extends \Jane\Component\O
     protected $id;
     protected $memberId;
     /**
+     * Use this API command to modify a member of a WLAN group.
      * @param string $zoneId
      * @param string $id
      * @param string $memberId

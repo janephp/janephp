@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ContentPermissionSetCreate extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Create content permission set
+     *
      * Creates new content permission set based on supplied request.
      * @param \PicturePark\API\Model\ContentPermissionSetCreateRequest $requestBody
      */

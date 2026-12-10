@@ -6,6 +6,7 @@ class DeleteApsRadioConfigRadio24gTxPowerByApMac extends \Jane\Component\OpenApi
 {
     protected $apMac;
     /**
+     * Use this API command to disable the AP level override of the 2.4GHz radio txPower. The access point will take its group's configuration or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

@@ -6,6 +6,8 @@ class RegistriesGetGarbageCollection extends \Jane\Generated\DigitalOcean\Runtim
 {
     protected $registry_name;
     /**
+     * [Public Preview] Get Active Garbage Collection
+     *
      * To get information about the currently-active garbage collection for a registry, send a GET request to `/v2/registry/$REGISTRY_NAME/garbage-collection`.
      * @param string $registryName The name of a container registry.
      */

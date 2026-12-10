@@ -6,6 +6,7 @@ class UpdateFirewallProfilesById extends \Jane\Component\OpenApi3\Tests\Expected
 {
     protected $id;
     /**
+     * Modify a Firewall Profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyFirewallProfile $body
      * @param array{

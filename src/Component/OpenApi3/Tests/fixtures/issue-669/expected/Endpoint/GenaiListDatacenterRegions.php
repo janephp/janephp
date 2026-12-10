@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class GenaiListDatacenterRegions extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List Datacenter Regions
+     *
      * To list all datacenter regions, send a GET request to `/v2/gen-ai/regions`.
      * @param array{
      *    "serves_inference"?: bool, //Include datacenters that serve inference.

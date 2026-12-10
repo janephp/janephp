@@ -6,6 +6,8 @@ class DropletsGetDestroyAssociatedResourcesStatus extends \Jane\Generated\Digita
 {
     protected $droplet_id;
     /**
+     * Check Status of a Droplet Destroy with Associated Resources Request
+     *
      * To check on the status of a request to destroy a Droplet with its associated
      * resources, send a GET request to the
      * `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/status` endpoint.

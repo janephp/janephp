@@ -6,6 +6,7 @@ class PartialUpdateApRulesById extends \Jane\Component\OpenApi3\Tests\Expected\I
 {
     protected $id;
     /**
+     * Use this API command to modify the configuration of AP Registration Rules profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AprulesModifyApRule $body
      * @param array{

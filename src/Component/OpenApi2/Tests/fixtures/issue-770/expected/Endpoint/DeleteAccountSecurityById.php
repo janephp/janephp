@@ -6,6 +6,7 @@ class DeleteAccountSecurityById extends \Jane\Component\OpenApi3\Tests\Expected\
 {
     protected $id;
     /**
+     * Use this API command to delete the account security profile by id.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AccountSecurityProfileDelete $body
      * @param array{

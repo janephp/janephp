@@ -6,6 +6,8 @@ class GenaiDeleteAgent extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseE
 {
     protected $uuid;
     /**
+     * Delete an Agent
+     *
      * To delete an agent, send a DELETE request to `/v2/gen-ai/agents/{uuid}`.
      * @param string $uuid Unique agent id
      */

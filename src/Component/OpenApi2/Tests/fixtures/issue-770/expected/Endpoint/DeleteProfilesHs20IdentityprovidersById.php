@@ -6,6 +6,7 @@ class DeleteProfilesHs20IdentityprovidersById extends \Jane\Component\OpenApi3\T
 {
     protected $id;
     /**
+     * Use this API command to delete a Hotspot 2.0 identity provider.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

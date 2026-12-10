@@ -7,6 +7,7 @@ class PartialUpdateRkszonesWlansById extends \Jane\Component\OpenApi3\Tests\Expe
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to modify the configuration of a WLAN.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanModifyWlan $body

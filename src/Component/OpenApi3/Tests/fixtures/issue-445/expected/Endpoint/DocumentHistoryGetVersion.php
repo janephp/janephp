@@ -8,6 +8,8 @@ class DocumentHistoryGetVersion extends \PicturePark\API\Runtime\Client\BaseEndp
     protected $documentId;
     protected $documentVersion;
     /**
+     * Get version
+     *
      * Gets a specific version of a document.
      * @param string $documentType The type of the document (e.g. Content).
      * @param string $documentId The ID of the document (e.g. contentId).

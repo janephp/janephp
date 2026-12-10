@@ -6,6 +6,7 @@ class DeleteApsApMgmtVlanByApMac extends \Jane\Component\OpenApi3\Tests\Expected
 {
     protected $apMac;
     /**
+     * Disable AP Management Vlan Override of an AP.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

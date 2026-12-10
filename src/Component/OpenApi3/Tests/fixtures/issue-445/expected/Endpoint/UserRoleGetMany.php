@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class UserRoleGetMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Get multiple user roles
+     *
      * Gets multiple user role details by the user role IDs. Can fetch maximum of 100 user roles at once.
      * @param array{
      *    "ids"?: array, //User role IDs to get information about.

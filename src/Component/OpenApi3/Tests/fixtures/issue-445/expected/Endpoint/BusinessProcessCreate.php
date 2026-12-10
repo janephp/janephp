@@ -5,6 +5,7 @@ namespace PicturePark\API\Endpoint;
 class BusinessProcessCreate extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Create business process
      * @param \PicturePark\API\Model\BusinessProcessCreateRequest $requestBody
      */
     public function __construct(\PicturePark\API\Model\BusinessProcessCreateRequest $requestBody)

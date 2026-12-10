@@ -6,6 +6,8 @@ class FirewallsDeleteDroplets extends \Jane\Generated\DigitalOcean\Runtime\Clien
 {
     protected $firewall_id;
     /**
+     * Remove Droplets from a Firewall
+     *
      * To remove a Droplet from a firewall, send a DELETE request to
      * `/v2/firewalls/$FIREWALL_ID/droplets`. In the body of the request, there should
      * be a `droplet_ids` attribute containing a list of Droplet IDs.

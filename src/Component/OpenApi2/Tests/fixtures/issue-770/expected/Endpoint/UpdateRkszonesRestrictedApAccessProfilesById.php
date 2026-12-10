@@ -7,6 +7,7 @@ class UpdateRkszonesRestrictedApAccessProfilesById extends \Jane\Component\OpenA
     protected $zoneId;
     protected $id;
     /**
+     * Modify a Restricted AP Access Profile.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyRestrictedApAccessProfile $body

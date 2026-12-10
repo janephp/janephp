@@ -6,6 +6,8 @@ class LoadBalancersUpdate extends \Jane\Generated\DigitalOcean\Runtime\Client\Ba
 {
     protected $lb_id;
     /**
+     * Update a Load Balancer
+     *
      * To update a load balancer's settings, send a PUT request to
      * `/v2/load_balancers/$LOAD_BALANCER_ID`. The request should contain a full
      * representation of the load balancer including existing attributes. It may

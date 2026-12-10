@@ -6,6 +6,8 @@ class TaskLogs extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docke
 {
     protected $id;
     /**
+     * Get task logs
+     *
      * Get `stdout` and `stderr` logs from a task.
      * See also [`/containers/{id}/logs`](#operation/ContainerLogs).
      *

@@ -6,6 +6,8 @@ class DatabasesGetConfig extends \Jane\Generated\DigitalOcean\Runtime\Client\Bas
 {
     protected $database_cluster_uuid;
     /**
+     * Retrieve an Existing Database Cluster Configuration
+     *
      * Shows configuration parameters for an existing database cluster by sending a GET request to
      * `/v2/databases/$DATABASE_ID/config`.
      * The response is a JSON object with a `config` key, which is set to an object

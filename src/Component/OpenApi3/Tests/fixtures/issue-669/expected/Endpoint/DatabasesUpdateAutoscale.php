@@ -6,6 +6,8 @@ class DatabasesUpdateAutoscale extends \Jane\Generated\DigitalOcean\Runtime\Clie
 {
     protected $database_cluster_uuid;
     /**
+     * Configure Autoscale Settings for a Database Cluster
+     *
      * To configure autoscale settings for an existing database cluster, send a PUT request to `/v2/databases/$DATABASE_ID/autoscale`, specifying the autoscale configuration.
      * A successful request will receive a 204 No Content status code with no body in response.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.

@@ -7,6 +7,7 @@ class DeleteRkszonesWlansAccountingServiceOrProfileById extends \Jane\Component\
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to disable the accounting of a WLAN.
      * @param string $zoneId
      * @param string $id
      * @param array{

@@ -7,6 +7,7 @@ class DeleteRkszonesApgroupsRadioConfigRadio6gMulticastUplinkRateLimitById exten
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to disable 6G multicast uplink rate limit override for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{

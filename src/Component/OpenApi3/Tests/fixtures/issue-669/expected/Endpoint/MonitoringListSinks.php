@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class MonitoringListSinks extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Lists all sinks
+     *
      * To list all sinks, send a GET request to `/v2/monitoring/sinks`.
      * @param array{
      *    "resource_id"?: string, //A unique URN for a resource.

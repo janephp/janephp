@@ -6,6 +6,7 @@ class ServiceDelete extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
 {
     protected $id;
     /**
+     * Delete a service
      * @param string $id ID or name of service.
      */
     public function __construct(string $id)

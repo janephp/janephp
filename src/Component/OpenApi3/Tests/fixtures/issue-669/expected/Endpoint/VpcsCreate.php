@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class VpcsCreate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create a New VPC
+     *
      * To create a VPC, send a POST request to `/v2/vpcs` specifying the attributes
      * in the table below in the JSON body.
      * **Note:** If you do not currently have a VPC network in a specific datacenter

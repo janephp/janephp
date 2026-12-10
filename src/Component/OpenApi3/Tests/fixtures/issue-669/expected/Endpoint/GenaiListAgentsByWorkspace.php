@@ -6,6 +6,8 @@ class GenaiListAgentsByWorkspace extends \Jane\Generated\DigitalOcean\Runtime\Cl
 {
     protected $workspace_uuid;
     /**
+     * List agents by Workspace
+     *
      * To list all agents by a Workspace, send a GET request to `/v2/gen-ai/workspaces/{workspace_uuid}/agents`.
      * @param string $workspaceUuid Workspace UUID.
      * @param array{

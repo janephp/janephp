@@ -8,6 +8,7 @@ class AddRkszonesApgroupsMembersByApMac extends \Jane\Component\OpenApi3\Tests\E
     protected $id;
     protected $apMac;
     /**
+     * Use this API command to add a member AP to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param string $apMac

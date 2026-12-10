@@ -5,6 +5,7 @@ namespace Docker\Api\Endpoint;
 class SwarmLeave extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * Leave a swarm
      * @param array{
      *    "force"?: bool, //Force leave swarm, even if this is the last manager or that it will
      *                    //break the cluster.

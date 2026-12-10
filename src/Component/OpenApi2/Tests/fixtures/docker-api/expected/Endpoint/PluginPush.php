@@ -6,6 +6,8 @@ class PluginPush extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
 {
     protected $name;
     /**
+     * Push a plugin
+     *
      * Push a plugin to the registry.
      *
      * @param string $name The name of the plugin. The `:latest` tag is optional, and is the

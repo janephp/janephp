@@ -7,6 +7,8 @@ class GetSpecialEvent extends \Jane\Component\OpenApi31\Tests\Expected\Museum\Ru
     protected $eventId;
     protected $accept;
     /**
+     * Get special event
+     *
      * Get details about a special event.
      * @param string $eventId Identifier for a special event.
      * @param array $accept Accept content header application/json|application/problem+json

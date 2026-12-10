@@ -6,6 +6,7 @@ class PartialUpdateProfilesHs20IdentityprovidersById extends \Jane\Component\Ope
 {
     protected $id;
     /**
+     * Use this API command to modify the configuration of a Hotspot 2.0 identity provider.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileHs20Provider $body
      * @param array{

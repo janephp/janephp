@@ -7,6 +7,8 @@ class KubernetesDeleteNodePool extends \Jane\Generated\DigitalOcean\Runtime\Clie
     protected $cluster_id;
     protected $node_pool_id;
     /**
+     * Delete a Node Pool in a Kubernetes Cluster
+     *
      * To delete a node pool, send a DELETE request to
      * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID`.
      * A 204 status code with no body will be returned in response to a successful

@@ -7,6 +7,7 @@ class DeleteRkszonesWlansDiffServProfileById extends \Jane\Component\OpenApi3\Te
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to disable the DiffServ profile of a WLAN.
      * @param string $zoneId
      * @param string $id
      * @param array{

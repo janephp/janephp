@@ -7,6 +7,7 @@ class AddRkszonesWlansQosMapsById extends \Jane\Component\OpenApi3\Tests\Expecte
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to enable Qos Map Set of a WLAN.
      * @param string $zoneId
      * @param string $id
      * @param array{

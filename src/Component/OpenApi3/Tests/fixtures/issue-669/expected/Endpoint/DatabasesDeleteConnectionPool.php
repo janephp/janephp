@@ -7,6 +7,8 @@ class DatabasesDeleteConnectionPool extends \Jane\Generated\DigitalOcean\Runtime
     protected $database_cluster_uuid;
     protected $pool_name;
     /**
+     * Delete a Connection Pool (PostgreSQL)
+     *
      * To delete a specific connection pool for a PostgreSQL database cluster, send
      * a DELETE request to `/v2/databases/$DATABASE_ID/pools/$POOL_NAME`.
      * A status of 204 will be given. This indicates that the request was processed

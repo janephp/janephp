@@ -6,6 +6,7 @@ class PartialUpdateIdentityPackagesById extends \Jane\Component\OpenApi3\Tests\E
 {
     protected $id;
     /**
+     * Use this API command to modify the configuration of subscription package.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityModifySubscriptionPackage $body
      * @param array{

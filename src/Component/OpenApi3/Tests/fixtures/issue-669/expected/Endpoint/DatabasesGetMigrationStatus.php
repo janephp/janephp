@@ -6,6 +6,8 @@ class DatabasesGetMigrationStatus extends \Jane\Generated\DigitalOcean\Runtime\C
 {
     protected $database_cluster_uuid;
     /**
+     * Retrieve the Status of an Online Migration
+     *
      * To retrieve the status of the most recent online migration, send a GET request to `/v2/databases/$DATABASE_ID/online-migration`.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.
      */

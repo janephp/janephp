@@ -6,6 +6,8 @@ class MonitoringDeleteAlertPolicy extends \Jane\Generated\DigitalOcean\Runtime\C
 {
     protected $alert_uuid;
     /**
+     * Delete an Alert Policy
+     *
      * To delete an alert policy, send a DELETE request to `/v2/monitoring/alerts/{alert_uuid}`
      * @param string $alertUuid A unique identifier for an alert policy.
      */

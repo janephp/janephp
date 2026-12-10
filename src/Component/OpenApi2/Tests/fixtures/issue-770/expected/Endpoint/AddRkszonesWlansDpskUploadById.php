@@ -7,6 +7,7 @@ class AddRkszonesWlansDpskUploadById extends \Jane\Component\OpenApi3\Tests\Expe
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to upload DPSK file of a WLAN (CSV file and Content-Type multipart/form-data ONLY).
      * @param string $zoneId
      * @param string $id
      * @param array{

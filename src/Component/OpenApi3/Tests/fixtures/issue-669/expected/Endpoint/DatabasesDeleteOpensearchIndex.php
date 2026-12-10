@@ -7,6 +7,8 @@ class DatabasesDeleteOpensearchIndex extends \Jane\Generated\DigitalOcean\Runtim
     protected $database_cluster_uuid;
     protected $index_name;
     /**
+     * Delete Index for OpenSearch Cluster
+     *
      * To delete a single index within OpenSearch cluster, send a DELETE request
      * to `/v2/databases/$DATABASE_ID/indexes/$INDEX_NAME`.
      * A status of 204 will be given. This indicates that the request was

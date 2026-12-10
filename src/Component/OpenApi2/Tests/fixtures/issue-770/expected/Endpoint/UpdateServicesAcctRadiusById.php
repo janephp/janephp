@@ -6,6 +6,7 @@ class UpdateServicesAcctRadiusById extends \Jane\Component\OpenApi3\Tests\Expect
 {
     protected $id;
     /**
+     * Use this API command to modify entire RADIUS accounting service.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceModifyEntireRadiusAccounting $body
      * @param array{

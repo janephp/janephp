@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class FirewallsList extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List All Firewalls
+     *
      * To list all of the firewalls available on your account, send a GET request to `/v2/firewalls`.
      * @param array{
      *    "per_page"?: int, //Number of items returned per page

@@ -6,6 +6,8 @@ class BusinessProcessCancel extends \PicturePark\API\Runtime\Client\BaseEndpoint
 {
     protected $id;
     /**
+     * Cancel business process
+     *
      * Only available if the business process indicates support for cancellation in SupportsCancellation.
      * @param string $id The business process id.
      */

@@ -6,6 +6,8 @@ class DatabasesGetKafkaSchemaConfig extends \Jane\Generated\DigitalOcean\Runtime
 {
     protected $database_cluster_uuid;
     /**
+     * Retrieve Schema Registry Configuration for a kafka Cluster
+     *
      * To retrieve the Schema Registry configuration for a Kafka cluster, send a GET request to
      * `/v2/databases/$DATABASE_ID/schema-registry/config`.
      * The response is a JSON object with a `compatibility_level` key, which is set to an object

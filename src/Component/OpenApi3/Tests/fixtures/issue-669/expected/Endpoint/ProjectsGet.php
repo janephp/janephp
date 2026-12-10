@@ -6,6 +6,8 @@ class ProjectsGet extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoi
 {
     protected $project_id;
     /**
+     * Retrieve an Existing Project
+     *
      * To get a project, send a GET request to `/v2/projects/$PROJECT_ID`.
      * @param string $projectId A unique identifier for a project.
      */

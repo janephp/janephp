@@ -6,6 +6,8 @@ class PartnerAttachmentsPatch extends \Jane\Generated\DigitalOcean\Runtime\Clien
 {
     protected $pa_id;
     /**
+     * Update an existing partner attachment
+     *
      * To update an existing partner attachment, send a `PATCH` request to
      * `/v2/partner_network_connect/attachments/{pa_id}` with a JSON object containing the
      * fields to be updated.

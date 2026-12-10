@@ -7,6 +7,7 @@ class FindRkszonesDevicePolicyById extends \Jane\Component\OpenApi3\Tests\Expect
     protected $zoneId;
     protected $id;
     /**
+     * Retrieve a Device Policy Profile (for Firmware Versions less than 5.2).
      * @param string $zoneId
      * @param string $id
      * @param array{

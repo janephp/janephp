@@ -8,6 +8,8 @@ class ContentDownloadThumbnail extends \PicturePark\API\Runtime\Client\BaseEndpo
     protected $size;
     protected $accept;
     /**
+     * Download thumbnail
+     *
      * Provides a lightweight endpoint to download content thumbnails.
      * @param string $id The content ID.
      * @param string $size Thumbnail size. Either small, medium or large.

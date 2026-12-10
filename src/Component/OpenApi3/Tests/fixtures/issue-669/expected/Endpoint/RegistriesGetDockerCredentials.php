@@ -6,6 +6,8 @@ class RegistriesGetDockerCredentials extends \Jane\Generated\DigitalOcean\Runtim
 {
     protected $registry_name;
     /**
+     * [Public Preview] Get Docker Credentials By Registry Name
+     *
      * In order to access your container registry with the Docker client or from a
      * Kubernetes cluster, you will need to configure authentication. The necessary
      * JSON configuration can be retrieved by sending a GET request to

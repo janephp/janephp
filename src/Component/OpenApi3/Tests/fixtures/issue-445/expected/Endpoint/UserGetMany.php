@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class UserGetMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Get multiple users
+     *
      * Can fetch 100 users at most.
      * @param array{
      *    "ids"?: array, //User IDs.

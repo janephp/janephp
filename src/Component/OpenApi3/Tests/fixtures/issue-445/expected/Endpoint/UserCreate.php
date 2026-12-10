@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class UserCreate extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Create user
+     *
      * User will not be invited.
      * @param \PicturePark\API\Model\UserCreateRequest $requestBody
      */

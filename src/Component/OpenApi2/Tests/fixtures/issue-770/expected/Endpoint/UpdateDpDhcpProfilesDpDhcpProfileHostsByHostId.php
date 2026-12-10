@@ -7,6 +7,7 @@ class UpdateDpDhcpProfilesDpDhcpProfileHostsByHostId extends \Jane\Component\Ope
     protected $id;
     protected $hostId;
     /**
+     * Use this API command to modify DP DHCP profile - host.
      * @param string $id
      * @param string $hostId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileDpDhcpProfileHostBO $body

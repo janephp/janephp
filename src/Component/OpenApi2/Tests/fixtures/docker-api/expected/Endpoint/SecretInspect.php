@@ -6,6 +6,7 @@ class SecretInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
 {
     protected $id;
     /**
+     * Inspect a secret
      * @param string $id ID of the secret
      */
     public function __construct(string $id)

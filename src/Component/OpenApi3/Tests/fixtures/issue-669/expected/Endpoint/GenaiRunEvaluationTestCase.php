@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class GenaiRunEvaluationTestCase extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Run an Evaluation Test Case
+     *
      * To run an evaluation test case, send a POST request to `/v2/gen-ai/evaluation_runs`.
      * @param null|\Jane\Generated\DigitalOcean\Model\ApiRunEvaluationTestCaseInputPublic $requestBody
      */

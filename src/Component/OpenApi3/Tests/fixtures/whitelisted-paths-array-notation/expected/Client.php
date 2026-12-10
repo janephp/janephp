@@ -5,6 +5,8 @@ namespace Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation;
 class Client extends \Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Runtime\Client\Client
 {
     /**
+     * Returns hydrated Tweet objects
+     *
      * Returns a variety of information about the Tweet specified by the requested ID
      * @param array{
      *    "ids": array, //A comma separated list of Tweet IDs. Up to 100 are allowed in a single request.
@@ -24,6 +26,8 @@ class Client extends \Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation
         return $this->executeEndpoint(new \Jane\OpenApi3\Tests\Expected\WhitelistedPathsArrayNotation\Endpoint\FindTweetsById($queryParameters, $accept));
     }
     /**
+     * Add or delete rules from a user's active rule set.
+     *
      * Add or delete rules from a user's active rule set. Users can provide unique, optionally tagged rules to add. Users can delete their entire rule set or a subset specified by rule ids or values.
      * @param mixed $requestBody
      * @param array{

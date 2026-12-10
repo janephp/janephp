@@ -6,6 +6,8 @@ class GenaiCreateAgentApiKey extends \Jane\Generated\DigitalOcean\Runtime\Client
 {
     protected $agent_uuid;
     /**
+     * Create an Agent API Key
+     *
      * To create an agent API key, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/api_keys`.
      * @param string $agentUuid Agent id
      * @param null|\Jane\Generated\DigitalOcean\Model\ApiCreateAgentAPIKeyInputPublic $requestBody

@@ -8,6 +8,7 @@ class DeleteRkszonesWlangroupsMembersVlanOverrideByMemberId extends \Jane\Compon
     protected $id;
     protected $memberId;
     /**
+     * Use this API command to disable a member VLAN override of a WLAN group.
      * @param string $zoneId
      * @param string $id
      * @param string $memberId

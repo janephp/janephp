@@ -6,6 +6,8 @@ class CreatePlanet extends \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy
 {
     protected $accept;
     /**
+     * Create a planet
+     *
      * Time to play god and create a new planet. What do you think? Ah, don't think too much. What could go wrong anyway?
      * @param null|\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Planet $requestBody
      * @param array $accept Accept content header application/json|application/xml

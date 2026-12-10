@@ -6,6 +6,7 @@ class TransferGet extends \PicturePark\API\Runtime\Client\BaseEndpoint implement
 {
     protected $id;
     /**
+     * Get transfer details
      * @param string $id ID of transfer.
      */
     public function __construct(string $id)

@@ -6,6 +6,8 @@ class ImageActionsList extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseE
 {
     protected $image_id;
     /**
+     * List All Actions for an Image
+     *
      * To retrieve all actions that have been executed on an image, send a GET request to `/v2/images/$IMAGE_ID/actions`.
      * @param int $imageId A unique number that can be used to identify and reference a specific image.
      */

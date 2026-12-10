@@ -6,6 +6,8 @@ class DatabasesCreateKafkaTopic extends \Jane\Generated\DigitalOcean\Runtime\Cli
 {
     protected $database_cluster_uuid;
     /**
+     * Create Topic for a Kafka Cluster
+     *
      * To create a topic attached to a Kafka cluster, send a POST request to
      * `/v2/databases/$DATABASE_ID/topics`.
      * The result will be a JSON object with a `topic` key.

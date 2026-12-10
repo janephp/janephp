@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ContentAggregateOnChannel extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Aggregate contents on channel
+     *
      * Aggregates content by content fields values as specified in the aggregators saved on a channel.
      * @param \PicturePark\API\Model\ContentAggregationOnChannelRequest $requestBody
      */

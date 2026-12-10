@@ -7,6 +7,7 @@ class PartialUpdateRkszonesDevicePolicyById extends \Jane\Component\OpenApi3\Tes
     protected $zoneId;
     protected $id;
     /**
+     * Modify a specific Device Policy Profile (for Firmware Versions less than 5.2).
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DevicePolicyModifyDevicePolicy $body

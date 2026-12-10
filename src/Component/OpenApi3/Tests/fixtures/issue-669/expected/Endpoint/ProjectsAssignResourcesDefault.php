@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class ProjectsAssignResourcesDefault extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Assign Resources to Default Project
+     *
      * To assign resources to your default project, send a POST request to `/v2/projects/default/resources`.
      * You must have both project:update and <resource>:read scopes to assign new resources. For example, to assign a Droplet to the default project, include both the `project:update` and `droplet:read` scopes.
      * @param \Jane\Generated\DigitalOcean\Model\ProjectAssignment $requestBody

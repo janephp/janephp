@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ContentGetReferencesMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Get many content references
+     *
      * Gets references (list items, contents, shares) to content documents defined by IDs.
      * @param \PicturePark\API\Model\ContentManyReferencesRequest $requestBody
      */

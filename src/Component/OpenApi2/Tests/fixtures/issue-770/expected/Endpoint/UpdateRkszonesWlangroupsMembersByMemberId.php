@@ -8,6 +8,7 @@ class UpdateRkszonesWlangroupsMembersByMemberId extends \Jane\Component\OpenApi3
     protected $id;
     protected $memberId;
     /**
+     * Use this API command to modify the member's entire information of a WLAN group.
      * @param string $zoneId
      * @param string $id
      * @param string $memberId

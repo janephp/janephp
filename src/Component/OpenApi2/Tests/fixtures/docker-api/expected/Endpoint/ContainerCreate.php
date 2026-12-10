@@ -5,6 +5,7 @@ namespace Docker\Api\Endpoint;
 class ContainerCreate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * Create a container
      * @param \Docker\Api\Model\ContainersCreatePostBody $body Container to create
      * @param array{
      *    "name"?: string, //Assign the specified name to the container. Must match

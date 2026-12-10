@@ -10,6 +10,7 @@ use Jane\Component\OpenApi3\Guesser\GuessClass;
 use Jane\Component\OpenApi3\JsonSchema\Model\Parameter;
 use Jane\Component\OpenApi3\JsonSchema\Model\Schema;
 use Jane\Component\OpenApiCommon\Generator\Endpoint\PathParameterNameTrait;
+use Jane\Component\OpenApiCommon\Generator\Endpoint\ServerUriPrefixTrait;
 use Jane\Component\OpenApiCommon\Guesser\Guess\OperationGuess;
 use PhpParser\Modifiers;
 use PhpParser\Node\Arg;
@@ -23,9 +24,11 @@ trait GetGetUriTrait
 {
     use InflectorTrait;
     use PathParameterNameTrait;
+    use ServerUriPrefixTrait;
 
     public function getGetUri(OperationGuess $operation, GuessClass $guessClass, ?Context $context = null): Stmt\ClassMethod
     {
+        $path = $this->serverUriPrefix($operation, $context) . $operation->getPath();
         $placeholders = $types = $styledParameterNames = [];
 
         foreach ($operation->getParameters() as $parameter) {
@@ -64,7 +67,7 @@ trait GetGetUriTrait
             return new Stmt\ClassMethod('getUri', [
                 'flags' => Modifiers::PUBLIC,
                 'stmts' => [
-                    new Stmt\Return_(new Scalar\String_($operation->getPath())),
+                    new Stmt\Return_(new Scalar\String_($path)),
                 ],
                 'returnType' => new Name('string'),
             ]);
@@ -78,7 +81,7 @@ trait GetGetUriTrait
                         return new ArrayItem(new Scalar\String_('{' . $name . '}'));
                     }, $placeholders))),
                     new Arg(new Expr\Array_($this->buildPathPropertyFetchArrayItems($propertyNames, $types, $styledParameterNames))),
-                    new Arg(new Scalar\String_($operation->getPath())),
+                    new Arg(new Scalar\String_($path)),
                 ])),
             ],
             'returnType' => new Name('string'),

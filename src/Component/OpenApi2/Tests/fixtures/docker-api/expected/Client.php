@@ -5,6 +5,8 @@ namespace Docker\Api;
 class Client extends \Docker\Api\Runtime\Client\Client
 {
     /**
+     * List containers
+     *
      * Returns a list of containers. For details on the format, see the
      * [inspect endpoint](#operation/ContainerInspect).
      *
@@ -50,6 +52,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerList($queryParameters));
     }
     /**
+     * Create a container
      * @param \Docker\Api\Model\ContainersCreatePostBody $body Container to create
      * @param array{
      *    "name"?: string, //Assign the specified name to the container. Must match
@@ -68,6 +71,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerCreate($body, $queryParameters));
     }
     /**
+     * Inspect a container
+     *
      * Return low-level information about a container.
      * @param string $id ID or name of the container
      * @param array{
@@ -84,6 +89,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerInspect($id, $queryParameters));
     }
     /**
+     * List processes running inside a container
+     *
      * On Unix systems, this is done by running the `ps` command. This endpoint
      * is not supported on Windows.
      *
@@ -102,6 +109,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerTop($id, $queryParameters));
     }
     /**
+     * Get container logs
+     *
      * Get `stdout` and `stderr` logs from a container.
      *
      * Note: This endpoint works only for containers with the `json-file` or
@@ -129,6 +138,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerLogs($id, $queryParameters));
     }
     /**
+     * Get changes on a container’s filesystem
+     *
      * Returns which files in a container's filesystem have been added, deleted,
      * or modified. The `Kind` of modification can be one of:
      *
@@ -148,6 +159,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerChanges($id));
     }
     /**
+     * Export a container
+     *
      * Export the contents of a container as a tarball.
      * @param string $id ID or name of the container
      * @throws \Docker\Api\Exception\ContainerExportNotFoundException
@@ -161,6 +174,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerExport($id));
     }
     /**
+     * Get container stats based on resource usage
+     *
      * This endpoint returns a live stream of a container’s resource usage
      * statistics.
      *
@@ -206,6 +221,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerStats($id, $queryParameters));
     }
     /**
+     * Resize a container TTY
+     *
      * Resize the TTY for a container.
      * @param string $id ID or name of the container
      * @param array{
@@ -223,6 +240,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerResize($id, $queryParameters));
     }
     /**
+     * Start a container
      * @param string $id ID or name of the container
      * @param array{
      *    "detachKeys"?: string, //Override the key sequence for detaching a container. Format is a
@@ -240,6 +258,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerStart($id, $queryParameters));
     }
     /**
+     * Stop a container
      * @param string $id ID or name of the container
      * @param array{
      *    "t"?: int, //Number of seconds to wait before killing the container
@@ -255,6 +274,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerStop($id, $queryParameters));
     }
     /**
+     * Restart a container
      * @param string $id ID or name of the container
      * @param array{
      *    "t"?: int, //Number of seconds to wait before killing the container
@@ -270,6 +290,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerRestart($id, $queryParameters));
     }
     /**
+     * Kill a container
+     *
      * Send a POSIX signal to a container, defaulting to killing to the
      * container.
      *
@@ -289,6 +311,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerKill($id, $queryParameters));
     }
     /**
+     * Update a container
+     *
      * Change various configuration options of a container without having to
      * recreate it.
      *
@@ -305,6 +329,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerUpdate($id, $update));
     }
     /**
+     * Rename a container
      * @param string $id ID or name of the container
      * @param array{
      *    "name": string, //New name for the container
@@ -321,6 +346,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerRename($id, $queryParameters));
     }
     /**
+     * Pause a container
+     *
      * Use the freezer cgroup to suspend all processes in a container.
      *
      * Traditionally, when suspending a process the `SIGSTOP` signal is used,
@@ -340,6 +367,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerPause($id));
     }
     /**
+     * Unpause a container
+     *
      * Resume a container which has been paused.
      * @param string $id ID or name of the container
      * @throws \Docker\Api\Exception\ContainerUnpauseNotFoundException
@@ -353,6 +382,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerUnpause($id));
     }
     /**
+     * Attach to a container
+     *
      * Attach to a container to read its output or send it input. You can attach
      * to the same container multiple times and you can reattach to containers
      * that have been detached.
@@ -477,6 +508,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerAttach($id, $queryParameters));
     }
     /**
+     * Attach to a container via a websocket
      * @param string $id ID or name of the container
      * @param array{
      *    "detachKeys"?: string, //Override the key sequence for detaching a container.Format is a single
@@ -500,6 +532,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerAttachWebsocket($id, $queryParameters));
     }
     /**
+     * Wait for a container
+     *
      * Block until a container stops, then returns the exit code.
      * @param string $id ID or name of the container
      * @param array{
@@ -517,6 +551,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerWait($id, $queryParameters));
     }
     /**
+     * Remove a container
      * @param string $id ID or name of the container
      * @param array{
      *    "v"?: bool, //Remove anonymous volumes associated with the container.
@@ -536,6 +571,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerDelete($id, $queryParameters));
     }
     /**
+     * Get an archive of a filesystem resource in a container
+     *
      * Get a tar archive of a resource in the filesystem of container id.
      * @param string $id ID or name of the container
      * @param array{
@@ -553,6 +590,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerArchive($id, $queryParameters));
     }
     /**
+     * Get information about files in a container
+     *
      * A response header `X-Docker-Container-Path-Stat` is returned, containing
      * a base64 - encoded JSON object with some filesystem header information
      * about the path.
@@ -573,6 +612,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerArchiveInfo($id, $queryParameters));
     }
     /**
+    * Extract an archive of files or folders to a directory in a container
+    *
     * Upload a tar archive to be extracted to a path in the filesystem of container id.
     * @param string $id ID or name of the container
     * @param string|resource $inputStream The input stream must be a tar archive compressed with one of the
@@ -600,6 +641,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\PutContainerArchive($id, $inputStream, $queryParameters));
     }
     /**
+     * Delete stopped containers
      * @param array{
      *    "filters"?: string, //Filters to process on the prune list, encoded as JSON (a `map[string][]string`).
      *                        //
@@ -617,6 +659,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerPrune($queryParameters));
     }
     /**
+     * List Images
+     *
      * Returns a list of images on the server. Note that it uses a different, smaller representation of an image than inspecting a single image.
      * @param array{
      *    "all"?: bool, //Show all images. Only images from a final layer (no children) are shown by default.
@@ -642,6 +686,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ImageList($queryParameters));
     }
     /**
+     * Build an image
+     *
      * Build an image from a tar archive with a `Dockerfile` in it.
      *
      * The `Dockerfile` specifies how the image is built from the tar archive. It is typically in the archive's root, but can be at a different path or have a different name by specifying the `dockerfile` parameter. [See the `Dockerfile` reference for more information](/engine/reference/builder/).
@@ -716,6 +762,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ImageBuild($inputStream, $queryParameters, $headerParameters));
     }
     /**
+     * Delete builder cache
      * @param array{
      *    "keep-storage"?: int, //Amount of disk space in bytes to keep for cache
      *    "all"?: bool, //Remove all types of build cache
@@ -743,6 +790,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\BuildPrune($queryParameters));
     }
     /**
+     * Create an image
+     *
      * Create an image by either pulling it from a registry or importing it.
      * @param string|null $inputImage Image content if the value `-` has been specified in fromSrc query parameter
      * @param array{
@@ -776,6 +825,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ImageCreate($inputImage, $queryParameters, $headerParameters));
     }
     /**
+     * Inspect an image
+     *
      * Return low-level information about an image.
      * @param string $name Image name or id
      * @throws \Docker\Api\Exception\ImageInspectNotFoundException
@@ -789,6 +840,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ImageInspect($name));
     }
     /**
+     * Get the history of an image
+     *
      * Return parent layers of an image.
      * @param string $name Image name or ID
      * @throws \Docker\Api\Exception\ImageHistoryNotFoundException
@@ -802,6 +855,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ImageHistory($name));
     }
     /**
+     * Push an image
+     *
      * Push an image to a registry.
      *
      * If you wish to push an image on to a private registry, that image must
@@ -831,6 +886,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ImagePush($name, $queryParameters, $headerParameters));
     }
     /**
+     * Tag an image
+     *
      * Tag an image so that it becomes part of a repository.
      * @param string $name Image name or ID to tag.
      * @param array{
@@ -850,6 +907,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ImageTag($name, $queryParameters));
     }
     /**
+     * Remove an image
+     *
      * Remove an image, along with any untagged parent images that were
      * referenced by that image.
      *
@@ -873,6 +932,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ImageDelete($name, $queryParameters));
     }
     /**
+     * Search images
+     *
      * Search for an image on Docker Hub.
      * @param array{
      *    "term": string, //Term to search
@@ -893,6 +954,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ImageSearch($queryParameters));
     }
     /**
+     * Delete unused images
      * @param array{
      *    "filters"?: string, //Filters to process on the prune list, encoded as JSON (a `map[string][]string`). Available filters:
      *                        //
@@ -912,6 +974,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ImagePrune($queryParameters));
     }
     /**
+     * Check auth configuration
+     *
      * Validate credentials for a registry and, if available, get an identity
      * token for accessing the registry without password.
      *
@@ -926,6 +990,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SystemAuth($authConfig));
     }
     /**
+     * Get system information
      * @throws \Docker\Api\Exception\SystemInfoInternalServerErrorException
      * @throws \Docker\Api\Exception\BadResponseException
      *
@@ -936,6 +1001,9 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SystemInfo());
     }
     /**
+     * Get version
+     *
+     * Returns the version of Docker that is running and various information about the system that Docker is running on.
      * @throws \Docker\Api\Exception\SystemVersionInternalServerErrorException
      * @throws \Docker\Api\Exception\BadResponseException
      *
@@ -946,6 +1014,9 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SystemVersion());
     }
     /**
+     * Ping
+     *
+     * This is a dummy endpoint you can use to test if the server is accessible.
      * @throws \Docker\Api\Exception\SystemPingInternalServerErrorException
      * @throws \Docker\Api\Exception\BadResponseException
      *
@@ -956,6 +1027,9 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SystemPing());
     }
     /**
+     * Ping
+     *
+     * This is a dummy endpoint you can use to test if the server is accessible.
      * @throws \Docker\Api\Exception\SystemPingHeadInternalServerErrorException
      * @throws \Docker\Api\Exception\BadResponseException
      *
@@ -966,6 +1040,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SystemPingHead());
     }
     /**
+     * Create a new image from a container
      * @param \Docker\Api\Model\ContainerConfig|null $containerConfig The container configuration
      * @param array{
      *    "container"?: string, //The ID or name of the container to commit
@@ -987,6 +1062,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ImageCommit($containerConfig, $queryParameters));
     }
     /**
+     * Monitor events
+     *
      * Stream real-time events from the server.
      *
      * Various objects within Docker report events when something happens to them.
@@ -1042,6 +1119,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SystemEvents($queryParameters));
     }
     /**
+     * Get data usage information
      * @throws \Docker\Api\Exception\SystemDataUsageInternalServerErrorException
      * @throws \Docker\Api\Exception\BadResponseException
      *
@@ -1052,6 +1130,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SystemDataUsage());
     }
     /**
+     * Export an image
+     *
      * Get a tarball containing all images and metadata for a repository.
      *
      * If `name` is a specific name and tag (e.g. `ubuntu:latest`), then only that image (and its parents) are returned. If `name` is an image ID, similarly only that image (and its parents) are returned, but with the exclusion of the `repositories` file in the tarball, as there were no image names referenced.
@@ -1087,6 +1167,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ImageGet($name));
     }
     /**
+     * Export several images
+     *
      * Get a tarball containing all images and metadata for several image
      * repositories.
      *
@@ -1111,6 +1193,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ImageGetAll($queryParameters));
     }
     /**
+     * Import images
+     *
      * Load a set of images and tags into a repository.
      *
      * For details on the format, see the [export image endpoint](#operation/ImageGet).
@@ -1129,6 +1213,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ImageLoad($imagesTarball, $queryParameters));
     }
     /**
+     * Create an exec instance
+     *
      * Run a command inside a running container.
      * @param string $id ID or name of container
      * @param \Docker\Api\Model\ContainersIdExecPostBody $execConfig Exec configuration
@@ -1144,6 +1230,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ContainerExec($id, $execConfig));
     }
     /**
+     * Start an exec instance
+     *
      * Starts a previously set up exec instance. If detach is true, this endpoint
      * returns immediately after starting the command. Otherwise, it sets up an
      * interactive session with the command.
@@ -1161,6 +1249,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ExecStart($id, $execStartConfig));
     }
     /**
+     * Resize an exec instance
+     *
      * Resize the TTY session used by an exec instance. This endpoint only works
      * if `tty` was specified as part of creating and starting the exec instance.
      *
@@ -1181,6 +1271,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ExecResize($id, $queryParameters));
     }
     /**
+     * Inspect an exec instance
+     *
      * Return low-level information about an exec instance.
      * @param string $id Exec instance ID
      * @throws \Docker\Api\Exception\ExecInspectNotFoundException
@@ -1194,6 +1286,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ExecInspect($id));
     }
     /**
+     * List volumes
      * @param array{
      *    "filters"?: string, //JSON encoded value of the filters (a `map[string][]string`) to
      *                        //process on the volumes list. Available filters:
@@ -1217,6 +1310,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\VolumeList($queryParameters));
     }
     /**
+     * Create a volume
      * @param \Docker\Api\Model\VolumesCreatePostBody $volumeConfig Volume configuration
      * @throws \Docker\Api\Exception\VolumeCreateInternalServerErrorException
      * @throws \Docker\Api\Exception\BadResponseException
@@ -1228,6 +1322,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\VolumeCreate($volumeConfig));
     }
     /**
+     * Remove a volume
+     *
      * Instruct the driver to remove the volume.
      * @param string $name Volume name or ID
      * @param array{
@@ -1245,6 +1341,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\VolumeDelete($name, $queryParameters));
     }
     /**
+     * Inspect a volume
      * @param string $name Volume name or ID
      * @throws \Docker\Api\Exception\VolumeInspectNotFoundException
      * @throws \Docker\Api\Exception\VolumeInspectInternalServerErrorException
@@ -1257,6 +1354,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\VolumeInspect($name));
     }
     /**
+     * Delete unused volumes
      * @param array{
      *    "filters"?: string, //Filters to process on the prune list, encoded as JSON (a `map[string][]string`).
      *                        //
@@ -1273,6 +1371,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\VolumePrune($queryParameters));
     }
     /**
+     * List networks
+     *
      * Returns a list of networks. For details on the format, see the
      * [network inspect endpoint](#operation/NetworkInspect).
      *
@@ -1307,6 +1407,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\NetworkList($queryParameters));
     }
     /**
+     * Remove a network
      * @param string $id Network ID or name
      * @throws \Docker\Api\Exception\NetworkDeleteForbiddenException
      * @throws \Docker\Api\Exception\NetworkDeleteNotFoundException
@@ -1320,6 +1421,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\NetworkDelete($id));
     }
     /**
+     * Inspect a network
      * @param string $id Network ID or name
      * @param array{
      *    "verbose"?: bool, //Detailed inspect output for troubleshooting
@@ -1336,6 +1438,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\NetworkInspect($id, $queryParameters));
     }
     /**
+     * Create a network
      * @param \Docker\Api\Model\NetworksCreatePostBody $networkConfig Network configuration
      * @throws \Docker\Api\Exception\NetworkCreateForbiddenException
      * @throws \Docker\Api\Exception\NetworkCreateNotFoundException
@@ -1349,6 +1452,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\NetworkCreate($networkConfig));
     }
     /**
+     * Connect a container to a network
      * @param string $id Network ID or name
      * @param \Docker\Api\Model\NetworksIdConnectPostBody $container
      * @throws \Docker\Api\Exception\NetworkConnectForbiddenException
@@ -1363,6 +1467,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\NetworkConnect($id, $container));
     }
     /**
+     * Disconnect a container from a network
      * @param string $id Network ID or name
      * @param \Docker\Api\Model\NetworksIdDisconnectPostBody $container
      * @throws \Docker\Api\Exception\NetworkDisconnectForbiddenException
@@ -1377,6 +1482,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\NetworkDisconnect($id, $container));
     }
     /**
+     * Delete unused networks
      * @param array{
      *    "filters"?: string, //Filters to process on the prune list, encoded as JSON (a `map[string][]string`).
      *                        //
@@ -1394,6 +1500,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\NetworkPrune($queryParameters));
     }
     /**
+     * List plugins
+     *
      * Returns information about installed plugins.
      * @param array{
      *    "filters"?: string, //A JSON encoded value of the filters (a `map[string][]string`) to
@@ -1414,6 +1522,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\PluginList($queryParameters));
     }
     /**
+     * Get plugin privileges
      * @param array{
      *    "remote": string, //The name of the plugin. The `:latest` tag is optional, and is the
      *                      //default if omitted.
@@ -1428,6 +1537,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\GetPluginPrivileges($queryParameters));
     }
     /**
+     * Install a plugin
+     *
      * Pulls and installs a plugin. After the plugin is installed, it can be
      * enabled using the [`POST /plugins/{name}/enable` endpoint](#operation/PostPluginsEnable).
      *
@@ -1457,6 +1568,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\PluginPull($body, $queryParameters, $headerParameters));
     }
     /**
+     * Inspect a plugin
      * @param string $name The name of the plugin. The `:latest` tag is optional, and is the
      * default if omitted.
      * 
@@ -1471,6 +1583,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\PluginInspect($name));
     }
     /**
+     * Remove a plugin
      * @param string $name The name of the plugin. The `:latest` tag is optional, and is the
      * default if omitted.
      * 
@@ -1489,6 +1602,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\PluginDelete($name, $queryParameters));
     }
     /**
+     * Enable a plugin
      * @param string $name The name of the plugin. The `:latest` tag is optional, and is the
      * default if omitted.
      * 
@@ -1506,6 +1620,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\PluginEnable($name, $queryParameters));
     }
     /**
+     * Disable a plugin
      * @param string $name The name of the plugin. The `:latest` tag is optional, and is the
      * default if omitted.
      * 
@@ -1520,6 +1635,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\PluginDisable($name));
     }
     /**
+     * Upgrade a plugin
      * @param string $name The name of the plugin. The `:latest` tag is optional, and is the
      * default if omitted.
      * 
@@ -1547,6 +1663,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\PluginUpgrade($name, $body, $queryParameters, $headerParameters));
     }
     /**
+     * Create a plugin
      * @param string|resource|null $tarContext Path to tar containing plugin rootfs and manifest
      * @param array{
      *    "name": string, //The name of the plugin. The `:latest` tag is optional, and is the
@@ -1562,6 +1679,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\PluginCreate($tarContext, $queryParameters));
     }
     /**
+     * Push a plugin
+     *
      * Push a plugin to the registry.
      *
      * @param string $name The name of the plugin. The `:latest` tag is optional, and is the
@@ -1578,6 +1697,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\PluginPush($name));
     }
     /**
+     * Configure a plugin
      * @param string $name The name of the plugin. The `:latest` tag is optional, and is the
      * default if omitted.
      * 
@@ -1593,6 +1713,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\PluginSet($name, $body));
     }
     /**
+     * List nodes
      * @param array{
      *    "filters"?: string, //Filters to process on the nodes list, encoded as JSON (a `map[string][]string`).
      *                        //
@@ -1615,6 +1736,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\NodeList($queryParameters));
     }
     /**
+     * Delete a node
      * @param string $id The ID or name of the node
      * @param array{
      *    "force"?: bool, //Force remove a node from the swarm
@@ -1631,6 +1753,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\NodeDelete($id, $queryParameters));
     }
     /**
+     * Inspect a node
      * @param string $id The ID or name of the node
      * @throws \Docker\Api\Exception\NodeInspectNotFoundException
      * @throws \Docker\Api\Exception\NodeInspectInternalServerErrorException
@@ -1644,6 +1767,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\NodeInspect($id));
     }
     /**
+     * Update a node
      * @param string $id The ID of the node
      * @param \Docker\Api\Model\NodeSpec|null $body
      * @param array{
@@ -1663,6 +1787,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\NodeUpdate($id, $body, $queryParameters));
     }
     /**
+     * Inspect swarm
      * @throws \Docker\Api\Exception\SwarmInspectNotFoundException
      * @throws \Docker\Api\Exception\SwarmInspectInternalServerErrorException
      * @throws \Docker\Api\Exception\SwarmInspectServiceUnavailableException
@@ -1675,6 +1800,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SwarmInspect());
     }
     /**
+     * Initialize a new swarm
      * @param \Docker\Api\Model\SwarmInitPostBody $body
      * @throws \Docker\Api\Exception\SwarmInitBadRequestException
      * @throws \Docker\Api\Exception\SwarmInitInternalServerErrorException
@@ -1688,6 +1814,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SwarmInit($body));
     }
     /**
+     * Join an existing swarm
      * @param \Docker\Api\Model\SwarmJoinPostBody $body
      * @throws \Docker\Api\Exception\SwarmJoinBadRequestException
      * @throws \Docker\Api\Exception\SwarmJoinInternalServerErrorException
@@ -1701,6 +1828,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SwarmJoin($body));
     }
     /**
+     * Leave a swarm
      * @param array{
      *    "force"?: bool, //Force leave swarm, even if this is the last manager or that it will
      *                    //break the cluster.
@@ -1716,6 +1844,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SwarmLeave($queryParameters));
     }
     /**
+     * Update a swarm
      * @param \Docker\Api\Model\SwarmSpec $body
      * @param array{
      *    "version": int, //The version number of the swarm object being updated. This is
@@ -1736,6 +1865,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SwarmUpdate($body, $queryParameters));
     }
     /**
+     * Get the unlock key
      * @throws \Docker\Api\Exception\SwarmUnlockkeyInternalServerErrorException
      * @throws \Docker\Api\Exception\SwarmUnlockkeyServiceUnavailableException
      * @throws \Docker\Api\Exception\BadResponseException
@@ -1747,6 +1877,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SwarmUnlockkey());
     }
     /**
+     * Unlock a locked manager
      * @param \Docker\Api\Model\SwarmUnlockPostBody $body
      * @throws \Docker\Api\Exception\SwarmUnlockInternalServerErrorException
      * @throws \Docker\Api\Exception\SwarmUnlockServiceUnavailableException
@@ -1759,6 +1890,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SwarmUnlock($body));
     }
     /**
+     * List services
      * @param array{
      *    "filters"?: string, //A JSON encoded value of the filters (a `map[string][]string`) to
      *                        //process on the services list.
@@ -1782,6 +1914,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ServiceList($queryParameters));
     }
     /**
+     * Create a service
      * @param \Docker\Api\Model\ServicesCreatePostBody $body
      * @param array{
      *    "X-Registry-Auth"?: string, //A base64url-encoded auth configuration for pulling from private
@@ -1804,6 +1937,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ServiceCreate($body, $headerParameters));
     }
     /**
+     * Delete a service
      * @param string $id ID or name of service.
      * @throws \Docker\Api\Exception\ServiceDeleteNotFoundException
      * @throws \Docker\Api\Exception\ServiceDeleteInternalServerErrorException
@@ -1817,6 +1951,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ServiceDelete($id));
     }
     /**
+     * Inspect a service
      * @param string $id ID or name of service.
      * @param array{
      *    "insertDefaults"?: bool, //Fill empty fields with default values.
@@ -1833,6 +1968,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ServiceInspect($id, $queryParameters));
     }
     /**
+     * Update a service
      * @param string $id ID or name of service.
      * @param \Docker\Api\Model\ServicesIdUpdatePostBody $body
      * @param array{
@@ -1867,6 +2003,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ServiceUpdate($id, $body, $queryParameters, $headerParameters));
     }
     /**
+     * Get service logs
+     *
      * Get `stdout` and `stderr` logs from a service. See also
      * [`/containers/{id}/logs`](#operation/ContainerLogs).
      *
@@ -1896,6 +2034,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ServiceLogs($id, $queryParameters));
     }
     /**
+     * List tasks
      * @param array{
      *    "filters"?: string, //A JSON encoded value of the filters (a `map[string][]string`) to
      *                        //process on the tasks list.
@@ -1920,6 +2059,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\TaskList($queryParameters));
     }
     /**
+     * Inspect a task
      * @param string $id ID of the task
      * @throws \Docker\Api\Exception\TaskInspectNotFoundException
      * @throws \Docker\Api\Exception\TaskInspectInternalServerErrorException
@@ -1933,6 +2073,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\TaskInspect($id));
     }
     /**
+     * Get task logs
+     *
      * Get `stdout` and `stderr` logs from a task.
      * See also [`/containers/{id}/logs`](#operation/ContainerLogs).
      *
@@ -1962,6 +2104,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\TaskLogs($id, $queryParameters));
     }
     /**
+     * List secrets
      * @param array{
      *    "filters"?: string, //A JSON encoded value of the filters (a `map[string][]string`) to
      *                        //process on the secrets list.
@@ -1984,6 +2127,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SecretList($queryParameters));
     }
     /**
+     * Create a secret
      * @param \Docker\Api\Model\SecretsCreatePostBody|null $body
      * @throws \Docker\Api\Exception\SecretCreateConflictException
      * @throws \Docker\Api\Exception\SecretCreateInternalServerErrorException
@@ -1997,6 +2141,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SecretCreate($body));
     }
     /**
+     * Delete a secret
      * @param string $id ID of the secret
      * @throws \Docker\Api\Exception\SecretDeleteNotFoundException
      * @throws \Docker\Api\Exception\SecretDeleteInternalServerErrorException
@@ -2010,6 +2155,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SecretDelete($id));
     }
     /**
+     * Inspect a secret
      * @param string $id ID of the secret
      * @throws \Docker\Api\Exception\SecretInspectNotFoundException
      * @throws \Docker\Api\Exception\SecretInspectInternalServerErrorException
@@ -2023,6 +2169,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SecretInspect($id));
     }
     /**
+    * Update a Secret
     * @param string $id The ID or name of the secret
     * @param \Docker\Api\Model\SecretSpec|null $body The spec of the secret to update. Currently, only the Labels field
     can be updated. All other fields must remain unchanged from the
@@ -2045,6 +2192,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\SecretUpdate($id, $body, $queryParameters));
     }
     /**
+     * List configs
      * @param array{
      *    "filters"?: string, //A JSON encoded value of the filters (a `map[string][]string`) to
      *                        //process on the configs list.
@@ -2067,6 +2215,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ConfigList($queryParameters));
     }
     /**
+     * Create a config
      * @param \Docker\Api\Model\ConfigsCreatePostBody|null $body
      * @throws \Docker\Api\Exception\ConfigCreateConflictException
      * @throws \Docker\Api\Exception\ConfigCreateInternalServerErrorException
@@ -2080,6 +2229,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ConfigCreate($body));
     }
     /**
+     * Delete a config
      * @param string $id ID of the config
      * @throws \Docker\Api\Exception\ConfigDeleteNotFoundException
      * @throws \Docker\Api\Exception\ConfigDeleteInternalServerErrorException
@@ -2093,6 +2243,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ConfigDelete($id));
     }
     /**
+     * Inspect a config
      * @param string $id ID of the config
      * @throws \Docker\Api\Exception\ConfigInspectNotFoundException
      * @throws \Docker\Api\Exception\ConfigInspectInternalServerErrorException
@@ -2106,6 +2257,7 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ConfigInspect($id));
     }
     /**
+    * Update a Config
     * @param string $id The ID or name of the config
     * @param \Docker\Api\Model\ConfigSpec|null $body The spec of the config to update. Currently, only the Labels field
     can be updated. All other fields must remain unchanged from the
@@ -2128,6 +2280,8 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\ConfigUpdate($id, $body, $queryParameters));
     }
     /**
+     * Get image information from the registry
+     *
      * Return image digest and platform information by contacting the registry.
      *
      * @param string $name Image name or id
@@ -2142,6 +2296,33 @@ class Client extends \Docker\Api\Runtime\Client\Client
         return $this->executeEndpoint(new \Docker\Api\Endpoint\DistributionInspect($name));
     }
     /**
+     * Initialize interactive session
+     *
+     * Start a new interactive session with a server. Session allows server to
+     * call back to the client for advanced capabilities.
+     *
+     * ### Hijacking
+     *
+     * This endpoint hijacks the HTTP connection to HTTP2 transport that allows
+     * the client to expose gPRC services on that connection.
+     *
+     * For example, the client sends this request to upgrade the connection:
+     *
+     * ```
+     * POST /session HTTP/1.1
+     * Upgrade: h2c
+     * Connection: Upgrade
+     * ```
+     *
+     * The Docker daemon responds with a `101 UPGRADED` response follow with
+     * the raw stream:
+     *
+     * ```
+     * HTTP/1.1 101 UPGRADED
+     * Connection: Upgrade
+     * Upgrade: h2c
+     * ```
+     *
      * @throws \Docker\Api\Exception\SessionBadRequestException
      * @throws \Docker\Api\Exception\SessionInternalServerErrorException
      * @throws \Docker\Api\Exception\BadResponseException

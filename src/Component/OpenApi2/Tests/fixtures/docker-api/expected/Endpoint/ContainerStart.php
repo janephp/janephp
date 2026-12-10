@@ -6,6 +6,7 @@ class ContainerStart extends \Docker\Api\Runtime\Client\BaseEndpoint implements 
 {
     protected $id;
     /**
+     * Start a container
      * @param string $id ID or name of the container
      * @param array{
      *    "detachKeys"?: string, //Override the key sequence for detaching a container. Format is a

@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ContentGetMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Get multiple contents
+     *
      * Gets multiple content details by IDs.
      * Can fetch 100 contents at most.
      * @param array{

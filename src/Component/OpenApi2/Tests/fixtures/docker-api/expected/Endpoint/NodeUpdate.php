@@ -6,6 +6,7 @@ class NodeUpdate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
 {
     protected $id;
     /**
+     * Update a node
      * @param string $id The ID of the node
      * @param \Docker\Api\Model\NodeSpec|null $body
      * @param array{

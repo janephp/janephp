@@ -6,6 +6,8 @@ class ContainerAttach extends \Docker\Api\Runtime\Client\BaseEndpoint implements
 {
     protected $id;
     /**
+     * Attach to a container
+     *
      * Attach to a container to read its output or send it input. You can attach
      * to the same container multiple times and you can reattach to containers
      * that have been detached.

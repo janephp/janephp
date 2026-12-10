@@ -7,6 +7,7 @@ class DeleteRkszonesPortalsHotspotById extends \Jane\Component\OpenApi3\Tests\Ex
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to delete a Hotspot (WISPr) of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{

@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class VpcPeeringsCreate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create a New VPC Peering
+     *
      * To create a new VPC Peering, send a POST request to `/v2/vpc_peerings`
      * specifying a name and a list of two VPC IDs to peer. The response code, 202
      * Accepted, does not indicate the success or failure of the operation, just

@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class MonitoringCreateDestination extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create Logging Destination
+     *
      * To create a new destination, send a POST request to `/v2/monitoring/sinks/destinations`.
      * @param \Jane\Generated\DigitalOcean\Model\DestinationRequest $requestBody
      */

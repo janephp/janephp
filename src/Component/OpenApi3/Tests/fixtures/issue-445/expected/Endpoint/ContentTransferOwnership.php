@@ -6,6 +6,8 @@ class ContentTransferOwnership extends \PicturePark\API\Runtime\Client\BaseEndpo
 {
     protected $id;
     /**
+     * Transfer content ownership
+     *
      * Transfers ownership of a content to another user. The target user must have the ManageContent UserRight.
      * @param string $id The content ID.
      * @param \PicturePark\API\Model\ContentOwnershipTransferRequest $requestBody

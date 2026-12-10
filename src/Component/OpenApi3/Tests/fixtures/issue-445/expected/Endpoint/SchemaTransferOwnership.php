@@ -6,6 +6,8 @@ class SchemaTransferOwnership extends \PicturePark\API\Runtime\Client\BaseEndpoi
 {
     protected $id;
     /**
+     * Transfer ownership
+     *
      * Transfer ownership of the schema specified in
      * @param string $id The schema ID.
      * @param \PicturePark\API\Model\SchemaOwnershipTransferRequest $requestBody

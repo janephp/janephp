@@ -7,6 +7,7 @@ class FindRkszonesWlansDpskById extends \Jane\Component\OpenApi3\Tests\Expected\
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to retrieve DPSK info of a WLAN.
      * @param string $zoneId
      * @param string $id
      * @param array{

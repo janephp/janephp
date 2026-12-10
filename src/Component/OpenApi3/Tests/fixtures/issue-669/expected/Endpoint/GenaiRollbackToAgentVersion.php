@@ -6,6 +6,8 @@ class GenaiRollbackToAgentVersion extends \Jane\Generated\DigitalOcean\Runtime\C
 {
     protected $uuid;
     /**
+     * Rollback to Agent Version
+     *
      * To update to a specific agent version, send a PUT request to `/v2/gen-ai/agents/{uuid}/versions`.
      * @param string $uuid Agent unique identifier
      * @param null|\Jane\Generated\DigitalOcean\Model\ApiRollbackToAgentVersionInputPublic $requestBody

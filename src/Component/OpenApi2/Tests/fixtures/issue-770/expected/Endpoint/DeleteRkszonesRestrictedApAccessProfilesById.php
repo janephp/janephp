@@ -7,6 +7,7 @@ class DeleteRkszonesRestrictedApAccessProfilesById extends \Jane\Component\OpenA
     protected $zoneId;
     protected $id;
     /**
+     * Delete a Restricted AP Access Profile.
      * @param string $zoneId
      * @param string $id
      * @param array{

@@ -6,6 +6,7 @@ class UpdateApSyslogServerProfilesById extends \Jane\Component\OpenApi3\Tests\Ex
 {
     protected $id;
     /**
+     * Update Ap Syslog Server Profile
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSyslogServerProfileUpdateApSyslogServerProfile $body
      * @param array{

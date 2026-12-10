@@ -6,6 +6,7 @@ class UpdateAlertAlarmAckByAlarmID extends \Jane\Component\OpenApi3\Tests\Expect
 {
     protected $alarmID;
     /**
+     * Acknowledge a single Alarm with provided alarmID.
      * @param string $alarmID
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

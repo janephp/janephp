@@ -2,10 +2,15 @@
 
 namespace Jane\Generated\DigitalOcean\Endpoint;
 
+/**
+ * @deprecated
+ */
 class RegistryListRepositories extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     protected $registry_name;
     /**
+     * List All Container Registry Repositories
+     *
      * This endpoint has been deprecated in favor of the _List All Container Registry Repositories [V2]_ endpoint.
      * To list all repositories in your container registry, send a GET
      * request to `/v2/registry/$REGISTRY_NAME/repositories`.

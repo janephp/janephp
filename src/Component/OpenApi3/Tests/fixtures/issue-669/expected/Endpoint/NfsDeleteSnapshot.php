@@ -6,6 +6,8 @@ class NfsDeleteSnapshot extends \Jane\Generated\DigitalOcean\Runtime\Client\Base
 {
     protected $nfs_snapshot_id;
     /**
+     * Delete an NFS snapshot
+     *
      * To delete an NFS snapshot, send a DELETE request to `/v2/nfs/snapshots/{nfs_snapshot_id}?region=${region}`.
      * A successful request will return a `204 No Content` status code.
      * @param string $nfsSnapshotId The unique ID of the NFS snapshot

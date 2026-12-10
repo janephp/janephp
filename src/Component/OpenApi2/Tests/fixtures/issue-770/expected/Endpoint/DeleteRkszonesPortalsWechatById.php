@@ -7,6 +7,7 @@ class DeleteRkszonesPortalsWechatById extends \Jane\Component\OpenApi3\Tests\Exp
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to delete wechat portal.
      * @param string $zoneId
      * @param string $id
      * @param array{

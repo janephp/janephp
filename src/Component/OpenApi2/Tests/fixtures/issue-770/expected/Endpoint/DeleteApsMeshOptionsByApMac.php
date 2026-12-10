@@ -6,6 +6,7 @@ class DeleteApsMeshOptionsByApMac extends \Jane\Component\OpenApi3\Tests\Expecte
 {
     protected $apMac;
     /**
+     * Use this API command to disable mesh options.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

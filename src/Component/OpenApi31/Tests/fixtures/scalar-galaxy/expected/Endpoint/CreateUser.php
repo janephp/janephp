@@ -6,6 +6,8 @@ class CreateUser extends \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\R
 {
     protected $accept;
     /**
+     * Create a user
+     *
      * Time to create a user account, eh?
      * @param null|\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\UserSignupPostBody $requestBody
      * @param array $accept Accept content header application/json|application/xml

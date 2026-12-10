@@ -6,6 +6,8 @@ class GetToken extends \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Run
 {
     protected $accept;
     /**
+     * Get a token
+     *
      * Yeah, this is the boring security stuff. Just get your super secret token and move on.
      * @param null|\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Credentials $requestBody
      * @param array $accept Accept content header application/json|application/xml

@@ -6,6 +6,8 @@ class DropletsListSnapshots extends \Jane\Generated\DigitalOcean\Runtime\Client\
 {
     protected $droplet_id;
     /**
+     * List Snapshots for a Droplet
+     *
      * To retrieve the snapshots that have been created from a Droplet, send a GET
      * request to `/v2/droplets/$DROPLET_ID/snapshots`.
      * You will get back a JSON object that has a `snapshots` key. This will be set

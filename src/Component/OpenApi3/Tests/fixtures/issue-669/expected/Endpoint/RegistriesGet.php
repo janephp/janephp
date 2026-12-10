@@ -6,6 +6,8 @@ class RegistriesGet extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndp
 {
     protected $registry_name;
     /**
+     * [Public Preview] Get a Container Registry By Name
+     *
      * To get information about any container registry in your account, send a GET request to `/v2/registries/{registry_name}`.
      * @param string $registryName The name of a container registry.
      */

@@ -6,6 +6,8 @@ class DomainsDelete extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndp
 {
     protected $domain_name;
     /**
+     * Delete a Domain
+     *
      * To delete a domain, send a DELETE request to `/v2/domains/$DOMAIN_NAME`.
      * @param string $domainName The name of the domain itself.
      */

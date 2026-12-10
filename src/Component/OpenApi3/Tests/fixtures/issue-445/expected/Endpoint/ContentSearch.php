@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ContentSearch extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Search contents
+     *
      * Searches contents as specified in the search request.
      * @param \PicturePark\API\Model\ContentSearchRequest $requestBody
      */

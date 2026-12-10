@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class AutoscalepoolsList extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List All Autoscale Pools
+     *
      * To list all autoscale pools in your team, send a GET request to `/v2/droplets/autoscale`.
      * The response body will be a JSON object with a key of `autoscale_pools` containing an array of autoscale pool objects.
      * These each contain the standard autoscale pool attributes.

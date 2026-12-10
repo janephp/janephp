@@ -7,6 +7,8 @@ class GenaiUpdateAttachedAgent extends \Jane\Generated\DigitalOcean\Runtime\Clie
     protected $parent_agent_uuid;
     protected $child_agent_uuid;
     /**
+     * Update Agent Route for an Agent
+     *
      * To update an agent route for an agent, send a PUT request to `/v2/gen-ai/agents/{parent_agent_uuid}/child_agents/{child_agent_uuid}`.
      * @param string $parentAgentUuid A unique identifier for the parent agent.
      * @param string $childAgentUuid Routed agent id

@@ -6,6 +6,7 @@ class UpdateDomainsEventNotificationSettingsByDomainId extends \Jane\Component\O
 {
     protected $domainId;
     /**
+     * Modify Switch Event Notification Setting of Domain Override.
      * @param string $domainId
      * @param array $body
      * @param array{

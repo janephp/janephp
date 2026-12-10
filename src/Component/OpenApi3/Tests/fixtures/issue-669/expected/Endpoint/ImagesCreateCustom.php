@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class ImagesCreateCustom extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create a Custom Image
+     *
      * To create a new custom image, send a POST request to /v2/images.
      * The body must contain a url attribute pointing to a Linux virtual machine
      * image to be imported into DigitalOcean.

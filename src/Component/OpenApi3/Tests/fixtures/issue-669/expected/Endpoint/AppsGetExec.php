@@ -8,6 +8,8 @@ class AppsGetExec extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoi
     protected $deployment_id;
     protected $component_name;
     /**
+     * Retrieve Exec URL for Deployment
+     *
      * Returns a websocket URL that allows sending/receiving console input and output to a component of the specified deployment if one exists. Optionally, the instance_name parameter can be provided to retrieve the exec URL for a specific instance. Note that instances are ephemeral; therefore, we recommended to avoid making persistent changes or such scripting around them.
      * @param string $appId The app ID
      * @param string $deploymentId The deployment ID

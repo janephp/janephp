@@ -6,6 +6,8 @@ class ActionsGet extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoin
 {
     protected $action_id;
     /**
+     * Retrieve an Existing Action
+     *
      * To retrieve a specific action object, send a GET request to `/v2/actions/$ACTION_ID`.
      * @param int $actionId A unique numeric ID that can be used to identify and reference an action.
      */

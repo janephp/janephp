@@ -6,6 +6,7 @@ class ServiceInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implements 
 {
     protected $id;
     /**
+     * Inspect a service
      * @param string $id ID or name of service.
      * @param array{
      *    "insertDefaults"?: bool, //Fill empty fields with default values.

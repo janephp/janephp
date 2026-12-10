@@ -5,6 +5,7 @@ namespace PicturePark\API\Endpoint;
 class UserAggregate extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Aggregate users
      * @param \PicturePark\API\Model\UserAggregationRequest $requestBody
      */
     public function __construct(\PicturePark\API\Model\UserAggregationRequest $requestBody)

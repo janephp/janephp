@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ContentCreateDownloadLink extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Create download link
+     *
      * Creates a download link for one or more contents. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\ContentDownloadLinkCreateRequest $requestBody
      */

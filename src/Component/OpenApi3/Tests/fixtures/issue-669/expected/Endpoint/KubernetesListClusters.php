@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class KubernetesListClusters extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List All Kubernetes Clusters
+     *
      * To list all of the Kubernetes clusters on your account, send a GET request
      * to `/v2/kubernetes/clusters`.
      * @param array{

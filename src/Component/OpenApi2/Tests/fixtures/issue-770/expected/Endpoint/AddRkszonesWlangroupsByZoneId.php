@@ -6,6 +6,7 @@ class AddRkszonesWlangroupsByZoneId extends \Jane\Component\OpenApi3\Tests\Expec
 {
     protected $zoneId;
     /**
+     * Use this API command to create a new WLAN group.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlangroupCreateWlanGroup $body
      * @param array{

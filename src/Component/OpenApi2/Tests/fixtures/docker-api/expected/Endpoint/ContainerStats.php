@@ -6,6 +6,8 @@ class ContainerStats extends \Docker\Api\Runtime\Client\BaseEndpoint implements 
 {
     protected $id;
     /**
+     * Get container stats based on resource usage
+     *
      * This endpoint returns a live stream of a container’s resource usage
      * statistics.
      *

@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class KubernetesRemoveRegistry extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Remove Container Registry from Kubernetes Clusters
+     *
      * To remove the container registry from Kubernetes clusters, send a DELETE request to `/v2/kubernetes/registry`.
      * @param null|\Jane\Generated\DigitalOcean\Model\ClusterRegistry $requestBody
      */

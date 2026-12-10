@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class UserRoleCreate extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Create user role
+     *
      * Creates new user role based on the supplied request.
      * @param \PicturePark\API\Model\UserRoleCreateRequest $requestBody
      */

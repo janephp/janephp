@@ -6,6 +6,7 @@ class FindRkszonesClientIsolationWhitelistByZoneId extends \Jane\Component\OpenA
 {
     protected $zoneId;
     /**
+     * Retrieve a list of Client Isolation Whitelist.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

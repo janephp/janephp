@@ -7,6 +7,8 @@ class InvoicesGetPdfByUUID extends \Jane\Generated\DigitalOcean\Runtime\Client\B
     protected $invoice_uuid;
     protected $accept;
     /**
+     * Retrieve an Invoice PDF by UUID
+     *
      * To retrieve a PDF for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/pdf`.
      * @param string $invoiceUuid UUID of the invoice
      * @param array $accept Accept content header application/json|application/pdf

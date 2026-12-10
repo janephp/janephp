@@ -7,6 +7,7 @@ class DeleteRkszonesApgroupsDirectedMulticastFromWirelessClientEnabledById exten
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to disable Directed Multicast from wireless client to Network configuration override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{

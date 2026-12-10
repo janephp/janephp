@@ -7,6 +7,7 @@ class DeleteRkszonesPortalDetectionProfilesById extends \Jane\Component\OpenApi3
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to delete portal detection and suppression profile by profile's ID.
      * @param string $zoneId
      * @param string $id
      * @param array{

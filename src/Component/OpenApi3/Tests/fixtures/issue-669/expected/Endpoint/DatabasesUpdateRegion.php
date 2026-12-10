@@ -6,6 +6,8 @@ class DatabasesUpdateRegion extends \Jane\Generated\DigitalOcean\Runtime\Client\
 {
     protected $database_cluster_uuid;
     /**
+     * Migrate a Database Cluster to a New Region
+     *
      * To migrate a database cluster to a new region, send a `PUT` request to
      * `/v2/databases/$DATABASE_ID/migrate`. The body of the request must specify a
      * `region` attribute.

@@ -8,6 +8,7 @@ class DeleteRkszonesWlangroupsMembersByMemberId extends \Jane\Component\OpenApi3
     protected $id;
     protected $memberId;
     /**
+     * Use this API command to remove a member from a WLAN group.
      * @param string $zoneId
      * @param string $id
      * @param string $memberId

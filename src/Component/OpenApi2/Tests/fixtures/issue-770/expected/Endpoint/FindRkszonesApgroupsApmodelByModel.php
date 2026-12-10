@@ -8,6 +8,7 @@ class FindRkszonesApgroupsApmodelByModel extends \Jane\Component\OpenApi3\Tests\
     protected $id;
     protected $model;
     /**
+     * Use this API command to retrieve AP model specific configuration override zone that belong to an AP group, NULL means the override setting is not checked inside an AP group.
      * @param string $zoneId
      * @param string $id
      * @param string $model

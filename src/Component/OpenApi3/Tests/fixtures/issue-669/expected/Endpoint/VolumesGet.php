@@ -6,6 +6,8 @@ class VolumesGet extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoin
 {
     protected $volume_id;
     /**
+     * Retrieve an Existing Block Storage Volume
+     *
      * To show information about a block storage volume, send a GET request to `/v2/volumes/$VOLUME_ID`.
      * @param string $volumeId The ID of the block storage volume.
      */

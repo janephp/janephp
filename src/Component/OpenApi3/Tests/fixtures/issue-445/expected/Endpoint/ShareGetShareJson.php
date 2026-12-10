@@ -6,6 +6,7 @@ class ShareGetShareJson extends \PicturePark\API\Runtime\Client\BaseEndpoint imp
 {
     protected $token;
     /**
+     * Get share json
      * @param string $token Share token
      * @param array{
      *    "lang"?: string, //Language code

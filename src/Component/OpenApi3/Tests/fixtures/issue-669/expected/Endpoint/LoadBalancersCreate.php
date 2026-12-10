@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class LoadBalancersCreate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create a New Load Balancer
+     *
      * To create a new load balancer instance, send a POST request to
      * `/v2/load_balancers`.
      * You can specify the Droplets that will sit behind the load balancer using one

@@ -6,6 +6,8 @@ class GenaiAttachAgentFunction extends \Jane\Generated\DigitalOcean\Runtime\Clie
 {
     protected $agent_uuid;
     /**
+     * Add Function Route to an Agent
+     *
      * To create a function route for an agent, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/functions`.
      * @param string $agentUuid Agent id
      * @param null|\Jane\Generated\DigitalOcean\Model\ApiLinkAgentFunctionInputPublic $requestBody

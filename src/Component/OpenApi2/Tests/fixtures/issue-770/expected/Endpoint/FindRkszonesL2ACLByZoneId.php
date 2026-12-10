@@ -6,6 +6,7 @@ class FindRkszonesL2ACLByZoneId extends \Jane\Component\OpenApi3\Tests\Expected\
 {
     protected $zoneId;
     /**
+     * Retrieve a list of L2 Access Control (for Firmware Versions less than 5.2).
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

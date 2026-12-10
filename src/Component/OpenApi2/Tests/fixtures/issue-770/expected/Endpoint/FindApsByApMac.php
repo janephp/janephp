@@ -6,6 +6,7 @@ class FindApsByApMac extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Ru
 {
     protected $apMac;
     /**
+     * Use this API command to retrieve the configuration of an AP.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

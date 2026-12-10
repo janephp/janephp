@@ -6,6 +6,7 @@ class ContainerAttachWebsocket extends \Docker\Api\Runtime\Client\BaseEndpoint i
 {
     protected $id;
     /**
+     * Attach to a container via a websocket
      * @param string $id ID or name of the container
      * @param array{
      *    "detachKeys"?: string, //Override the key sequence for detaching a container.Format is a single

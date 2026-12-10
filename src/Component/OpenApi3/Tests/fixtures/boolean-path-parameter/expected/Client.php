@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\Expected\BooleanPathParameter;
 class Client extends \Jane\Component\OpenApi3\Tests\Expected\BooleanPathParameter\Runtime\Client\Client
 {
     /**
+     * Get flags by active state
      * @param bool $active Filter by active state
      * @throws \Jane\Component\OpenApi3\Tests\Expected\BooleanPathParameter\Exception\BadResponseException
      *

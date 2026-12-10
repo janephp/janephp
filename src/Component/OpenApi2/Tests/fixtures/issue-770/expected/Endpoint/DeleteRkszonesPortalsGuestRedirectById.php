@@ -7,6 +7,7 @@ class DeleteRkszonesPortalsGuestRedirectById extends \Jane\Component\OpenApi3\Te
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to set redirect to the URL that user intends to visit on guest access of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{

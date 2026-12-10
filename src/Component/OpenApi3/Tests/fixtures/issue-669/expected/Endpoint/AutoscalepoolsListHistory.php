@@ -6,6 +6,8 @@ class AutoscalepoolsListHistory extends \Jane\Generated\DigitalOcean\Runtime\Cli
 {
     protected $autoscale_pool_id;
     /**
+     * List history events
+     *
      * To list all of the scaling history events of an autoscale pool, send a GET request to `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/history`.
      * The response body will be a JSON object with a key of `history`. This will be
      * set to an array containing objects each representing a history event.

@@ -5,6 +5,8 @@ namespace Jane\Component\OpenApi3\Tests\Expected\Issue299\Endpoint;
 class GetUsers extends \Jane\Component\OpenApi3\Tests\Expected\Issue299\Runtime\Client\BaseEndpoint implements \Jane\Component\OpenApi3\Tests\Expected\Issue299\Runtime\Client\Endpoint
 {
     /**
+     * List all users
+     *
      * Foo bar
      * @param array{
      *    "userState": string, //User state

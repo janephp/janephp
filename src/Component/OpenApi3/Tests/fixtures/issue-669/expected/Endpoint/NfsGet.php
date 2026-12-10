@@ -6,6 +6,8 @@ class NfsGet extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint im
 {
     protected $nfs_id;
     /**
+     * Get an NFS share
+     *
      * To get an NFS share, send a GET request to `/v2/nfs/{nfs_id}?region=${region}`.
      * A successful request will return the NFS share.
      * @param string $nfsId The unique ID of the NFS share

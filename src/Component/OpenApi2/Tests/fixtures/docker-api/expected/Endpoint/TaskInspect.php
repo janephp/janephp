@@ -6,6 +6,7 @@ class TaskInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Do
 {
     protected $id;
     /**
+     * Inspect a task
      * @param string $id ID of the task
      */
     public function __construct(string $id)

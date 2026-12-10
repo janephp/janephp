@@ -5,6 +5,7 @@ namespace Docker\Api\Endpoint;
 class ServiceCreate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * Create a service
      * @param \Docker\Api\Model\ServicesCreatePostBody $body
      * @param array{
      *    "X-Registry-Auth"?: string, //A base64url-encoded auth configuration for pulling from private

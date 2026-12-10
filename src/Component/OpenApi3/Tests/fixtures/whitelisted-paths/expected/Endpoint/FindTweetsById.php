@@ -6,6 +6,8 @@ class FindTweetsById extends \Jane\Component\OpenApi3\Tests\Expected\Whitelisted
 {
     protected $accept;
     /**
+     * Returns hydrated Tweet objects
+     *
      * Returns a variety of information about the Tweet specified by the requested ID
      * @param array{
      *    "ids": array, //A comma separated list of Tweet IDs. Up to 100 are allowed in a single request.

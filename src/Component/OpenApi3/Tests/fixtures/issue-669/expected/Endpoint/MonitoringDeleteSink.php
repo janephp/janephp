@@ -6,6 +6,8 @@ class MonitoringDeleteSink extends \Jane\Generated\DigitalOcean\Runtime\Client\B
 {
     protected $sink_uuid;
     /**
+     * Delete Sink
+     *
      * To delete a sink, send a DELETE request to `/v2/monitoring/sinks/${sink_uuid}`.
      * @param string $sinkUuid A unique identifier for a sink.
      */

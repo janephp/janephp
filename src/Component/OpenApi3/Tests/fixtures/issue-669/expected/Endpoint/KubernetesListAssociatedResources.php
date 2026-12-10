@@ -6,6 +6,8 @@ class KubernetesListAssociatedResources extends \Jane\Generated\DigitalOcean\Run
 {
     protected $cluster_id;
     /**
+     * List Associated Resources for Cluster Deletion
+     *
      * To list the associated billable resources that can be destroyed along with a cluster, send a GET request to the `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources` endpoint.
      * @param string $clusterId A unique ID that can be used to reference a Kubernetes cluster.
      */

@@ -6,6 +6,8 @@ class ExecResize extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
 {
     protected $id;
     /**
+     * Resize an exec instance
+     *
      * Resize the TTY session used by an exec instance. This endpoint only works
      * if `tty` was specified as part of creating and starting the exec instance.
      *

@@ -6,6 +6,8 @@ class LoadBalancersRemoveDroplets extends \Jane\Generated\DigitalOcean\Runtime\C
 {
     protected $lb_id;
     /**
+     * Remove Droplets from a Load Balancer
+     *
      * To remove a Droplet from a load balancer instance, send a DELETE request to
      * `/v2/load_balancers/$LOAD_BALANCER_ID/droplets`. In the body of the request,
      * there should be a `droplet_ids` attribute containing a list of Droplet IDs.

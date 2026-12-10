@@ -6,6 +6,8 @@ class NfsGetSnapshot extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEnd
 {
     protected $nfs_snapshot_id;
     /**
+     * Get an NFS snapshot by ID
+     *
      * To get an NFS snapshot, send a GET request to `/v2/nfs/snapshots/{nfs_snapshot_id}?region=${region}`.
      * A successful request will return the NFS snapshot.
      * @param string $nfsSnapshotId The unique ID of the NFS snapshot

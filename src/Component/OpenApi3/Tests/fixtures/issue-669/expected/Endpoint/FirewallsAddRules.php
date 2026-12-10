@@ -6,6 +6,8 @@ class FirewallsAddRules extends \Jane\Generated\DigitalOcean\Runtime\Client\Base
 {
     protected $firewall_id;
     /**
+     * Add Rules to a Firewall
+     *
      * To add additional access rules to a firewall, send a POST request to
      * `/v2/firewalls/$FIREWALL_ID/rules`. The body of the request may include an
      * inbound_rules and/or outbound_rules attribute containing an array of rules to

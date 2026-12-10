@@ -7,6 +7,7 @@ class FindDpDhcpProfilesDpDhcpProfilePoolsByPoolId extends \Jane\Component\OpenA
     protected $id;
     protected $poolId;
     /**
+     * Use this API command to retrieve DP DHCP profile - pool.
      * @param string $id
      * @param string $poolId
      * @param array{

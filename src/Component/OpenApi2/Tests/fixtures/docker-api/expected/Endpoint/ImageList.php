@@ -5,6 +5,8 @@ namespace Docker\Api\Endpoint;
 class ImageList extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * List Images
+     *
      * Returns a list of images on the server. Note that it uses a different, smaller representation of an image than inspecting a single image.
      * @param array{
      *    "all"?: bool, //Show all images. Only images from a final layer (no children) are shown by default.

@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class CertificatesCreate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create a New Certificate
+     *
      * To upload new SSL certificate which you have previously generated, send a POST
      * request to `/v2/certificates`.
      * When uploading a user-generated certificate, the `private_key`,

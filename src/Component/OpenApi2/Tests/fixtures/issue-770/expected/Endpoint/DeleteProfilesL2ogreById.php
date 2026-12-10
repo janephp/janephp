@@ -6,6 +6,7 @@ class DeleteProfilesL2ogreById extends \Jane\Component\OpenApi3\Tests\Expected\I
 {
     protected $id;
     /**
+     * Use this API command to delete L2oGRE profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

@@ -5,6 +5,8 @@ namespace Jane\Component\OpenApi3\Tests\Expected\Issue299;
 class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue299\Runtime\Client\Client
 {
     /**
+     * List all users
+     *
      * Foo bar
      * @param array{
      *    "userState": string, //User state

@@ -5,6 +5,8 @@ namespace Jane\Component\OpenApi31\Tests\Expected\Museum;
 class Client extends \Jane\Component\OpenApi31\Tests\Expected\Museum\Runtime\Client\Client
 {
     /**
+     * Get museum hours
+     *
      * Get upcoming museum operating hours.
      * @param array{
      *    "startDate"?: string, //Starting date to retrieve future operating hours from. Defaults to today's date.
@@ -23,6 +25,8 @@ class Client extends \Jane\Component\OpenApi31\Tests\Expected\Museum\Runtime\Cli
         return $this->executeEndpoint(new \Jane\Component\OpenApi31\Tests\Expected\Museum\Endpoint\GetMuseumHours($queryParameters, $accept));
     }
     /**
+     * List special events
+     *
      * Return a list of upcoming special events at the museum.
      * @param array{
      *    "startDate"?: string, //Starting date to retrieve future operating hours from. Defaults to today's date.
@@ -42,6 +46,8 @@ class Client extends \Jane\Component\OpenApi31\Tests\Expected\Museum\Runtime\Cli
         return $this->executeEndpoint(new \Jane\Component\OpenApi31\Tests\Expected\Museum\Endpoint\ListSpecialEvents($queryParameters, $accept));
     }
     /**
+     * Create special events
+     *
      * Creates a new special event for the museum.
      * @param \Jane\Component\OpenApi31\Tests\Expected\Museum\Model\SpecialEvent $requestBody
      * @param array $accept Accept content header application/json|application/problem+json
@@ -56,6 +62,8 @@ class Client extends \Jane\Component\OpenApi31\Tests\Expected\Museum\Runtime\Cli
         return $this->executeEndpoint(new \Jane\Component\OpenApi31\Tests\Expected\Museum\Endpoint\CreateSpecialEvent($requestBody, $accept));
     }
     /**
+     * Delete special event
+     *
      * Delete a special event from the collection. Allows museum to cancel planned events.
      * @param string $eventId Identifier for a special event.
      * @throws \Jane\Component\OpenApi31\Tests\Expected\Museum\Exception\DeleteSpecialEventBadRequestException
@@ -70,6 +78,8 @@ class Client extends \Jane\Component\OpenApi31\Tests\Expected\Museum\Runtime\Cli
         return $this->executeEndpoint(new \Jane\Component\OpenApi31\Tests\Expected\Museum\Endpoint\DeleteSpecialEvent($eventId));
     }
     /**
+     * Get special event
+     *
      * Get details about a special event.
      * @param string $eventId Identifier for a special event.
      * @param array $accept Accept content header application/json|application/problem+json
@@ -84,6 +94,8 @@ class Client extends \Jane\Component\OpenApi31\Tests\Expected\Museum\Runtime\Cli
         return $this->executeEndpoint(new \Jane\Component\OpenApi31\Tests\Expected\Museum\Endpoint\GetSpecialEvent($eventId, $accept));
     }
     /**
+     * Update special event
+     *
      * Update the details of a special event.
      * @param string $eventId Identifier for a special event.
      * @param \Jane\Component\OpenApi31\Tests\Expected\Museum\Model\SpecialEventFields $requestBody
@@ -99,6 +111,8 @@ class Client extends \Jane\Component\OpenApi31\Tests\Expected\Museum\Runtime\Cli
         return $this->executeEndpoint(new \Jane\Component\OpenApi31\Tests\Expected\Museum\Endpoint\UpdateSpecialEvent($eventId, $requestBody, $accept));
     }
     /**
+     * Buy museum tickets
+     *
      * Purchase museum tickets for general entry or special events.
      * @param \Jane\Component\OpenApi31\Tests\Expected\Museum\Model\BuyMuseumTickets $requestBody
      * @param array $accept Accept content header application/json|application/problem+json
@@ -113,6 +127,8 @@ class Client extends \Jane\Component\OpenApi31\Tests\Expected\Museum\Runtime\Cli
         return $this->executeEndpoint(new \Jane\Component\OpenApi31\Tests\Expected\Museum\Endpoint\BuyMuseumTickets($requestBody, $accept));
     }
     /**
+     * Get ticket QR code
+     *
      * Return an image of your ticket with scannable QR code. Used for event entry.
      * @param string $ticketId Identifier for a ticket to a museum event. Used to generate ticket image.
      * @param array $accept Accept content header image/png|application/problem+json
@@ -127,6 +143,8 @@ class Client extends \Jane\Component\OpenApi31\Tests\Expected\Museum\Runtime\Cli
         return $this->executeEndpoint(new \Jane\Component\OpenApi31\Tests\Expected\Museum\Endpoint\GetTicketCode($ticketId, $accept));
     }
     /**
+     * New special event added
+     *
      * Publish details of a new or updated event.
      * @param null|\Jane\Component\OpenApi31\Tests\Expected\Museum\Model\SpecialEvent $requestBody
      * @throws \Jane\Component\OpenApi31\Tests\Expected\Museum\Exception\BadResponseException

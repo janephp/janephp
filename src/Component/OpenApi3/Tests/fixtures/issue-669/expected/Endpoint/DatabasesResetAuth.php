@@ -7,6 +7,8 @@ class DatabasesResetAuth extends \Jane\Generated\DigitalOcean\Runtime\Client\Bas
     protected $database_cluster_uuid;
     protected $username;
     /**
+     * Reset a Database User's Password or Authentication Method
+     *
      * To reset the password for a database user, send a POST request to
      * `/v2/databases/$DATABASE_ID/users/$USERNAME/reset_auth`.
      * For `mysql` databases, the authentication method can be specifying by

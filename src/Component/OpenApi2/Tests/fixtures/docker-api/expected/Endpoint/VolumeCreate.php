@@ -5,6 +5,7 @@ namespace Docker\Api\Endpoint;
 class VolumeCreate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * Create a volume
      * @param \Docker\Api\Model\VolumesCreatePostBody $volumeConfig Volume configuration
      */
     public function __construct(\Docker\Api\Model\VolumesCreatePostBody $volumeConfig)

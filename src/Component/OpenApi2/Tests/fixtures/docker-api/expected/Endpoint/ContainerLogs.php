@@ -6,6 +6,8 @@ class ContainerLogs extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
 {
     protected $id;
     /**
+     * Get container logs
+     *
      * Get `stdout` and `stderr` logs from a container.
      *
      * Note: This endpoint works only for containers with the `json-file` or

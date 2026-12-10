@@ -7,6 +7,8 @@ class DatabasesDeleteKafkaSchema extends \Jane\Generated\DigitalOcean\Runtime\Cl
     protected $database_cluster_uuid;
     protected $subject_name;
     /**
+     * Delete a Kafka Schema by Subject Name
+     *
      * To delete a specific schema by subject name for a Kafka cluster, send a DELETE request to
      * `/v2/databases/$DATABASE_ID/schema-registry/$SUBJECT_NAME`.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.

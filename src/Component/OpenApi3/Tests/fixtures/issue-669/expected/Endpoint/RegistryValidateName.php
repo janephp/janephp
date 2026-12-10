@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class RegistryValidateName extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Validate a Container Registry Name
+     *
      * To validate that a container registry name is available for use, send a POST
      * request to `/v2/registry/validate-name`.
      * If the name is both formatted correctly and available, the response code will

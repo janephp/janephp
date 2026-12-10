@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class SchemaPermissionSetUpdateMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Update multiple schema permission sets
+     *
      * Updates the schema permission sets specified by the IDs and based on supplied request.
      * @param \PicturePark\API\Model\SchemaPermissionSetUpdateManyRequest $requestBody
      */

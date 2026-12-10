@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class ReservedIPv6Create extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create a New Reserved IPv6
+     *
      * On creation, a reserved IPv6 must be reserved to a region.
      * * To create a new reserved IPv6 reserved to a region, send a POST request to
      *   `/v2/reserved_ipv6` with the `region_slug` attribute.

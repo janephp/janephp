@@ -6,6 +6,8 @@ class DatabasesAddUser extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseE
 {
     protected $database_cluster_uuid;
     /**
+     * Add a Database User
+     *
      * To add a new database user, send a POST request to `/v2/databases/$DATABASE_ID/users`
      * with the desired username.
      * Note: User management is not supported for Caching or Valkey clusters.

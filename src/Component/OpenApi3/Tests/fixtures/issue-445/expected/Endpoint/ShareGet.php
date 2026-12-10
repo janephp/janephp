@@ -6,6 +6,8 @@ class ShareGet extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \
 {
     protected $id;
     /**
+     * Get
+     *
      * Get share by id (basic or embed).
      * @param string $id Share Id (not token, use [GetShareJson](#operation/Share_GetShareJson) to get share by token)
      * @param array{

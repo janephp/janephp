@@ -6,6 +6,7 @@ class AddRkszonesWlansHotspot20osenByZoneId extends \Jane\Component\OpenApi3\Tes
 {
     protected $zoneId;
     /**
+     * Use this API command to create a new Hotspot 2.0 Onboarding WLAN with Authentication Method as '802.1X'.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateHotspot20OpenWlan $body
      * @param array{

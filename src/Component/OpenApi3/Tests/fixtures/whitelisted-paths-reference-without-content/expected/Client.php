@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\Expected\WhitelistedPathsReferenceWithou
 class Client extends \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPathsReferenceWithoutContent\Runtime\Client\Client
 {
     /**
+     * Get foo entity
      * @throws \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPathsReferenceWithoutContent\Exception\GetFooUnauthorizedException
      * @throws \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPathsReferenceWithoutContent\Exception\BadResponseException
      *

@@ -6,6 +6,8 @@ class UptimeGetCheckState extends \Jane\Generated\DigitalOcean\Runtime\Client\Ba
 {
     protected $check_id;
     /**
+     * Retrieve Check State
+     *
      * To show information about an existing check's state, send a GET request to `/v2/uptime/checks/$CHECK_ID/state`.
      * @param string $checkId A unique identifier for a check.
      */

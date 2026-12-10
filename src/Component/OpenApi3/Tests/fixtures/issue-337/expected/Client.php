@@ -109,6 +109,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
         return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CompanyReportJSONSchema($countryCode, $queryParameters));
     }
     /**
+     * Returns the available countries in your subscription by operation - Company Report, Director Report, Offline Reports and Monitoring.
      * @throws \CreditSafe\API\Exception\CountriesInSubscriptionBadRequestException
      * @throws \CreditSafe\API\Exception\CountriesInSubscriptionUnauthorizedException
      * @throws \CreditSafe\API\Exception\BadResponseException
@@ -274,6 +275,8 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
     }
     /**
      * Currently depreciated as the order may already be in progress with our investigation team. To delete an ongoing Fresh Investigation, please get in touch with us at Group.Help@creditsafe.com quoting the `Transaction Id` against the order in `/freshinvestigations/{orderId}`
+     *
+     * @deprecated
      * @param string $orderId
      * @throws \CreditSafe\API\Exception\DeletePendingFreshInvesitgationBadRequestException
      * @throws \CreditSafe\API\Exception\DeletePendingFreshInvesitgationUnauthorizedException
@@ -305,6 +308,8 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
     }
     /**
      * Currently depreciated as the order may already be in progress with our investigation team. To edit an ongoing Fresh Investigation, please get in touch with us at Group.Help@creditsafe.com quoting the `Transaction Id` against the order in `/freshinvestigations/{orderId}`
+     *
+     * @deprecated
      * @param string $orderId
      * @throws \CreditSafe\API\Exception\EditPendingFreshInvestigationBadRequestException
      * @throws \CreditSafe\API\Exception\EditPendingFreshInvestigationUnauthorizedException
@@ -340,6 +345,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
         return $this->executeEndpoint(new \CreditSafe\API\Endpoint\BankMatch($queryParameters));
     }
     /**
+     * Endpoint to return all user details relating to the Global Monitoring product.
      * @throws \CreditSafe\API\Exception\BadResponseException
      *
      * @return \CreditSafe\API\Model\UserDetails
@@ -370,6 +376,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
         return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CompanyEvents($id, $queryParameters));
     }
     /**
+     * Get all available notification event rules. Notification event rules allow you to control which events you wish to monitor for the `companies` contained within a given `portfolio`.
      * @throws \CreditSafe\API\Exception\AllEventRulesBadRequestException
      * @throws \CreditSafe\API\Exception\AllEventRulesUnauthorizedException
      * @throws \CreditSafe\API\Exception\AllEventRulesForbiddenException
@@ -902,6 +909,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
         return $this->executeEndpoint(new \CreditSafe\API\Endpoint\RunDecisionTree($provenirId, $requestBody, $queryParameters));
     }
     /**
+     * Returns the search parameters available to use when making a compliance search request against any Company `predefined Search`.
      * @throws \CreditSafe\API\Exception\CompanyComplianceSearchCriteriaBadRequestException
      * @throws \CreditSafe\API\Exception\CompanyComplianceSearchCriteriaUnauthorizedException
      * @throws \CreditSafe\API\Exception\CompanyComplianceSearchCriteriaForbiddenException
@@ -915,6 +923,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
         return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CompanyComplianceSearchCriteria());
     }
     /**
+     * This endpoint returns the list of all available company `predefined Search` types. A `predefined Search` is defined by the compliance watchlist to be be screened, the confidence in matches returned by your search and the entity type (company or person). They are set at 5% increments between 75-100% match confidence. For example - Searching against the `predefined Search` `c-Sanct-95` will look to match your search criteria against the Company Sanctions watchlist and return anything with 95% match confidence.
      * @throws \CreditSafe\API\Exception\ListOfCompanyPreDefinedSearchesBadRequestException
      * @throws \CreditSafe\API\Exception\ListOfCompanyPreDefinedSearchesUnauthorizedException
      * @throws \CreditSafe\API\Exception\ListOfCompanyPreDefinedSearchesForbiddenException
@@ -951,6 +960,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
         return $this->executeEndpoint(new \CreditSafe\API\Endpoint\CompanyComplianceSearch($predefinedSearch, $queryParameters));
     }
     /**
+     * Returns the search parameters available to use when making a compliance search request against any Individual/Person `predefined Search`.
      * @throws \CreditSafe\API\Exception\IndividualsComplianceSearchCriteriaBadRequestException
      * @throws \CreditSafe\API\Exception\IndividualsComplianceSearchCriteriaUnauthorizedException
      * @throws \CreditSafe\API\Exception\IndividualsComplianceSearchCriteriaForbiddenException
@@ -964,6 +974,7 @@ class Client extends \CreditSafe\API\Runtime\Client\Client
         return $this->executeEndpoint(new \CreditSafe\API\Endpoint\IndividualsComplianceSearchCriteria());
     }
     /**
+     * This endpoint returns the list of all available company `predefined Search` types. A `predefined Search` is defined by the compliance watchlist to be be screened, the confidence in matches returned by your search and the entity type (company or person). They are set at 5% increments between 75-100% match confidence. For example - Searching against the `predefined Search` `p-Sanct-95` will look to match your search criteria against the Individuals/Person Sanctions watchlist and return anything with 95% match confidence.
      * @throws \CreditSafe\API\Exception\ListOfIndividualsPreDefinedSearchesBadRequestException
      * @throws \CreditSafe\API\Exception\ListOfIndividualsPreDefinedSearchesUnauthorizedException
      * @throws \CreditSafe\API\Exception\ListOfIndividualsPreDefinedSearchesForbiddenException

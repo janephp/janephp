@@ -6,6 +6,7 @@ class UpdateNetworkSegmentationById extends \Jane\Component\OpenApi3\Tests\Expec
 {
     protected $id;
     /**
+     * Use this API command to modify network segmentation profile by id
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\MduSegmentationProfileUpdateMduSegmentationProfile $body
      * @param array{

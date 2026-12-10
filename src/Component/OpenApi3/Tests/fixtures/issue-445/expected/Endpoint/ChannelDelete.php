@@ -6,6 +6,8 @@ class ChannelDelete extends \PicturePark\API\Runtime\Client\BaseEndpoint impleme
 {
     protected $id;
     /**
+     * Delete channel
+     *
      * Deletes the channel specified by the ID.
      * @param string $id ID of the channel that should be deleted.
      */

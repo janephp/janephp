@@ -6,6 +6,7 @@ use Jane\Component\JsonSchema\Event\GeneratingEndedEvent;
 use Jane\Component\JsonSchema\Event\GeneratingStartedEvent;
 use Jane\Component\JsonSchema\Event\GenerationEndedEvent;
 use Jane\Component\JsonSchema\Event\GenerationStartedEvent;
+use Jane\Component\JsonSchema\Event\GenerationWarningEvent;
 use Jane\Component\JsonSchema\Event\GuessingEndedEvent;
 use Jane\Component\JsonSchema\Event\GuessingStartedEvent;
 use Jane\Component\JsonSchema\Event\SchemaStartedEvent;
@@ -53,6 +54,7 @@ final class GenerationProgressSubscriber implements EventSubscriberInterface
             GeneratingStartedEvent::class => ['onGeneratingStarted'],
             GeneratingEndedEvent::class => ['onGeneratingEnded'],
             GenerationEndedEvent::class => ['onGenerationEnded'],
+            GenerationWarningEvent::class => ['onGenerationWarning'],
         ];
     }
 
@@ -86,6 +88,11 @@ final class GenerationProgressSubscriber implements EventSubscriberInterface
     public function onGeneratingEnded(GeneratingEndedEvent $event): void
     {
         $this->generatingDuration += (hrtime(true) - $this->generatingStartedAt) / 1e9;
+    }
+
+    public function onGenerationWarning(GenerationWarningEvent $event): void
+    {
+        $this->io->warning($event->getMessage());
     }
 
     public function onGenerationEnded(GenerationEndedEvent $event): void

@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class PartnerAttachmentsList extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List all partner attachments
+     *
      * To list all of the Partner Attachments on your account, send a `GET` request to `/v2/partner_network_connect/attachments`.
      * @param array{
      *    "per_page"?: int, //Number of items returned per page

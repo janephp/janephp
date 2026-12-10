@@ -6,6 +6,8 @@ class GenaiDeleteScheduledIndexing extends \Jane\Generated\DigitalOcean\Runtime\
 {
     protected $uuid;
     /**
+     * Delete Scheduled Indexing
+     *
      * Delete Scheduled Indexing for knowledge base, send a DELETE request to `/v2/gen-ai/scheduled-indexing/{uuid}`.
      * @param string $uuid UUID of the scheduled indexing
      */

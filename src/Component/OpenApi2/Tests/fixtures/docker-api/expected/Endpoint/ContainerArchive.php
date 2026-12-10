@@ -6,6 +6,8 @@ class ContainerArchive extends \Docker\Api\Runtime\Client\BaseEndpoint implement
 {
     protected $id;
     /**
+     * Get an archive of a filesystem resource in a container
+     *
      * Get a tar archive of a resource in the filesystem of container id.
      * @param string $id ID or name of the container
      * @param array{

@@ -7,6 +7,8 @@ class DatabasesDeleteUser extends \Jane\Generated\DigitalOcean\Runtime\Client\Ba
     protected $database_cluster_uuid;
     protected $username;
     /**
+     * Remove a Database User
+     *
      * To remove a specific database user, send a DELETE request to
      * `/v2/databases/$DATABASE_ID/users/$USERNAME`.
      * A status of 204 will be given. This indicates that the request was processed

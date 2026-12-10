@@ -6,6 +6,7 @@ class AddRkszonesSplitTunnelProfilesByZoneId extends \Jane\Component\OpenApi3\Te
 {
     protected $zoneId;
     /**
+     * Create a split tunnel profile.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SplitTunnelCreateSplitTunnelProfile $body
      * @param array{

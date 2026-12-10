@@ -6,6 +6,7 @@ class DeleteUserGroupsByUserGroupId extends \Jane\Component\OpenApi3\Tests\Expec
 {
     protected $userGroupId;
     /**
+     * Delete SCG user group.
      * @param string $userGroupId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

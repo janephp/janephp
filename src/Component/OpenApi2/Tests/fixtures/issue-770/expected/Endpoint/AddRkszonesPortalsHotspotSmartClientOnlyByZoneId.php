@@ -6,6 +6,7 @@ class AddRkszonesPortalsHotspotSmartClientOnlyByZoneId extends \Jane\Component\O
 {
     protected $zoneId;
     /**
+     * Use this API command to create a new Hotspot (WISPr) with smart client only of a zone.MacAddressFormat.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateHotspotSmartClientOnly $body
      * @param array{

@@ -6,6 +6,8 @@ class GenaiListIndexingJobsByKnowledgeBase extends \Jane\Generated\DigitalOcean\
 {
     protected $knowledge_base_uuid;
     /**
+     * List Indexing Jobs for a Knowledge Base
+     *
      * To list latest 15 indexing jobs for a knowledge base, send a GET request to `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/indexing_jobs`.
      * @param string $knowledgeBaseUuid Knowledge base uuid in string
      */

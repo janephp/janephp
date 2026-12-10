@@ -5,6 +5,7 @@ namespace PicturePark\API\Endpoint;
 class UserSearch extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Search users
      * @param \PicturePark\API\Model\UserSearchRequest $requestBody
      */
     public function __construct(\PicturePark\API\Model\UserSearchRequest $requestBody)

@@ -7,6 +7,7 @@ class DeleteRkszonesApgroupsRadioConfigRadio5gLowerWlanGroupIdById extends \Jane
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to disable WLAN group on lower 5GHz radio override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{

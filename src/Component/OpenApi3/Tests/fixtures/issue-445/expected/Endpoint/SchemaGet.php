@@ -6,6 +6,8 @@ class SchemaGet extends \PicturePark\API\Runtime\Client\BaseEndpoint implements 
 {
     protected $id;
     /**
+     * Get schema
+     *
      * Gets the schema detail by schema ID.
      * @param string $id The schema ID.
      */

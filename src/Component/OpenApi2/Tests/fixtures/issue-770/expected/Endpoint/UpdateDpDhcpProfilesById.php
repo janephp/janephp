@@ -6,6 +6,7 @@ class UpdateDpDhcpProfilesById extends \Jane\Component\OpenApi3\Tests\Expected\I
 {
     protected $id;
     /**
+     * Use this API command to modify DP DHCP profile - basic.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileDpDhcpProfileBasicBO $body
      * @param array{

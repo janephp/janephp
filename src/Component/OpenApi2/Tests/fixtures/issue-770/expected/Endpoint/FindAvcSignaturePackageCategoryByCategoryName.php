@@ -6,6 +6,7 @@ class FindAvcSignaturePackageCategoryByCategoryName extends \Jane\Component\Open
 {
     protected $categoryName;
     /**
+     * Get Application Category info (catId and name) by category name (for 5.0 and Earlier Firmware Versions).
      * @param string $categoryName
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

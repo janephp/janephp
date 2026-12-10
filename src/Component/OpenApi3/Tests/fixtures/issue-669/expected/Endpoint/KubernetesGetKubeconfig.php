@@ -7,6 +7,8 @@ class KubernetesGetKubeconfig extends \Jane\Generated\DigitalOcean\Runtime\Clien
     protected $cluster_id;
     protected $accept;
     /**
+     * Retrieve the kubeconfig for a Kubernetes Cluster
+     *
      * This endpoint returns a kubeconfig file in YAML format. It can be used to
      * connect to and administer the cluster using the Kubernetes command line tool,
      * `kubectl`, or other programs supporting kubeconfig files (e.g., client libraries).

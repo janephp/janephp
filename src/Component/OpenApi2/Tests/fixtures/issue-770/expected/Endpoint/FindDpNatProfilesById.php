@@ -6,6 +6,7 @@ class FindDpNatProfilesById extends \Jane\Component\OpenApi3\Tests\Expected\Issu
 {
     protected $id;
     /**
+     * Use this API command to retrieve DHCP NAT profile - basic.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

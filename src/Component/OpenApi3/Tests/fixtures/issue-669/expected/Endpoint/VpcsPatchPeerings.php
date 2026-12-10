@@ -7,6 +7,8 @@ class VpcsPatchPeerings extends \Jane\Generated\DigitalOcean\Runtime\Client\Base
     protected $vpc_id;
     protected $vpc_peering_id;
     /**
+     * Update a VPC Peering
+     *
      * To update the name of a VPC peering in a particular VPC, send a PATCH request
      * to `/v2/vpcs/$VPC_ID/peerings/$VPC_PEERING_ID` with the new `name` in the
      * request body.

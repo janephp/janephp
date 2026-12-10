@@ -7,6 +7,7 @@ class DeleteRkszonesApgroupsAltitudeById extends \Jane\Component\OpenApi3\Tests\
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to clear the altitude of AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{

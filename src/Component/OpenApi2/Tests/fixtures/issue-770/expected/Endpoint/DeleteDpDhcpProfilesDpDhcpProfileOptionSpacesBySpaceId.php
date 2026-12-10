@@ -7,6 +7,7 @@ class DeleteDpDhcpProfilesDpDhcpProfileOptionSpacesBySpaceId extends \Jane\Compo
     protected $id;
     protected $spaceId;
     /**
+     * Use this API command to delete DP DHCP profile - option43 space.
      * @param string $id
      * @param string $spaceId
      * @param array{

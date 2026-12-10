@@ -7,6 +7,7 @@ class AddRkszonesWlansDpskBatchGenUnboundById extends \Jane\Component\OpenApi3\T
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to batch generate DPSKs of a WLAN. You can either specify passphrases or not. If the amount is bigger than 1, system will generate usernames with index. e.g. student-1, student-2, ...etc.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpskBatchGenUnbound $body

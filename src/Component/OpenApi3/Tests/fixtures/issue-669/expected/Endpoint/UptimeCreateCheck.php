@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class UptimeCreateCheck extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create a New Check
+     *
      * To create an Uptime check, send a POST request to `/v2/uptime/checks` specifying the attributes
      * in the table below in the JSON body.
      * @param \Jane\Generated\DigitalOcean\Model\V2UptimeChecksPostBody $requestBody

@@ -5,6 +5,8 @@ namespace Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Endpoint;
 class ListProjects extends \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Runtime\Client\BaseEndpoint implements \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Runtime\Client\Endpoint
 {
     /**
+     * List all projects
+     *
      * Returns a list of your projects. The projects are returned sorted by creation date, with the most recently created projects appearing first.
      *
      * The response contains an object with a projects property that contains an array of up to per_page projects. Each entry in the array is a separate project object. If no more projects are available, the resulting array will be empty. Several additional pagination properties are included in the response to simplify paginating your projects.

@@ -7,6 +7,8 @@ class DatabasesUpdateKafkaTopic extends \Jane\Generated\DigitalOcean\Runtime\Cli
     protected $database_cluster_uuid;
     protected $topic_name;
     /**
+     * Update Topic for a Kafka Cluster
+     *
      * To update a topic attached to a Kafka cluster, send a PUT request to
      * `/v2/databases/$DATABASE_ID/topics/$TOPIC_NAME`.
      * The result will be a JSON object with a `topic` key.

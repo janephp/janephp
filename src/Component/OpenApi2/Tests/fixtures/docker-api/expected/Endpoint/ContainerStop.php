@@ -6,6 +6,7 @@ class ContainerStop extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
 {
     protected $id;
     /**
+     * Stop a container
      * @param string $id ID or name of the container
      * @param array{
      *    "t"?: int, //Number of seconds to wait before killing the container

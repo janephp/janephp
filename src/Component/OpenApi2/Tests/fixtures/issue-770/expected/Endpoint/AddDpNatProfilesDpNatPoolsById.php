@@ -6,6 +6,7 @@ class AddDpNatProfilesDpNatPoolsById extends \Jane\Component\OpenApi3\Tests\Expe
 {
     protected $id;
     /**
+     * Use this API command to create DHCP NAT profile - pool.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileDpNatProfilePoolBO $body
      * @param array{

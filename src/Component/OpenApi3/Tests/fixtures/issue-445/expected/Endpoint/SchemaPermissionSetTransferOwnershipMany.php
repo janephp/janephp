@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class SchemaPermissionSetTransferOwnershipMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Transfer ownership of multiple schema permission sets
+     *
      * Transfers ownership of multiple schema permission sets to respective supplied users.
      * @param \PicturePark\API\Model\PermissionSetOwnershipTransferManyRequest $requestBody
      */

@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class MonitoringCreateAlertPolicy extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create Alert Policy
+     *
      * To create a new alert, send a POST request to `/v2/monitoring/alerts`.
      * @param \Jane\Generated\DigitalOcean\Model\AlertPolicyRequest $requestBody
      */

@@ -5,6 +5,7 @@ namespace Docker\Api\Endpoint;
 class NodeList extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * List nodes
      * @param array{
      *    "filters"?: string, //Filters to process on the nodes list, encoded as JSON (a `map[string][]string`).
      *                        //

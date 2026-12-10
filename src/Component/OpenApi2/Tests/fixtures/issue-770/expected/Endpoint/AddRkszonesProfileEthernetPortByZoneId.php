@@ -6,6 +6,7 @@ class AddRkszonesProfileEthernetPortByZoneId extends \Jane\Component\OpenApi3\Te
 {
     protected $zoneId;
     /**
+     * Create a new Ethernet Port Porfile.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\EthernetPortCreateEthernetPortProfile $body
      * @param array{

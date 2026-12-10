@@ -6,6 +6,8 @@ class DatabasesGetEvictionPolicy extends \Jane\Generated\DigitalOcean\Runtime\Cl
 {
     protected $database_cluster_uuid;
     /**
+     * Retrieve the Eviction Policy for a Caching or Valkey Cluster
+     *
      * To retrieve the configured eviction policy for an existing Caching or Valkey cluster, send a GET request to `/v2/databases/$DATABASE_ID/eviction_policy`.
      * The response will be a JSON object with an `eviction_policy` key. This will be set to a string representing the eviction policy.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.

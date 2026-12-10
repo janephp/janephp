@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class ProjectsUpdateDefault extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Update the Default Project
+     *
      * To update you default project, send a PUT request to `/v2/projects/default`. All of the following attributes must be sent.
      * @param mixed $requestBody
      */

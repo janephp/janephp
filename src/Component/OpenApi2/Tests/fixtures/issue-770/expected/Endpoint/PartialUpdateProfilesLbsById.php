@@ -6,6 +6,7 @@ class PartialUpdateProfilesLbsById extends \Jane\Component\OpenApi3\Tests\Expect
 {
     protected $id;
     /**
+     * Update LBS profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileLbsProfile $body
      * @param array{

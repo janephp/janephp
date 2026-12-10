@@ -6,6 +6,8 @@ class SchemaPermissionSetTransferOwnership extends \PicturePark\API\Runtime\Clie
 {
     protected $id;
     /**
+     * Transfer ownership of schema permission set
+     *
      * Transfers ownership of schema permission set to supplied user.
      * @param string $id Schema permission set ID.
      * @param \PicturePark\API\Model\PermissionSetOwnershipTransferRequest $requestBody

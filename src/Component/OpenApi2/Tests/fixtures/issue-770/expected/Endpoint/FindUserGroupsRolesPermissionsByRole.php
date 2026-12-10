@@ -6,6 +6,7 @@ class FindUserGroupsRolesPermissionsByRole extends \Jane\Component\OpenApi3\Test
 {
     protected $role;
     /**
+     * Get permission items of role.
      * @param string $role
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

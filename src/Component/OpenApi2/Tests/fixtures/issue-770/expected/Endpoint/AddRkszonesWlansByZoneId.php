@@ -6,6 +6,7 @@ class AddRkszonesWlansByZoneId extends \Jane\Component\OpenApi3\Tests\Expected\I
 {
     protected $zoneId;
     /**
+     * Use this API command to create a new standard, open and non-tunneled basic WLAN.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateStandardOpenWlan $body
      * @param array{

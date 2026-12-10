@@ -6,6 +6,8 @@ class UserReview extends \PicturePark\API\Runtime\Client\BaseEndpoint implements
 {
     protected $id;
     /**
+     * Change user's review state
+     *
      * Users with AuthorizationState != ToBeReviewed are considered reviewed.
      * @param string $id User ID to action on.
      * @param \PicturePark\API\Model\UserReviewRequest $requestBody

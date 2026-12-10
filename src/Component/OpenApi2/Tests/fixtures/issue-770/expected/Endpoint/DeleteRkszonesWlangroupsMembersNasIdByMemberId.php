@@ -8,6 +8,7 @@ class DeleteRkszonesWlangroupsMembersNasIdByMemberId extends \Jane\Component\Ope
     protected $id;
     protected $memberId;
     /**
+     * Use this API command to disable a member NAS-ID override of a WLAN group.
      * @param string $zoneId
      * @param string $id
      * @param string $memberId

@@ -6,6 +6,8 @@ class ContainerUpdate extends \Docker\Api\Runtime\Client\BaseEndpoint implements
 {
     protected $id;
     /**
+     * Update a container
+     *
      * Change various configuration options of a container without having to
      * recreate it.
      *

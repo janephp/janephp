@@ -6,6 +6,8 @@ class SchemaPermissionSetGet extends \PicturePark\API\Runtime\Client\BaseEndpoin
 {
     protected $id;
     /**
+     * Get schema permission set
+     *
      * Gets the schema permission set detail information by the schema permission set ID.
      * @param string $id Schema permission set ID.
      */

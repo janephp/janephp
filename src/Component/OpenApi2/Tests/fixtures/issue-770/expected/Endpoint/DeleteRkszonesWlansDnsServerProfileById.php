@@ -7,6 +7,7 @@ class DeleteRkszonesWlansDnsServerProfileById extends \Jane\Component\OpenApi3\T
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to disable DNS server profile of a WLAN.
      * @param string $zoneId
      * @param string $id
      * @param array{

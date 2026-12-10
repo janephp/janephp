@@ -6,6 +6,8 @@ class VpcPeeringsGet extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEnd
 {
     protected $vpc_peering_id;
     /**
+     * Retrieve an Existing VPC Peering
+     *
      * To show information about an existing VPC Peering, send a GET request to `/v2/vpc_peerings/$VPC_PEERING_ID`.
      * @param string $vpcPeeringId A unique identifier for a VPC peering.
      */

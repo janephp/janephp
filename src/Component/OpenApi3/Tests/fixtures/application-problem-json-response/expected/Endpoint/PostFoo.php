@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\Expected\ApplicationProblemJsonResponse\
 class PostFoo extends \Jane\Component\OpenApi3\Tests\Expected\ApplicationProblemJsonResponse\Runtime\Client\BaseEndpoint implements \Jane\Component\OpenApi3\Tests\Expected\ApplicationProblemJsonResponse\Runtime\Client\Endpoint
 {
     /**
+     * Add foo entity
      * @param null|\Jane\Component\OpenApi3\Tests\Expected\ApplicationProblemJsonResponse\Model\FooPayload $requestBody
      */
     public function __construct(?\Jane\Component\OpenApi3\Tests\Expected\ApplicationProblemJsonResponse\Model\FooPayload $requestBody = null)

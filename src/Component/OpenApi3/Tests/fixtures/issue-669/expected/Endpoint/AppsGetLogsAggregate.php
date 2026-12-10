@@ -7,6 +7,8 @@ class AppsGetLogsAggregate extends \Jane\Generated\DigitalOcean\Runtime\Client\B
     protected $app_id;
     protected $deployment_id;
     /**
+     * Retrieve Aggregate Deployment Logs
+     *
      * Retrieve the logs of a past, in-progress, or active deployment. If a component name is specified, the logs will be limited to only that component. The response will include links to either real-time logs of an in-progress or active deployment or archived logs of a past deployment.
      * @param string $appId The app ID
      * @param string $deploymentId The deployment ID

@@ -6,6 +6,8 @@ class MonitoringUpdateDestination extends \Jane\Generated\DigitalOcean\Runtime\C
 {
     protected $destination_uuid;
     /**
+     * Update Logging Destination
+     *
      * To update the details of a destination, send a PATCH request to `/v2/monitoring/sinks/destinations/${destination_uuid}`.
      * @param string $destinationUuid A unique identifier for a destination.
      * @param \Jane\Generated\DigitalOcean\Model\DestinationRequest $requestBody

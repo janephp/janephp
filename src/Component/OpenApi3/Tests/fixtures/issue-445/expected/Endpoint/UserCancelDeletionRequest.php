@@ -6,6 +6,7 @@ class UserCancelDeletionRequest extends \PicturePark\API\Runtime\Client\BaseEndp
 {
     protected $id;
     /**
+     * Cancels a user triggered deletion request and returns user to _Reviewed_ state.
      * @param string $id User ID to action on.
      */
     public function __construct(string $id)

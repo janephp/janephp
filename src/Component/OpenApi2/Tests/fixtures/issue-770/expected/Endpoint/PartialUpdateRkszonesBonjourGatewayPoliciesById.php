@@ -7,6 +7,7 @@ class PartialUpdateRkszonesBonjourGatewayPoliciesById extends \Jane\Component\Op
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to modify the configuration of bonjour gateway policy.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneModifyBonjourGatewayPolicy $body

@@ -6,6 +6,8 @@ class DatabasesListFirewallRules extends \Jane\Generated\DigitalOcean\Runtime\Cl
 {
     protected $database_cluster_uuid;
     /**
+     * List Firewall Rules (Trusted Sources) for a Database Cluster
+     *
      * To list all of a database cluster's firewall rules (known as "trusted sources" in the control panel), send a GET request to `/v2/databases/$DATABASE_ID/firewall`.
      * The result will be a JSON object with a `rules` key.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.

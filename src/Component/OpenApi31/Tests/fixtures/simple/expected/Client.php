@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi31\Tests\Expected\Simple;
 class Client extends \Jane\Component\OpenApi31\Tests\Expected\Simple\Runtime\Client\Client
 {
     /**
+     * List all pets
      * @param array{
      *    "limit"?: int,
      * } $queryParameters
@@ -17,6 +18,7 @@ class Client extends \Jane\Component\OpenApi31\Tests\Expected\Simple\Runtime\Cli
         return $this->executeEndpoint(new \Jane\Component\OpenApi31\Tests\Expected\Simple\Endpoint\ListPets($queryParameters));
     }
     /**
+     * Create a pet
      * @param \Jane\Component\OpenApi31\Tests\Expected\Simple\Model\Pet $requestBody
      * @throws \Jane\Component\OpenApi31\Tests\Expected\Simple\Exception\BadResponseException
      *
@@ -27,6 +29,7 @@ class Client extends \Jane\Component\OpenApi31\Tests\Expected\Simple\Runtime\Cli
         return $this->executeEndpoint(new \Jane\Component\OpenApi31\Tests\Expected\Simple\Endpoint\CreatePet($requestBody));
     }
     /**
+     * Info for a specific pet
      * @param string $petId
      * @throws \Jane\Component\OpenApi31\Tests\Expected\Simple\Exception\BadResponseException
      *

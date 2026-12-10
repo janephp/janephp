@@ -7,6 +7,7 @@ class UpdateRkszonesGeofenceProfilesById extends \Jane\Component\OpenApi3\Tests\
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to update a Geofence Profile.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\GeofenceProfileGeofenceProfile $body

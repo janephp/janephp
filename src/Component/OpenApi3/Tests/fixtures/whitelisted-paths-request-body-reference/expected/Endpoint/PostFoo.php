@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\Expected\WhitelistedPathsRequestBodyRefe
 class PostFoo extends \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPathsRequestBodyReference\Runtime\Client\BaseEndpoint implements \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPathsRequestBodyReference\Runtime\Client\Endpoint
 {
     /**
+     * Add foo entity
      * @param null|\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPathsRequestBodyReference\Model\FooPayload $requestBody
      */
     public function __construct(?\Jane\Component\OpenApi3\Tests\Expected\WhitelistedPathsRequestBodyReference\Model\FooPayload $requestBody = null)

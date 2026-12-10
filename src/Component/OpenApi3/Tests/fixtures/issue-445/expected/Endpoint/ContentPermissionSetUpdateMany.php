@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ContentPermissionSetUpdateMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Update multiple content permission sets
+     *
      * Updates the content permission sets specified by the IDs and based on supplied request.
      * @param \PicturePark\API\Model\ContentPermissionSetUpdateManyRequest $requestBody
      */

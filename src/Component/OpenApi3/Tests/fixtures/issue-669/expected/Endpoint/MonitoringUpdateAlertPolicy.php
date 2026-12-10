@@ -6,6 +6,8 @@ class MonitoringUpdateAlertPolicy extends \Jane\Generated\DigitalOcean\Runtime\C
 {
     protected $alert_uuid;
     /**
+     * Update an Alert Policy
+     *
      * To update en existing policy, send a PUT request to `v2/monitoring/alerts/{alert_uuid}`.
      * @param string $alertUuid A unique identifier for an alert policy.
      * @param \Jane\Generated\DigitalOcean\Model\AlertPolicyRequest $requestBody

@@ -6,6 +6,7 @@ class FindDpProfileSettingsByDpKey extends \Jane\Component\OpenApi3\Tests\Expect
 {
     protected $dpKey;
     /**
+     * Use this API command to retrieve DP DHCP & NAT profile setting.
      * @param string $dpKey
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

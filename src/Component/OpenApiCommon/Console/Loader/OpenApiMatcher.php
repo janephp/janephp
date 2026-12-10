@@ -7,6 +7,7 @@ use Jane\Component\OpenApi3\JaneOpenApi as OpenApi3Base;
 use Jane\Component\OpenApi31\JaneOpenApi as OpenApi31Base;
 use Jane\Component\OpenApiCommon\Exception\CouldNotParseException;
 use Jane\Component\OpenApiCommon\Exception\OpenApiVersionSupportException;
+use Jane\Component\OpenApiCommon\Exception\UnsupportedOpenApiVersionException;
 use Jane\Component\OpenApiCommon\SchemaParser\SchemaParser;
 
 class OpenApiMatcher
@@ -14,10 +15,14 @@ class OpenApiMatcher
     /** @var array<class-string, SchemaParser> */
     private array $schemaParsers = [];
 
+    /** An explicit "version not supported" error raised by a parser, shown instead of the generic one */
+    private ?UnsupportedOpenApiVersionException $unsupportedVersion = null;
+
     public function match(string $origin): string
     {
         $openApi3Message = null;
         $openApi31Message = null;
+        $this->unsupportedVersion = null;
         [$openApiClass, $openApi2Message] = $this->isOpenApi2($origin);
 
         if (null === $openApiClass) {
@@ -31,6 +36,8 @@ class OpenApiMatcher
         if (null === $openApiClass) {
             if (null !== $openApi2Message || null !== $openApi3Message || null !== $openApi31Message) {
                 throw new CouldNotParseException(\sprintf("Could not parse schema in OpenApi v2, v3 nor v3.1 format:\n- OpenApi v2 error: \"%s\"\n- OpenApi v3 error: \"%s\"\n- OpenApi v3.1 error: \"%s\"\n", $openApi2Message, $openApi3Message, $openApi31Message));
+            } elseif (null !== $this->unsupportedVersion) {
+                throw $this->unsupportedVersion;
             } else {
                 throw new OpenApiVersionSupportException('Only OpenApi v2 / v3 / v3.1 specifications are supported, use an external tool to convert your api files.');
             }
@@ -58,6 +65,8 @@ class OpenApiMatcher
                 $class = OpenApi2Base::class;
             } catch (CouldNotParseException $e) {
                 $message = $e->getMessage();
+            } catch (UnsupportedOpenApiVersionException $e) {
+                $this->unsupportedVersion = $e;
             } catch (OpenApiVersionSupportException $e) {
                 // We don't need this exception, we will trigger another one if needed ~
             }
@@ -85,6 +94,8 @@ class OpenApiMatcher
                 $class = OpenApi3Base::class;
             } catch (CouldNotParseException $e) {
                 $message = $e->getMessage();
+            } catch (UnsupportedOpenApiVersionException $e) {
+                $this->unsupportedVersion = $e;
             } catch (OpenApiVersionSupportException $e) {
                 // We don't need this exception, we will trigger another one if needed ~
             }
@@ -112,6 +123,8 @@ class OpenApiMatcher
                 $class = OpenApi31Base::class;
             } catch (CouldNotParseException $e) {
                 $message = $e->getMessage();
+            } catch (UnsupportedOpenApiVersionException $e) {
+                $this->unsupportedVersion = $e;
             } catch (OpenApiVersionSupportException $e) {
                 // We don't need this exception, we will trigger another one if needed ~
             }

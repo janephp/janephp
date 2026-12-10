@@ -7,6 +7,7 @@ class FindRkszonesVendorSpecificAttributeProfilesById extends \Jane\Component\Op
     protected $zoneId;
     protected $id;
     /**
+     * Get a vendor specific attribute profile by ID.
      * @param string $zoneId
      * @param string $id
      * @param array{

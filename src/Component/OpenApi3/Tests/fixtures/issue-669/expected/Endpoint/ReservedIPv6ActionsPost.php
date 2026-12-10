@@ -6,6 +6,8 @@ class ReservedIPv6ActionsPost extends \Jane\Generated\DigitalOcean\Runtime\Clien
 {
     protected $reserved_ipv6;
     /**
+     * Initiate a Reserved IPv6 Action
+     *
      * To initiate an action on a reserved IPv6 send a POST request to
      * `/v2/reserved_ipv6/$RESERVED_IPV6/actions`. In the JSON body to the request,
      * set the `type` attribute to on of the supported action types:

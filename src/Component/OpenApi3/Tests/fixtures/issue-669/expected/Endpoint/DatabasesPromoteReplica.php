@@ -7,6 +7,8 @@ class DatabasesPromoteReplica extends \Jane\Generated\DigitalOcean\Runtime\Clien
     protected $database_cluster_uuid;
     protected $replica_name;
     /**
+     * Promote a Read-only Replica to become a Primary Cluster
+     *
      * To promote a specific read-only replica, send a PUT request to `/v2/databases/$DATABASE_ID/replicas/$REPLICA_NAME/promote`.
      * **Note**: Read-only replicas are not supported for Caching or Valkey clusters.
      * A status of 204 will be given. This indicates that the request was processed successfully, but that no response body is needed.

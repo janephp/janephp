@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class VpcPeeringsList extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List All VPC Peerings
+     *
      * To list all of the VPC peerings on your account, send a GET request to `/v2/vpc_peerings`.
      * @param array{
      *    "per_page"?: int, //Number of items returned per page

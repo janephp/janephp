@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ListItemCreate extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Create list item
+     *
      * Create a new list item.
      * @param \PicturePark\API\Model\ListItemCreateRequest $requestBody
      * @param array{

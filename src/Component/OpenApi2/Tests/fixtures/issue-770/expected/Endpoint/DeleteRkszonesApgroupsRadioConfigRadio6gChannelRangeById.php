@@ -7,6 +7,7 @@ class DeleteRkszonesApgroupsRadioConfigRadio6gChannelRangeById extends \Jane\Com
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to disable 6GHz radio channelRange override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{

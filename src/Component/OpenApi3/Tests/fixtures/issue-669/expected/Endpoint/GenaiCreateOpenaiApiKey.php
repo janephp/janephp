@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class GenaiCreateOpenaiApiKey extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create OpenAI API Key
+     *
      * To create an OpenAI API key, send a POST request to `/v2/gen-ai/openai/keys`.
      * @param null|\Jane\Generated\DigitalOcean\Model\ApiCreateOpenAIAPIKeyInputPublic $requestBody
      */

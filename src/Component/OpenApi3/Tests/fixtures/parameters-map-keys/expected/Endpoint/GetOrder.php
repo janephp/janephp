@@ -6,6 +6,8 @@ class GetOrder extends \Jane\Component\OpenApi3\Tests\Expected\ParametersMapKeys
 {
     protected $order_id;
     /**
+     * Get an Order
+     *
      * Retrieve an Order
      * @param int $orderId Order or cart ID
      * @param array{

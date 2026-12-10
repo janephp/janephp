@@ -6,6 +6,7 @@ class UpdateDevicePolicyById extends \Jane\Component\OpenApi3\Tests\Expected\Iss
 {
     protected $id;
     /**
+     * Use this API command to update a Device Policy profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DomainDevicePolicyModifyDomainDevicePolicy $body
      * @param array{

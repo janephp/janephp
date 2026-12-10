@@ -6,6 +6,8 @@ class AppsGetHealth extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndp
 {
     protected $app_id;
     /**
+     * Retrieve App Health
+     *
      * Retrieve information like health status, cpu and memory utilization of app components.
      * @param string $appId The app ID
      */

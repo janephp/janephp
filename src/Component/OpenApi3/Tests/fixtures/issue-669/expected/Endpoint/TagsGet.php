@@ -6,6 +6,8 @@ class TagsGet extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint i
 {
     protected $tag_id;
     /**
+     * Retrieve a Tag
+     *
      * To retrieve an individual tag, you can send a `GET` request to
      * `/v2/tags/$TAG_NAME`.
      * This endpoint will only return tagged resources that you are authorized to see.

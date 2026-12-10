@@ -6,6 +6,8 @@ class PutContainerArchive extends \Docker\Api\Runtime\Client\BaseEndpoint implem
 {
     protected $id;
     /**
+    * Extract an archive of files or folders to a directory in a container
+    *
     * Upload a tar archive to be extracted to a path in the filesystem of container id.
     * @param string $id ID or name of the container
     * @param string|resource $inputStream The input stream must be a tar archive compressed with one of the

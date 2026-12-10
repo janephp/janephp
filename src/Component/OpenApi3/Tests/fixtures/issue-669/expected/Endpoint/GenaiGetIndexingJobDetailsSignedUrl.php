@@ -6,6 +6,8 @@ class GenaiGetIndexingJobDetailsSignedUrl extends \Jane\Generated\DigitalOcean\R
 {
     protected $indexing_job_uuid;
     /**
+     * Get Signed URL for Indexing Job Details
+     *
      * To get a signed URL for indexing job details, send a GET request to `/v2/gen-ai/indexing_jobs/{uuid}/details_signed_url`.
      * @param string $indexingJobUuid The uuid of the indexing job
      */

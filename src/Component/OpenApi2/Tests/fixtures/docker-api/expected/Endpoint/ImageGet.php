@@ -6,6 +6,8 @@ class ImageGet extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docke
 {
     protected $name;
     /**
+     * Export an image
+     *
      * Get a tarball containing all images and metadata for a repository.
      *
      * If `name` is a specific name and tag (e.g. `ubuntu:latest`), then only that image (and its parents) are returned. If `name` is an image ID, similarly only that image (and its parents) are returned, but with the exclusion of the `repositories` file in the tarball, as there were no image names referenced.

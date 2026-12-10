@@ -6,6 +6,8 @@ class AppsRestart extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoi
 {
     protected $app_id;
     /**
+     * Restart an App
+     *
      * Perform a rolling restart of all or specific components in an app.
      * @param string $appId The app ID
      * @param null|\Jane\Generated\DigitalOcean\Model\AppsRestartRequest $requestBody

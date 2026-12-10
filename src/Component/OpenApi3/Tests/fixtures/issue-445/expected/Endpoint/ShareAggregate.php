@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ShareAggregate extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Aggregate
+     *
      * Aggregates shares either created by or sent to current user.
      * @param \PicturePark\API\Model\ShareAggregationRequest $requestBody
      */

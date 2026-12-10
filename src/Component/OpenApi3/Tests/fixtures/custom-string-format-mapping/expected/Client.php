@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\Expected\CustomStringFormatMapping;
 class Client extends \Jane\Component\OpenApi3\Tests\Expected\CustomStringFormatMapping\Runtime\Client\Client
 {
     /**
+     * Get something
      * @throws \Jane\Component\OpenApi3\Tests\Expected\CustomStringFormatMapping\Exception\BadResponseException
      *
      * @return \Jane\Component\OpenApi3\Tests\Expected\CustomStringFormatMapping\Model\Something

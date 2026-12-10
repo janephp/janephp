@@ -6,6 +6,8 @@ class ContentPermissionSetDelete extends \PicturePark\API\Runtime\Client\BaseEnd
 {
     protected $id;
     /**
+     * Delete content permission set
+     *
      * Deletes the content permission set specified by the ID.
      * @param string $id Content permission set ID.
      */

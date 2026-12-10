@@ -6,6 +6,8 @@ class BusinessProcessUpdateNotification extends \PicturePark\API\Runtime\Client\
 {
     protected $id;
     /**
+     * Update business process notification
+     *
      * Only available for business processes created through BusinessProcessCreateRequest).
      * @param string $id The business process id.
      * @param \PicturePark\API\Model\BusinessProcessNotificationUpdateRequest $requestBody

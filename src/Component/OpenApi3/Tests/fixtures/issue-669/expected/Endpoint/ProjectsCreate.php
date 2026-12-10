@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class ProjectsCreate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create a Project
+     *
      * To create a project, send a POST request to `/v2/projects`.
      * @param \Jane\Generated\DigitalOcean\Model\V2ProjectsPostBody $requestBody
      */

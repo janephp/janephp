@@ -6,6 +6,8 @@ class ImagesUpdate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpo
 {
     protected $image_id;
     /**
+     * Update an Image
+     *
      * To update an image, send a `PUT` request to `/v2/images/$IMAGE_ID`.
      * Set the `name` attribute to the new value you would like to use.
      * For custom images, the `description` and `distribution` attributes may also be updated.

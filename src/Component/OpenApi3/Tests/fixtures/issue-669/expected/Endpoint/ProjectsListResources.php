@@ -6,6 +6,8 @@ class ProjectsListResources extends \Jane\Generated\DigitalOcean\Runtime\Client\
 {
     protected $project_id;
     /**
+     * List Project Resources
+     *
      * To list all your resources in a project, send a GET request to `/v2/projects/$PROJECT_ID/resources`.
      * This endpoint will only return resources that you are authorized to see. For example, to see Droplets in a project, include the `droplet:read` scope.
      * @param string $projectId A unique identifier for a project.

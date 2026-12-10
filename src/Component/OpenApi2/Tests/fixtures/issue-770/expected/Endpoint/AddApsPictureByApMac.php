@@ -6,6 +6,7 @@ class AddApsPictureByApMac extends \Jane\Component\OpenApi3\Tests\Expected\Issue
 {
     protected $apMac;
     /**
+     * Use this API command to upload a new AP picture.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

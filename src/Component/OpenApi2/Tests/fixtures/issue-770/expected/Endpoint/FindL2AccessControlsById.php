@@ -6,6 +6,7 @@ class FindL2AccessControlsById extends \Jane\Component\OpenApi3\Tests\Expected\I
 {
     protected $id;
     /**
+     * Use this API command to retrieve an L2 Access Control.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

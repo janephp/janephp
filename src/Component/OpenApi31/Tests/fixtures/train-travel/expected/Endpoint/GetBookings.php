@@ -6,6 +6,8 @@ class GetBookings extends \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\R
 {
     protected $accept;
     /**
+     * List existing bookings
+     *
      * Returns a list of all trip bookings by the authenticated user.
      * @param array{
      *    "page"?: int, //The page number to return

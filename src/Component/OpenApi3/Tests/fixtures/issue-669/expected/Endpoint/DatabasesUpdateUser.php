@@ -7,6 +7,8 @@ class DatabasesUpdateUser extends \Jane\Generated\DigitalOcean\Runtime\Client\Ba
     protected $database_cluster_uuid;
     protected $username;
     /**
+     * Update a Database User
+     *
      * To update an existing database user, send a PUT request to `/v2/databases/$DATABASE_ID/users/$USERNAME`
      * with the desired settings.
      * **Note**: only `settings` can be updated via this type of request. If you wish to change the name of a user,

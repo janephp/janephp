@@ -7,6 +7,7 @@ class FindRkszonesPortalsGuestById extends \Jane\Component\OpenApi3\Tests\Expect
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to retrieve guest access of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{

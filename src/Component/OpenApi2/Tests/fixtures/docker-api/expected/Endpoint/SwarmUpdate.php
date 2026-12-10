@@ -5,6 +5,7 @@ namespace Docker\Api\Endpoint;
 class SwarmUpdate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * Update a swarm
      * @param \Docker\Api\Model\SwarmSpec $body
      * @param array{
      *    "version": int, //The version number of the swarm object being updated. This is

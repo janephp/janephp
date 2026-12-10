@@ -6,6 +6,8 @@ class CdnGetEndpoint extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEnd
 {
     protected $cdn_id;
     /**
+     * Retrieve an Existing CDN Endpoint
+     *
      * To show information about an existing CDN endpoint, send a GET request to `/v2/cdn/endpoints/$ENDPOINT_ID`.
      * @param string $cdnId A unique identifier for a CDN endpoint.
      */

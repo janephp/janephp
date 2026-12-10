@@ -7,6 +7,8 @@ class GenaiDetachAgentFunction extends \Jane\Generated\DigitalOcean\Runtime\Clie
     protected $agent_uuid;
     protected $function_uuid;
     /**
+     * Delete Function Route for an Agent
+     *
      * To delete a function route from an agent, send a DELETE request to `/v2/gen-ai/agents/{agent_uuid}/functions/{function_uuid}`.
      * @param string $agentUuid The id of the agent the function route belongs to.
      * @param string $functionUuid The function route to be destroyed. This does not destroy the function itself.

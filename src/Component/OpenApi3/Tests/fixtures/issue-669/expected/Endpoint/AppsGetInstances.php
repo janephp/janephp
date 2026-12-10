@@ -6,6 +6,8 @@ class AppsGetInstances extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseE
 {
     protected $app_id;
     /**
+     * Retrieve App Instances
+     *
      * Retrieve the list of running instances for a given application, including instance names and component types. Please note that these instances are ephemeral and may change over time. It is recommended not to make persistent changes or develop scripts that rely on their persistence.
      * @param string $appId The app ID
      */

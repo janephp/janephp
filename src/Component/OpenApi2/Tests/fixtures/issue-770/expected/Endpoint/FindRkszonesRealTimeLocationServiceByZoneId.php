@@ -6,6 +6,7 @@ class FindRkszonesRealTimeLocationServiceByZoneId extends \Jane\Component\OpenAp
 {
     protected $zoneId;
     /**
+     * Use this API command to Get RTLS Profile by zone ID.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

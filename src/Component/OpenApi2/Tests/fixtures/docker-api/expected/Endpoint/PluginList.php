@@ -5,6 +5,8 @@ namespace Docker\Api\Endpoint;
 class PluginList extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * List plugins
+     *
      * Returns information about installed plugins.
      * @param array{
      *    "filters"?: string, //A JSON encoded value of the filters (a `map[string][]string`) to

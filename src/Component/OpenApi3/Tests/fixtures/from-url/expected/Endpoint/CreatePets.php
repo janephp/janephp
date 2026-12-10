@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\Expected\FromUrl\Endpoint;
 class CreatePets extends \Jane\Component\OpenApi3\Tests\Expected\FromUrl\Runtime\Client\BaseEndpoint implements \Jane\Component\OpenApi3\Tests\Expected\FromUrl\Runtime\Client\Endpoint
 {
     /**
+     * Create a pet
      * @param \Jane\Component\OpenApi3\Tests\Expected\FromUrl\Model\Pet $requestBody
      */
     public function __construct(\Jane\Component\OpenApi3\Tests\Expected\FromUrl\Model\Pet $requestBody)

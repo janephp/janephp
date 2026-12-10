@@ -7,6 +7,8 @@ class DatabasesUpdateConnectionPool extends \Jane\Generated\DigitalOcean\Runtime
     protected $database_cluster_uuid;
     protected $pool_name;
     /**
+     * Update Connection Pools (PostgreSQL)
+     *
      * To update a connection pool for a PostgreSQL database cluster, send a PUT request to  `/v2/databases/$DATABASE_ID/pools/$POOL_NAME`.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.
      * @param string $poolName The name used to identify the connection pool.

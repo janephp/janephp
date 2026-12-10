@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class GenaiListModels extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List Available Models
+     *
      * To list all models, send a GET request to `/v2/gen-ai/models`.
      * @param array{
      *    "usecases"?: array, //Include only models defined for the listed usecases.

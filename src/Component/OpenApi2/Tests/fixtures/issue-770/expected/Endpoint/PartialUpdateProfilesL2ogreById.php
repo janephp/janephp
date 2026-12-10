@@ -6,6 +6,7 @@ class PartialUpdateProfilesL2ogreById extends \Jane\Component\OpenApi3\Tests\Exp
 {
     protected $id;
     /**
+     * Use this API command to modify the configuration of L2oGRE profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyL2oGREProfile $body
      * @param array{

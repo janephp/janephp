@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class UserRoleUpdateMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Update multiple user roles
+     *
      * Updates the user roles specified by the IDs and based on supplied requests.
      * @param \PicturePark\API\Model\UserRoleUpdateManyRequest $requestBody
      */

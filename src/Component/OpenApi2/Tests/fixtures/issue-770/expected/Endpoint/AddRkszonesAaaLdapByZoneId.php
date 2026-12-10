@@ -6,6 +6,7 @@ class AddRkszonesAaaLdapByZoneId extends \Jane\Component\OpenApi3\Tests\Expected
 {
     protected $zoneId;
     /**
+     * Use this API command to create a new LDAP server of a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AaaCreateLDAPServer $body
      * @param array{

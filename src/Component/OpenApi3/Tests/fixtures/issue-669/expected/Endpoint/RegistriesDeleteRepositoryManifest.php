@@ -8,6 +8,8 @@ class RegistriesDeleteRepositoryManifest extends \Jane\Generated\DigitalOcean\Ru
     protected $repository_name;
     protected $manifest_digest;
     /**
+     * [Public Preview] Delete Container Registry Repository Manifest
+     *
      * To delete a container repository manifest by digest in one of your registries, send a DELETE request to
      * `/v2/registries/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests/$MANIFEST_DIGEST`.
      * Note that if your repository name contains `/` characters, it must be

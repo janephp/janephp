@@ -6,6 +6,7 @@ class PartialUpdateFtpsByFtpId extends \Jane\Component\OpenApi3\Tests\Expected\I
 {
     protected $ftpId;
     /**
+     * Update FTP server settings.
      * @param string $ftpId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemFtp $body
      * @param array{

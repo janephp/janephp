@@ -6,6 +6,7 @@ class AddRkszonesDiffservByZoneId extends \Jane\Component\OpenApi3\Tests\Expecte
 {
     protected $zoneId;
     /**
+     * Use this API command to create DiffServ profile.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneCreateDiffServProfile $body
      * @param array{

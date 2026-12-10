@@ -6,6 +6,8 @@ class DeleteSpecialEvent extends \Jane\Component\OpenApi31\Tests\Expected\Museum
 {
     protected $eventId;
     /**
+     * Delete special event
+     *
      * Delete a special event from the collection. Allows museum to cancel planned events.
      * @param string $eventId Identifier for a special event.
      */

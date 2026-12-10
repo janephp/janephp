@@ -6,6 +6,8 @@ class GenaiListEvaluationRunsByTestCase extends \Jane\Generated\DigitalOcean\Run
 {
     protected $evaluation_test_case_uuid;
     /**
+     * List Evaluation Runs by Test Case
+     *
      * To list all evaluation runs by test case, send a GET request to `/v2/gen-ai/evaluation_test_cases/{evaluation_test_case_uuid}/evaluation_runs`.
      * @param string $evaluationTestCaseUuid Evaluation run UUID.
      * @param array{

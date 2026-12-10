@@ -5,6 +5,8 @@ namespace Jane\Component\OpenApi3\Tests\Expected\Issue803;
 class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue803\Runtime\Client\Client
 {
     /**
+     * List all files
+     *
      * Foo bar
      * @param array{
      *    "mode"?: string, //File listing mode

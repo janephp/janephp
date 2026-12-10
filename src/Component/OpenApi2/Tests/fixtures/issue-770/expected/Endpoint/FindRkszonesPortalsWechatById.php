@@ -7,6 +7,7 @@ class FindRkszonesPortalsWechatById extends \Jane\Component\OpenApi3\Tests\Expec
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to retrieve wechat portal by ID.
      * @param string $zoneId
      * @param string $id
      * @param array{

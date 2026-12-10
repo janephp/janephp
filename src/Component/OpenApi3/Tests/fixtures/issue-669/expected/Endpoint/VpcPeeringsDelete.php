@@ -6,6 +6,8 @@ class VpcPeeringsDelete extends \Jane\Generated\DigitalOcean\Runtime\Client\Base
 {
     protected $vpc_peering_id;
     /**
+     * Delete a VPC peering
+     *
      * To delete a VPC peering, send a DELETE request to `/v2/vpc_peerings/$VPC_PEERING_ID`.
      * @param string $vpcPeeringId A unique identifier for a VPC peering.
      */

@@ -6,6 +6,7 @@ class UpdateL2AccessControlsById extends \Jane\Component\OpenApi3\Tests\Expected
 {
     protected $id;
     /**
+     * Use this API command to modify a specific L2 Access Control.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\L2AccessControlModifyL2AccessControl $body
      * @param array{

@@ -6,6 +6,8 @@ class SshKeysUpdate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndp
 {
     protected $ssh_key_identifier;
     /**
+     * Update an SSH Key's Name
+     *
      * To update the name of an SSH key, send a PUT request to either `/v2/account/keys/$SSH_KEY_ID` or `/v2/account/keys/$SSH_KEY_FINGERPRINT`. Set the `name` attribute to the new name you want to use.
      * @param mixed $sshKeyIdentifier Either the ID or the fingerprint of an existing SSH key.
      * @param \Jane\Generated\DigitalOcean\Model\V2AccountKeysSshKeyIdentifierPutBody $requestBody

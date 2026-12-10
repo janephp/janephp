@@ -6,6 +6,7 @@ class ConfigInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
 {
     protected $id;
     /**
+     * Inspect a config
      * @param string $id ID of the config
      */
     public function __construct(string $id)

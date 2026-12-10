@@ -6,6 +6,8 @@ class GenaiUpdateWorkspace extends \Jane\Generated\DigitalOcean\Runtime\Client\B
 {
     protected $workspace_uuid;
     /**
+     * Update a Workspace
+     *
      * To update a workspace, send a PUT request to `/v2/gen-ai/workspaces/{workspace_uuid}`. The response body is a JSON object containing the workspace.
      * @param string $workspaceUuid Workspace UUID.
      * @param null|\Jane\Generated\DigitalOcean\Model\ApiUpdateWorkspaceInputPublic $requestBody

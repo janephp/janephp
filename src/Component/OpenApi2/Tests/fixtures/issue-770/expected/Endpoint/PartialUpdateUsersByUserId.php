@@ -6,6 +6,7 @@ class PartialUpdateUsersByUserId extends \Jane\Component\OpenApi3\Tests\Expected
 {
     protected $userId;
     /**
+     * Update SCG user.
      * @param string $userId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ScguserModifyScgUser $body
      * @param array{

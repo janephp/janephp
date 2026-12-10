@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi31\Tests\Expected\Issue963;
 class Client extends \Jane\Component\OpenApi31\Tests\Expected\Issue963\Runtime\Client\Client
 {
     /**
+     * Obtenir la fiche d'un adhérent
      * @param string $selector
      * @param array $accept Accept content header application/json|application/json;schema=member-details
      * @throws \Jane\Component\OpenApi31\Tests\Expected\Issue963\Exception\BadResponseException

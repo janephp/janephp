@@ -7,6 +7,8 @@ class AppsGetDeployment extends \Jane\Generated\DigitalOcean\Runtime\Client\Base
     protected $app_id;
     protected $deployment_id;
     /**
+     * Retrieve an App Deployment
+     *
      * Retrieve information about an app deployment.
      * @param string $appId The app ID
      * @param string $deploymentId The deployment ID

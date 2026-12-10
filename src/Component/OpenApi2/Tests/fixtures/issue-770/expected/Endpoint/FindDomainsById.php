@@ -6,6 +6,7 @@ class FindDomainsById extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\R
 {
     protected $id;
     /**
+     * Use this API command to retrieve domain by specified Domain ID.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

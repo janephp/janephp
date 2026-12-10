@@ -6,6 +6,7 @@ class UserUpdate extends \PicturePark\API\Runtime\Client\BaseEndpoint implements
 {
     protected $id;
     /**
+     * Update user
      * @param string $id User ID to action on.
      * @param \PicturePark\API\Model\UserUpdateRequest $requestBody
      */

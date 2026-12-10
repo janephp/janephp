@@ -6,6 +6,7 @@ class PatchEntity extends \Gounlaf\JanephpBug\Runtime\Client\BaseEndpoint implem
 {
     protected $id;
     /**
+     * Update (partially) an entity
      * @param int $id ID of the entity
      * @param \Gounlaf\JanephpBug\Model\PatchableEntity $requestBody
      */

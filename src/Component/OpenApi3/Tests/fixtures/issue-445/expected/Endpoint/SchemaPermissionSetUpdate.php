@@ -6,6 +6,8 @@ class SchemaPermissionSetUpdate extends \PicturePark\API\Runtime\Client\BaseEndp
 {
     protected $id;
     /**
+     * Update schema permission set
+     *
      * Updates the schema permission set specified by the ID and based on supplied request.
      * @param string $id Schema permission set ID.
      * @param \PicturePark\API\Model\SchemaPermissionSetUpdateRequest $requestBody

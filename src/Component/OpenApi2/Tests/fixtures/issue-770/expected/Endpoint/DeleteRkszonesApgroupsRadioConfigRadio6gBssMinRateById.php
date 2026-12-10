@@ -7,6 +7,7 @@ class DeleteRkszonesApgroupsRadioConfigRadio6gBssMinRateById extends \Jane\Compo
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to disable 6G BSS minimum rate override for APs that belong to an AP group. This will also disable the override of 6G multicast downlink rate limit.
      * @param string $zoneId
      * @param string $id
      * @param array{

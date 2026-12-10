@@ -6,6 +6,8 @@ class ContentGet extends \PicturePark\API\Runtime\Client\BaseEndpoint implements
 {
     protected $id;
     /**
+     * Get content
+     *
      * Gets the content detail by ID.
      * @param string $id The content ID.
      * @param array{

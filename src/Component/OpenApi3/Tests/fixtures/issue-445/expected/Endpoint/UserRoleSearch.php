@@ -5,6 +5,7 @@ namespace PicturePark\API\Endpoint;
 class UserRoleSearch extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Search user roles
      * @param \PicturePark\API\Model\UserRoleSearchRequest $requestBody
      */
     public function __construct(\PicturePark\API\Model\UserRoleSearchRequest $requestBody)

@@ -5,6 +5,7 @@ namespace Docker\Api\Endpoint;
 class GetPluginPrivileges extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * Get plugin privileges
      * @param array{
      *    "remote": string, //The name of the plugin. The `:latest` tag is optional, and is the
      *                      //default if omitted.

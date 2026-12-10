@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class DropletActionsPostByTag extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Acting on Tagged Droplets
+     *
      * Some actions can be performed in bulk on tagged Droplets. The actions can be
      * initiated by sending a POST to `/v2/droplets/actions?tag_name=$TAG_NAME` with
      * the action arguments.

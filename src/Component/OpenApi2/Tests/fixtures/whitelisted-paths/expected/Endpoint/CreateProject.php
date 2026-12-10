@@ -5,6 +5,8 @@ namespace Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Endpoint;
 class CreateProject extends \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Runtime\Client\BaseEndpoint implements \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Runtime\Client\Endpoint
 {
     /**
+     * Create a project
+     *
      * Creates a new project object. Returns a project object and a 201 Created response code if the call succeeded.
      * @param \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\ProjectsPostBody $payload json payload
      */

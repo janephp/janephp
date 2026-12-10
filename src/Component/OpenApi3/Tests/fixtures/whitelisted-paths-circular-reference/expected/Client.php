@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\Expected\WhitelistedPathsCircularReferen
 class Client extends \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPathsCircularReference\Runtime\Client\Client
 {
     /**
+     * Get foo entity
      * @throws \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPathsCircularReference\Exception\BadResponseException
      *
      * @return \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPathsCircularReference\Model\Foo
@@ -14,6 +15,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPathsCir
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPathsCircularReference\Endpoint\GetFoo());
     }
     /**
+     * Find baz
      * @throws \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPathsCircularReference\Exception\BadResponseException
      *
      * @return \Jane\Component\OpenApi3\Tests\Expected\WhitelistedPathsCircularReference\Model\Baz

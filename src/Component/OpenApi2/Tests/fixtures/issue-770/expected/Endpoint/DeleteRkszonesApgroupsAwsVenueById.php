@@ -7,6 +7,7 @@ class DeleteRkszonesApgroupsAwsVenueById extends \Jane\Component\OpenApi3\Tests\
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to disable AWS venue override. The AP will apply its group's or zone's configuration.
      * @param string $zoneId
      * @param string $id
      * @param array{

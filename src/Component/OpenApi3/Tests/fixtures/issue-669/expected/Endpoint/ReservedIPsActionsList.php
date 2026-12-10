@@ -6,6 +6,8 @@ class ReservedIPsActionsList extends \Jane\Generated\DigitalOcean\Runtime\Client
 {
     protected $reserved_ip;
     /**
+     * List All Actions for a Reserved IP
+     *
      * To retrieve all actions that have been executed on a reserved IP, send a GET request to `/v2/reserved_ips/$RESERVED_IP/actions`.
      * @param string $reservedIp A reserved IP address.
      */

@@ -6,6 +6,8 @@ class FirewallsDelete extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEn
 {
     protected $firewall_id;
     /**
+     * Delete a Firewall
+     *
      * To delete a firewall send a DELETE request to `/v2/firewalls/$FIREWALL_ID`.
      * No response body will be sent back, but the response code will indicate
      * success. Specifically, the response code will be a 204, which means that the

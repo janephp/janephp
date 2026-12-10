@@ -6,6 +6,8 @@ class GenaiGetKnowledgeBase extends \Jane\Generated\DigitalOcean\Runtime\Client\
 {
     protected $uuid;
     /**
+     * Retrieve Information About an Existing Knowledge Base
+     *
      * To retrive information about an existing knowledge base, send a GET request to `/v2/gen-ai/knowledge_bases/{uuid}`.
      * @param string $uuid Knowledge base id
      */

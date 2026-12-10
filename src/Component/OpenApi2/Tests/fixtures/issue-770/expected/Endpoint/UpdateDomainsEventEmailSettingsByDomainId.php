@@ -6,6 +6,7 @@ class UpdateDomainsEventEmailSettingsByDomainId extends \Jane\Component\OpenApi3
 {
     protected $domainId;
     /**
+     * Modify Switch Event E-mail Setting of Domain Override.
      * @param string $domainId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\EventManagementEventEmailSetting $body
      * @param array{

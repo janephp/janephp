@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class DatabasesUpdateClusterMetricsCredentials extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Update Database Clusters' Metrics Endpoint Credentials
+     *
      * To update the credentials for all database clusters' metrics endpoints, send a PUT request to `/v2/databases/metrics/credentials`. A successful request will receive a 204 No Content status code  with no body in response.
      * @param null|\Jane\Generated\DigitalOcean\Model\V2DatabasesMetricsCredentialsPutBody $requestBody
      */

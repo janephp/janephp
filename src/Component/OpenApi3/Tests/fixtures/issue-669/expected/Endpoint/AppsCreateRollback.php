@@ -6,6 +6,8 @@ class AppsCreateRollback extends \Jane\Generated\DigitalOcean\Runtime\Client\Bas
 {
     protected $app_id;
     /**
+     * Rollback App
+     *
      * Rollback an app to a previous deployment. A new deployment will be created to perform the rollback.
      * The app will be pinned to the rollback deployment preventing any new deployments from being created,
      * either manually or through Auto Deploy on Push webhooks. To resume deployments, the rollback must be

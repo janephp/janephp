@@ -7,6 +7,7 @@ class UpdateRkszonesProfileEthernetPortById extends \Jane\Component\OpenApi3\Tes
     protected $zoneId;
     protected $id;
     /**
+     * Modify a specific Ethernet Port Porfile.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\EthernetPortModifyEthernetPortProfile $body

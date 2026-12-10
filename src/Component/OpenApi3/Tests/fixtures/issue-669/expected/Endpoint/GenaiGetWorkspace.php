@@ -6,6 +6,8 @@ class GenaiGetWorkspace extends \Jane\Generated\DigitalOcean\Runtime\Client\Base
 {
     protected $workspace_uuid;
     /**
+     * Retrieve an Existing Workspace
+     *
      * To retrieve details of a workspace, GET request to `/v2/gen-ai/workspaces/{workspace_uuid}`. The response body is a JSON object containing the workspace.
      * @param string $workspaceUuid Workspace UUID.
      */

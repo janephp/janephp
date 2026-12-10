@@ -6,6 +6,7 @@ class FindDomainsEventEmailSettingsByDomainId extends \Jane\Component\OpenApi3\T
 {
     protected $domainId;
     /**
+     * Get Switch Event E-mail Setting of Domain Override.
      * @param string $domainId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

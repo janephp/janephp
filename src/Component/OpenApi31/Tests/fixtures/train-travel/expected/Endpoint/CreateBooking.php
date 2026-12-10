@@ -6,6 +6,8 @@ class CreateBooking extends \Jane\Component\OpenApi31\Tests\Expected\TrainTravel
 {
     protected $accept;
     /**
+     * Create a booking
+     *
      * A booking is a temporary hold on a trip. It is not confirmed until the payment is processed.
      * @param \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Booking $requestBody
      * @param array $accept Accept content header application/json|application/xml|application/problem+json|application/problem+xml

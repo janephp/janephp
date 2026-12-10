@@ -13,6 +13,7 @@ class OperationGuess
     public const PATCH = 'PATCH';
     public const OPTIONS = 'OPTIONS';
     public const HEAD = 'HEAD';
+    public const TRACE = 'TRACE';
 
     private string $path;
     private array $parameters;
@@ -22,6 +23,8 @@ class OperationGuess
     private array $subNamespace = [];
     /** Fetch mode of the operation (a FetchMode value); only meaningful on GET/HEAD, other verbs are always eager */
     private string $fetchMode;
+    /** URL of the operation-level or path-level server: an absolute URL, or a path when it could not be made absolute */
+    private ?string $serverUrl = null;
 
     public function __construct(
         object $pathItem,
@@ -190,5 +193,15 @@ class OperationGuess
     public function setFetchMode(string $fetchMode): void
     {
         $this->fetchMode = $fetchMode;
+    }
+
+    public function getServerUrl(): ?string
+    {
+        return $this->serverUrl;
+    }
+
+    public function setServerUrl(?string $serverUrl): void
+    {
+        $this->serverUrl = $serverUrl;
     }
 }

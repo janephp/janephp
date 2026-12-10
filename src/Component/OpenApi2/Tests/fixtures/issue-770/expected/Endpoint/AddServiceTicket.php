@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint;
 class AddServiceTicket extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Client\BaseEndpoint implements \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Client\Endpoint
 {
     /**
+     * Use this API command to log on to the controller and acquire a valid service ticket.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceTicketLoginRequest $body
      */
     public function __construct(\Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceTicketLoginRequest $body)

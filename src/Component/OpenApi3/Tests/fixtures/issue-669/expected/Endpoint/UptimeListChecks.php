@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class UptimeListChecks extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List All Checks
+     *
      * To list all of the Uptime checks on your account, send a GET request to `/v2/uptime/checks`.
      * @param array{
      *    "per_page"?: int, //Number of items returned per page

@@ -6,6 +6,8 @@ class DatabasesListKafkaTopics extends \Jane\Generated\DigitalOcean\Runtime\Clie
 {
     protected $database_cluster_uuid;
     /**
+     * List Topics for a Kafka Cluster
+     *
      * To list all of a Kafka cluster's topics, send a GET request to
      * `/v2/databases/$DATABASE_ID/topics`.
      * The result will be a JSON object with a `topics` key.

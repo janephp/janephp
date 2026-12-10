@@ -6,6 +6,8 @@ class GenaiGetScheduledIndexing extends \Jane\Generated\DigitalOcean\Runtime\Cli
 {
     protected $knowledge_base_uuid;
     /**
+     * Get Scheduled Indexing for Knowledge Base
+     *
      * Get Scheduled Indexing for knowledge base using knoweldge base uuid, send a GET request to `/v2/gen-ai/scheduled-indexing/knowledge-base/{knowledge_base_uuid}`.
      * @param string $knowledgeBaseUuid UUID of the scheduled indexing entry
      */

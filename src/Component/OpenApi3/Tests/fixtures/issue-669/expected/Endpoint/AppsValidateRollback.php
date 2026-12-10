@@ -6,6 +6,8 @@ class AppsValidateRollback extends \Jane\Generated\DigitalOcean\Runtime\Client\B
 {
     protected $app_id;
     /**
+     * Validate App Rollback
+     *
      * Check whether an app can be rolled back to a specific deployment. This endpoint can also be used
      * to check if there are any warnings or validation conditions that will cause the rollback to proceed
      * under unideal circumstances. For example, if a component must be rebuilt as part of the rollback

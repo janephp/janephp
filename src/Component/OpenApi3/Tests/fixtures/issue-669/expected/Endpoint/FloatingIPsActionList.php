@@ -6,6 +6,8 @@ class FloatingIPsActionList extends \Jane\Generated\DigitalOcean\Runtime\Client\
 {
     protected $floating_ip;
     /**
+     * List All Actions for a Floating IP
+     *
      * To retrieve all actions that have been executed on a floating IP, send a GET request to `/v2/floating_ips/$FLOATING_IP/actions`.
      * @param string $floatingIp A floating IP address.
      */

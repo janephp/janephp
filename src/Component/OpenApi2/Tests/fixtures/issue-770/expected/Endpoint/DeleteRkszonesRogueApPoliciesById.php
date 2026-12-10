@@ -7,6 +7,7 @@ class DeleteRkszonesRogueApPoliciesById extends \Jane\Component\OpenApi3\Tests\E
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to delete rogue AP policy.
      * @param string $zoneId
      * @param string $id
      * @param array{

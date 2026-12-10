@@ -7,6 +7,8 @@ class ImageActionsGet extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEn
     protected $image_id;
     protected $action_id;
     /**
+     * Retrieve an Existing Action
+     *
      * To retrieve the status of an image action, send a GET request to `/v2/images/$IMAGE_ID/actions/$IMAGE_ACTION_ID`.
      * @param int $imageId A unique number that can be used to identify and reference a specific image.
      * @param int $actionId A unique numeric ID that can be used to identify and reference an action.

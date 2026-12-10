@@ -5,6 +5,8 @@ namespace Docker\Api\Endpoint;
 class ImageCreate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * Create an image
+     *
      * Create an image by either pulling it from a registry or importing it.
      * @param string|null $inputImage Image content if the value `-` has been specified in fromSrc query parameter
      * @param array{

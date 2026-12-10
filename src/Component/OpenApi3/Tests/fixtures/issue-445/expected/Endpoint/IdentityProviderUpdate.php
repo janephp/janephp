@@ -6,6 +6,8 @@ class IdentityProviderUpdate extends \PicturePark\API\Runtime\Client\BaseEndpoin
 {
     protected $id;
     /**
+     * Update identity provider
+     *
      * Identity provider has to be already created via UI
      * @param string $id Identity provider ID.
      * @param \PicturePark\API\Model\IdentityProviderEditable $requestBody

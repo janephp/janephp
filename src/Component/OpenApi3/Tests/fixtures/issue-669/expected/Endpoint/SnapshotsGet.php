@@ -6,6 +6,8 @@ class SnapshotsGet extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpo
 {
     protected $snapshot_id;
     /**
+     * Retrieve an Existing Snapshot
+     *
      * To retrieve information about a snapshot, send a GET request to
      * `/v2/snapshots/$SNAPSHOT_ID`.
      * The response will be a JSON object with a key called `snapshot`. The value of

@@ -6,6 +6,8 @@ class DatabasesCreateLogsink extends \Jane\Generated\DigitalOcean\Runtime\Client
 {
     protected $database_cluster_uuid;
     /**
+     * Create Logsink for a Database Cluster
+     *
      * To create logsink for a database cluster, send a POST request to
      * `/v2/databases/$DATABASE_ID/logsink`.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.

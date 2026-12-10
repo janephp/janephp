@@ -6,6 +6,8 @@ class GenaiListAgentVersions extends \Jane\Generated\DigitalOcean\Runtime\Client
 {
     protected $uuid;
     /**
+     * List Agent Versions
+     *
      * To list all agent versions, send a GET request to `/v2/gen-ai/agents/{uuid}/versions`.
      * @param string $uuid Agent uuid
      * @param array{
