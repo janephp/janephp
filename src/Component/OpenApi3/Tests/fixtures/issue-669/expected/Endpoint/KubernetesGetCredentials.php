@@ -6,6 +6,8 @@ class KubernetesGetCredentials extends \Jane\Generated\DigitalOcean\Runtime\Clie
 {
     protected $cluster_id;
     /**
+     * Retrieve Credentials for a Kubernetes Cluster
+     *
      * This endpoint returns a JSON object . It can be used to programmatically
      * construct Kubernetes clients which cannot parse kubeconfig files.
      * The resulting JSON object contains token-based authentication for clusters

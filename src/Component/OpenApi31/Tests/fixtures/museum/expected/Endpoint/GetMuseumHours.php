@@ -6,6 +6,8 @@ class GetMuseumHours extends \Jane\Component\OpenApi31\Tests\Expected\Museum\Run
 {
     protected $accept;
     /**
+     * Get museum hours
+     *
      * Get upcoming museum operating hours.
      * @param array{
      *    "startDate"?: string, //Starting date to retrieve future operating hours from. Defaults to today's date.

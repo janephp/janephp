@@ -6,6 +6,7 @@ class AddProfilesAcctCloneById extends \Jane\Component\OpenApi3\Tests\Expected\I
 {
     protected $id;
     /**
+     * Use this API command to clone an accounting profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileProfileClone $body
      * @param array{

@@ -6,6 +6,7 @@ class UpdateSystemApMacOUIsByOUI extends \Jane\Component\OpenApi3\Tests\Expected
 {
     protected $OUI;
     /**
+     * Use this API command to update AP Mac OUI.
      * @param string $oUI
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemUpdateApMacOUI $body
      * @param array{

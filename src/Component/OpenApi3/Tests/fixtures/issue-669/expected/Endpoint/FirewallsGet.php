@@ -6,6 +6,8 @@ class FirewallsGet extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpo
 {
     protected $firewall_id;
     /**
+     * Retrieve an Existing Firewall
+     *
      * To show information about an existing firewall, send a GET request to `/v2/firewalls/$FIREWALL_ID`.
      * @param string $firewallId A unique ID that can be used to identify and reference a firewall.
      */

@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class MonitoringGetDropletLoad15Metrics extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Get Droplet Load15 Metrics
+     *
      * To retrieve 15 minute load average metrics for a given droplet, send a GET request to `/v2/monitoring/metrics/droplet/load_15`.
      * @param array{
      *    "host_id": string, //The droplet ID.

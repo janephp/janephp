@@ -7,6 +7,8 @@ class CreateBookingPayment extends \Jane\Component\OpenApi31\Tests\Expected\Trai
     protected $bookingId;
     protected $accept;
     /**
+     * Pay for a Booking
+     *
      * A payment is an attempt to pay for the booking, which will confirm the booking for the user and enable them to get their tickets.
      * @param string $bookingId The ID of the booking to pay for.
      * @param \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingPayment $requestBody

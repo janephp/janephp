@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class FunctionsCreateNamespace extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create Namespace
+     *
      * Creates a new serverless functions namespace in the desired region and associates it with the provided label. A namespace is a collection of functions and their associated packages, triggers, and project specifications. To create a namespace, send a POST request to `/v2/functions/namespaces` with the `region` and `label` properties.
      * @param \Jane\Generated\DigitalOcean\Model\CreateNamespace $requestBody
      */

@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class FloatingIPsCreate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create a New Floating IP
+     *
      * On creation, a floating IP must be either assigned to a Droplet or reserved to a region.
      * * To create a new floating IP assigned to a Droplet, send a POST
      *   request to `/v2/floating_ips` with the `droplet_id` attribute.

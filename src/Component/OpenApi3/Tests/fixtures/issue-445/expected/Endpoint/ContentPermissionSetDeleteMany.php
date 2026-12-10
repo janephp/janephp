@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ContentPermissionSetDeleteMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Delete multiple content permission sets
+     *
      * Deletes the content permission sets specified by the IDs.
      * @param \PicturePark\API\Model\PermissionSetDeleteManyRequest $requestBody
      */

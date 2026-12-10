@@ -7,6 +7,7 @@ class DeleteRkszonesApgroupsLocationById extends \Jane\Component\OpenApi3\Tests\
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to disable location override for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{

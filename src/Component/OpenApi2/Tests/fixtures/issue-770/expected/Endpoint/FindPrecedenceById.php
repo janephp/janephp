@@ -6,6 +6,7 @@ class FindPrecedenceById extends \Jane\Component\OpenApi3\Tests\Expected\Issue77
 {
     protected $id;
     /**
+     * Use this API command to Get Precedence Profile by profile's ID.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

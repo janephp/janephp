@@ -7,6 +7,8 @@ class DatabasesDelete extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEn
     protected $database_cluster_uuid;
     protected $database_name;
     /**
+     * Delete a Database
+     *
      * To delete a specific database, send a DELETE request to
      * `/v2/databases/$DATABASE_ID/dbs/$DB_NAME`.
      * A status of 204 will be given. This indicates that the request was processed

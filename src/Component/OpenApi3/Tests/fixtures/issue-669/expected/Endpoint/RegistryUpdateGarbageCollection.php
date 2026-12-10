@@ -7,6 +7,8 @@ class RegistryUpdateGarbageCollection extends \Jane\Generated\DigitalOcean\Runti
     protected $registry_name;
     protected $garbage_collection_uuid;
     /**
+     * Update Garbage Collection
+     *
      * To cancel the currently-active garbage collection for a registry, send a PUT request to `/v2/registry/$REGISTRY_NAME/garbage-collection/$GC_UUID` and specify one or more of the attributes below.
      * @param string $registryName The name of a container registry.
      * @param string $garbageCollectionUuid The UUID of a garbage collection run.

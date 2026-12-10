@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ListItemAggregate extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Aggregate list items
+     *
      * Aggregates list items as specified in the aggregation request.
      * @param \PicturePark\API\Model\ListItemAggregationRequest $requestBody
      */

@@ -6,6 +6,8 @@ class ReservedIPsGet extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEnd
 {
     protected $reserved_ip;
     /**
+     * Retrieve an Existing Reserved IP
+     *
      * To show information about a reserved IP, send a GET request to `/v2/reserved_ips/$RESERVED_IP_ADDR`.
      * @param string $reservedIp A reserved IP address.
      */

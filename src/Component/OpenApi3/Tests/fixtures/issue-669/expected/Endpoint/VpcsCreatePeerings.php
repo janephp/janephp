@@ -6,6 +6,8 @@ class VpcsCreatePeerings extends \Jane\Generated\DigitalOcean\Runtime\Client\Bas
 {
     protected $vpc_id;
     /**
+     * Create a Peering with a VPC
+     *
      * To create a new VPC peering for a given VPC, send a POST request to
      * `/v2/vpcs/$VPC_ID/peerings`.
      * @param string $vpcId A unique identifier for a VPC.

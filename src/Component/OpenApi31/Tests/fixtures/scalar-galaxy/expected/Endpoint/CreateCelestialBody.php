@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Endpoint;
 class CreateCelestialBody extends \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Runtime\Client\BaseEndpoint implements \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Runtime\Client\Endpoint
 {
     /**
+     * Create a celestial body
      * @param \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Planet|\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Satellite|array $requestBody
      */
     public function __construct($requestBody)

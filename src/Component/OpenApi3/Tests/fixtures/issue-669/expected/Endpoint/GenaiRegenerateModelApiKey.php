@@ -6,6 +6,8 @@ class GenaiRegenerateModelApiKey extends \Jane\Generated\DigitalOcean\Runtime\Cl
 {
     protected $api_key_uuid;
     /**
+     * Regenerate API Key for a Model
+     *
      * To regenerate a model API key, send a PUT request to `/v2/gen-ai/models/api_keys/{api_key_uuid}/regenerate`.
      * @param string $apiKeyUuid API key ID
      */

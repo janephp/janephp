@@ -6,6 +6,7 @@ class PartialUpdateMapsByIndoorMapId extends \Jane\Component\OpenApi3\Tests\Expe
 {
     protected $indoorMapId;
     /**
+     * Use this API command to update specific indoor map.
      * @param string $indoorMapId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IndoorMapIndoorMap $body
      * @param array{

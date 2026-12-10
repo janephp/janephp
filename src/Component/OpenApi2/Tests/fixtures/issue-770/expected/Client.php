@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\Expected\Issue770;
 class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Client\Client
 {
     /**
+     * Delete SCG user.
      * @param string $userId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -21,6 +22,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteUsersByUserId($userId, $queryParameters));
     }
     /**
+     * Get SCG user.
      * @param string $userId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -37,6 +39,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindUsersByUserId($userId, $queryParameters));
     }
     /**
+     * Update SCG user.
      * @param string $userId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ScguserModifyScgUser $body
      * @param array{
@@ -55,6 +58,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateUsersByUserId($userId, $body, $queryParameters));
     }
     /**
+     * Delete multiple SCG user.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -71,6 +75,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteUsers($body, $queryParameters));
     }
     /**
+     * Add SCG user.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ScguserCreateScgUser $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -88,6 +93,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddUsers($body, $queryParameters));
     }
     /**
+     * Query SCG users.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ScguserQueryCriteria $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -105,6 +111,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindUsersByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to delete bulk URL Filtering policies.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\UrlFilteringDeleteBulk $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -121,6 +128,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteUrlFilteringUrlFilteringPolicy($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve list of URL Filtering policies.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -139,6 +147,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindUrlFilteringUrlFilteringPolicy($queryParameters));
     }
     /**
+     * Use this API command to create a URL Filtering policy.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\UrlFilteringCreateUrlFilteringPolicy $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -156,6 +165,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddUrlFilteringUrlFilteringPolicy($body, $queryParameters));
     }
     /**
+     * Use this API command to delete a URL Filtering policy.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -172,6 +182,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteUrlFilteringUrlFilteringPolicyById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve an URL Filtering policy.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -188,6 +199,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindUrlFilteringUrlFilteringPolicyById($id, $queryParameters));
     }
     /**
+     * Use this API command to patch a URL Filtering policy.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\UrlFilteringModifyUrlFilteringPolicy $body
      * @param array{
@@ -206,6 +218,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateUrlFilteringUrlFilteringPolicyById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to modify a URL Filtering policy.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\UrlFilteringModifyUrlFilteringPolicy $body
      * @param array{
@@ -224,6 +237,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateUrlFilteringUrlFilteringPolicyById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve the block categories of URL Filtering.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -239,6 +253,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindUrlFilteringBlockCategories($queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of URL Filtering policies by query criteria.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -256,6 +271,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindUrlFilteringByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API to get AP packet capture status
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -272,6 +288,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApsApPacketCaptureByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API to download AP packet capture file
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -289,6 +306,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddApsApPacketCaptureDownloadByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API to start AP packet capture
      * @param string $apMac
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApPacketCaptureApPacketCaptureReq $body
      * @param array{
@@ -307,6 +325,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddApsApPacketCaptureStartFileCaptureByApMac($apMac, $body, $queryParameters));
     }
     /**
+     * Use this API to start AP packet streaming
      * @param string $apMac
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApPacketCaptureApPacketCaptureReq $body
      * @param array{
@@ -325,6 +344,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddApsApPacketCaptureStartStreamingByApMac($apMac, $body, $queryParameters));
     }
     /**
+     * Use this API to stop AP packet capture or streaming
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -342,6 +362,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddApsApPacketCaptureStopByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of AVC Application Policy profiles.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -359,6 +380,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApplicationPolicyV2ByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of rogue access points.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -376,6 +398,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRoguesInfoListByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to retrive historical client.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -393,6 +416,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindHistoricalclientByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Query Non-Proxy Authentication AAAServers with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -410,6 +434,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesAaaServerAuthByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Query Non-Proxy Accounting AAAServers with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -427,6 +452,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesAaaServerAcctByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Query bonjourPolicy Profiles with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -444,6 +470,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesBonjourPolicyByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Query DSCP Profiles with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -461,6 +488,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesDscpProfileByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Query Wechat Portals with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -478,6 +506,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesWechatProfileByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of AVC User Defined profiles.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -495,6 +524,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindUserDefinedByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Query DHCP Profiles with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -512,6 +542,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesDhcpProfileByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Query DPSKs with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -529,6 +560,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDpskByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Retrieve a list of Traffic Class Profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -546,6 +578,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesTrafficClassProfileByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Query Wlan Schedulers with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -563,6 +596,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesWlanSchedulerByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Query Web Authentications with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -580,6 +614,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesWebAuthenticationByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Query Guest Access Profiles with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -597,6 +632,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesGuestAccessByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Query wired clients with specified filters
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -614,6 +650,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindWiredclientByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Query L2 AccessControl Profiles with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -631,6 +668,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesL2AccessControlByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of AVC Application Policy profiles (for 5.0 and Earlier Firmware Versions).
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -648,6 +686,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApplicationPolicyByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Query Vlan Pooling Profiles with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -665,6 +704,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesVlanPoolingByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Query Venue Profiles with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -682,6 +722,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesVenueProfileByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Query Ethernet Port Profiles with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -699,6 +740,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesEthernetPortProfileByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Query indoorMap with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -716,6 +758,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindIndoorMapByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Query Device Policy Profiles with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -733,6 +776,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesDevicePolicyByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Retrieve a list of Client Isolation Whitelist.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -750,6 +794,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesClientIsolationWhitelistByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of Bonjour Fencing Policy.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -767,6 +812,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesBonjourFencingPolicyByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Query WLANs with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -784,6 +830,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindWlanByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Query Hotspot20 Profiles with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -801,6 +848,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesHotspot20ProfileByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Query APs with specified filters
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApQueryQueryCriteria $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -818,6 +866,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Query Hotspot Profiles with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -835,6 +884,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesHotspotByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve AP Wlan list with BSSID information by QueryCriteria
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -852,6 +902,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApWlanByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of Radius Proxy.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -869,6 +920,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRadiusProxyStatsByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Query clients with specified filters.
      * @param mixed $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -886,6 +938,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindClientByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Get Known Rogue AP list.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -901,6 +954,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRogueMarkKnown($queryParameters));
     }
     /**
+     * Mark a rogue AP as know.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApModifyRogueType $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -918,6 +972,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRogueMarkKnown($body, $queryParameters));
     }
     /**
+     * Use this API command to remove the manual admin classification marking.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApModifyRogueType $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -935,6 +990,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRogueUnMark($body, $queryParameters));
     }
     /**
+     * Mark a rogue AP as malicious.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApModifyRogueType $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -952,6 +1008,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRogueMarkMalicious($body, $queryParameters));
     }
     /**
+     * Mark a rogue AP as ignore.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApModifyRogueType $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -969,6 +1026,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRogueMarkIgnore($body, $queryParameters));
     }
     /**
+     * Mark a rogue AP as rogue.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApModifyRogueType $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -986,6 +1044,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRogueMarkRogue($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve the uploading statistical data to FTP server setting.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -1001,6 +1060,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindGlobalSettingsStatsFtp($queryParameters));
     }
     /**
+     * Use this API command to modify the setting of uploading statistical data to FTP server.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemFtpGlobalSetting $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -1018,6 +1078,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateGlobalSettingsStatsFtp($body, $queryParameters));
     }
     /**
+     * Use this API command to validate a NTP server.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemNtpServerValidation $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -1035,6 +1096,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddGlobalSettingsSystemTimeValidate($body, $queryParameters));
     }
     /**
+     * Use this API command to get friendly name of usable language for profile: Hotspot2.0 Identity Provider.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -1050,6 +1112,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindGlobalSettingsFriendlyNameLang($queryParameters));
     }
     /**
+     * Use this API command to get friendly name of usable language for profile: Guest Access (Language in General Options), Web Auth (Language in General Options).
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -1065,6 +1128,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindGlobalSettingsPortalLang($queryParameters));
     }
     /**
+     * Use this API command to disable the accounting of a WLAN.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -1082,6 +1146,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesWlansAccountingServiceOrProfileById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable the layer 2 access control list (ACL) configuration of a WLAN.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -1099,6 +1164,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesWlansL2ACLById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable the device policy of a WLAN.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -1116,6 +1182,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesWlansDevicePolicyById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable the DiffServ profile of a WLAN.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -1133,6 +1200,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesWlansDiffServProfileById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable Qos Map Set of a WLAN.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -1150,6 +1218,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesWlansQosMapsById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to enable Qos Map Set of a WLAN.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -1168,6 +1237,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesWlansQosMapsById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable DNS server profile of a WLAN.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -1185,6 +1255,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesWlansDnsServerProfileById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve the list of WLAN groups within a zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -1203,6 +1274,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesWlangroupsByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create a new WLAN group.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlangroupCreateWlanGroup $body
      * @param array{
@@ -1221,6 +1293,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesWlangroupsByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to remove a member from a WLAN group.
      * @param string $zoneId
      * @param string $id
      * @param string $memberId
@@ -1239,6 +1312,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesWlangroupsMembersByMemberId($zoneId, $id, $memberId, $queryParameters));
     }
     /**
+     * Use this API command to modify a member of a WLAN group.
      * @param string $zoneId
      * @param string $id
      * @param string $memberId
@@ -1259,6 +1333,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesWlangroupsMembersByMemberId($zoneId, $id, $memberId, $body, $queryParameters));
     }
     /**
+     * Use this API command to modify the member's entire information of a WLAN group.
      * @param string $zoneId
      * @param string $id
      * @param string $memberId
@@ -1279,6 +1354,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesWlangroupsMembersByMemberId($zoneId, $id, $memberId, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of WLANs within a zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -1297,6 +1373,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesWlansByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create a new standard, open and non-tunneled basic WLAN.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateStandardOpenWlan $body
      * @param array{
@@ -1315,6 +1392,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesWlansByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to create a new standard, 802.1X and non-tunneled WLAN.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateStandard80211Wlan $body
      * @param array{
@@ -1333,6 +1411,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesWlansStandard8021XByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to create a new standard, MAC auth and non-tunneled WLAN.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateStandard80211Wlan $body
      * @param array{
@@ -1351,6 +1430,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesWlansStandardmacByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to create new hotspot (WISPr) WLAN.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateHotspotWlan $body
      * @param array{
@@ -1369,6 +1449,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesWlansWisprByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to create a new hotspot (WISPr) with 802.1X WLAN.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateHotspotWlan $body
      * @param array{
@@ -1387,6 +1468,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesWlansWispr8021XByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to create a new wechat WLAN.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateWechatWlan $body
      * @param array{
@@ -1405,6 +1487,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesWlansWechatByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to create a new guest access WLAN.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateGuestAccessWlan $body
      * @param array{
@@ -1423,6 +1506,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesWlansGuestByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to creates new web authentication WLAN.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateWebAuthWlan $body
      * @param array{
@@ -1441,6 +1525,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesWlansWebauthByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to create a new Hotspot 2.0 access WLAN.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateHotspot20Wlan $body
      * @param array{
@@ -1459,6 +1544,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesWlansHotspot20ByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to create a new Hotspot 2.0 Onboarding WLAN with Authentication Method as 'Open'.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateHotspot20OpenWlan $body
      * @param array{
@@ -1477,6 +1563,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesWlansHotspot20openByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to create a new Hotspot 2.0 Onboarding WLAN with Authentication Method as '802.1X'.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateHotspot20OpenWlan $body
      * @param array{
@@ -1495,6 +1582,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesWlansHotspot20osenByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete Flexi-VPN on WLAN
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -1512,6 +1600,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesWlansFlexiVpnProfileById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to create a new standard, 802.1X with MAC address and non-tunneled WLAN.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateStandard80211Wlan $body
      * @param array{
@@ -1530,6 +1619,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesWlansStandard8021XmacByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to create a new hotspot (WISPr) with MAC bypass WLAN.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateHotspotWlan $body
      * @param array{
@@ -1548,6 +1638,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesWlansWisprmacByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete a WLAN.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -1565,6 +1656,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesWlansById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a WLAN.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -1582,6 +1674,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesWlansById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of a WLAN.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanModifyWlan $body
@@ -1601,6 +1694,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesWlansById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to modify entire information of a WLAN.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanModifyWlan $body
@@ -1620,6 +1714,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesWlansById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete a WLAN group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -1637,6 +1732,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesWlangroupsById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve the WLAN group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -1654,6 +1750,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesWlangroupsById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of a WLAN group.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlangroupModifyWlanGroup $body
@@ -1673,6 +1770,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesWlangroupsById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to disable a member VLAN override of a WLAN group.
      * @param string $zoneId
      * @param string $id
      * @param string $memberId
@@ -1691,6 +1789,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesWlangroupsMembersVlanOverrideByMemberId($zoneId, $id, $memberId, $queryParameters));
     }
     /**
+     * Use this API command to disable a member NAS-ID override of a WLAN group.
      * @param string $zoneId
      * @param string $id
      * @param string $memberId
@@ -1709,6 +1808,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesWlangroupsMembersNasIdByMemberId($zoneId, $id, $memberId, $queryParameters));
     }
     /**
+     * Use this API command to add a member to a WLAN group.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlangroupWlanMember $body
@@ -1728,6 +1828,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesWlangroupsMembersById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Remove FTP servers.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemDeleteBulkFtp $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -1744,6 +1845,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteFtps($body, $queryParameters));
     }
     /**
+     * Add FTP server.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemFtp $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -1761,6 +1863,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddFtps($body, $queryParameters));
     }
     /**
+     * Test ftp server of specific FTP server id.
      * @param string $ftpId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -1777,6 +1880,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindFtpsTestByFtpId($ftpId, $queryParameters));
     }
     /**
+     * Remove FTP server.
      * @param string $ftpId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -1793,6 +1897,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteFtpsByFtpId($ftpId, $queryParameters));
     }
     /**
+     * Retrieve information of specific FTP server.
      * @param string $ftpId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -1809,6 +1914,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindFtpsByFtpId($ftpId, $queryParameters));
     }
     /**
+     * Update FTP server settings.
      * @param string $ftpId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemFtp $body
      * @param array{
@@ -1827,6 +1933,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateFtpsByFtpId($ftpId, $body, $queryParameters));
     }
     /**
+     * Retrieve information of all FTP server.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -1844,6 +1951,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindFtpsByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Test ftp server of specific FTP server settings.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemFtp $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -1860,6 +1968,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindFtpsTest($body, $queryParameters));
     }
     /**
+     * Use this API command to delete a Traffic Class Profile of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -1877,6 +1986,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesTrafficClassProfileById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a Traffic Class Profile of zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -1894,6 +2004,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesTrafficClassProfileById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to modify Traffic Class Profile of a zone.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateTrafficClassProfile $body
@@ -1913,6 +2024,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesTrafficClassProfileById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to bulk delete Traffic Class Profiles of a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
@@ -1930,6 +2042,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesTrafficClassProfileByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of Traffic Class Profile of a zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -1946,6 +2059,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesTrafficClassProfileByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create a new Traffic Class Profile of a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateTrafficClassProfile $body
      * @param array{
@@ -1964,6 +2078,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesTrafficClassProfileByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Create a new Block Client by Zone ID
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileBlockClient $body
      * @param array{
@@ -1982,6 +2097,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddBlockClientByZoneIdByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Delete a Block Client.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -1998,6 +2114,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteBlockClientById($id, $queryParameters));
     }
     /**
+     * Retrieve a Block Client.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2014,6 +2131,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindBlockClientById($id, $queryParameters));
     }
     /**
+     * Modify a specific Block Client basic.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyBlockClient $body
      * @param array{
@@ -2032,6 +2150,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateBlockClientById($id, $body, $queryParameters));
     }
     /**
+     * Modify a specific Block Client basic.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyBlockClient $body
      * @param array{
@@ -2050,6 +2169,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateBlockClientById($id, $body, $queryParameters));
     }
     /**
+     * Delete Block Client List.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2066,6 +2186,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteBlockClient($body, $queryParameters));
     }
     /**
+     * Create new Block Clients by list.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileBulkBlockClient $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2083,6 +2204,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddBlockClient($body, $queryParameters));
     }
     /**
+     * Create a new Block Client by AP MAC.
      * @param string $apMac
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileBlockClient $body
      * @param array{
@@ -2101,6 +2223,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddBlockClientByApMacByApMac($apMac, $body, $queryParameters));
     }
     /**
+     * Retrieve a list of Block Client.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2117,6 +2240,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindBlockClientByZoneByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Retrieve a list of Block Client.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2134,6 +2258,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindBlockClientByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Get pre-defined roles.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -2149,6 +2274,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindUserGroupsRoles($queryParameters));
     }
     /**
+     * Get permission items of role.
      * @param string $role
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2166,6 +2292,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindUserGroupsRolesPermissionsByRole($role, $queryParameters));
     }
     /**
+     * Get permitted categories of current user.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -2181,6 +2308,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindUserGroupsCurrentUserPermissionCategories($queryParameters));
     }
     /**
+     * Delete multiple SCG user group.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2197,6 +2325,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteUserGroups($body, $queryParameters));
     }
     /**
+     * Add SCG user group.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ScguserScgUserGroup $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2214,6 +2343,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddUserGroups($body, $queryParameters));
     }
     /**
+     * Delete SCG user group.
      * @param string $userGroupId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2230,6 +2360,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteUserGroupsByUserGroupId($userGroupId, $queryParameters));
     }
     /**
+     * Get SCG user group.
      * @param string $userGroupId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2247,6 +2378,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindUserGroupsByUserGroupId($userGroupId, $queryParameters));
     }
     /**
+     * Update user groups.
      * @param string $userGroupId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ScguserPatchScgUserGroup $body
      * @param array{
@@ -2265,6 +2397,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateUserGroupsByUserGroupId($userGroupId, $body, $queryParameters));
     }
     /**
+     * Query user groups.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ScguserQueryCriteria $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2282,6 +2415,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindUserGroupsByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Bulk delete Ap Syslog Server Profile
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2298,6 +2432,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApSyslogServerProfiles($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve AP Syslog Server Profile list.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -2316,6 +2451,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApSyslogServerProfiles($queryParameters));
     }
     /**
+     * Create Ap Syslog Server Profile
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSyslogServerProfileCreateApSyslogServerProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2333,6 +2469,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddApSyslogServerProfiles($body, $queryParameters));
     }
     /**
+     * Delete Ap Syslog Server Profile
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2349,6 +2486,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApSyslogServerProfilesById($id, $queryParameters));
     }
     /**
+     * Get Ap Syslog Server Profile
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2365,6 +2503,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApSyslogServerProfilesById($id, $queryParameters));
     }
     /**
+     * Update Ap Syslog Server Profile
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSyslogServerProfileUpdateApSyslogServerProfile $body
      * @param array{
@@ -2383,6 +2522,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateApSyslogServerProfilesById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of Authentication services by query criteria.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2400,6 +2540,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesAuthByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to delete an authentication service.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2416,6 +2557,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteServicesAuthById($id, $queryParameters));
     }
     /**
+     * Use this API command to delete a list of authentication service.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceDeleteBulkAuthenticationService $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2432,6 +2574,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteServicesAuth($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a LocalDB authentication service.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2448,6 +2591,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesAuthLocalDbById($id, $queryParameters));
     }
     /**
+     * Use this API command to update LocalDB authentication service.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceModifyLocalDbAuthentication $body
      * @param array{
@@ -2466,6 +2610,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateServicesAuthLocalDbById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of radius Authentication services by query criteria.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2483,6 +2628,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesAuthRadiusByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of RADIUS authentication services.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -2498,6 +2644,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesAuthRadius($queryParameters));
     }
     /**
+     * Use this API command to create a new RADIUS authentication service.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceCreateRadiusAuthentication $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2515,6 +2662,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddServicesAuthRadius($body, $queryParameters));
     }
     /**
+     * Use this API command to delete a RADIUS authentication service.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2531,6 +2679,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteServicesAuthRadiusById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a RADIUS authentication service.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2547,6 +2696,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesAuthRadiusById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of a RADIUS authentication service.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceModifyRadiusAuthentication $body
      * @param array{
@@ -2565,6 +2715,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateServicesAuthRadiusById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to modify entire RADIUS authentication service.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceModifyEntireRadiusAuthentication $body
      * @param array{
@@ -2583,6 +2734,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateServicesAuthRadiusById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to disable secondary RADIUS server of a RADIUS authentication service.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2599,6 +2751,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteServicesAuthRadiusSecondaryById($id, $queryParameters));
     }
     /**
+     * Use this API command to disable Standby secondary RADIUS server of a RADIUS authentication service.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2615,6 +2768,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteServicesAuthRadiusStandbyPrimaryById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of AD Authentication services by query criteria.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2632,6 +2786,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesAuthAdByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of active directory authentication services.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -2647,6 +2802,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesAuthAd($queryParameters));
     }
     /**
+     * Use this API command to create a new active directory authentication service.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceCreateActiveDirectoryAuthentication $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2664,6 +2820,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddServicesAuthAd($body, $queryParameters));
     }
     /**
+     * Use this API command to delete an active directory authentication service.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2680,6 +2837,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteServicesAuthAdById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve an active directory authentication service.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2696,6 +2854,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesAuthAdById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of an active directory authentication service.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceModifyActiveDirectoryAuthentication $body
      * @param array{
@@ -2714,6 +2873,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateServicesAuthAdById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to disable Standby secondary RADIUS server of a RADIUS Accounting service.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2730,6 +2890,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteServicesAcctRadiusStandbyPrimaryById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of LDAP authentication services.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -2745,6 +2906,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesAuthLdap($queryParameters));
     }
     /**
+     * Use this API command to create a new LDAP authentication service.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceCreateLDAPAuthentication $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2762,6 +2924,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddServicesAuthLdap($body, $queryParameters));
     }
     /**
+     * Use this API command to delete a LDAP authentication service.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2778,6 +2941,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteServicesAuthLdapById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a LDAP authentication service.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2794,6 +2958,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesAuthLdapById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of a LDAP authentication service.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceModifyLDAPAuthentication $body
      * @param array{
@@ -2812,6 +2977,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateServicesAuthLdapById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete an accounting service.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2828,6 +2994,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteServicesAcctById($id, $queryParameters));
     }
     /**
+     * Use this API command to test an accounting service.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceTestingConfig $body
      * @param array{
@@ -2846,6 +3013,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddServicesAcctTestById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of RADIUS accounting services.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -2861,6 +3029,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesAcctRadius($queryParameters));
     }
     /**
+     * Use this API command to create a new RADIUS accounting service.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceCreateRadiusAccounting $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2878,6 +3047,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddServicesAcctRadius($body, $queryParameters));
     }
     /**
+     * Use this API command to delete a RADIUS accounting service.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2894,6 +3064,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteServicesAcctRadiusById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a RADIUS accounting service.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2910,6 +3081,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesAcctRadiusById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of a RADIUS accounting service.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceModifyRadiusAccounting $body
      * @param array{
@@ -2928,6 +3100,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateServicesAcctRadiusById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to modify entire RADIUS accounting service.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceModifyEntireRadiusAccounting $body
      * @param array{
@@ -2946,6 +3119,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateServicesAcctRadiusById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of LDAP Authentication services by query criteria.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2963,6 +3137,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesAuthLdapByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of accounting services by query criteria.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2980,6 +3155,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesAcctByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to delete a list of accounting service.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceDeleteBulkAccountingService $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -2996,6 +3172,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteServicesAcct($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of Radius accounting services by query criteria.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3013,6 +3190,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesAcctRadiusByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to disable secondary RADIUS server of a RADIUS accounting service.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3029,6 +3207,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteServicesAcctRadiusSecondaryById($id, $queryParameters));
     }
     /**
+     * Use this API command to test an authentication service.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceTestingConfig $body
      * @param array{
@@ -3047,6 +3226,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddServicesAuthTestById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a Guest authentication service.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3063,6 +3243,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesAuthGuestById($id, $queryParameters));
     }
     /**
+     * Query Bond Port Profiles with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3080,6 +3261,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesBondPortProfilesByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Delete bulk Bond Port Profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3096,6 +3278,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesBondPortProfiles($body, $queryParameters));
     }
     /**
+     * Retrieve a list of Bond Port Profiles within a zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3112,6 +3295,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesProfileBondPortByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Create a new Bond Port Profile.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\BondPortCreateBondPortProfile $body
      * @param array{
@@ -3130,6 +3314,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesProfileBondPortByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Delete Bond Port Profile.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -3147,6 +3332,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesProfileBondPortById($zoneId, $id, $queryParameters));
     }
     /**
+     * Retrieve a Bond Port Profile.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -3164,6 +3350,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesProfileBondPortById($zoneId, $id, $queryParameters));
     }
     /**
+     * Modify a specific Bond Port Profile.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\BondPortModifyBondPortProfile $body
@@ -3183,6 +3370,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesProfileBondPortById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of 2.4GHz radio configuration. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3199,6 +3387,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio24gByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of 5GHz radio configuration. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3215,6 +3404,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio5gByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of lower 5GHz radio configuration. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3231,6 +3421,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio5gLowerByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of upper 5GHz radio configuration. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3247,6 +3438,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio5gUpperByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of 6GHz radio configuration. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3263,6 +3455,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio6gByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of the 2.4GHz radio txPower. The access point will take its group's configuration or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3279,6 +3472,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio24gTxPowerByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of 5GHz radio txPower. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3295,6 +3489,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio5gTxPowerByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of lower 5GHz radio txPower. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3311,6 +3506,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio5gLowerTxPowerByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of upper 5GHz radio txPower. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3327,6 +3523,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio5gUpperTxPowerByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of 6GHz radio txPower. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3343,6 +3540,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio6gTxPowerByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of the 2.4GHz radio channelWidth. The access point will take its group's configuration or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3359,6 +3557,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio24gChannelWidthByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of the 2.4GHz radio channel. The access point will take its group's configuration or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3375,6 +3574,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio24gChannelByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of the 2.4GHz radio channelRange. The access point will take its group's configuration or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3391,6 +3591,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio24gChannelRangeByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of 5GHz radio channelWidth. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3407,6 +3608,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio5gChannelWidthByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of lower 5GHz radio channelWidth. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3423,6 +3625,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio5gLowerChannelWidthByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of upper 5GHz radio channelWidth. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3439,6 +3642,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio5gUpperChannelWidthByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of 6GHz radio channelWidth. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3455,6 +3659,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio6gChannelWidthByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of 5GHz radio channel. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3471,6 +3676,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio5gChannelByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of lower 5GHz radio channel. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3487,6 +3693,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio5gLowerChannelByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of upper 5GHz radio channel. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3503,6 +3710,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio5gUpperChannelByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of 6GHz radio channel. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3519,6 +3727,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio6gChannelByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of 5GHz radio channelRange. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3535,6 +3744,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio5gChannelRangeByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of lower 5GHz radio channelRange. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3551,6 +3761,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio5gLowerChannelRangeByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of upper 5GHz radio channelRange. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3567,6 +3778,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio5gUpperChannelRangeByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of 6GHz radio channelRange. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3583,6 +3795,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio6gChannelRangeByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of WLAN group configuration on 2.4GHz radio. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3599,6 +3812,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio24gWlanGroupIdByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of WLAN group on the 5GHz radio. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3615,6 +3829,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio5gWlanGroupIdByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of WLAN group on the lower 5GHz radio. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3631,6 +3846,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio5gLowerWlanGroupIdByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of WLAN group on the upper 5GHz radio. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3647,6 +3863,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio5gUpperWlanGroupIdByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of WLAN group on the 6GHz radio. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3663,6 +3880,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio6gWlanGroupIdByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of BSS minimum rate on the 6GHz radio. The access point will take its group's or zone's configuration. This will also disable the override of 6G multicast downlink rate limit.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3679,6 +3897,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio6gBssMinRateByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of management TX rate on the 6GHz radio. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3695,6 +3914,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio6gMgmtTxRateByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of multicast uplink rate limit on the 6GHz radio. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3711,6 +3931,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio6gMulticastUplinkRateLimitByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of multicast downlink rate limit on the 6GHz radio. The access point will take its group's or zone's configuration. This will also disable the override of 6G BSS minimum rate.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3727,6 +3948,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio6gMulticastDownlinkRateLimitByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable 2.4GHz radio protection mode configuration override.The AP will apply its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3743,6 +3965,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio24gProtectionModeByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of auto channel selection on the 2.4GHz radio. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3759,6 +3982,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio24gAutoChannelSelectionByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of auto channel selection on the 5GHz radio. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3775,6 +3999,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio5gAutoChannelSelectionByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of auto channel selection on the lower 5GHz radio. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3791,6 +4016,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio5gLowerAutoChannelSelectionByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of auto channel selection on the upper 5GHz radio. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3807,6 +4033,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio5gUpperAutoChannelSelectionByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level override of auto channel selection on the 6GHz radio. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3823,6 +4050,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRadioConfigRadio6gAutoChannelSelectionByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP-level logon override. The AP will apply its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3839,6 +4067,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsLoginByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable the AP level syslog override. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3855,6 +4084,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsSyslogByApMac($apMac, $queryParameters));
     }
     /**
+     * Disable AP lChannel Evaluation Interval. The access point will take its group's configuration or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3871,6 +4101,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsChannelEvaluationIntervalByApMac($apMac, $queryParameters));
     }
     /**
+     * Disable AP Management Vlan Override of an AP.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3887,6 +4118,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsApMgmtVlanByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable AP level override of altitude. The access point will take its group's configuration or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3903,6 +4135,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsAltitudeByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable AP level override of location. The access point will take its group's configuration or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3919,6 +4152,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsLocationByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable AP level override of location additionalInfo. The access point will take its group's configuration or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3935,6 +4169,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsLocationAdditionalInfoByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable AP level override of smart monitor. The access point will take its group's configuration or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3951,6 +4186,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsSmartMonitorByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable AP level override of bonjour gateway. The access point will take its group's configuration or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3967,6 +4203,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsBonjourGatewayByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable AP level override of client admission control 2.4GHz radio configuration. The access point will take its group's configuration or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3983,6 +4220,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsClientAdmissionControl24ByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable AP level override of client admission control 5GHz radio configuration. The access point will take its group's configuration or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -3999,6 +4237,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsClientAdmissionControl50ByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable AP level override of venue profile. The access point will take its group's configuration or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4015,6 +4254,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsVenueProfileByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable mesh options.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4031,6 +4271,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsMeshOptionsByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable Recovery SSID configuration override.The AP will apply its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4047,6 +4288,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRecoverySsidByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable Island SSID Broadcast enabled configuration override.The AP will apply its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4063,6 +4305,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsDirectedMulticastFromWiredClientEnabledByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable Island SSID Broadcast enabled configuration override.The AP will apply its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4079,6 +4322,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsDirectedMulticastFromWirelessClientEnabledByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable Directed Multicast from network to wired/wireless client configuration override.The AP will apply its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4095,6 +4339,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsDirectedMulticastFromNetworkEnabledByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable rogue AP report threshold override. The AP will apply its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4111,6 +4356,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRogueApReportThresholdByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable rogue AP aggressiveness mode override. The AP will apply its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4127,6 +4373,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRogueApAggressivenessModeByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable rogue AP jamming threshold override. The AP will apply its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4143,6 +4390,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRogueApJammingThresholdByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable LTE band lock channel override. The AP will apply its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4159,6 +4407,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsLteBandLockChannelsByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable Ruckus GRE Broadcast packet forwarding override. The AP will apply its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4175,6 +4424,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsRksGreForwardBroadcastByApMac($apMac, $queryParameters));
     }
     /**
+     * This API provide detailed AP status and configuration, therefore it was designed for single AP information retrieving. If you need to retrieve large number of ap states, please use "POST://query/ap" (refer to the "Query APs" section of the category "Access Point Operational").
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4191,6 +4441,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApsOperationalSummaryByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to delete an AP picture.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4207,6 +4458,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsPictureByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to retrieve the current AP picture.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4223,6 +4475,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApsPictureByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to upload a new AP picture.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4243,6 +4496,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddApsPictureByApMac($apMac, $queryParameters, $formParameters));
     }
     /**
+     * Use this API command to retrieve the summary information of an AP. This is used by the Ruckus Wireless AP mobile app.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -4263,6 +4517,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApsLineman($queryParameters));
     }
     /**
+     * Use this API command to switchover AP to another cluster
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSwitchoverAP $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4280,6 +4535,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddApsSwitchoverCluster($body, $queryParameters));
     }
     /**
+     * Disable AP Management GPS Cooordinates of an AP.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4296,6 +4552,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsGpsCoordinatesByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable specific configuration override from AP group or zone.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4312,6 +4569,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsSpecificByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to modify specific configuration.
      * @param string $apMac
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApmodelApModel $body
      * @param array{
@@ -4330,6 +4588,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateApsSpecificByApMac($apMac, $body, $queryParameters));
     }
     /**
+     * Use this API command to download AP support log.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4346,6 +4605,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApsSupportLogByApMac($apMac, $queryParameters));
     }
     /**
+     * use this API to make ap blink its led to show its position.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4363,6 +4623,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddApsOperationalBlinkLedByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to delete an access point.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4380,6 +4641,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApsByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to retrieve the configuration of an AP.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4396,6 +4658,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApsByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of an AP.
      * @param string $apMac
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApModifyAP $body
      * @param array{
@@ -4414,6 +4677,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateApsByApMac($apMac, $body, $queryParameters));
     }
     /**
+     * Use this API command to modify the entire information of an AP.
      * @param string $apMac
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApModifyAP $body
      * @param array{
@@ -4432,6 +4696,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateApsByApMac($apMac, $body, $queryParameters));
     }
     /**
+     * Use this API command to get Bonjour Fencing Statistic per AP.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4448,6 +4713,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApsBonjourFencingStatisticByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to retrieve the total client count per AP.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4464,6 +4730,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApsOperationalClientTotalCountByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of neighbor access points on mesh AP.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4482,6 +4749,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApsOperationalNeighborByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to retrieve the total AP count within a zone or a domain.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "zoneId"?: string, //filter AP total count by zone. Default: current logon domain
@@ -4499,6 +4767,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApsTotalCount($queryParameters));
     }
     /**
+     * reboot an access point.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4516,6 +4785,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateApsRebootByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to retrieve the list of APs that belong to a zone or a domain.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -4535,6 +4805,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindAps($queryParameters));
     }
     /**
+     * Use this API command to create a new access point.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApCreateAP $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4552,6 +4823,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddAps($body, $queryParameters));
     }
     /**
+     * Use this API command to move multiple APs to another Zone/AP Group
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApMultipleMoveApMultipleMoveRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4569,6 +4841,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddApsMove($body, $queryParameters));
     }
     /**
+     * Use this API command to delete DP NAT profile - pools.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileBulkDelete $body
      * @param array{
@@ -4586,6 +4859,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteDpNatProfilesDpNatPoolsById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve DP NAT profile - pool list.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4602,6 +4876,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDpNatProfilesDpNatPoolsById($id, $queryParameters));
     }
     /**
+     * Use this API command to create DHCP NAT profile - pool.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileDpNatProfilePoolBO $body
      * @param array{
@@ -4620,6 +4895,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddDpNatProfilesDpNatPoolsById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete DHCP NAT profiles.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileBulkDelete $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4636,6 +4912,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteDpNatProfiles($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve DHCP NAT profile - basic list.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -4651,6 +4928,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDpNatProfiles($queryParameters));
     }
     /**
+     * Use this API command to create DHCP NAT profile - basic.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileDpNatProfileBasicBO $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4668,6 +4946,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddDpNatProfiles($body, $queryParameters));
     }
     /**
+     * Use this API command to delete DHCP NAT profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4684,6 +4963,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteDpNatProfilesById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve DHCP NAT profile - basic.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4700,6 +4980,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDpNatProfilesById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify DHCP NAT profile - basic.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileDpNatProfileBasicBO $body
      * @param array{
@@ -4718,6 +4999,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateDpNatProfilesById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete DP NAT profile - pool.
      * @param string $id
      * @param string $poolId
      * @param array{
@@ -4735,6 +5017,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteDpNatProfilesDpNatPoolsByPoolId($id, $poolId, $queryParameters));
     }
     /**
+     * Use this API command to retrieve DP DHCP profile - pool.
      * @param string $id
      * @param string $poolId
      * @param array{
@@ -4752,6 +5035,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDpNatProfilesDpNatPoolsByPoolId($id, $poolId, $queryParameters));
     }
     /**
+     * Use this API command to modify DHCP NAT profile - pool.
      * @param string $id
      * @param string $poolId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileDpNatProfilePoolBO $body
@@ -4771,6 +5055,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateDpNatProfilesDpNatPoolsByPoolId($id, $poolId, $body, $queryParameters));
     }
     /**
+     * Use this API command to get Multicast Forwarding global setting
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -4786,6 +5071,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindPlanesMulticastForwardingSetting($queryParameters));
     }
     /**
+     * Use this API command to set Multicast Forwarding global setting
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\MulticastForwardingSetting $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4803,6 +5089,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdatePlanesMulticastForwardingSetting($body, $queryParameters));
     }
     /**
+     * Get Event E-mail Setting of Zone Override.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4819,6 +5106,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesEventEmailSettingsByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Modify Event E-mail Setting of Zone Override.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\EventManagementEventEmailSetting $body
      * @param array{
@@ -4837,6 +5125,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesEventEmailSettingsByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Get Event Notification Setting of Zone Override.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4853,6 +5142,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesEventNotificationSettingsByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Modify Event Notification Setting of Zone Override.
      * @param string $zoneId
      * @param array $body
      * @param array{
@@ -4871,6 +5161,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesEventNotificationSettingsByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to execute a client-related data search or delete task and upload a report to FTP. Also use this API to check task progress or to interrupt it.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\GdprReport $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4888,6 +5179,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddGdprReport($body, $queryParameters));
     }
     /**
+     * Query SMS gateway.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4905,6 +5197,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSmsGatewayByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Get SMS gateway.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "domainId"?: string, //MSP/Partner domain id of the SMS gateway
@@ -4921,6 +5214,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSmsGateway($queryParameters));
     }
     /**
+     * Update SMS gateway.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemSms $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4938,6 +5232,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateSmsGateway($body, $queryParameters));
     }
     /**
+     * Use this API command to disable certificate of a Hotspot 2.0 Wi-Fi operator.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4954,6 +5249,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesHs20OperatorsCertificateById($id, $queryParameters));
     }
     /**
+     * Use this API command to disable accountings of a Hotspot 2.0 identity provider.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4970,6 +5266,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesHs20IdentityprovidersAccountingsById($id, $queryParameters));
     }
     /**
+     * Use this API command to disable online signup & provisioning of a Hotspot 2.0 identity provider.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -4986,6 +5283,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesHs20IdentityprovidersOsuById($id, $queryParameters));
     }
     /**
+     * Use this API command to delete multiple Hotspot 2.0 Wi-Fi operators.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5002,6 +5300,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesHs20Operators($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve list of Hotspot 2.0 Wi-Fi Operators.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -5019,6 +5318,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesHs20Operators($queryParameters));
     }
     /**
+     * Use this API command to create a new Hotspot 2.0 Wi-Fi operator.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileHs20Operator $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5036,6 +5336,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddProfilesHs20Operators($body, $queryParameters));
     }
     /**
+     * Query hotspot 2.0 Wi-Fi operators.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5053,6 +5354,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesHs20OperatorsByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to delete a Hotspot 2.0 Wi-Fi operator.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5069,6 +5371,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesHs20OperatorsById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a Hotspot 2.0 Wi-Fi operator.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5085,6 +5388,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesHs20OperatorsById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of a Hotspot 2.0 Wi-Fi operator.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyHS20Operator $body
      * @param array{
@@ -5103,6 +5407,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateProfilesHs20OperatorsById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to modify entire configuration of a Hotspot 2.0 Wi-Fi operator.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileHs20Operator $body
      * @param array{
@@ -5121,6 +5426,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateProfilesHs20OperatorsById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete multiple Hotspot 2.0 identity provider.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5137,6 +5443,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesHs20Identityproviders($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve list of Hotspot 2.0 identity providers.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -5154,6 +5461,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesHs20Identityproviders($queryParameters));
     }
     /**
+     * Use this API command to create a new Hotspot 2.0 identity provider.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileHs20Provider $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5171,6 +5479,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddProfilesHs20Identityproviders($body, $queryParameters));
     }
     /**
+     * Query hotspot 2.0 identity providers.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5188,6 +5497,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesHs20IdentityprovidersByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to delete a Hotspot 2.0 identity provider.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5204,6 +5514,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesHs20IdentityprovidersById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a Hotspot 2.0 identity provider.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5220,6 +5531,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesHs20IdentityprovidersById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of a Hotspot 2.0 identity provider.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileHs20Provider $body
      * @param array{
@@ -5238,6 +5550,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateProfilesHs20IdentityprovidersById($id, $body, $queryParameters));
     }
     /**
+     * Query a list of IPSEC.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5255,6 +5568,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesTunnelIpsecByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Delete multiple ipsec.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5271,6 +5585,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesTunnelIpsec($body, $queryParameters));
     }
     /**
+     * Retrieve a list of IPSEC.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -5288,6 +5603,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesTunnelIpsec($queryParameters));
     }
     /**
+     * Create a new ipsec.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateIpsecProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5305,6 +5621,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddProfilesTunnelIpsec($body, $queryParameters));
     }
     /**
+     * Delete a ipsec.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5321,6 +5638,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesTunnelIpsecById($id, $queryParameters));
     }
     /**
+     * Retrieve a IPSEC.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5337,6 +5655,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesTunnelIpsecById($id, $queryParameters));
     }
     /**
+     * Modify a specific ipsec basic.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyIpsecProfile $body
      * @param array{
@@ -5355,6 +5674,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateProfilesTunnelIpsecById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete a list of traffic profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileDeleteBulkUserTrafficProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5371,6 +5691,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesUtp($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of user traffic profile.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -5388,6 +5709,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesUtp($queryParameters));
     }
     /**
+     * Use this API command to create a new user traffic profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateUserTrafficProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5405,6 +5727,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddProfilesUtp($body, $queryParameters));
     }
     /**
+     * Use this API command to delete an user traffic profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5421,6 +5744,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesUtpById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve an user traffic profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5437,6 +5761,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesUtpById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of user traffic profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyUserTrafficProfile $body
      * @param array{
@@ -5455,6 +5780,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateProfilesUtpById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to copy a traffic profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileProfileClone $body
      * @param array{
@@ -5473,6 +5799,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddProfilesUtpCloneById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of vdp.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -5490,6 +5817,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesVdp($queryParameters));
     }
     /**
+     * Use this API command to delete an vdp.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5506,6 +5834,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesVdpById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve an vdp.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5522,6 +5851,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesVdpById($id, $queryParameters));
     }
     /**
+     * Use this API command to approve vdp.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5539,6 +5869,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateProfilesVdpApproveById($id, $queryParameters));
     }
     /**
+     * Use this API command to delete a list of DNS server profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5555,6 +5886,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesDnsserver($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of DNS server profile.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -5572,6 +5904,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesDnsserver($queryParameters));
     }
     /**
+     * Use this API command to create DNS server profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateDnsServerProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5589,6 +5922,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddProfilesDnsserver($body, $queryParameters));
     }
     /**
+     * Use this API command to delete DNS server profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5605,6 +5939,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesDnsserverById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve DNS server profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5621,6 +5956,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesDnsserverById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of DNS server profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyDnsServerProfile $body
      * @param array{
@@ -5639,6 +5975,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateProfilesDnsserverById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to clone an DNS server profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileProfileClone $body
      * @param array{
@@ -5657,6 +5994,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddProfilesDnsserverCloneById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of User Traffic Profile by query criteria.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5674,6 +6012,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesUtpByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to disable uplink rateLimiting of user traffic profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5690,6 +6029,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesUtpUplinkRateLimitingById($id, $queryParameters));
     }
     /**
+     * Use this API command to disable downlink rate limiting of user traffic profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5706,6 +6046,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesUtpDownlinkRateLimitingById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of DNS server profile  by query criteria.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5723,6 +6064,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesDnsserverByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of authentication profiles by query criteria.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5740,6 +6082,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesAuthByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to delete a list of authentication profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileDeleteBulkAuthenticationProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5756,6 +6099,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesAuth($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of authentication profiles.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -5771,6 +6115,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesAuth($queryParameters));
     }
     /**
+     * Use this API command to create a new authentication profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateAuthenticationProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5788,6 +6133,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddProfilesAuth($body, $queryParameters));
     }
     /**
+     * Use this API command to delete an authentication profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5804,6 +6150,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesAuthById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve an authentication profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5820,6 +6167,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesAuthById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of an authentication profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyAuthenticationProfile $body
      * @param array{
@@ -5838,6 +6186,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateProfilesAuthById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to clone an authentication profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileProfileClone $body
      * @param array{
@@ -5856,6 +6205,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddProfilesAuthCloneById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of accounting profiles by query criteria.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileQueryCriteriaWithProfileId $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5873,6 +6223,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesAcctByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to delete a list of accounting profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileDeleteBulkAccountingProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5889,6 +6240,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesAcct($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of accounting profiles.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -5904,6 +6256,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesAcct($queryParameters));
     }
     /**
+     * Use this API command to create a new accounting profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateAccountingProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5921,6 +6274,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddProfilesAcct($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve L3 Roaming basic configuration.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -5936,6 +6290,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesTunnelL3Roaming($queryParameters));
     }
     /**
+     * Use this API command to modify L3 Roaming basic configuration.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileUpdateL3RoamingConfig $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5953,6 +6308,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateProfilesTunnelL3Roaming($body, $queryParameters));
     }
     /**
+     * Use this API command to delete multiple bridge profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -5969,6 +6325,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesBridge($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of Bridge profile.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -5984,6 +6341,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesBridge($queryParameters));
     }
     /**
+     * Use this API command to create Bridge profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateBridgeProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6001,6 +6359,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddProfilesBridge($body, $queryParameters));
     }
     /**
+     * Use this API command to query a list of Bridge profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6018,6 +6377,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesBridgeByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to delete Bridge profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6034,6 +6394,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesBridgeById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve Bridge profile by ID.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6050,6 +6411,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesBridgeById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of Bridge profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyBridgeProfile $body
      * @param array{
@@ -6068,6 +6430,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateProfilesBridgeById($id, $body, $queryParameters));
     }
     /**
+     * Query LBS profiles.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileQueryCriteriaWithProfileId $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6085,6 +6448,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesLbsByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Delete multiple LBS profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6101,6 +6465,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesLbs($body, $queryParameters));
     }
     /**
+     * Create LBS profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileLbsProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6118,6 +6483,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddProfilesLbs($body, $queryParameters));
     }
     /**
+     * Delete LBS profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6134,6 +6500,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesLbsById($id, $queryParameters));
     }
     /**
+     * Retrieve LBS profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6150,6 +6517,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesLbsById($id, $queryParameters));
     }
     /**
+     * Update LBS profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileLbsProfile $body
      * @param array{
@@ -6168,6 +6536,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateProfilesLbsById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete DP Group.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6184,6 +6553,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesDpGroupById($id, $queryParameters));
     }
     /**
+     * Use this API command to get one DP Group.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6200,6 +6570,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesDpGroupById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify DP Group.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyDPGroup $body
      * @param array{
@@ -6218,6 +6589,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateProfilesDpGroupById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to get all DP Groups.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "vdpId"?: string,
@@ -6234,6 +6606,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesDpGroup($queryParameters));
     }
     /**
+     * Use this API command to create DP Group.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateDPGroup $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6251,6 +6624,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddProfilesDpGroup($body, $queryParameters));
     }
     /**
+     * Use this API command to delete an accounting profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6267,6 +6641,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesAcctById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve an accounting profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6283,6 +6658,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesAcctById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of an accounting profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyAccountingProfile $body
      * @param array{
@@ -6301,6 +6677,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateProfilesAcctById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to clone an accounting profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileProfileClone $body
      * @param array{
@@ -6319,6 +6696,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddProfilesAcctCloneById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete multiple L2oGRE profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6335,6 +6713,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesL2ogre($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of L2oGRE profile.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -6350,6 +6729,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesL2ogre($queryParameters));
     }
     /**
+     * Use this API command to create L2oGRE profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateL2oGREProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6367,6 +6747,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddProfilesL2ogre($body, $queryParameters));
     }
     /**
+     * Use this API command to query a list of L2oGRE profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6384,6 +6765,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesL2ogreByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to delete L2oGRE profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6400,6 +6782,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesL2ogreById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve L2oGRE profile by ID.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6416,6 +6799,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesL2ogreById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of L2oGRE profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyL2oGREProfile $body
      * @param array{
@@ -6434,6 +6818,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateProfilesL2ogreById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete multiple RuckusGRE tunnel profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6450,6 +6835,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesTunnelRuckusgre($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of RuckusGRE tunnel profile.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -6465,6 +6851,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesTunnelRuckusgre($queryParameters));
     }
     /**
+     * Use this API command to create RuckusGRE tunnel profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateRuckusGREProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6482,6 +6869,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddProfilesTunnelRuckusgre($body, $queryParameters));
     }
     /**
+     * Use this API command to delete RuckusGRE tunnel profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6498,6 +6886,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesTunnelRuckusgreById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve RuckusGRE tunnel profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6514,6 +6903,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesTunnelRuckusgreById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of RuckusGRE tunnel profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyRuckusGREProfile $body
      * @param array{
@@ -6532,6 +6922,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateProfilesTunnelRuckusgreById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to query a list of RuckusGRE tunnel profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6549,6 +6940,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesTunnelRuckusgreByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to delete multiple SoftGRE tunnel profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6565,6 +6957,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesTunnelSoftgre($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of SoftGRE tunnel profile.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -6580,6 +6973,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesTunnelSoftgre($queryParameters));
     }
     /**
+     * Use this API command to create SoftGRE tunnel profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateSoftGREProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6597,6 +6991,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddProfilesTunnelSoftgre($body, $queryParameters));
     }
     /**
+     * Use this API command to delete SoftGRE tunnel profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6613,6 +7008,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteProfilesTunnelSoftgreById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve SoftGRE tunnel profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6629,6 +7025,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesTunnelSoftgreById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of SoftGRE tunnel profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifySoftGREProfile $body
      * @param array{
@@ -6647,6 +7044,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateProfilesTunnelSoftgreById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to query a list of SoftGRE tunnel profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6664,6 +7062,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesTunnelSoftgreByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of authentication service.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6681,6 +7080,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesAuthAuthServiceListByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of authorization profiles.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "type": string,
@@ -6697,6 +7097,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindProfilesAuthAuthorizationList($queryParameters));
     }
     /**
+     * Use this API command to delete a list of vendor specific attribute profile.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\VendorSpecificAttributeProfileDeleteBulk $body
      * @param array{
@@ -6714,6 +7115,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesVendorSpecificAttributeProfilesByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Get a ID list of vendor specific attribute profile in this Zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6730,6 +7132,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesVendorSpecificAttributeProfilesByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Create a vendor specific attribute profile.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\VendorSpecificAttributeProfilePersist $body
      * @param array{
@@ -6748,6 +7151,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesVendorSpecificAttributeProfilesByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete a vendor specific attribute profile by ID.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -6765,6 +7169,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesVendorSpecificAttributeProfilesById($zoneId, $id, $queryParameters));
     }
     /**
+     * Get a vendor specific attribute profile by ID.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -6782,6 +7187,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesVendorSpecificAttributeProfilesById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to modify entire information of a vendor specific attribute profile.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\VendorSpecificAttributeProfilePersist $body
@@ -6801,6 +7207,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesVendorSpecificAttributeProfilesById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of vendor specific attribute profile by query criteria.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6818,6 +7225,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesVendorSpecificAttributeProfilesByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to create northbound Data Streaming Profile
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\NorthboundDataStreamingCreateNorthboundDataStreamingProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6835,6 +7243,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddNorthboundDataStreamingProfile($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve NorthboundDataStreamingEventCodes.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -6850,6 +7259,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindNorthboundDataStreamingEventCodes($queryParameters));
     }
     /**
+     * Use this API command to modify NorthboundDataStreamingEventCodes.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\NorthboundDataStreamingModifyNorthboundDataStreamingEventCodes $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6867,6 +7277,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateNorthboundDataStreamingEventCodes($body, $queryParameters));
     }
     /**
+     * Use this API command to modify Northbound Data Streaming Settings.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\NorthboundDataStreamingNorthboundDataStreamingSettings $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6884,6 +7295,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateNorthboundDataStreamingSettings($body, $queryParameters));
     }
     /**
+     * Use this API command to delete northbound Data Streaming Profile
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6900,6 +7312,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteNorthboundDataStreamingProfileById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve northbound Data Streaming Profile
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6916,6 +7329,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindNorthboundDataStreamingProfileById($id, $queryParameters));
     }
     /**
+     * Use this API command to update northbound Data Streaming Profile
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\NorthboundDataStreamingModifyNorthboundDataStreamingProfile $body
      * @param array{
@@ -6934,6 +7348,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateNorthboundDataStreamingProfileById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve northbound Data Streaming Profile List
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -6949,6 +7364,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindNorthboundDataStreamingProfileList($queryParameters));
     }
     /**
+     * Use this API command to Delete a Wi-Fi Calling policy by ID.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6965,6 +7381,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteWifiCallingWifiCallingPolicyById($id, $queryParameters));
     }
     /**
+     * Use this API command to Retrieve Wi-Fi Calling Policy.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -6981,6 +7398,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindWifiCallingWifiCallingPolicyById($id, $queryParameters));
     }
     /**
+     * Use this API command to Modify a Wi-Fi Calling policy.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WifiCallingModifyWifiCallingPolicy $body
      * @param array{
@@ -6999,6 +7417,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateWifiCallingWifiCallingPolicyById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to Modify Entire Wi-Fi Calling policy.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WifiCallingModifyWifiCallingPolicy $body
      * @param array{
@@ -7017,6 +7436,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateWifiCallingWifiCallingPolicyById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to Delete bulk Wi-Fi Calling policies.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WifiCallingDeleteBulk $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -7033,6 +7453,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteWifiCallingWifiCallingPolicy($body, $queryParameters));
     }
     /**
+     * Use this API command to Retrieve List of Wi-Fi Calling Policy.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -7051,6 +7472,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindWifiCallingWifiCallingPolicy($queryParameters));
     }
     /**
+     * Use this API command to Create Wi-Fi Calling Policy.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WifiCallingCreateWifiCallingPolicy $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -7068,6 +7490,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddWifiCallingWifiCallingPolicy($body, $queryParameters));
     }
     /**
+     * Use this API command to Query Wi-Fi Calling Policy List.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -7085,6 +7508,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindWifiCallingByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to get AP DHCP Pools Usage.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -7101,6 +7525,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDhcpDataDhcpPoolsByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to get AP DHCP Pool Usage by pool's index.
      * @param string $apMac
      * @param string $poolIndex
      * @param array{
@@ -7118,6 +7543,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDhcpDataDhcpPoolsByPoolIndex($apMac, $poolIndex, $queryParameters));
     }
     /**
+     * Use this API command to get AP DHCP Message Statistic.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -7134,6 +7560,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDhcpDataDhcpMsgStatsByApMac($apMac, $queryParameters));
     }
     /**
+     * Use this API command to download the workflow file used by the Ruckus Wireless AP mobile app.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -7149,6 +7576,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindLinemanWorkflow($queryParameters));
     }
     /**
+     * Use this API command to upload a workflow file used by the Ruckus Wireless AP mobile app.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -7168,6 +7596,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateLinemanWorkflow($queryParameters, $formParameters));
     }
     /**
+     * Use this API command to disable 2.4GHz radio configuration override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7185,6 +7614,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio24gById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable 5GHz radio configuration override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7202,6 +7632,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable lower 5GHz radio configuration override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7219,6 +7650,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gLowerById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable upper 5GHz radio configuration override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7236,6 +7668,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gUpperById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable 6GHz radio configuration override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7253,6 +7686,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio6gById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable 2.4GHz radio txPower override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7270,6 +7704,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio24gTxPowerById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable 5GHz radio txPower override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7287,6 +7722,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gTxPowerById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable lower 5GHz radio txPower override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7304,6 +7740,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gLowerTxPowerById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable upper 5GHz radio txPower override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7321,6 +7758,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gUpperTxPowerById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable 6GHz radio txPower override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7338,6 +7776,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio6gTxPowerById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable 2.4GHz radio channelWidth override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7355,6 +7794,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio24gChannelWidthById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable 2.4GHz radio channel override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7372,6 +7812,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio24gChannelById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable 2.4GHz radio channelRange override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7389,6 +7830,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio24gChannelRangeById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable 5GHz radio channelWidth override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7406,6 +7848,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gChannelWidthById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable 5GHz radio indoorChannel override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7423,6 +7866,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gChannelIndoorById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable 5GHz radio outdoorChannel override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7440,6 +7884,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gChannelById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable 5GHz radio indoorChannelRange override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7457,6 +7902,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gChannelRangeIndoorById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable 5GHz radio outdoorChannelRange override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7474,6 +7920,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gChannelRangeById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable lower 5GHz radio channelWidth override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7491,6 +7938,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gLowerChannelWidthById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable lower 5GHz radio indoorChannel override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7508,6 +7956,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gLowerChannelIndoorById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable lower 5GHz radio outdoorChannel override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7525,6 +7974,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gLowerChannelById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable lower 5GHz radio indoorChannelRange override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7542,6 +7992,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gLowerChannelRangeIndoorById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable lower 5GHz radio outdoorChannelRange override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7559,6 +8010,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gLowerChannelRangeById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable upper 5GHz radio channelWidth override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7576,6 +8028,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gUpperChannelWidthById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable upper 5GHz radio indoorChannel override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7593,6 +8046,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gUpperChannelIndoorById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable upper 5GHz radio outdoorChannel override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7610,6 +8064,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gUpperChannelById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable upper 5GHz radio indoorChannelRange override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7627,6 +8082,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gUpperChannelRangeIndoorById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable upper 5GHz radio outdoorChannelRange override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7644,6 +8100,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gUpperChannelRangeById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable 6GHz radio channelWidth override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7661,6 +8118,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio6gChannelWidthById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable 6GHz radio channel override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7678,6 +8136,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio6gChannelById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable 6GHz radio channelRange override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7695,6 +8154,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio6gChannelRangeById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable WLAN group on 2.4GHz radio override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7712,6 +8172,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio24gWlanGroupIdById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable WLAN group on 5GHz radio override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7729,6 +8190,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gWlanGroupIdById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable WLAN group on lower 5GHz radio override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7746,6 +8208,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gLowerWlanGroupIdById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable WLAN group on upper 5GHz radio override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7763,6 +8226,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gUpperWlanGroupIdById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable WLAN group on 6GHz radio override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7780,6 +8244,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio6gWlanGroupIdById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable 6G BSS minimum rate override for APs that belong to an AP group. This will also disable the override of 6G multicast downlink rate limit.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7797,6 +8262,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio6gBssMinRateById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable 6G management TX rate override for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7814,6 +8280,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio6gMgmtTxRateById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable 6G multicast uplink rate limit override for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7831,6 +8298,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio6gMulticastUplinkRateLimitById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable 6G multicast downlink rate limit override for APs that belong to an AP group. This will also disable the override of 6G BSS minimum rate.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7848,6 +8316,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio6gMulticastDownlinkRateLimitById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable 2.4GHz radio protection mode configuration override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7865,6 +8334,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio24gProtectionModeById($zoneId, $id, $queryParameters));
     }
     /**
+     * Disable Radio 2.4G Auto ChannelSelectMode and ChannelFly MTBC Override of an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7882,6 +8352,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio24gAutoChannelSelectionById($zoneId, $id, $queryParameters));
     }
     /**
+     * Disable Radio 5G Auto ChannelSelectMode and ChannelFly MTBC Override of an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7899,6 +8370,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gAutoChannelSelectionById($zoneId, $id, $queryParameters));
     }
     /**
+     * Disable Radio Lower 5G Auto ChannelSelectMode and ChannelFly MTBC Override of an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7916,6 +8388,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gLowerAutoChannelSelectionById($zoneId, $id, $queryParameters));
     }
     /**
+     * Disable Radio Upper 5G Auto ChannelSelectMode and ChannelFly MTBC Override of an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7933,6 +8406,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio5gUpperAutoChannelSelectionById($zoneId, $id, $queryParameters));
     }
     /**
+     * Disable Radio 6G Auto ChannelSelectMode and ChannelFly MTBC Override of an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7950,6 +8424,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRadioConfigRadio6gAutoChannelSelectionById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable Recovery SSID configuration override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7967,6 +8442,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRecoverySsidById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable Directed Multicast from wired client to Network configuration override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -7984,6 +8460,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsDirectedMulticastFromWiredClientEnabledById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable Directed Multicast from wireless client to Network configuration override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -8001,6 +8478,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsDirectedMulticastFromWirelessClientEnabledById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable Directed Multicast from Network to wired/wireless client configuration override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -8018,6 +8496,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsDirectedMulticastFromNetworkEnabledById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable rogue AP report threshold override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -8035,6 +8514,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRogueApReportThresholdById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable rogue AP aggressiveness mode override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -8052,6 +8532,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRogueApAggressivenessModeById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable rogue AP jamming threshold override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -8069,6 +8550,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRogueApJammingThresholdById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable LTE band lock channel override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -8086,6 +8568,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsLteBandLockChannelsById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable Ruckus GRE Broadcast packet forwarding override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -8103,6 +8586,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsRksGreForwardBroadcastById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable AWS venue override. The AP will apply its group's or zone's configuration.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -8120,6 +8604,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsAwsVenueById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable AP model specific configuration override zone that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param string $model
@@ -8138,6 +8623,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsApmodelByModel($zoneId, $id, $model, $queryParameters));
     }
     /**
+     * Use this API command to retrieve AP model specific configuration override zone that belong to an AP group, NULL means the override setting is not checked inside an AP group.
      * @param string $zoneId
      * @param string $id
      * @param string $model
@@ -8156,6 +8642,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesApgroupsApmodelByModel($zoneId, $id, $model, $queryParameters));
     }
     /**
+     * Use this API command to modify AP model specific configuration override zone that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param string $model
@@ -8176,6 +8663,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesApgroupsApmodelByModel($zoneId, $id, $model, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -8193,6 +8681,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve information about an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -8210,6 +8699,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesApgroupsById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of an AP group.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApgroupModifyAPGroup $body
@@ -8229,6 +8719,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesApgroupsById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to modify the entire information of an AP group.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApgroupModifyAPGroup $body
@@ -8248,6 +8739,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesApgroupsById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to disable location override for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -8265,6 +8757,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsLocationById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable location additionalInfo override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -8282,6 +8775,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsLocationAdditionalInfoById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable location based service override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -8299,6 +8793,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsLocationBasedServiceById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable client admission control 2.4GHz radio configuration override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -8316,6 +8811,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsClientAdmissionControl24ById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable client admission control 5GHz radio configuration override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -8333,6 +8829,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsClientAdmissionControl50ById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to clear Hotspot 2.0 venue profile for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -8350,6 +8847,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsVenueProfileById($zoneId, $id, $queryParameters));
     }
     /**
+     * Disable Channel Evaluation Interval Override of an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -8367,6 +8865,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsChannelEvaluationIntervalById($zoneId, $id, $queryParameters));
     }
     /**
+     * Disable AP Management Vlan Override of an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -8384,6 +8883,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsApMgmtVlanById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to clear the altitude of AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -8401,6 +8901,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsAltitudeById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to remove a member AP from an AP group.
      * @param string $zoneId
      * @param string $id
      * @param string $apMac
@@ -8419,6 +8920,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsMembersByApMac($zoneId, $id, $apMac, $queryParameters));
     }
     /**
+     * Use this API command to add a member AP to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param string $apMac
@@ -8438,6 +8940,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesApgroupsMembersByApMac($zoneId, $id, $apMac, $queryParameters));
     }
     /**
+     * Use this API command to disable 2.4GHz radio protection mode configuration override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -8455,6 +8958,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesApgroupsProtectionMode24ById($zoneId, $id, $queryParameters));
     }
     /**
+     * Add multiple members to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApgroupAddMembers $body
@@ -8474,6 +8978,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesApgroupsMembersById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve the list of AP groups that belong to a zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -8492,6 +8997,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesApgroupsByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create new AP group within a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApgroupCreateAPGroup $body
      * @param array{
@@ -8510,6 +9016,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesApgroupsByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve information about default AP group of zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -8526,6 +9033,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesApgroupsDefaultByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to delete multiple identity user roles.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityDeleteBulk $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -8542,6 +9050,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteIdentityUserrole($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of identity user role.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -8557,6 +9066,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindIdentityUserrole($queryParameters));
     }
     /**
+     * Use this API command to create identity user role.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityCreateIdentityUserRole $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -8574,6 +9084,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddIdentityUserrole($body, $queryParameters));
     }
     /**
+     * Use this API command to delete identity user role.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -8590,6 +9101,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteIdentityUserroleById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve identity user role by ID.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -8606,6 +9118,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindIdentityUserroleById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of identity user role.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityModifyIdentityUserRole $body
      * @param array{
@@ -8624,6 +9137,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateIdentityUserroleById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete multiple identity users.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityDeleteBulk $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -8640,6 +9154,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteIdentityUsers($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of identity user.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -8669,6 +9184,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindIdentityUsers($queryParameters));
     }
     /**
+     * Use this API command to create identity user.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityCreateUser $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -8686,6 +9202,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddIdentityUsers($body, $queryParameters));
     }
     /**
+     * Use this API command to delete identity user.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -8702,6 +9219,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteIdentityUsersById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve identity user.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -8718,6 +9236,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindIdentityUsersById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of identity user.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityModifyUser $body
      * @param array{
@@ -8736,6 +9255,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateIdentityUsersById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to update common identity guest pass settings.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityImportIdentityGuestPass $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -8753,6 +9273,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddIdentityGuestpassUploadCommon($body, $queryParameters));
     }
     /**
+     * Use this API command to delete multiple identity guest passes.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityDeleteBulk $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -8769,6 +9290,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteIdentityGuestpass($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of identity guest pass.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -8793,6 +9315,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindIdentityGuestpass($queryParameters));
     }
     /**
+     * Use this API command to delete identity guest pass.
      * @param string $userId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -8809,6 +9332,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteIdentityGuestpassByUserId($userId, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of identity guest.
      * @param string $userId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityModifyGuestPass $body
      * @param array{
@@ -8827,6 +9351,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateIdentityGuestpassByUserId($userId, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of subscription package.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityQueryCriteria $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -8844,6 +9369,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddIdentityPackageList($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of identity guest pass.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityQueryCriteria $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -8861,6 +9387,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddIdentityGuestpassList($body, $queryParameters));
     }
     /**
+     * Use this API command to delete multiple subscription packages.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityDeleteBulk $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -8877,6 +9404,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteIdentityPackages($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of subscription package.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -8892,6 +9420,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindIdentityPackages($queryParameters));
     }
     /**
+     * Use this API command to create subscription package.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityCreateSubscriptionPackage $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -8909,6 +9438,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddIdentityPackages($body, $queryParameters));
     }
     /**
+     * Use this API command to delete subscription package.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -8925,6 +9455,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteIdentityPackagesById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve subscription package.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -8941,6 +9472,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindIdentityPackagesById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of subscription package.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityModifySubscriptionPackage $body
      * @param array{
@@ -8959,6 +9491,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateIdentityPackagesById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to upload identity guest pass csv file.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -8978,6 +9511,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddIdentityGuestpassUpload($queryParameters, $formParameters));
     }
     /**
+     * Use this API command to retrieve a list of aaa server.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -8993,6 +9527,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindIdentityUsersAaaserver($queryParameters));
     }
     /**
+     * Use this API command to generate identity guest pass.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityCreateIdentityGuestPass $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9010,6 +9545,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddIdentityGuestpassGenerate($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of packages.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -9025,6 +9561,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindIdentityUsersPackages($queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of countries.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -9040,6 +9577,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindIdentityUsersCountries($queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of identity user role.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityQueryCriteria $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9057,6 +9595,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddIdentityUserRoleList($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of identity user.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IdentityQueryCriteria $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9074,6 +9613,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddIdentityUserList($body, $queryParameters));
     }
     /**
+     * Use this API command to bulk disconnect client.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ClientDisconnectClientList $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9091,6 +9631,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddClientsBulkDisconnect($body, $queryParameters));
     }
     /**
+     * Use this API command to query client by wlan name.
      * @param string $wlanname
      * @param mixed $body
      * @param array{
@@ -9109,6 +9650,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddClientsByWlanNameByWlanname($wlanname, $body, $queryParameters));
     }
     /**
+     * Use this API command to bulk deauth client.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ClientDeAuthClientList $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9126,6 +9668,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddClientsBulkDeauth($body, $queryParameters));
     }
     /**
+     * Use this API command to deauth client.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ClientDeAuthClient $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9143,6 +9686,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddClientsDeauth($body, $queryParameters));
     }
     /**
+     * Use this API command to disconnect client.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ClientDisconnectClient $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9160,6 +9704,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddClientsDisconnect($body, $queryParameters));
     }
     /**
+     * Retrieve a list of L3 Access Control Policy.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9177,6 +9722,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindL3AccessControlPoliciesByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Delete a L3 Access Control Policy.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9193,6 +9739,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteL3AccessControlPoliciesById($id, $queryParameters));
     }
     /**
+     * Retrieve a L3 Access Control Policy.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9209,6 +9756,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindL3AccessControlPoliciesById($id, $queryParameters));
     }
     /**
+     * Modify a L3 Access Control Policy.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyL3AccessControlPolicy $body
      * @param array{
@@ -9227,6 +9775,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateL3AccessControlPoliciesById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete Bulk L3 Access Control Policies.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9243,6 +9792,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteL3AccessControlPolicies($body, $queryParameters));
     }
     /**
+     * Retrieve L3 Access Control Policy list.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -9261,6 +9811,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindL3AccessControlPolicies($queryParameters));
     }
     /**
+     * Create a L3 Access Control Policy.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateL3AccessControlPolicy $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9278,6 +9829,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddL3AccessControlPolicies($body, $queryParameters));
     }
     /**
+     * Use this API command to bulk delete VLAN pooling.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\VlanpoolingDeleteBulkVlanPooling $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9294,6 +9846,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteVlanpoolings($body, $queryParameters));
     }
     /**
+     * Use this API command to create new VLAN pooling.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\VlanpoolingCreateVlanPooling $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9311,6 +9864,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddVlanpoolings($body, $queryParameters));
     }
     /**
+     * Use this API command to delete VLAN pooling.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9327,6 +9881,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteVlanpoolingsById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve VLAN pooling.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9343,6 +9898,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindVlanpoolingsById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration on VLAN pooling.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\VlanpoolingModifyVlanPooling $body
      * @param array{
@@ -9361,6 +9917,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateVlanpoolingsById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of VLAN poolings.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9378,6 +9935,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindVlanpoolingsByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to log off of the controller.
      * @param array{
      *    "serviceTicket": string,
      * } $queryParameters
@@ -9393,6 +9951,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteServiceTicket($queryParameters));
     }
     /**
+     * Use this API command to log on to the controller and acquire a valid service ticket.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceTicketLoginRequest $body
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\AddServiceTicketBadRequestException
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue770\Exception\AddServiceTicketForbiddenException
@@ -9407,6 +9966,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddServiceTicket($body));
     }
     /**
+     * Use this API command to delete DP DHCP profile - pools.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileBulkDelete $body
      * @param array{
@@ -9424,6 +9984,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteDpDhcpProfilesDpDhcpProfilePoolsById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve DP DHCP profile - pool list.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9440,6 +10001,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDpDhcpProfilesDpDhcpProfilePoolsById($id, $queryParameters));
     }
     /**
+     * Use this API command to create DP DHCP profile - pool.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileDpDhcpProfilePoolBO $body
      * @param array{
@@ -9458,6 +10020,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddDpDhcpProfilesDpDhcpProfilePoolsById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete DP DHCP profiles.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileBulkDelete $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9474,6 +10037,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteDpDhcpProfiles($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve DP profile - basic list.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -9489,6 +10053,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDpDhcpProfiles($queryParameters));
     }
     /**
+     * Use this API command to create basic DP DHCP profile - basic.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileDpDhcpProfileBasicBO $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9506,6 +10071,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddDpDhcpProfiles($body, $queryParameters));
     }
     /**
+     * Use this API command to delete DP DHCP profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9522,6 +10088,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteDpDhcpProfilesById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve DP profile - basic.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9538,6 +10105,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDpDhcpProfilesById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify DP DHCP profile - basic.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileDpDhcpProfileBasicBO $body
      * @param array{
@@ -9556,6 +10124,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateDpDhcpProfilesById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete DP DHCP profile - pool.
      * @param string $id
      * @param string $poolId
      * @param array{
@@ -9573,6 +10142,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteDpDhcpProfilesDpDhcpProfilePoolsByPoolId($id, $poolId, $queryParameters));
     }
     /**
+     * Use this API command to retrieve DP DHCP profile - pool.
      * @param string $id
      * @param string $poolId
      * @param array{
@@ -9590,6 +10160,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDpDhcpProfilesDpDhcpProfilePoolsByPoolId($id, $poolId, $queryParameters));
     }
     /**
+     * Use this API command to modify DP DHCP profile - pool.
      * @param string $id
      * @param string $poolId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileDpDhcpProfilePoolBO $body
@@ -9609,6 +10180,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateDpDhcpProfilesDpDhcpProfilePoolsByPoolId($id, $poolId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete DP DHCP profile - hosts.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileBulkDelete $body
      * @param array{
@@ -9626,6 +10198,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteDpDhcpProfilesDpDhcpProfileHostsById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve DP DHCP profile - host list.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9642,6 +10215,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDpDhcpProfilesDpDhcpProfileHostsById($id, $queryParameters));
     }
     /**
+     * Use this API command to create DP DHCP profile - host.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileDpDhcpProfileHostBO $body
      * @param array{
@@ -9660,6 +10234,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddDpDhcpProfilesDpDhcpProfileHostsById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete DP DHCP profile - host.
      * @param string $id
      * @param string $hostId
      * @param array{
@@ -9677,6 +10252,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteDpDhcpProfilesDpDhcpProfileHostsByHostId($id, $hostId, $queryParameters));
     }
     /**
+     * Use this API command to retrieve DP DHCP profile - host.
      * @param string $id
      * @param string $hostId
      * @param array{
@@ -9694,6 +10270,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDpDhcpProfilesDpDhcpProfileHostsByHostId($id, $hostId, $queryParameters));
     }
     /**
+     * Use this API command to modify DP DHCP profile - host.
      * @param string $id
      * @param string $hostId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileDpDhcpProfileHostBO $body
@@ -9713,6 +10290,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateDpDhcpProfilesDpDhcpProfileHostsByHostId($id, $hostId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete DP DHCP profile - option43 spaces.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileBulkDelete $body
      * @param array{
@@ -9730,6 +10308,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteDpDhcpProfilesDpDhcpProfileOptionSpacesById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve DP DHCP profile - option43 space list.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9746,6 +10325,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDpDhcpProfilesDpDhcpProfileOptionSpacesById($id, $queryParameters));
     }
     /**
+     * Use this API command to create DP DHCP profile - option43 space.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileDpDhcpProfileOptionSpaceBO $body
      * @param array{
@@ -9764,6 +10344,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddDpDhcpProfilesDpDhcpProfileOptionSpacesById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete DP DHCP profile - option43 space.
      * @param string $id
      * @param string $spaceId
      * @param array{
@@ -9781,6 +10362,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteDpDhcpProfilesDpDhcpProfileOptionSpacesBySpaceId($id, $spaceId, $queryParameters));
     }
     /**
+     * Use this API command to retrieve DP DHCP profile - option43 space.
      * @param string $id
      * @param string $spaceId
      * @param array{
@@ -9798,6 +10380,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDpDhcpProfilesDpDhcpProfileOptionSpacesBySpaceId($id, $spaceId, $queryParameters));
     }
     /**
+     * Use this API command to update DP DHCP profile - option43 space.
      * @param string $id
      * @param string $spaceId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileDpDhcpProfileOptionSpaceBO $body
@@ -9817,6 +10400,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateDpDhcpProfilesDpDhcpProfileOptionSpacesBySpaceId($id, $spaceId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete a list of Device Policy profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9833,6 +10417,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteDevicePolicy($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve list of Device Policy profiles.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -9851,6 +10436,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDevicePolicy($queryParameters));
     }
     /**
+     * Use this API command to create a Device Policy profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DomainDevicePolicyCreateDomainDevicePolicy $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9868,6 +10454,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddDevicePolicy($body, $queryParameters));
     }
     /**
+     * Query Device Policy Profile with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9885,6 +10472,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDevicePolicyByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to delete a Device Policy profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9901,6 +10489,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteDevicePolicyById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a Device Policy profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9917,6 +10506,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDevicePolicyById($id, $queryParameters));
     }
     /**
+     * Use this API command to update a Device Policy profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DomainDevicePolicyModifyDomainDevicePolicy $body
      * @param array{
@@ -9935,6 +10525,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateDevicePolicyById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to get current cluster, blade, and management service states
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -9950,6 +10541,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindClusterState($queryParameters));
     }
     /**
+     * Use this API command to Get RTLS Profile by zone ID.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -9966,6 +10558,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesRealTimeLocationServiceByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create RTLS Profile.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateRtlsProfile $body
      * @param array{
@@ -9984,6 +10577,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesRealTimeLocationServiceByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to Delete RTLS Profile by profile's ID.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -10001,6 +10595,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesRealTimeLocationServiceById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to Get RTLS Profile by profile's ID.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -10018,6 +10613,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesRealTimeLocationServiceById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to Modify RTLS Profile by profile's ID.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileUpdateRtlsProfile $body
@@ -10037,6 +10633,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesRealTimeLocationServiceById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete a list of Geofence Profile.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
@@ -10054,6 +10651,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesGeofenceProfilesByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Query Geofence Profile with specified filters.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10070,6 +10668,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesGeofenceProfilesByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create a Geofence Profile.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\GeofenceProfileGeofenceProfile $body
      * @param array{
@@ -10088,6 +10687,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesGeofenceProfilesByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete a Geofence Profile.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -10105,6 +10705,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesGeofenceProfilesById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a Geofence Profile.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -10122,6 +10723,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesGeofenceProfilesById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to update a Geofence Profile.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\GeofenceProfileGeofenceProfile $body
@@ -10141,6 +10743,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesGeofenceProfilesById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Get Switch Event Notification Setting of Domain Override.
      * @param string $domainId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10157,6 +10760,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDomainsEventNotificationSettingsByDomainId($domainId, $queryParameters));
     }
     /**
+     * Modify Switch Event Notification Setting of Domain Override.
      * @param string $domainId
      * @param array $body
      * @param array{
@@ -10175,6 +10779,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateDomainsEventNotificationSettingsByDomainId($domainId, $body, $queryParameters));
     }
     /**
+     * Get Switch Event E-mail Setting of Domain Override.
      * @param string $domainId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10191,6 +10796,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDomainsEventEmailSettingsByDomainId($domainId, $queryParameters));
     }
     /**
+     * Modify Switch Event E-mail Setting of Domain Override.
      * @param string $domainId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\EventManagementEventEmailSetting $body
      * @param array{
@@ -10209,6 +10815,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateDomainsEventEmailSettingsByDomainId($domainId, $body, $queryParameters));
     }
     /**
+     * Acknowledge multiple Alarms with provided alarmIDs.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AlertAckBulkAlarms $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10226,6 +10833,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateAlertAlarmAck($body, $queryParameters));
     }
     /**
+     * Clear multiple Alarms with provided alarmIDs.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AlertClearBulkAlarms $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10243,6 +10851,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateAlertAlarmClear($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve the event summary with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10260,6 +10869,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddAlertEventSummary($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve the alarm summary with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10277,6 +10887,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddAlertAlarmSummary($body, $queryParameters));
     }
     /**
+     * Query Alarms with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10294,6 +10905,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddAlertAlarmList($body, $queryParameters));
     }
     /**
+     * Query Events with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10311,6 +10923,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddAlertEventList($body, $queryParameters));
     }
     /**
+     * Acknowledge a single Alarm with provided alarmID.
      * @param string $alarmID
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10328,6 +10941,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateAlertAlarmAckByAlarmID($alarmID, $queryParameters));
     }
     /**
+     * Clear a single Alarm with provided alarmID.
      * @param string $alarmID
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10345,6 +10959,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateAlertAlarmClearByAlarmID($alarmID, $queryParameters));
     }
     /**
+     * Use this API command to bulk delete AP SNMP Agent Profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10361,6 +10976,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApSnmpAgentProfiles($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve AP SNMP Agent Profile list.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -10379,6 +10995,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApSnmpAgentProfiles($queryParameters));
     }
     /**
+     * Use this API command to create a new AP SNMP Agent Profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSnmpAgentProfileCreateApSnmpAgentProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10396,6 +11013,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddApSnmpAgentProfiles($body, $queryParameters));
     }
     /**
+     * Use this API command to delete AP SNMP Agent Profile by profile's ID.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10412,6 +11030,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApSnmpAgentProfilesById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve AP SNMP Agent Profile by profile's ID.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10428,6 +11047,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApSnmpAgentProfilesById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify AP SNMP Agent Profile by profile's ID.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSnmpAgentProfileUpdateApSnmpAgentProfile $body
      * @param array{
@@ -10446,6 +11066,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateApSnmpAgentProfilesById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete multiple DHCP Pools.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
@@ -10463,6 +11084,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesDhcpSiteDhcpProfileByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to get DHCP Pool list.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10479,6 +11101,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesDhcpSiteDhcpProfileByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create DHCP Pool.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateDhcpProfile $body
      * @param array{
@@ -10497,6 +11120,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesDhcpSiteDhcpProfileByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete DHCP Pool by pool's ID.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -10514,6 +11138,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesDhcpSiteDhcpProfileById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to get DHCP Pool by pool's ID.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -10531,6 +11156,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesDhcpSiteDhcpProfileById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to modify DHCP Pool by pool's ID.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateDhcpProfile $body
@@ -10550,6 +11176,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesDhcpSiteDhcpProfileById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete an L2 Access Control.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10566,6 +11193,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteL2AccessControlsById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve an L2 Access Control.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10582,6 +11210,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindL2AccessControlsById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify a specific L2 Access Control.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\L2AccessControlModifyL2AccessControl $body
      * @param array{
@@ -10600,6 +11229,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateL2AccessControlsById($id, $body, $queryParameters));
     }
     /**
+     * Query L2 Access Control with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10617,6 +11247,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindL2AccessControlsByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to delete a list of L2 Access Control.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10633,6 +11264,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteL2AccessControls($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of L2 Access Control.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -10651,6 +11283,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindL2AccessControls($queryParameters));
     }
     /**
+     * Use this API command to create a new L2 Access Control.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\L2AccessControlCreateL2AccessControl $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10668,6 +11301,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddL2AccessControls($body, $queryParameters));
     }
     /**
+     * Use this API command to delete the account security profile by id.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AccountSecurityProfileDelete $body
      * @param array{
@@ -10685,6 +11319,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteAccountSecurityById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve the specific account security profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AccountSecurityProfileGetById $body
      * @param array{
@@ -10702,6 +11337,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindAccountSecurityById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to modify the specific account security profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AccountSecurityProfileUpdate $body
      * @param array{
@@ -10720,6 +11356,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateAccountSecurityById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to modify the specific account security profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AccountSecurityProfileUpdate $body
      * @param array{
@@ -10738,6 +11375,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateAccountSecurityById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to selete the account security profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AccountSecurityProfileDeleteList $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10754,6 +11392,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteAccountSecurity($body, $queryParameters));
     }
     /**
+     * Use this API command to get account security profiles.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -10769,6 +11408,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindAccountSecurity($queryParameters));
     }
     /**
+     * Use this API command to create the account security proile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AccountSecurityProfileCreate $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10786,6 +11426,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddAccountSecurity($body, $queryParameters));
     }
     /**
+     * Use this API command to delete DP DHCP & NAT profile settings.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileBulkDelete $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10802,6 +11443,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteDpProfileSettings($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve DP DHCP & NAT profile setting list.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -10817,6 +11459,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDpProfileSettings($queryParameters));
     }
     /**
+     * Use this API command to create DP DHCP & NAT profile setting.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileDpProfileSettingBO $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10834,6 +11477,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddDpProfileSettings($body, $queryParameters));
     }
     /**
+     * Use this API command to delete DP DHCP & NAT profile setting.
      * @param string $dpKey
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10850,6 +11494,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteDpProfileSettingsByDpKey($dpKey, $queryParameters));
     }
     /**
+     * Use this API command to retrieve DP DHCP & NAT profile setting.
      * @param string $dpKey
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10866,6 +11511,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDpProfileSettingsByDpKey($dpKey, $queryParameters));
     }
     /**
+     * Use this API command to modify DP DHCP & NAT profile setting.
      * @param string $dpKey
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileDpProfileSettingBO $body
      * @param array{
@@ -10884,6 +11530,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateDpProfileSettingsByDpKey($dpKey, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete white label customization.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10900,6 +11547,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteWhitelabelsById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve white label customization.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10916,6 +11564,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindWhitelabelsById($id, $queryParameters));
     }
     /**
+     * Use this API command to update white label customization.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WhiteLabelCustomizationUpdateWhiteLabelCustomization $body
      * @param array{
@@ -10934,6 +11583,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateWhitelabelsById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of white label customization.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -10949,6 +11599,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindWhitelabels($queryParameters));
     }
     /**
+     * Use this API command to create white label customization.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WhiteLabelCustomizationCreateWhiteLabelCustomization $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -10966,6 +11617,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddWhitelabels($body, $queryParameters));
     }
     /**
+     * Use this API command to delete a radius server of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -10983,6 +11635,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesAaaRadiusById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a radius server of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -11000,6 +11653,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesAaaRadiusById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration on radius server of a zone.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AaaModifyAuthenticationServer $body
@@ -11019,6 +11673,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesAaaRadiusById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration on radius server of a zone by complete attributes.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AaaModifyAuthenticationServer $body
@@ -11038,6 +11693,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesAaaRadiusById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of radius servers of a zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -11055,6 +11711,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesAaaRadiusByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create a new radius server of a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AaaCreateAuthenticationServer $body
      * @param array{
@@ -11074,6 +11731,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesAaaRadiusByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to disable secondary server on radius server of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -11091,6 +11749,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesAaaRadiusSecondaryById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable primary server on radius server of a zone for Standby Cluster.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -11108,6 +11767,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesAaaRadiusStandbyPrimaryById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of active directory servers of a zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -11124,6 +11784,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesAaaAdByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create a new active directory server of a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AaaCreateActiveDirectoryServer $body
      * @param array{
@@ -11142,6 +11803,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesAaaAdByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete an active directory server of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -11159,6 +11821,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesAaaAdById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve an active directory server of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -11176,6 +11839,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesAaaAdById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration on active directory server of a zone.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AaaModifyActiveDirectoryServer $body
@@ -11195,6 +11859,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesAaaAdById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration on active directory server of a zone by complete attributes.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AaaModifyActiveDirectoryServer $body
@@ -11214,6 +11879,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesAaaAdById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of LDAP servers of a zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -11230,6 +11896,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesAaaLdapByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create a new LDAP server of a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AaaCreateLDAPServer $body
      * @param array{
@@ -11248,6 +11915,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesAaaLdapByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete a LDAP server of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -11265,6 +11933,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesAaaLdapById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a LDAP server of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -11282,6 +11951,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesAaaLdapById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration on LDAP server of a zone.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AaaModifyLDAPServer $body
@@ -11301,6 +11971,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesAaaLdapById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration on LDAP server of a zone by complete attributes.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AaaModifyLDAPServer $body
@@ -11320,6 +11991,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesAaaLdapById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete a list of AAA server.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
@@ -11337,6 +12009,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesAaaByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of HTTP2 servers of a zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -11354,6 +12027,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesAaaHttp2ByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create a new HTTP2 server of a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AaaCreateHttp2Server $body
      * @param array{
@@ -11373,6 +12047,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesAaaHttp2ByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete an HTTP2 server of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -11390,6 +12065,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesAaaHttp2ById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve an HTTP2 server of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -11407,6 +12083,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesAaaHttp2ById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration on HTTP2 server of a zone by complete attributes.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AaaModifyHttp2Server $body
@@ -11426,6 +12103,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesAaaHttp2ById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete an AAA server.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -11443,6 +12121,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesAaaById($zoneId, $id, $queryParameters));
     }
     /**
+     * Delete a new Zone Switch Group link relation.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -11459,6 +12138,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteZoneSwitchGroupLinksById($id, $queryParameters));
     }
     /**
+     * Retrieve a new Zone Switch Group link relation by its ID.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -11475,6 +12155,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindZoneSwitchGroupLinksById($id, $queryParameters));
     }
     /**
+     * Update a new Zone Switch Group link relation.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneSwitchGroupBindingCreateRecord $body
      * @param array{
@@ -11493,6 +12174,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateZoneSwitchGroupLinksById($id, $body, $queryParameters));
     }
     /**
+     * Retrieve all(at most 1000) Zone Switch Group link relations.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -11513,6 +12195,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindZoneSwitchGroupLinks($queryParameters));
     }
     /**
+     * Create a new Zone Switch Group link relation.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneSwitchGroupBindingCreateRecord $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -11530,6 +12213,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddZoneSwitchGroupLinks($body, $queryParameters));
     }
     /**
+     * Use this API command to delete the user defined interface of control plane.
      * @param string $bladeUUID
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -11546,6 +12230,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteControlPlanesUserDefinedInterfaceByBladeUUID($bladeUUID, $queryParameters));
     }
     /**
+     * Use this API command to retrieve user defined interface of control plane.
      * @param string $bladeUUID
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -11562,6 +12247,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindControlPlanesUserDefinedInterfaceByBladeUUID($bladeUUID, $queryParameters));
     }
     /**
+     * Use this API command to modify user defined interface of control plane.
      * @param string $bladeUUID
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemModifyCPUserDefinedInterface $body
      * @param array{
@@ -11580,6 +12266,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateControlPlanesUserDefinedInterfaceByBladeUUID($bladeUUID, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve control plane.
      * @param string $bladeUUID
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -11596,6 +12283,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindControlPlanesByBladeUUID($bladeUUID, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of control plane.
      * @param string $bladeUUID
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemModifyControlPlane $body
      * @param array{
@@ -11614,6 +12302,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateControlPlanesByBladeUUID($bladeUUID, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete the static route of control plane.
      * @param string $bladeUUID
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -11630,6 +12319,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteControlPlanesStaticRoutesByBladeUUID($bladeUUID, $queryParameters));
     }
     /**
+     * Use this API command to retrieve static route of control plane.
      * @param string $bladeUUID
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -11646,6 +12336,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindControlPlanesStaticRoutesByBladeUUID($bladeUUID, $queryParameters));
     }
     /**
+     * Use this API command to modify the static route of control plane.
      * @param string $bladeUUID
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemModifyCPStaticRoute $body
      * @param array{
@@ -11664,6 +12355,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateControlPlanesStaticRoutesByBladeUUID($bladeUUID, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve Control Plane Interface list.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "bladeUUID"?: string,
@@ -11680,6 +12372,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindControlPlanesInterfaces($queryParameters));
     }
     /**
+     * Use this API command to modify ip support of control plane.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemModifyIpSupportType $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -11697,6 +12390,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateControlPlanesIpSupport($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve the list of control plane.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -11712,6 +12406,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindControlPlanes($queryParameters));
     }
     /**
+     * Use this API command to deauth client.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ClientDeAuthClient $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -11729,6 +12424,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddWiredClientsDeauth($body, $queryParameters));
     }
     /**
+     * Use this API command to bulk deauth client.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ClientDeAuthClientList $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -11746,6 +12442,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddWiredClientsBulkDeauth($body, $queryParameters));
     }
     /**
+     * Use this API command to delete bulk VLAN Name profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -11762,6 +12459,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesVlanNameProfiles($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of VLAN Name profile.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -11778,6 +12476,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesVlanNameProfilesByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create VLAN Name profile.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\VlanNameProfileVlanNameProfile $body
      * @param array{
@@ -11796,6 +12495,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesVlanNameProfilesByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete VLAN Name profile.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -11813,6 +12513,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesVlanNameProfilesById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve VLAN Name profile.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -11830,6 +12531,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesVlanNameProfilesById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to update VLAN Name profile.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\VlanNameProfileVlanNameProfile $body
@@ -11849,6 +12551,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesVlanNameProfilesById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Delete Zone Firmware Schedule Upgrade Task
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -11865,6 +12568,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteZoneScheduleUpgradeById($id, $queryParameters));
     }
     /**
+     * Retrieve Zone Firmware Schedule Upgrade Task
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -11881,6 +12585,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindZoneScheduleUpgradeById($id, $queryParameters));
     }
     /**
+     * Modify Zone Firmware Schedule Upgrade Task
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneScheduleUpgradeCreateTaskConfig $body
      * @param array{
@@ -11899,6 +12604,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateZoneScheduleUpgradeById($id, $body, $queryParameters));
     }
     /**
+     * Bulk Delete Zone Firmware Schedule Upgrade Tasks
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -11915,6 +12621,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteZoneScheduleUpgrade($body, $queryParameters));
     }
     /**
+     * Retrieve Zone Firmware Schedule Upgrade Task List
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -11930,6 +12637,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindZoneScheduleUpgrade($queryParameters));
     }
     /**
+     * Create Zone Firmware Schedule Upgrade Task
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneScheduleUpgradeCreateTaskConfig $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -11947,6 +12655,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddZoneScheduleUpgrade($body, $queryParameters));
     }
     /**
+     * Retrieve Zone Firmware Schedule Upgrade History
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -11962,6 +12671,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindZoneScheduleUpgradeHistory($queryParameters));
     }
     /**
+     * Use this API command to retrieve devices summary.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -11977,6 +12687,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSystemDevicesSummary($queryParameters));
     }
     /**
+     * Use this API command to delete AP Registration Rules profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -11993,6 +12704,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteApRulesById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve AP Registration Rules profile by ID.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12009,6 +12721,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApRulesById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of AP Registration Rules profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AprulesModifyApRule $body
      * @param array{
@@ -12027,6 +12740,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateApRulesById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of AP Registration Rules profile.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -12042,6 +12756,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApRules($queryParameters));
     }
     /**
+     * Use this API command to create AP Registration Rules profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AprulesCreateApRule $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12059,6 +12774,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddApRules($body, $queryParameters));
     }
     /**
+     * Use this API command to move Priority Up of AP Registration Rules profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12075,6 +12791,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApRulesPriorityUpById($id, $queryParameters));
     }
     /**
+     * Use this API command to move Priority Down of AP Registration Rules profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12091,6 +12808,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApRulesPriorityDownById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of data planes.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -12106,6 +12824,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindPlanes($queryParameters));
     }
     /**
+     * Use this API command to retrieve data plane by id.
      * @param string $bladeUUID
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12122,6 +12841,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindPlanesByBladeUUID($bladeUUID, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of data plane.
      * @param string $bladeUUID
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemModifyDataPlane $body
      * @param array{
@@ -12140,6 +12860,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdatePlanesByBladeUUID($bladeUUID, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete static route.
      * @param string $bladeUUID
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12156,6 +12877,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeletePlanesStaticRouteByBladeUUID($bladeUUID, $queryParameters));
     }
     /**
+     * Use this API command to update DP state profile.
      * @param string $bladeUUID
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemModifyDataPlaneState $body
      * @param array{
@@ -12174,6 +12896,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdatePlaneStatesByBladeUUID($bladeUUID, $body, $queryParameters));
     }
     /**
+     * Use this API command to get DP mesh tunnel setting.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -12192,6 +12915,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindPlanesDpTunnelSetting($queryParameters, $formParameters));
     }
     /**
+     * Use this API command to update DP mesh tunnel setting.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemUpdateDpMeshTunnelSetting $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12209,6 +12933,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdatePlanesDpTunnelSetting($body, $queryParameters));
     }
     /**
+     * Use this API command to switchover DP to another cluster
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpSwitchoverDp $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12226,6 +12951,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddDpsSwitchoverCluster($body, $queryParameters));
     }
     /**
+     * Use this API command to query Flexi-VPN profiles.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12243,6 +12969,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindServicesFlexiVpnProfileByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Query portal detection and suppression profile with specified filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12260,6 +12987,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesPortalDetectionProfilesByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to delete multiple portal detection and suppression profiles.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
@@ -12277,6 +13005,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesPortalDetectionProfilesByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to get portal detection and suppression profile list.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12293,6 +13022,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesPortalDetectionProfilesByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create portal detection and suppression profile.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalDetectionProfileCreatePortalDetectionProfile $body
      * @param array{
@@ -12311,6 +13041,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesPortalDetectionProfilesByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete portal detection and suppression profile by profile's ID.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -12328,6 +13059,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesPortalDetectionProfilesById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to get portal detection and suppression profile by profile's ID.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -12345,6 +13077,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesPortalDetectionProfilesById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to modify portal detection and suppression profile by profile's ID.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalDetectionProfileCreatePortalDetectionProfile $body
@@ -12364,6 +13097,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesPortalDetectionProfilesById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to modify portal detection and suppression profile by profile's ID.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalDetectionProfileCreatePortalDetectionProfile $body
@@ -12383,6 +13117,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesPortalDetectionProfilesById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of Social Media Login profile.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12399,6 +13134,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesSocialMediaLoginProfilesByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create a new Social Media Login profile.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SocialMediaLoginProfileSocialMediaLoginProfile $body
      * @param array{
@@ -12417,6 +13153,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesSocialMediaLoginProfilesByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete the specific Social Media Login profile.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -12434,6 +13171,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesSocialMediaLoginProfilesById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve the specific Social Media Login profile.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -12451,6 +13189,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesSocialMediaLoginProfilesById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to update the specific Social Media Login profile.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SocialMediaLoginProfileSocialMediaLoginProfile $body
@@ -12470,6 +13209,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesSocialMediaLoginProfilesById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete bulk Social Media Login profiles.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12486,6 +13226,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesSocialMediaLoginProfiles($body, $queryParameters));
     }
     /**
+     * Use this API command to sync provision APs to Cloud Service
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -12502,6 +13243,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddApsSyncProvisionApsToCloudService($queryParameters));
     }
     /**
+     * Use this API command to get the DHCP/NAT service IP assignment when selecting with "Enable on Multiple APs". In the Manually Select AP mode (the manualSelect is true), the body should contain the selected APs (include the siteAps array). Otherwise, there is no need to include the selected APs in the Auto Select AP mode (see samples).
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonDoAssignIp $body
      * @param array{
@@ -12520,6 +13262,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesDhcpSiteDhcpSiteConfigDoAssignIpByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to get DHCP Configuration.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12536,6 +13279,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesDhcpSiteDhcpSiteConfigByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to modify DHCP/NAT service configuration of Domain.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneQueryCriteria $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12553,6 +13297,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesServicesDhcpSiteConfigByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of Bonjour Fencing Policy.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12569,6 +13314,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesBonjourFencingPolicyByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create Bonjour Fencing Policy.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateBonjourFencingPolicy $body
      * @param array{
@@ -12587,6 +13333,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesBonjourFencingPolicyByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to create a new Ruckus Wireless AP zone of IPv6.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneCreateZone $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12604,6 +13351,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesIpv6($body, $queryParameters));
     }
     /**
+     * Use this API command to create a new Ruckus Wireless AP zone of IPv4/IPv6.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneCreateZone $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12621,6 +13369,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesDual($body, $queryParameters));
     }
     /**
+     * Use this API command to Delete IPsec profiles.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12637,6 +13386,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesSoftGreTunnelProfliesById($id, $queryParameters));
     }
     /**
+     * Use this API command to Delete IPsec profiles.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12653,6 +13403,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesIpsecProfilesById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve AP model specific configuration that belong to a zone.
      * @param string $zoneId
      * @param string $model
      * @param array{
@@ -12670,6 +13421,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesApmodelByModel($zoneId, $model, $queryParameters));
     }
     /**
+     * Use this API command to modify the AP model specific configuration that belong to a zone.
      * @param string $zoneId
      * @param string $model
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneApmodelApModel $body
@@ -12689,6 +13441,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesApmodelByModel($zoneId, $model, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve AP model common attribute that belong to a zone.
      * @param string $zoneId
      * @param string $model
      * @param array{
@@ -12706,6 +13459,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesApmodelCommonAttributeByModel($zoneId, $model, $queryParameters));
     }
     /**
+     * Use this API command to delete a zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12722,6 +13476,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve Ruckus Wireless AP zones configuration.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12738,6 +13493,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of a zone.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneModifyZone $body
      * @param array{
@@ -12756,6 +13512,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to modify entire information of a zone.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneModifyZone $body
      * @param array{
@@ -12774,6 +13531,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to disable mesh networking.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12790,6 +13548,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesMeshById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve the mesh configuration of a zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12806,6 +13565,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesMeshById($id, $queryParameters));
     }
     /**
+     * Use this API command to disable syslog configuration for APs that belong to a zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12822,6 +13582,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesSyslogById($id, $queryParameters));
     }
     /**
+     * Use this API command to disable smart monitor for APs that belong to a zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12838,6 +13599,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesSmartMonitorById($id, $queryParameters));
     }
     /**
+     * Use this API command to disable client admission control 2.4GHz radio configuration for APs that belong to a zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12854,6 +13616,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesClientAdmissionControl24ById($id, $queryParameters));
     }
     /**
+     * Use this API command to disable client admission control 5GHz radio configuration for APs that belong to a zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12870,6 +13633,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesClientAdmissionControl50ById($id, $queryParameters));
     }
     /**
+     * Use this API command to disable client load balancing 2.4GHz radio configuration for APs that belong to a zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12886,6 +13650,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesLoadBalancingClientLoadBalancing24ById($id, $queryParameters));
     }
     /**
+     * Use this API command to disable client load balancing 5GHz radio configuration for APs that belong to a zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12902,6 +13667,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesLoadBalancingClientLoadBalancing50ById($id, $queryParameters));
     }
     /**
+     * Use this API command to disable band balancing for APs that belong to a zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12918,6 +13684,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesLoadBalancingBandBalancingById($id, $queryParameters));
     }
     /**
+     * Use this API command to clear Hotspot 2.0 venue profile for APs that belong to a zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12934,6 +13701,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesVenueProfileById($id, $queryParameters));
     }
     /**
+     * Use this API command to disable rogue AP detection for APs that belong to a zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12950,6 +13718,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesRogueById($id, $queryParameters));
     }
     /**
+     * Use this API command to disable location based service for APs that belong to a zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12966,6 +13735,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesLocationBasedServiceById($id, $queryParameters));
     }
     /**
+     * Use this API command to disable altitude configuration of zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12982,6 +13752,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesAltitudeById($id, $queryParameters));
     }
     /**
+     * Use this API command to clear SNMPv2 and SNMPv3 agent that belong to a zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -12998,6 +13769,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesSnmpAgentById($id, $queryParameters));
     }
     /**
+     * Use this API command to clear recovery ssid setting of a zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -13014,6 +13786,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesRecoverySsidById($id, $queryParameters));
     }
     /**
+     * Use this API command to disable background scanning 2.4GHz radio configuration for APs that belong to a zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -13030,6 +13803,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesRadioConfigRadio24gBackgroundScanningById($id, $queryParameters));
     }
     /**
+     * Use this API command to disable background scanning 5GHz radio configuration for APs that belong to a zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -13046,6 +13820,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesRadioConfigRadio5gBackgroundScanningById($id, $queryParameters));
     }
     /**
+     * Use this API command to disable background scanning lower 5GHz radio configuration for APs that belong to a zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -13062,6 +13837,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesRadioConfigRadio5gLowerBackgroundScanningById($id, $queryParameters));
     }
     /**
+     * Use this API command to disable background scanning upper 5GHz radio configuration for APs that belong to a zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -13078,6 +13854,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesRadioConfigRadio5gUpperBackgroundScanningById($id, $queryParameters));
     }
     /**
+     * Use this API command to disable background scanning 6GHz radio configuration for APs that belong to a zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -13094,6 +13871,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesRadioConfigRadio6gBackgroundScanningById($id, $queryParameters));
     }
     /**
+     * Use this API command to disable overall load balancing configuration for APs that belong to a zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -13110,6 +13888,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesLoadBalancingById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve the list of WLAN schedule from a zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -13128,6 +13907,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesWlanSchedulersByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create a new WLAN schedule.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanschedulerCreateWlanScheduler $body
      * @param array{
@@ -13146,6 +13926,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesWlanSchedulersByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete a WLAN schedule.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -13163,6 +13944,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesWlanSchedulersById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a WLAN schedule.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -13180,6 +13962,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesWlanSchedulersById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of a WLAN schedule.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanschedulerModifyWlanScheduler $body
@@ -13199,6 +13982,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesWlanSchedulersById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of web authentication of a zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -13215,6 +13999,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesPortalsWebauthByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create a new web authentication of a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateWebAuthentication $body
      * @param array{
@@ -13233,6 +14018,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesPortalsWebauthByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete an web authentication of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -13250,6 +14036,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesPortalsWebauthById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a web authentication of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -13267,6 +14054,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesPortalsWebauthById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration on web authentication of a zone.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceModifyWebAuthentication $body
@@ -13286,6 +14074,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesPortalsWebauthById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of Hotspot (WISPr) of a zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -13302,6 +14091,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesPortalsHotspotByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create a new Hotspot (WISPr) with internal logon URL of a zone.MacAddressFormat.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateHotspotInternal $body
      * @param array{
@@ -13320,6 +14110,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesPortalsHotspotInternalByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to create a new Hotspot (WISPr) with external logon URL of a zone.MacAddressFormat.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateHotspotExternal $body
      * @param array{
@@ -13338,6 +14129,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesPortalsHotspotExternalByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to update Hotspot (WISPr) with internal logon URL of a zone.MacAddressFormat.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateHotspotInternal $body
@@ -13357,6 +14149,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesPortalsHotspotInternalById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to update Hotspot (WISPr) with external logon URL of a zone.MacAddressFormat.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateHotspotExternal $body
@@ -13376,6 +14169,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesPortalsHotspotExternalById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to set redirect to the URL that user intends to visit on web authentication of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -13393,6 +14187,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesPortalsWebauthRedirectById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to create a new Hotspot (WISPr) with smart client only of a zone.MacAddressFormat.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateHotspotSmartClientOnly $body
      * @param array{
@@ -13411,6 +14206,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesPortalsHotspotSmartClientOnlyByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to update Hotspot (WISPr) with smart client only of a zone.MacAddressFormat.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateHotspotSmartClientOnly $body
@@ -13430,6 +14226,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesPortalsHotspotSmartClientOnlyById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to set redirect to the URL that user intends to visit on guest access of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -13447,6 +14244,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesPortalsGuestRedirectById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to disable SMS gateway on guest access of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -13464,6 +14262,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesPortalsGuestSmsGatewayById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of Hotspot 2.0 WLAN profiles of a zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -13480,6 +14279,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesHs20sByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create a new Hotspot 2.0 WLAN profile of a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateHotspot20WlanProfile $body
      * @param array{
@@ -13498,6 +14298,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesHs20sByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete a Hotspot 2.0 WLAN Profile of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -13515,6 +14316,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesHs20sById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a Hotspot 2.0 WLAN profile of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -13532,6 +14334,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesHs20sById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration on Hotspot 2.0 WLAN profile of a zone.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceModifyHotspot20WlanProfile $body
@@ -13551,6 +14354,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesHs20sById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of Hotspot 2.0 venue profile of a zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -13567,6 +14371,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesHs20VenuesByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create a new Hotspot 2.0 venue profile of a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateHotspot20VenueProfile $body
      * @param array{
@@ -13585,6 +14390,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesHs20VenuesByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete Hotspot 2.0 venue profile of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -13602,6 +14408,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesHs20VenuesById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a Hotspot 2.0 venue profile of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -13619,6 +14426,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesHs20VenuesById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration on Hotspot 2.0 venue profile of a zone.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceModifyHotspot20VenueProfile $body
@@ -13638,6 +14446,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesHs20VenuesById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Delete Ethernet Port Porfile.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -13655,6 +14464,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesProfileEthernetPortById($zoneId, $id, $queryParameters));
     }
     /**
+     * Retrieve a Ethernet Port Porfile.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -13672,6 +14482,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesProfileEthernetPortById($zoneId, $id, $queryParameters));
     }
     /**
+     * Modify a specific Ethernet Port Porfile.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\EthernetPortModifyEthernetPortProfile $body
@@ -13691,6 +14502,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesProfileEthernetPortById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Modify a specific Ethernet Port Porfile.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\EthernetPortModifyEthernetPortProfile $body
@@ -13710,6 +14522,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesProfileEthernetPortById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve Bonjour Fencing Policy.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -13727,6 +14540,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesBonjourFencingPolicyById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of Bonjour Fencing Policy.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyBonjourFencingPolicy $body
@@ -13746,6 +14560,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesBonjourFencingPolicyById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete Bulk Bonjour Fencing Policy.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -13762,6 +14577,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesBonjourFencingPolicy($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of bonjour gateway policies.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -13778,6 +14594,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesBonjourGatewayPoliciesByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create bonjour gateway policy.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneCreateBonjourGatewayPolicy $body
      * @param array{
@@ -13796,6 +14613,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesBonjourGatewayPoliciesByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete bonjour gateway policy.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -13813,6 +14631,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesBonjourGatewayPoliciesById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve bonjour gateway policy.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -13830,6 +14649,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesBonjourGatewayPoliciesById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of bonjour gateway policy.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneModifyBonjourGatewayPolicy $body
@@ -13849,6 +14669,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesBonjourGatewayPoliciesById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Retrieve an Client Isolation Whitelist.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -13866,6 +14687,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesClientIsolationWhitelistById($zoneId, $id, $queryParameters));
     }
     /**
+     * Modify a specific Client Isolation Whitelist basic.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyClientIsolationWhitelist $body
@@ -13885,6 +14707,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesClientIsolationWhitelistById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of guest access of a zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -13901,6 +14724,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesPortalsGuestByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create new guest access of a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateGuestAccess $body
      * @param array{
@@ -13919,6 +14743,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesPortalsGuestByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete guest access of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -13936,6 +14761,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesPortalsGuestById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve guest access of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -13953,6 +14779,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesPortalsGuestById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration on guest access of a zone.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceModifyGuestAccess $body
@@ -13972,6 +14799,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesPortalsGuestById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Retrieve a list of L2 Access Control (for Firmware Versions less than 5.2).
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -13990,6 +14818,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesL2ACLByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Create a new L2 Access Control (for Firmware Versions less than 5.2).
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateL2ACL $body
      * @param array{
@@ -14008,6 +14837,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesL2ACLByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Delete an L2 Access Control (for Firmware Versions less than 5.2).
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -14025,6 +14855,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesL2ACLById($zoneId, $id, $queryParameters));
     }
     /**
+     * Retrieve an L2 Access Control (for Firmware Versions less than 5.2).
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -14042,6 +14873,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesL2ACLById($zoneId, $id, $queryParameters));
     }
     /**
+     * Modify a specific L2 Access Control basic (for Firmware Versions less than 5.2).
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceModifyL2ACL $body
@@ -14061,6 +14893,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesL2ACLById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete wechat portal.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -14078,6 +14911,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesPortalsWechatById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve wechat portal by ID.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -14095,6 +14929,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesPortalsWechatById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of wechat portal.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceModifyWechat $body
@@ -14114,6 +14949,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesPortalsWechatById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of wechat portal.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14132,6 +14968,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesPortalsWechatByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create wechat portal.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateWechat $body
      * @param array{
@@ -14150,6 +14987,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesPortalsWechatByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve AP Firmware the list that belong to a zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14166,6 +15004,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesApFirmwareByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to change the AP Firmware that belong to a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneModfiyApFirmware $body
      * @param array{
@@ -14184,6 +15023,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesApFirmwareByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Retrieve a list of Device Policy Profiles within a zone (for Firmware Versions less than 5.2).
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14202,6 +15042,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesDevicePolicyByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Create a new Device Policy Profile (for Firmware Versions less than 5.2).
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DevicePolicyCreateDevicePolicy $body
      * @param array{
@@ -14220,6 +15061,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesDevicePolicyByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of DiffServ profile.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14236,6 +15078,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesDiffservByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create DiffServ profile.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneCreateDiffServProfile $body
      * @param array{
@@ -14254,6 +15097,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesDiffservByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete DiffServ profile.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -14271,6 +15115,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesDiffservById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve DiffServ profile.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -14288,6 +15133,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesDiffservById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of DiffServ profile.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneModifyDiffServProfile $body
@@ -14307,6 +15153,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesDiffservById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Retrieve a list of Client Isolation Whitelist.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14323,6 +15170,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesClientIsolationWhitelistByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Create a new ClientIsolationWhitelist.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateClientIsolationWhitelist $body
      * @param array{
@@ -14341,6 +15189,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesClientIsolationWhitelistByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete Bulk Client Isolation Whitelist.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14357,6 +15206,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesClientIsolationWhitelist($body, $queryParameters));
     }
     /**
+     * Get available GRE tunnel profiles of this Zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14373,6 +15223,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesAvailableTunnelProfilesByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Get available IPSec tunnel profiles of this Zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14389,6 +15240,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesAvailableIpsecProfilesByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Retrieve a list of Ethernet Port Porfiles within a zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14407,6 +15259,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesProfileEthernetPortByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Create a new Ethernet Port Porfile.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\EthernetPortCreateEthernetPortProfile $body
      * @param array{
@@ -14425,6 +15278,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesProfileEthernetPortByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete Bonjour Fencing Policy.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14441,6 +15295,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesBonjourFencingPolicyById($id, $queryParameters));
     }
     /**
+     * Delete a Client Isolation Whitelist.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14457,6 +15312,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesClientIsolationWhitelistById($id, $queryParameters));
     }
     /**
+     * Delete Device Policy Profile (for Firmware Versions less than 5.2).
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -14474,6 +15330,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesDevicePolicyById($zoneId, $id, $queryParameters));
     }
     /**
+     * Retrieve a Device Policy Profile (for Firmware Versions less than 5.2).
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -14491,6 +15348,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesDevicePolicyById($zoneId, $id, $queryParameters));
     }
     /**
+     * Modify a specific Device Policy Profile (for Firmware Versions less than 5.2).
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DevicePolicyModifyDevicePolicy $body
@@ -14510,6 +15368,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesDevicePolicyById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete a Hotspot (WISPr) of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -14527,6 +15386,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesPortalsHotspotById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a Hotspot (WISPr) of zone.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -14544,6 +15404,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesPortalsHotspotById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration on Hotspot (WISPr) of a zone.MacAddressFormat.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceModifyHotspot $body
@@ -14563,6 +15424,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesPortalsHotspotById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to enable/disable bonjour gateway policy.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneModifyBonjourGatewayEnable $body
      * @param array{
@@ -14581,6 +15443,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesBonjourGatewayEnableByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve the list of Ruckus Wireless AP zones that belong to a domain.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -14599,6 +15462,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszones($queryParameters));
     }
     /**
+     * Use this API command to create a new Ruckus Wireless AP zone.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneCreateZone $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14616,6 +15480,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszones($body, $queryParameters));
     }
     /**
+     * Get cluster redundancy settings.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -14631,6 +15496,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindClusterGeoRedundancy($queryParameters));
     }
     /**
+     * Update cluster redundancy settings.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ClusterRedundancyUpdateClusterRedundancy $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14648,6 +15514,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateClusterGeoRedundancy($body, $queryParameters));
     }
     /**
+     * Use this API command to query indoorMap.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14665,6 +15532,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindMapsByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to put Aps in indoor map.
      * @param string $indoorMapId
      * @param array $body
      * @param array{
@@ -14683,6 +15551,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateMapsApsByIndoorMapId($indoorMapId, $body, $queryParameters));
     }
     /**
+     * Use this API command to get indoor map list.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "groupId": string,
@@ -14700,6 +15569,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindMaps($queryParameters));
     }
     /**
+     * Use this API command to create indoorMap.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IndoorMapIndoorMap $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14717,6 +15587,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddMaps($body, $queryParameters));
     }
     /**
+     * Use this API command to delete indoor map.
      * @param string $indoorMapId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14733,6 +15604,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteMapsByIndoorMapId($indoorMapId, $queryParameters));
     }
     /**
+     * Use this API command to get indoor maps.
      * @param string $indoorMapId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14749,6 +15621,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindMapsByIndoorMapId($indoorMapId, $queryParameters));
     }
     /**
+     * Use this API command to update specific indoor map.
      * @param string $indoorMapId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\IndoorMapIndoorMap $body
      * @param array{
@@ -14767,6 +15640,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateMapsByIndoorMapId($indoorMapId, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve information about the current logon sessions.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -14782,6 +15656,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSessionManagement($queryParameters));
     }
     /**
+     * Use this API command to query Precedence Profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14799,6 +15674,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindPrecedenceByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to Bulk Delete Precedence Profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileDeleteBulkPrecedenceProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14815,6 +15691,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeletePrecedence($body, $queryParameters));
     }
     /**
+     * Use this API command to Get Precedence Profile list.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -14832,6 +15709,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindPrecedence($queryParameters));
     }
     /**
+     * Use this API command to create Precedence Profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreatePrecedenceProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14849,6 +15727,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddPrecedence($body, $queryParameters));
     }
     /**
+     * Use this API command to Delete Precedence Profile by profile's ID.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14865,6 +15744,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeletePrecedenceById($id, $queryParameters));
     }
     /**
+     * Use this API command to Get Precedence Profile by profile's ID.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14881,6 +15761,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindPrecedenceById($id, $queryParameters));
     }
     /**
+     * Use this API command to Modify Precedence Profile by profile's ID.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileUpdatePrecedenceProfile $body
      * @param array{
@@ -14899,6 +15780,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdatePrecedenceById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of topology on zone.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14916,6 +15798,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindMeshTopologyByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of unapproved AP.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -14931,6 +15814,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindMeshZeroTouch($queryParameters));
     }
     /**
+     * Use this API command to approve/reject unapproved AP. Recommend to deploy 20 island APs to join per batch at the same time.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\MeshNodeInfoUpdateAPZeroTouch $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -14948,6 +15832,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateMeshZeroTouch($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of topology on mesh AP.
      * @param string $apMac
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
@@ -14966,6 +15851,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindMeshTopologyByApMacByQueryCriteria($apMac, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of neighbor access points on mesh AP.
      * @param string $apMac
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
@@ -14984,6 +15870,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindMeshNeighborByApMacByQueryCriteria($apMac, $body, $queryParameters));
     }
     /**
+     * Get a ID list of split tunnel profile in this Zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15000,6 +15887,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesSplitTunnelProfilesByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Create a split tunnel profile.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SplitTunnelCreateSplitTunnelProfile $body
      * @param array{
@@ -15018,6 +15906,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesSplitTunnelProfilesByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete a split tunnel profile by ID.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -15035,6 +15924,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesSplitTunnelProfilesById($zoneId, $id, $queryParameters));
     }
     /**
+     * Get a split tunnel profile by ID.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -15052,6 +15942,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesSplitTunnelProfilesById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to modify a split tunnel profile.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SplitTunnelModifySplitTunnelProfile $body
@@ -15071,6 +15962,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesSplitTunnelProfilesById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to modify entire information of a split tunnel profile.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SplitTunnelCreateSplitTunnelProfile $body
@@ -15090,6 +15982,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesSplitTunnelProfilesById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of split tunnel profile by query criteria.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15107,6 +16000,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesSplitTunnelProfilesByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to delete bulk split tunnel profiles.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15123,6 +16017,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesSplitTunnelProfiles($body, $queryParameters));
     }
     /**
+     * Use this API command to delete rogue AP policy.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -15140,6 +16035,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesRogueApPoliciesById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve rogue AP policy.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -15157,6 +16053,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesRogueApPoliciesById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to modify rogue AP policy.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileUpdateRogueApPolicy $body
@@ -15176,6 +16073,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesRogueApPoliciesById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete bulk rogue AP policy.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
@@ -15193,6 +16091,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesRogueApPoliciesByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of rogue AP policy.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15209,6 +16108,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesRogueApPoliciesByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create rogue AP policy.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateRogueApPolicy $body
      * @param array{
@@ -15227,6 +16127,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesRogueApPoliciesByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of rogue clients.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15244,6 +16145,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRogueclientsByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Retrieve Restricted AP Access Profile list.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15262,6 +16164,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesRestrictedApAccessProfilesByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Create a Restricted AP Access Profile.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateRestrictedApAccessProfile $body
      * @param array{
@@ -15280,6 +16183,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesRestrictedApAccessProfilesByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Retrieve a list of Restricted AP Access Profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15297,6 +16201,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesRestrictedApAccessProfilesByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to delete Bulk Restricted AP Access Profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15313,6 +16218,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesRestrictedApAccessProfiles($body, $queryParameters));
     }
     /**
+     * Delete a Restricted AP Access Profile.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -15330,6 +16236,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesRestrictedApAccessProfilesById($zoneId, $id, $queryParameters));
     }
     /**
+     * Retrieve a Restricted AP Access Profile.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -15347,6 +16254,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesRestrictedApAccessProfilesById($zoneId, $id, $queryParameters));
     }
     /**
+     * Modify a Restricted AP Access Profile.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyRestrictedApAccessProfile $body
@@ -15366,6 +16274,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesRestrictedApAccessProfilesById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to create a new network segmentation profile
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\MduSegmentationProfileCreateMduSegmentationProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15383,6 +16292,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddNetworkSegmentation($body, $queryParameters));
     }
     /**
+     * Use this API command to delete network segmentation profile by id
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15399,6 +16309,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteNetworkSegmentationById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve network segmentation profile by id
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15415,6 +16326,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindNetworkSegmentationById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify network segmentation profile by id
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\MduSegmentationProfileUpdateMduSegmentationProfile $body
      * @param array{
@@ -15433,6 +16345,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateNetworkSegmentationById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to query network segmentation profile
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15450,6 +16363,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindNetworkSegmentationByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to bulk delete network segmentation ethernet port profile list
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15466,6 +16380,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteNetworkSegmentationEthernetPortProfile($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve network segmentation ethernet port profile list
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -15481,6 +16396,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindNetworkSegmentationEthernetPortProfile($queryParameters));
     }
     /**
+     * Use this API command to create network segmentation ethernet port profile
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\MduSegmentationProfileEthernetPortProfileConfig $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15498,6 +16414,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddNetworkSegmentationEthernetPortProfile($body, $queryParameters));
     }
     /**
+     * Use this API command to delete network segmentation ethernet port profile list
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15514,6 +16431,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteNetworkSegmentationEthernetPortProfileById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve network segmentation ethernet port profile
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15530,6 +16448,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindNetworkSegmentationEthernetPortProfileById($id, $queryParameters));
     }
     /**
+     * Use this API command to update network segmentation ethernet port profile
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\MduSegmentationProfileEthernetPortProfileConfig $body
      * @param array{
@@ -15548,6 +16467,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateNetworkSegmentationEthernetPortProfileById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve the list of Admin AAA server
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "type": string, //Type of Admin AAA Server (RADIUS/TACACS/AD/LDAP), please be infomed that the type name [TACACS] is for TACACS+ (Terminal Access Controller Access-Control System Plus)
@@ -15564,6 +16484,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindAdminaaa($queryParameters));
     }
     /**
+     * Use this API command to create a new Admin AAA server
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationCreateAdminAAAServer $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15581,6 +16502,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddAdminaaa($body, $queryParameters));
     }
     /**
+     * Use this API command to delete an existing Admin AAA server
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15597,6 +16519,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteAdminaaaById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve an existing Admin AAA server
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15613,6 +16536,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindAdminaaaById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify an existing Admin AAA server
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationModifyAdminAAAServer $body
      * @param array{
@@ -15631,6 +16555,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateAdminaaaById($id, $body, $queryParameters));
     }
     /**
+     * Get Auto Export Backup Settings.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -15646,6 +16571,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindConfigurationSettingsAutoExportBackup($queryParameters));
     }
     /**
+     * Modify Auto Export Backup Settings.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationModifyAutoExportBackup $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15663,6 +16589,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateConfigurationSettingsAutoExportBackup($body, $queryParameters));
     }
     /**
+     * Get Schedule Backup Setting.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -15678,6 +16605,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindConfigurationSettingsScheduleBackup($queryParameters));
     }
     /**
+     * Modify Schedule Backup Setting.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationModifyScheduleBackup $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15695,6 +16623,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateConfigurationSettingsScheduleBackup($body, $queryParameters));
     }
     /**
+     * Restore cluster backup by ID.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15712,6 +16641,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddClusterRestoreById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of application log and status.
      * @param string $bladeUUID
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15730,6 +16660,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApplicationsByBladeUUID($bladeUUID, $queryParameters));
     }
     /**
+     * Use this API command to modify log level of specified application.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationModifyLogLevel $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15747,6 +16678,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateApplications($body, $queryParameters));
     }
     /**
+     * Use this API command to download logs of the application.
      * @param string $bladeUUID
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15765,6 +16697,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApplicationsDownloadByBladeUUID($bladeUUID, $queryParameters));
     }
     /**
+     * Use this API command to download snapshot logs.
      * @param string $bladeUUID
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15781,6 +16714,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApplicationsDownloadsnapByBladeUUID($bladeUUID, $queryParameters));
     }
     /**
+     * Use this API command to upload patch file.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -15800,6 +16734,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddUpgradeUpload($queryParameters, $formParameters));
     }
     /**
+     * Use this API command to upload AP Patch File.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -15819,6 +16754,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddApPatchFile($queryParameters, $formParameters));
     }
     /**
+     * Use this API command to retrive uploaded AP patch file info.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -15834,6 +16770,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApPatch($queryParameters));
     }
     /**
+     * Use this API command to apply AP patch.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -15850,6 +16787,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddApPatch($queryParameters));
     }
     /**
+     * Use this API command to retrive cluster progress status.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -15865,6 +16803,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApPatchStatus($queryParameters));
     }
     /**
+     * Use this API command to retrive AP patch history.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -15883,6 +16822,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindApPatchHistory($queryParameters));
     }
     /**
+     * Use this API command to restart the controller.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -15899,6 +16839,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRestart($queryParameters));
     }
     /**
+     * Use this API command to shut down the controller.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -15915,6 +16856,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddShutdown($queryParameters));
     }
     /**
+     * Use this API command to get license server configuration.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -15930,6 +16872,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindLicenseServer($queryParameters));
     }
     /**
+     * Use this API command to update license server configuration.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationModfiyLicenseServer $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -15947,6 +16890,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateLicenseServer($body, $queryParameters));
     }
     /**
+     * Use this API command to ask all SCG in cluster to sync licenses from license server.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -15963,6 +16907,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateLicensesSync($queryParameters));
     }
     /**
+     * Use this API command to retrive upload file Info.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -15978,6 +16923,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindUpgradePatch($queryParameters));
     }
     /**
+     * Backup cluster.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -15994,6 +16940,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddClusterBackup($queryParameters));
     }
     /**
+     * Delete cluster backup by ID.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16010,6 +16957,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteClusterById($id, $queryParameters));
     }
     /**
+     * Retrive cluster backup list.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -16028,6 +16976,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindCluster($queryParameters));
     }
     /**
+     * Upload system configuration file.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -16047,6 +16996,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddConfigurationUpload($queryParameters, $formParameters));
     }
     /**
+     * Backup system configuration.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -16063,6 +17013,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddConfigurationBackup($queryParameters));
     }
     /**
+     * Use this API command to get licenses summary information.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -16078,6 +17029,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindLicensesSummary($queryParameters));
     }
     /**
+     * Use this API command to get licenses synchronize logs.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -16093,6 +17045,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindLicensesSyncLogs($queryParameters));
     }
     /**
+     * Retrive system configuration list.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -16110,6 +17063,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindConfiguration($queryParameters));
     }
     /**
+     * Download system configuration file.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "backupUUID": string, //System configuration file uuid
@@ -16127,6 +17081,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindConfigurationDownload($queryParameters));
     }
     /**
+     * Use this API command to retrive cluster progress status.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -16142,6 +17097,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindUpgradeStatus($queryParameters));
     }
     /**
+     * Use this API command to retrive upgrade history.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -16160,6 +17116,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindUpgradeHistory($queryParameters));
     }
     /**
+     * Delete system configuration file.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16176,6 +17133,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteConfigurationById($id, $queryParameters));
     }
     /**
+     * Restore system configuration with specified backupUUID.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationRestoreConfigurationBackup $body
      * @param array{
@@ -16194,6 +17152,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddConfigurationRestoreById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to get all licenses currently assign in SCG.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -16209,6 +17168,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindLicenses($queryParameters));
     }
     /**
+     * Use this API command to do system upgrade.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -16225,6 +17185,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddUpgrade($queryParameters));
     }
     /**
+     * Use this API command to delete a AVC User Defined Profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16241,6 +17202,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteAvcUserDefinedById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a AVC User Defined profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16257,6 +17219,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindAvcUserDefinedById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration on AVC User Defined profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AvcModifyUserDefinedProfile $body
      * @param array{
@@ -16275,6 +17238,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateAvcUserDefinedById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete a AVC User Defined Profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AvcDeleteBulk $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16291,6 +17255,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteAvcUserDefined($body, $queryParameters));
     }
     /**
+     * Use this API command to create a new AVC User Defined profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AvcCreateUserDefinedProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16308,6 +17273,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddAvcUserDefined($body, $queryParameters));
     }
     /**
+     * Use this API command to delete a AVC Application Policy Profile (for 5.0 and Earlier Firmware Versions).
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AvcDeleteBulk $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16324,6 +17290,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteAvcApplicationPolicy($body, $queryParameters));
     }
     /**
+     * Use this API command to create a new AVC Application Policy profile (for 5.0 and Earlier Firmware Versions).
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AvcCreateApplicationPolicyProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16341,6 +17308,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddAvcApplicationPolicy($body, $queryParameters));
     }
     /**
+     * Use this API command to delete a AVC Application Policy Profile (for 5.0 and Earlier Firmware Versions).
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16357,6 +17325,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteAvcApplicationPolicyById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a AVC Application Policy profile (for 5.0 and Earlier Firmware Versions).
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16373,6 +17342,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindAvcApplicationPolicyById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration on AVC Application Policy profile (for 5.0 and Earlier Firmware Versions).
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AvcModifyApplicationPolicyProfile $body
      * @param array{
@@ -16391,6 +17361,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateAvcApplicationPolicyById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete a AVC Application Policy Profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16407,6 +17378,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteAvcApplicationPolicyV2ById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a AVC Application Policy profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16423,6 +17395,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindAvcApplicationPolicyV2ById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration on AVC Application Policy profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AvcModifyApplicationPolicyProfile $body
      * @param array{
@@ -16441,6 +17414,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateAvcApplicationPolicyV2ById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete a AVC Application Policy Profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AvcDeleteBulk $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16457,6 +17431,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteAvcApplicationPolicyV2($body, $queryParameters));
     }
     /**
+     * Use this API command to create a new AVC Application Policy profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AvcCreateApplicationPolicyProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16474,6 +17449,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddAvcApplicationPolicyV2($body, $queryParameters));
     }
     /**
+     * Get current Signature Package info.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -16489,6 +17465,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindAvcSignaturePackageV2($queryParameters));
     }
     /**
+     * Use this API command to update Signature Package related settings
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AvcPatchSignaturePackage $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16506,6 +17483,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateAvcSignaturePackageV2($body, $queryParameters));
     }
     /**
+     * Check latest Signature Package from Ruckus support site and get latest Signature Package info.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -16522,6 +17500,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddAvcSignaturePackageV2CheckLatest($queryParameters));
     }
     /**
+     * Get current Signature Package info (for 5.0 and Earlier Firmware Versions).
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -16537,6 +17516,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindAvcSignaturePackage($queryParameters));
     }
     /**
+     * Get Application list from current Signature Package (for 5.0 and Earlier Firmware Versions).
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -16552,6 +17532,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindAvcSignaturePackageApplications($queryParameters));
     }
     /**
+     * Update AVC Signature Package by upload file.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -16571,6 +17552,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddAvcSignaturePackageV2Upload($queryParameters, $formParameters));
     }
     /**
+     * Get Application Category list from current Signature Package.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "catName"?: string, //Category name. Get Application Category info (catId and name) by the category name.
@@ -16587,6 +17569,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindAvcSignaturePackageV2Categories($queryParameters));
     }
     /**
+     * Get Application list from current Signature Package.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "appName"?: string, //Application name. Get Application info (catId, appId and name) by the application name.
@@ -16603,6 +17586,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindAvcSignaturePackageV2Applications($queryParameters));
     }
     /**
+     * Get Application Category info (catId and name) by category name (for 5.0 and Earlier Firmware Versions).
      * @param string $categoryName
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16619,6 +17603,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindAvcSignaturePackageCategoryByCategoryName($categoryName, $queryParameters));
     }
     /**
+     * Get Application info (catId, appId and name) by application name (for 5.0 and Earlier Firmware Versions).
      * @param string $applicationName
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16635,6 +17620,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindAvcSignaturePackageApplicationByApplicationName($applicationName, $queryParameters));
     }
     /**
+     * Download Signature Package from Ruckus support site and install.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -16651,6 +17637,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddAvcSignaturePackageV2DownloadAndInstallLastChecked($queryParameters));
     }
     /**
+     * Update AVC Signature Package by upload file (for 5.0 and Earlier Firmware Versions).
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -16670,6 +17657,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddAvcSignaturePackageUpload($queryParameters, $formParameters));
     }
     /**
+     * Get the progress of download and install Signature Package.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -16685,6 +17673,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindAvcSignaturePackageV2DownloadAndInstallLastCheckedProgress($queryParameters));
     }
     /**
+     * Get Application Category list from current Signature Package (for 5.0 and Earlier Firmware Versions).
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -16700,6 +17689,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindAvcSignaturePackageCategories($queryParameters));
     }
     /**
+     * Use this API command to retrieve SciAcceptedEventCodes.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -16715,6 +17705,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSciSciEventCode($queryParameters));
     }
     /**
+     * Use this API command to modify SciAcceptedEventCodes.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SciModifyEventCode $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16732,6 +17723,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddSciSciEventCode($body, $queryParameters));
     }
     /**
+     * Use this API command to delete sciProfile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16748,6 +17740,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteSciSciProfileById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve sciProfile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16764,6 +17757,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSciSciProfileById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify sciProfile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SciModifySciProfile $body
      * @param array{
@@ -16782,6 +17776,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateSciSciProfileById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete sciProfile list.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SciDeleteSciProfileList $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16798,6 +17793,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteSciSciProfile($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve sciProfile list.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -16813,6 +17809,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSciSciProfile($queryParameters));
     }
     /**
+     * Use this API command to create sciProfile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SciCreateSciProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16830,6 +17827,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddSciSciProfile($body, $queryParameters));
     }
     /**
+     * Use this API command to modify SCI settings is enabled or not.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SciModifySciEnabled $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16847,6 +17845,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateSciSciEnabled($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of domain under Administration Domain.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -16867,6 +17866,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDomains($queryParameters));
     }
     /**
+     * Use this API command to create new domain.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DomainCreateDomain $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16885,6 +17885,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddDomains($body, $queryParameters));
     }
     /**
+     * Use this API command to delete domain.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16901,6 +17902,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteDomainsById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve domain by specified Domain ID.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16918,6 +17920,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDomainsById($id, $queryParameters));
     }
     /**
+     * Use this API command to modify the configuration of domain.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DomainModifyDomain $body
      * @param array{
@@ -16936,6 +17939,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateDomainsById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of subdomain by specified Domain ID.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16957,6 +17961,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDomainsSubdomainById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of domain by specified Domain name.
      * @param string $domainName
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -16973,6 +17978,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindDomainsByNameByDomainName($domainName, $queryParameters));
     }
     /**
+     * Use this API command to retrieve DPSK info of a WLAN.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -16990,6 +17996,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesWlansDpskById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to delete DPSKs of a WLAN.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpskDeleteDPSKs $body
@@ -17009,6 +18016,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesWlansDpskById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to download DPSK CSV sample.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "type"?: string, //DPSK CSV sample type. Valid value is PHASE1 or PHASE2. Default: PHASE2.
@@ -17025,6 +18033,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesDownloadDpskCsvSample($queryParameters));
     }
     /**
+     * Use this API command to retrieve DPSK enabled WLAN info of a zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17041,6 +18050,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesDpskEnabledWlansByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to retrieve interval of delete expired DPSK of a zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17057,6 +18067,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesDeleteExpiredDpskByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to modify interval of delete expired DPSK of a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpskModifyDeleteExpiredDpsk $body
      * @param array{
@@ -17075,6 +18086,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesDeleteExpiredDpskByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to upload DPSK file of a WLAN (CSV file and Content-Type multipart/form-data ONLY).
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -17096,6 +18108,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesWlansDpskUploadById($zoneId, $id, $queryParameters, $formParameters));
     }
     /**
+     * Use this API command to batch generate DPSKs of a WLAN. You can either specify passphrases or not. If the amount is bigger than 1, system will generate usernames with index. e.g. student-1, student-2, ...etc.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpskBatchGenUnbound $body
@@ -17115,6 +18128,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesWlansDpskBatchGenUnboundById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve DPSK info.
      * @param string $zoneId
      * @param string $id
      * @param string $dpskId
@@ -17133,6 +18147,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesWlansDpskByDpskId($zoneId, $id, $dpskId, $queryParameters));
     }
     /**
+     * Use this API command to update DPSK info.
      * @param string $zoneId
      * @param string $id
      * @param string $dpskId
@@ -17153,6 +18168,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateRkszonesWlansDpskByDpskId($zoneId, $id, $dpskId, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve DPSK info of a zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17169,6 +18185,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesDpskByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Delete a Firewall Profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17185,6 +18202,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteFirewallProfilesById($id, $queryParameters));
     }
     /**
+     * Retrieve a Firewall Profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17201,6 +18219,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindFirewallProfilesById($id, $queryParameters));
     }
     /**
+     * Modify a Firewall Profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyFirewallProfile $body
      * @param array{
@@ -17219,6 +18238,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateFirewallProfilesById($id, $body, $queryParameters));
     }
     /**
+     * Retrieve a list of Firewall Profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileFirewallProfileQueryCriteria $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17236,6 +18256,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindFirewallProfilesByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to delete Bulk Firewall Profiles.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17252,6 +18273,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteFirewallProfiles($body, $queryParameters));
     }
     /**
+     * Retrieve Firewall Profile list.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -17270,6 +18292,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindFirewallProfiles($queryParameters));
     }
     /**
+     * Create a Firewall Profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateFirewallProfile $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17287,6 +18310,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddFirewallProfiles($body, $queryParameters));
     }
     /**
+     * Retrieve a EthernetPort Profile list of Firewall Profile is used by
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17303,6 +18327,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindFirewallProfilesEthernetPortProfilesById($id, $queryParameters));
     }
     /**
+     * Retrieve a WLAN list of Firewall Profile is used by
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17319,6 +18344,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindFirewallProfilesWlansById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of DNS Spoofing profile.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17335,6 +18361,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesDnsSpoofingProfilesByZoneId($zoneId, $queryParameters));
     }
     /**
+     * Use this API command to create DNS Spoofing profile.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DnsSpoofingProfileDnsSpoofingProfile $body
      * @param array{
@@ -17353,6 +18380,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddRkszonesDnsSpoofingProfilesByZoneId($zoneId, $body, $queryParameters));
     }
     /**
+     * Use this API command to delete bulk DNS Spoofing profile.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17369,6 +18397,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesDnsSpoofingProfiles($body, $queryParameters));
     }
     /**
+     * Use this API command to delete DNS Spoofing profile.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -17386,6 +18415,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteRkszonesDnsSpoofingProfilesById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve DNS Spoofing profile.
      * @param string $zoneId
      * @param string $id
      * @param array{
@@ -17403,6 +18433,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindRkszonesDnsSpoofingProfilesById($zoneId, $id, $queryParameters));
     }
     /**
+     * Use this API command to update DNS Spoofing profile.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DnsSpoofingProfileDnsSpoofingProfile $body
@@ -17422,6 +18453,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateRkszonesDnsSpoofingProfilesById($zoneId, $id, $body, $queryParameters));
     }
     /**
+     * Use this API command to run the traceroute test on an AP.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "apMac": string, //MAC address of the AP running the traceRoute test
@@ -17440,6 +18472,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindToolTraceRoute($queryParameters));
     }
     /**
+     * Use this API command to start the SpeedFlex test.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ToolSpeedFlex $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17457,6 +18490,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddToolSpeedflex($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve existing SpeedFlex test results.
      * @param string $wcid
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17473,6 +18507,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindToolSpeedflexByWcid($wcid, $queryParameters));
     }
     /**
+     * Use this API command to run the PING test on an AP.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "apMac": string, //MAC address of the AP running the PING test
@@ -17490,6 +18525,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindToolPing($queryParameters));
     }
     /**
+     * Get ZD AP.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "ip": string,
@@ -17506,6 +18542,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindZdImportGetZDAPs($queryParameters));
     }
     /**
+     * Get Migrate Status.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "details"?: string,
@@ -17522,6 +18559,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindZdImportStatus($queryParameters));
     }
     /**
+     * Connect to ZD.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationConnectZD $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17539,6 +18577,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddZdImportConnectZD($body, $queryParameters));
     }
     /**
+     * Migrate ZD to SCG.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationZdImport $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17556,6 +18595,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddZdImportMigrate($body, $queryParameters));
     }
     /**
+     * Use this API command to swap in specific AP
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApSwapApConfigure $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17573,6 +18613,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddSwapAps($body, $queryParameters));
     }
     /**
+     * Use this API command to Modify serviceCertificates of the Certificate Setting.
      * @param array $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17590,6 +18631,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateCertstoreSettingServiceCertificates($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a list of AP Mac OUIs.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -17605,6 +18647,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSystemApMacOUIs($queryParameters));
     }
     /**
+     * Use this API command to create AP Mac OUI.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemCreateApMacOUI $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17622,6 +18665,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddSystemApMacOUIs($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve list of certificates signing request.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -17639,6 +18683,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindCertstoreCsr($queryParameters));
     }
     /**
+     * Use this API command to create a certificates signing request.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CertificateCreateCSR $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17656,6 +18701,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddCertstoreCsr($body, $queryParameters));
     }
     /**
+     * Use this API command to delete a certificates signing request.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17672,6 +18718,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteCertstoreCsrById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a certificates signing request.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17688,6 +18735,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindCertstoreCsrById($id, $queryParameters));
     }
     /**
+     * Modify Primary Server of syslog.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SyslogPrimaryServer $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17705,6 +18753,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateSystemSyslogPrimaryServer($body, $queryParameters));
     }
     /**
+     * Modify Secondary Server of syslog.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SyslogSecondaryServer $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17722,6 +18771,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateSystemSyslogSecondaryServer($body, $queryParameters));
     }
     /**
+     * Use this API command to delete bulk trusted CA chain certificates.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CertificateDeleteBulk $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17738,6 +18788,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteCertstoreTrustedCAChainCert($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve list of installed trusted CA chain certificates.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -17755,6 +18806,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindCertstoreTrustedCAChainCert($queryParameters));
     }
     /**
+     * Use this API command to create trusted CA chain certificates.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CertificateCreateTrustedCAChain $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17772,6 +18824,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddCertstoreTrustedCAChainCert($body, $queryParameters));
     }
     /**
+     * Use this API command to delete a trusted CA chain certificate.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17788,6 +18841,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteCertstoreTrustedCAChainCertById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve an installed trusted CA chain certificates.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17804,6 +18858,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindCertstoreTrustedCAChainCertById($id, $queryParameters));
     }
     /**
+     * Use this API command to patch a trusted CA chain certificates.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CertificateModifyTrustedCAChain $body
      * @param array{
@@ -17822,6 +18877,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateCertstoreTrustedCAChainCertById($id, $body, $queryParameters));
     }
     /**
+     * Use this API command to set AP routine status interval setting to 180 seconds.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -17838,6 +18894,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddSystemApRoutineStatusIntervalSpeedup($queryParameters));
     }
     /**
+     * Use this API command to set AP routine status interval setting to 900 seconds.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -17854,6 +18911,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddSystemApRoutineStatusIntervalSlowdown($queryParameters));
     }
     /**
+     * Retrieve System Time Setting.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -17869,6 +18927,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSystemSystemTime($queryParameters));
     }
     /**
+     * Modify System Time Setting.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemModifySystemTimeSetting $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17886,6 +18945,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateSystemSystemTime($body, $queryParameters));
     }
     /**
+     * Retrieve syslog server sertting.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -17903,6 +18963,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSystemSyslog($queryParameters));
     }
     /**
+     * Modify syslog server setting.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SyslogModifySyslogSettings $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17920,6 +18981,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateSystemSyslog($body, $queryParameters));
     }
     /**
+     * Modify Priority of syslog.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SyslogPriority $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17937,6 +18999,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateSystemSyslogPriority($body, $queryParameters));
     }
     /**
+     * Execute ap balance.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -17953,6 +19016,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddSystemApBalance($queryParameters));
     }
     /**
+     * Use this API command to retrieve list of installed certificates.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -17970,6 +19034,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindCertstoreCertificate($queryParameters));
     }
     /**
+     * Use this API command to create an installed certificate.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CertificateCreateCert $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -17987,6 +19052,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddCertstoreCertificate($body, $queryParameters));
     }
     /**
+     * Use this API command to delete an installed certificate.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18003,6 +19069,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteCertstoreCertificateById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve an installed certificate.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18019,6 +19086,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindCertstoreCertificateById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve certificate setting.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -18034,6 +19102,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindCertstoreSetting($queryParameters));
     }
     /**
+     * Use this API command to Modify the Certificate Setting.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CertificateCertSetting $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18051,6 +19120,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateCertstoreSetting($body, $queryParameters));
     }
     /**
+     * Use this API command to delete a client certificate.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18067,6 +19137,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteCertstoreClientCertById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve a client certificate.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18083,6 +19154,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindCertstoreClientCertById($id, $queryParameters));
     }
     /**
+     * Retrieve SNMP Agent sertting.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -18098,6 +19170,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSystemSnmpAgent($queryParameters));
     }
     /**
+     * Modify syslog server setting.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemModifySnmpAgent $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18115,6 +19188,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateSystemSnmpAgent($body, $queryParameters));
     }
     /**
+     * Use this API command to disable the user information by Northbound Portal Interface.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "domainId"?: string, //Domain ID.
@@ -18131,6 +19205,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteSystemNbi($queryParameters));
     }
     /**
+     * Use this API command to retrieve user information by Northbound Portal Interface.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "domainId"?: string, //Domain ID.
@@ -18147,6 +19222,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSystemNbi($queryParameters));
     }
     /**
+     * Use this API command to modify the user information by Northbound Portal Interface.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemNorthboundInterface $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18165,6 +19241,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateSystemNbi($body, $queryParameters));
     }
     /**
+     * Use this API command to delete all CALEA UE MACs.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -18180,6 +19257,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteSystemCaleaMacList($queryParameters));
     }
     /**
+     * Use this API command to get all CALEA UE MACs.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -18195,6 +19273,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSystemCaleaMacList($queryParameters));
     }
     /**
+     * Use this API command to upload csv file of CALEA UE MACs.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -18214,6 +19293,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddSystemCaleaMacList($queryParameters, $formParameters));
     }
     /**
+     * Use this API command to delete specified CALEA UE MACs.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CaleaCaleaMacListRq $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18230,6 +19310,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteSystemCaleaMac($body, $queryParameters));
     }
     /**
+     * Use this API command to add specified CALEA UE MACs
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CaleaCaleaMacListRq $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18247,6 +19328,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddSystemCaleaMac($body, $queryParameters));
     }
     /**
+     * Use this API command to get CALEA common setting.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -18262,6 +19344,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSystemCaleaCommonSetting($queryParameters));
     }
     /**
+     * Use this API command to set CALEA common setting.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CaleaCaleaCommonSettingRq $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18279,6 +19362,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddSystemCaleaCommonSetting($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve gateway advanced setting.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -18294,6 +19378,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSystemGatewayAdvanced($queryParameters));
     }
     /**
+     * Use this API command to modify the gateway advanced setting.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemModifyGatewayAdvanced $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18311,6 +19396,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateSystemGatewayAdvanced($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve the system summary.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -18326,6 +19412,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindController($queryParameters));
     }
     /**
+     * Use this API command to retrieve the system inventory with current logon user domain.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -18343,6 +19430,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSystemInventory($queryParameters));
     }
     /**
+     * Use this API command to retrieve the security setting.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -18358,6 +19446,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSystemSecuritySetting($queryParameters));
     }
     /**
+     * Use this API command to retrieve the security setting.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemSecuritySetting $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18375,6 +19464,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateSystemSecuritySetting($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve SZ Cloud Options settings.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -18390,6 +19480,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSystemCloudOptions($queryParameters));
     }
     /**
+     * Use this API command to modify SZ Cloud Options settings.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemCloudOptions $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18407,6 +19498,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateSystemCloudOptions($body, $queryParameters));
     }
     /**
+     * Use this API command to query settings of system. Currently, Only can get settings about AP number limit by query criteria with domain and zone filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18424,6 +19516,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSystemByQueryCriteria($body, $queryParameters));
     }
     /**
+     * Use this API command to get settings of system. Currently, Only can get settings about AP number limit.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -18439,6 +19532,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSystem($queryParameters));
     }
     /**
+     * Use this API command to modify settings of system. Currently, Only can modify settings about AP number limit by query criteria with domain and zone filters.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemSystemSettings $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18456,6 +19550,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateSystem($body, $queryParameters));
     }
     /**
+     * Use this API command to delete AP Mac OUI.
      * @param string $oUI
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18472,6 +19567,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\DeleteSystemApMacOUIsByOUI($oUI, $queryParameters));
     }
     /**
+     * Use this API command to update AP Mac OUI.
      * @param string $oUI
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemUpdateApMacOUI $body
      * @param array{
@@ -18490,6 +19586,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateSystemApMacOUIsByOUI($oUI, $body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve support AP models from input firmware version.
      * @param string $firmwareVersion
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18506,6 +19603,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSystemApmodelsByFirmwareVersion($firmwareVersion, $queryParameters));
     }
     /**
+     * Use this API command to retrieve the system statistics.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18524,6 +19622,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindControllerStatisticsById($id, $queryParameters));
     }
     /**
+     * Use this API command to retrieve list of client certificates.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      *    "index"?: string, //The index of the first entry to be retrieved. Default: 0
@@ -18541,6 +19640,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindCertstoreClientCert($queryParameters));
     }
     /**
+     * Use this API command to create a client certificate.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CertificateCreateClientCert $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18558,6 +19658,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddCertstoreClientCert($body, $queryParameters));
     }
     /**
+     * Use this API command to test AAA server.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AaaTestAuthenticationServer $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18575,6 +19676,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddSystemAaaTest($body, $queryParameters));
     }
     /**
+     * Use this API command to get AP routine configuration interval setting.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -18590,6 +19692,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSystemApRoutineConfigInterval($queryParameters));
     }
     /**
+     * Use this API command to get AP routine configuration interval setting.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApRoutineConfigIntervalApRoutineConfigIntervalReq $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18607,6 +19710,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\AddSystemApRoutineConfigInterval($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve support AP models for the current installed SZ version's default AP firmware.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -18622,6 +19726,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSystemApmodels($queryParameters));
     }
     /**
+     * Use this API command to retrieve Lwapp Config.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -18637,6 +19742,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindLwapp2scg($queryParameters));
     }
     /**
+     * Use this API command to modify the basic information of the Lwapp Config.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemModifyLwapp2scg $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18654,6 +19760,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateLwapp2scg($body, $queryParameters));
     }
     /**
+     * Use this API command to modify the apList of the Lwapp Config.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemModifyLwapp2scg $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18671,6 +19778,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\PartialUpdateLwapp2scgApList($body, $queryParameters));
     }
     /**
+     * Use this API command to get AP routine status interval setting.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -18686,6 +19794,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSystemApRoutineStatusInterval($queryParameters));
     }
     /**
+     * Use this API command to retrieve common access card settings.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -18701,6 +19810,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSystemCommonAccessCardSettings($queryParameters));
     }
     /**
+     * Use this API command to retrieve common access card settings.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemCommonAccessCardSettings $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
@@ -18718,6 +19828,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\UpdateSystemCommonAccessCardSettings($body, $queryParameters));
     }
     /**
+     * Use this API command to retrieve the System IPSec.
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).
      * } $queryParameters
@@ -18733,6 +19844,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint\FindSystemIpsec($queryParameters));
     }
     /**
+     * Use this API command to modify the System IPSec.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemIPsecUpdate $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

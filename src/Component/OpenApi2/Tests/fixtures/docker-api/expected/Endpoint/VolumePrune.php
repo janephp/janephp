@@ -5,6 +5,7 @@ namespace Docker\Api\Endpoint;
 class VolumePrune extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * Delete unused volumes
      * @param array{
      *    "filters"?: string, //Filters to process on the prune list, encoded as JSON (a `map[string][]string`).
      *                        //

@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class VpcnatgatewaysList extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List All VPC NAT Gateways
+     *
      * To list all VPC NAT gateways in your team, send a GET request to `/v2/vpc_nat_gateways`.
      * The response body will be a JSON object with a key of `vpc_nat_gateways` containing an array of VPC NAT gateway objects.
      * These each contain the standard VPC NAT gateway attributes.

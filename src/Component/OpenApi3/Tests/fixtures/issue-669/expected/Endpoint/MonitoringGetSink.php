@@ -6,6 +6,8 @@ class MonitoringGetSink extends \Jane\Generated\DigitalOcean\Runtime\Client\Base
 {
     protected $sink_uuid;
     /**
+     * Get Sink
+     *
      * To get the details of a sink (resources and destination), send a GET request to `/v2/monitoring/sinks/${sink_uuid}`.
      * @param string $sinkUuid A unique identifier for a sink.
      */

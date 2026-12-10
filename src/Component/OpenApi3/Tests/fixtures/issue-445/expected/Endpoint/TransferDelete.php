@@ -6,6 +6,8 @@ class TransferDelete extends \PicturePark\API\Runtime\Client\BaseEndpoint implem
 {
     protected $id;
     /**
+     * Delete transfer
+     *
      * A transfer cannot be deleted if it's currently in the UploadInProgress or ImportInProgress state.
      * @param string $id ID of transfer.
      */

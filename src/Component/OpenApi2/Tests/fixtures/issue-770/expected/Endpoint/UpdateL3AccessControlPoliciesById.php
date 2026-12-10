@@ -6,6 +6,7 @@ class UpdateL3AccessControlPoliciesById extends \Jane\Component\OpenApi3\Tests\E
 {
     protected $id;
     /**
+     * Modify a L3 Access Control Policy.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyL3AccessControlPolicy $body
      * @param array{

@@ -6,6 +6,7 @@ class DeleteDpDhcpProfilesDpDhcpProfileOptionSpacesById extends \Jane\Component\
 {
     protected $id;
     /**
+     * Use this API command to delete DP DHCP profile - option43 spaces.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileBulkDelete $body
      * @param array{

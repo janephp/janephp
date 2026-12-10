@@ -6,6 +6,7 @@ class FindApsOperationalSummaryByApMac extends \Jane\Component\OpenApi3\Tests\Ex
 {
     protected $apMac;
     /**
+     * This API provide detailed AP status and configuration, therefore it was designed for single AP information retrieving. If you need to retrieve large number of ap states, please use "POST://query/ap" (refer to the "Query APs" section of the category "Access Point Operational").
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

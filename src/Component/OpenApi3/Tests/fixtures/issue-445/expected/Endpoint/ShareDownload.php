@@ -7,6 +7,7 @@ class ShareDownload extends \PicturePark\API\Runtime\Client\BaseEndpoint impleme
     protected $token;
     protected $accept;
     /**
+     * Download shared outputs
      * @param string $token Share token
      * @param array{
      *    "width"?: int, //Optional width in pixels to resize image

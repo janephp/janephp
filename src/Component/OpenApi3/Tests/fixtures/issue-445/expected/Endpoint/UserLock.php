@@ -6,6 +6,8 @@ class UserLock extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \
 {
     protected $id;
     /**
+     * Lock / unlock user
+     *
      * Does not affect AuthorizationState of user.
      * If User is already in desired state, this will be returned as error.
      * @param string $id User ID to action on.

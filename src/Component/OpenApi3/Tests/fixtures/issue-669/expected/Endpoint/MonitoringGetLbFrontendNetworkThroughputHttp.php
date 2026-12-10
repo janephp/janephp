@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class MonitoringGetLbFrontendNetworkThroughputHttp extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Get Load Balancer Frontend HTTP Throughput Metrics
+     *
      * To retrieve frontend HTTP throughput in bytes per second for a given load balancer, send a GET request to `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_http`.
      * @param array{
      *    "lb_id": string, //A unique identifier for a load balancer.

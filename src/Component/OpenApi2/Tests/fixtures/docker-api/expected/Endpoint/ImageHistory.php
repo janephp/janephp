@@ -6,6 +6,8 @@ class ImageHistory extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
 {
     protected $name;
     /**
+     * Get the history of an image
+     *
      * Return parent layers of an image.
      * @param string $name Image name or ID
      */

@@ -7,6 +7,7 @@ class PartialUpdateRkszonesL2ACLById extends \Jane\Component\OpenApi3\Tests\Expe
     protected $zoneId;
     protected $id;
     /**
+     * Modify a specific L2 Access Control basic (for Firmware Versions less than 5.2).
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceModifyL2ACL $body

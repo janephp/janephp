@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class NfsCreate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create a new NFS share
+     *
      * To create a new NFS share, send a POST request to `/v2/nfs`.
      * @param \Jane\Generated\DigitalOcean\Model\NfsRequest $requestBody
      */

@@ -6,6 +6,8 @@ class GenaiUpdateEvaluationTestCase extends \Jane\Generated\DigitalOcean\Runtime
 {
     protected $test_case_uuid;
     /**
+     * Update an Evaluation Test Case.
+     *
      * To update an evaluation test-case send a PUT request to `/v2/gen-ai/evaluation_test_cases/{test_case_uuid}`.
      * @param string $testCaseUuid Test-case UUID to update
      * @param null|\Jane\Generated\DigitalOcean\Model\ApiUpdateEvaluationTestCaseInputPublic $requestBody

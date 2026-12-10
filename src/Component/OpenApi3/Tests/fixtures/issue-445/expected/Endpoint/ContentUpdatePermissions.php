@@ -6,6 +6,8 @@ class ContentUpdatePermissions extends \PicturePark\API\Runtime\Client\BaseEndpo
 {
     protected $id;
     /**
+     * Update content permissions
+     *
      * Updates the content permission sets of a single content. To get a list of available content permission sets, see [Permissions](operation/Permission_SearchContentPermissions)
      * @param string $id The content ID.
      * @param \PicturePark\API\Model\ContentPermissionsUpdateRequest $requestBody

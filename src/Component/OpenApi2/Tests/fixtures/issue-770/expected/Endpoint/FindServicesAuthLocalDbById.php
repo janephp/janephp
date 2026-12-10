@@ -6,6 +6,7 @@ class FindServicesAuthLocalDbById extends \Jane\Component\OpenApi3\Tests\Expecte
 {
     protected $id;
     /**
+     * Use this API command to retrieve a LocalDB authentication service.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

@@ -6,6 +6,8 @@ class UserRoleDelete extends \PicturePark\API\Runtime\Client\BaseEndpoint implem
 {
     protected $id;
     /**
+     * Delete user role
+     *
      * Deletes the user role specified by the ID.
      * @param string $id User role ID.
      */

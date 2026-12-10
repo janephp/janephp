@@ -6,6 +6,8 @@ class OutputFormatUpdate extends \PicturePark\API\Runtime\Client\BaseEndpoint im
 {
     protected $id;
     /**
+     * Update output format
+     *
      * Updates the output format specified by the ID and based on supplied request. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param string $id Output format ID.
      * @param \PicturePark\API\Model\OutputFormatEditable $requestBody

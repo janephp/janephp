@@ -6,6 +6,8 @@ class SshKeysGet extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoin
 {
     protected $ssh_key_identifier;
     /**
+     * Retrieve an Existing SSH Key
+     *
      * To get information about a key, send a GET request to `/v2/account/keys/$KEY_ID` or `/v2/account/keys/$KEY_FINGERPRINT`.
      * The response will be a JSON object with the key `ssh_key` and value an ssh_key object which contains the standard ssh_key attributes.
      * @param mixed $sshKeyIdentifier Either the ID or the fingerprint of an existing SSH key.

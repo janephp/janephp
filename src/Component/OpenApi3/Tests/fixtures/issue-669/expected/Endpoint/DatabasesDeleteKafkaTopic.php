@@ -7,6 +7,8 @@ class DatabasesDeleteKafkaTopic extends \Jane\Generated\DigitalOcean\Runtime\Cli
     protected $database_cluster_uuid;
     protected $topic_name;
     /**
+     * Delete Topic for a Kafka Cluster
+     *
      * To delete a single topic within a Kafka cluster, send a DELETE request
      * to `/v2/databases/$DATABASE_ID/topics/$TOPIC_NAME`.
      * A status of 204 will be given. This indicates that the request was

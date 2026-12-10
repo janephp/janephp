@@ -6,6 +6,8 @@ class MonitoringGetAlertPolicy extends \Jane\Generated\DigitalOcean\Runtime\Clie
 {
     protected $alert_uuid;
     /**
+     * Retrieve an Existing Alert Policy
+     *
      * To retrieve a given alert policy, send a GET request to `/v2/monitoring/alerts/{alert_uuid}`
      * @param string $alertUuid A unique identifier for an alert policy.
      */

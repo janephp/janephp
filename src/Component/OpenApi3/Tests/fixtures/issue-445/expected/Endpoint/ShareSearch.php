@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ShareSearch extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Search
+     *
      * Search shares either created by or sent to current user.
      * @param \PicturePark\API\Model\ShareSearchRequest $requestBody
      */

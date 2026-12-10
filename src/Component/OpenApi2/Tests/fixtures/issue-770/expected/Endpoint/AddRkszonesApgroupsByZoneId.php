@@ -6,6 +6,7 @@ class AddRkszonesApgroupsByZoneId extends \Jane\Component\OpenApi3\Tests\Expecte
 {
     protected $zoneId;
     /**
+     * Use this API command to create new AP group within a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApgroupCreateAPGroup $body
      * @param array{

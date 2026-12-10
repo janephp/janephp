@@ -6,6 +6,8 @@ class ContainerChanges extends \Docker\Api\Runtime\Client\BaseEndpoint implement
 {
     protected $id;
     /**
+     * Get changes on a container’s filesystem
+     *
      * Returns which files in a container's filesystem have been added, deleted,
      * or modified. The `Kind` of modification can be one of:
      *

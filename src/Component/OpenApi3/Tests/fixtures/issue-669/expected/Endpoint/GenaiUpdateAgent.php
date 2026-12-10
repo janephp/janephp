@@ -6,6 +6,8 @@ class GenaiUpdateAgent extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseE
 {
     protected $uuid;
     /**
+     * Update an Agent
+     *
      * To update an agent, send a PUT request to `/v2/gen-ai/agents/{uuid}`. The response body is a JSON object containing the agent.
      * @param string $uuid Unique agent id
      * @param null|\Jane\Generated\DigitalOcean\Model\ApiUpdateAgentInputPublic $requestBody

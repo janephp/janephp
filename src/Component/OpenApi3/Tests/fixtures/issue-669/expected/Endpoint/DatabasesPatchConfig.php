@@ -6,6 +6,8 @@ class DatabasesPatchConfig extends \Jane\Generated\DigitalOcean\Runtime\Client\B
 {
     protected $database_cluster_uuid;
     /**
+     * Update the Database Configuration for an Existing Database
+     *
      * To update the configuration for an existing database cluster, send a PATCH request to
      * `/v2/databases/$DATABASE_ID/config`.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.

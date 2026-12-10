@@ -6,6 +6,7 @@ class FindFtpsTestByFtpId extends \Jane\Component\OpenApi3\Tests\Expected\Issue7
 {
     protected $ftpId;
     /**
+     * Test ftp server of specific FTP server id.
      * @param string $ftpId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

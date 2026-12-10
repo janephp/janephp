@@ -7,6 +7,7 @@ class UpdateRkszonesApmodelByModel extends \Jane\Component\OpenApi3\Tests\Expect
     protected $zoneId;
     protected $model;
     /**
+     * Use this API command to modify the AP model specific configuration that belong to a zone.
      * @param string $zoneId
      * @param string $model
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneApmodelApModel $body

@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class DropletsList extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List All Droplets
+     *
      * To list all Droplets in your account, send a GET request to `/v2/droplets`.
      * The response body will be a JSON object with a key of `droplets`. This will be
      * set to an array containing objects each representing a Droplet. These will

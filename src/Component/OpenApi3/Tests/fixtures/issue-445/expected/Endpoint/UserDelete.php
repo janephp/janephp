@@ -6,6 +6,7 @@ class UserDelete extends \PicturePark\API\Runtime\Client\BaseEndpoint implements
 {
     protected $id;
     /**
+     * Delete user
      * @param string $id User ID
      * @param \PicturePark\API\Model\UserDeleteRequest $requestBody
      */

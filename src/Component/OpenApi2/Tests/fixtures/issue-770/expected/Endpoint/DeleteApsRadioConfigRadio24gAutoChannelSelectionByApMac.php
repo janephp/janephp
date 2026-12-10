@@ -6,6 +6,7 @@ class DeleteApsRadioConfigRadio24gAutoChannelSelectionByApMac extends \Jane\Comp
 {
     protected $apMac;
     /**
+     * Use this API command to disable the AP level override of auto channel selection on the 2.4GHz radio. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

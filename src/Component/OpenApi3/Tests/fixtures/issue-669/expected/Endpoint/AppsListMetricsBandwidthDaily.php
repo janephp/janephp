@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class AppsListMetricsBandwidthDaily extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Retrieve Multiple Apps' Daily Bandwidth Metrics
+     *
      * Retrieve daily bandwidth usage metrics for multiple apps.
      * @param \Jane\Generated\DigitalOcean\Model\AppMetricsBandwidthUsageRequest $requestBody
      */

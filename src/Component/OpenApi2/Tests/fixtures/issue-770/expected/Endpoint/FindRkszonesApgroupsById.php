@@ -7,6 +7,7 @@ class FindRkszonesApgroupsById extends \Jane\Component\OpenApi3\Tests\Expected\I
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to retrieve information about an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{

@@ -6,6 +6,8 @@ class GenaiDeleteKnowledgeBase extends \Jane\Generated\DigitalOcean\Runtime\Clie
 {
     protected $uuid;
     /**
+     * Delete a Knowledge Base
+     *
      * To delete a knowledge base, send a DELETE request to `/v2/gen-ai/knowledge_bases/{uuid}`.
      * @param string $uuid Knowledge base id
      */

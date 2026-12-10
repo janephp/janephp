@@ -7,6 +7,7 @@ class DeleteRkszonesApgroupsVenueProfileById extends \Jane\Component\OpenApi3\Te
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to clear Hotspot 2.0 venue profile for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{

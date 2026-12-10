@@ -6,6 +6,7 @@ class AddBlockClientByZoneIdByZoneId extends \Jane\Component\OpenApi3\Tests\Expe
 {
     protected $zoneId;
     /**
+     * Create a new Block Client by Zone ID
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileBlockClient $body
      * @param array{

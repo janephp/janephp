@@ -5,6 +5,7 @@ namespace PicturePark\API\Endpoint;
 class TransferSearchFiles extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Search for files
      * @param \PicturePark\API\Model\FileTransferSearchRequest $requestBody
      */
     public function __construct(\PicturePark\API\Model\FileTransferSearchRequest $requestBody)

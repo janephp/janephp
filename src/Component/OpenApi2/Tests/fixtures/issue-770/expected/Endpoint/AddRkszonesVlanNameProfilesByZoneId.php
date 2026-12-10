@@ -6,6 +6,7 @@ class AddRkszonesVlanNameProfilesByZoneId extends \Jane\Component\OpenApi3\Tests
 {
     protected $zoneId;
     /**
+     * Use this API command to create VLAN Name profile.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\VlanNameProfileVlanNameProfile $body
      * @param array{

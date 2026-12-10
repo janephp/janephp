@@ -6,6 +6,7 @@ class PartialUpdateProfilesUtpById extends \Jane\Component\OpenApi3\Tests\Expect
 {
     protected $id;
     /**
+     * Use this API command to modify the configuration of user traffic profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyUserTrafficProfile $body
      * @param array{

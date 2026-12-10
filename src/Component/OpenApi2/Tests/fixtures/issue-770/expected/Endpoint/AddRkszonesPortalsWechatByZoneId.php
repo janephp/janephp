@@ -6,6 +6,7 @@ class AddRkszonesPortalsWechatByZoneId extends \Jane\Component\OpenApi3\Tests\Ex
 {
     protected $zoneId;
     /**
+     * Use this API command to create wechat portal.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateWechat $body
      * @param array{

@@ -7,6 +7,7 @@ class FindRkszonesApmodelByModel extends \Jane\Component\OpenApi3\Tests\Expected
     protected $zoneId;
     protected $model;
     /**
+     * Use this API command to retrieve AP model specific configuration that belong to a zone.
      * @param string $zoneId
      * @param string $model
      * @param array{

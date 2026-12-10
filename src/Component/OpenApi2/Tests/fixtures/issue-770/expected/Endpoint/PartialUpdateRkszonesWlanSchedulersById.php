@@ -7,6 +7,7 @@ class PartialUpdateRkszonesWlanSchedulersById extends \Jane\Component\OpenApi3\T
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to modify the configuration of a WLAN schedule.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanschedulerModifyWlanScheduler $body

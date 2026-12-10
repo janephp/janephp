@@ -6,6 +6,8 @@ class ServiceLogs extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Do
 {
     protected $id;
     /**
+     * Get service logs
+     *
      * Get `stdout` and `stderr` logs from a service. See also
      * [`/containers/{id}/logs`](#operation/ContainerLogs).
      *

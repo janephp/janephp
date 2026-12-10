@@ -7,6 +7,7 @@ class FindDpDhcpProfilesDpDhcpProfileOptionSpacesBySpaceId extends \Jane\Compone
     protected $id;
     protected $spaceId;
     /**
+     * Use this API command to retrieve DP DHCP profile - option43 space.
      * @param string $id
      * @param string $spaceId
      * @param array{

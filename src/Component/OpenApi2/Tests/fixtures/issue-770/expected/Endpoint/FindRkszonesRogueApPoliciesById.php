@@ -7,6 +7,7 @@ class FindRkszonesRogueApPoliciesById extends \Jane\Component\OpenApi3\Tests\Exp
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to retrieve rogue AP policy.
      * @param string $zoneId
      * @param string $id
      * @param array{

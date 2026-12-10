@@ -14,6 +14,7 @@ use Jane\Component\OpenApi2\JsonSchema\Model\HeaderParameterSubSchema;
 use Jane\Component\OpenApi2\JsonSchema\Model\PathParameterSubSchema;
 use Jane\Component\OpenApi2\JsonSchema\Model\QueryParameterSubSchema;
 use Jane\Component\OpenApiCommon\Generator\Endpoint\ConstructorParametersTrait;
+use Jane\Component\OpenApiCommon\Generator\Endpoint\OperationDocTrait;
 use Jane\Component\OpenApiCommon\Generator\Endpoint\PathParameterNameTrait;
 use Jane\Component\OpenApiCommon\Guesser\Guess\OperationGuess;
 use PhpParser\Comment\Doc;
@@ -25,6 +26,7 @@ trait GetConstructorTrait
 {
     use ConstructorParametersTrait;
     use InflectorTrait;
+    use OperationDocTrait;
     use PathParameterNameTrait;
 
     public function getConstructor(OperationGuess $operation, Context $context, GuessClass $guessClass, BodyParameterGenerator $bodyParameterGenerator, NonBodyParameterGenerator $nonBodyParameterGenerator): array
@@ -99,8 +101,11 @@ trait GetConstructorTrait
             \count($headerParamsDoc) > 0 ? [new Stmt\Expression(new Expr\Assign(new Expr\PropertyFetch(new Expr\Variable('this'), 'headerParameters'), new Expr\Variable('headerParameters')))] : []
         );
 
+        $docHeader = $this->operationDocHeader($operation);
+
         if (\count($methodStatements) === 0) {
-            return [null, [], '/**', [], $queryParamsInfo];
+            // No constructor: the header still documents the client method.
+            return [null, [], implode("\n", array_merge(['/**'], $docHeader)), [], $queryParamsInfo];
         }
 
         $methodParams = $this->dropDefaultsBeforeRequired(array_merge(
@@ -121,23 +126,17 @@ trait GetConstructorTrait
             \count($headerParamsDoc) > 0 ? [$nonBodyParameterGenerator->generateOptionsArrayDocParameter('headerParameters', $headerParamsDoc)] : []
         );
 
-        $methodParamsDoc = ['/**'];
-        if ($operation->getOperation()->description ?? null) {
-            foreach (explode("\n", $operation->getOperation()->description ?? null) as $line) {
-                $methodParamsDoc[] = rtrim(' * ' . str_replace('*/', '*\\/', $line));
-            }
-        }
-        $methodParamsDoc[] = implode("\n", $methodDocumentations);
-        $methodParamsDoc[] = ' */';
-
-        $methodParamsDoc = implode("\n", $methodParamsDoc);
+        $parametersDoc = [implode("\n", $methodDocumentations), ' */'];
+        // The client method documentation, then the constructor one, without `@deprecated`.
+        $methodParamsDoc = implode("\n", array_merge(['/**'], $docHeader, $parametersDoc));
+        $constructorDoc = implode("\n", array_merge(['/**'], $this->operationDocHeader($operation, false, false), $parametersDoc));
 
         return [new Stmt\ClassMethod('__construct', [
             'flags' => Modifiers::PUBLIC,
             'params' => $methodParams,
             'stmts' => $methodStatements,
         ], [
-            'comments' => [new Doc($methodParamsDoc),
+            'comments' => [new Doc($constructorDoc),
             ], ]), $methodParams, $methodParamsDoc, $pathProperties, $queryParamsInfo];
     }
 

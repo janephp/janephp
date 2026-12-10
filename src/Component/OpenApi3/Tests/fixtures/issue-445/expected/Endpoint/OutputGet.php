@@ -6,6 +6,8 @@ class OutputGet extends \PicturePark\API\Runtime\Client\BaseEndpoint implements 
 {
     protected $id;
     /**
+     * Get output
+     *
      * Gets a output document by id.
      * @param string $id Output ID.
      */

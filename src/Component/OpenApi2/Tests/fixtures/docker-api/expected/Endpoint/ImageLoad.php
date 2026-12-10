@@ -5,6 +5,8 @@ namespace Docker\Api\Endpoint;
 class ImageLoad extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * Import images
+     *
      * Load a set of images and tags into a repository.
      *
      * For details on the format, see the [export image endpoint](#operation/ImageGet).

@@ -6,6 +6,7 @@ class UpdateRkszonesEventNotificationSettingsByZoneId extends \Jane\Component\Op
 {
     protected $zoneId;
     /**
+     * Modify Event Notification Setting of Zone Override.
      * @param string $zoneId
      * @param array $body
      * @param array{

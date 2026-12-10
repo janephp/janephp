@@ -6,6 +6,8 @@ class InvoicesGetByUUID extends \Jane\Generated\DigitalOcean\Runtime\Client\Base
 {
     protected $invoice_uuid;
     /**
+     * Retrieve an Invoice by UUID
+     *
      * To retrieve the invoice items for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID`.
      * @param string $invoiceUuid UUID of the invoice
      * @param array{

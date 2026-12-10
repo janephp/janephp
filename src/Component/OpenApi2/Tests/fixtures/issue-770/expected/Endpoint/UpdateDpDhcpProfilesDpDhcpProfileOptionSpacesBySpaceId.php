@@ -7,6 +7,7 @@ class UpdateDpDhcpProfilesDpDhcpProfileOptionSpacesBySpaceId extends \Jane\Compo
     protected $id;
     protected $spaceId;
     /**
+     * Use this API command to update DP DHCP profile - option43 space.
      * @param string $id
      * @param string $spaceId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileDpDhcpProfileOptionSpaceBO $body

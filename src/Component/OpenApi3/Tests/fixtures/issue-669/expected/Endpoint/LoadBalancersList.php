@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class LoadBalancersList extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List All Load Balancers
+     *
      * To list all of the load balancer instances on your account, send a GET request
      * to `/v2/load_balancers`.
      * @param array{

@@ -6,6 +6,8 @@ class KubernetesUpgradeCluster extends \Jane\Generated\DigitalOcean\Runtime\Clie
 {
     protected $cluster_id;
     /**
+     * Upgrade a Kubernetes Cluster
+     *
      * To immediately upgrade a Kubernetes cluster to a newer patch release of
      * Kubernetes, send a POST request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrade`.
      * The body of the request must specify a version attribute.

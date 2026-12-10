@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\ExpectedIssue1036\Endpoint;
 class UploadDocument extends \Jane\Component\OpenApi3\Tests\ExpectedIssue1036\Runtime\Client\BaseEndpoint implements \Jane\Component\OpenApi3\Tests\ExpectedIssue1036\Runtime\Client\Endpoint
 {
     /**
+     * Upload a document
      * @param \Jane\Component\OpenApi3\Tests\ExpectedIssue1036\Model\DocumentUpload $requestBody
      */
     public function __construct(\Jane\Component\OpenApi3\Tests\ExpectedIssue1036\Model\DocumentUpload $requestBody)

@@ -6,6 +6,8 @@ class AutoscalepoolsUpdate extends \Jane\Generated\DigitalOcean\Runtime\Client\B
 {
     protected $autoscale_pool_id;
     /**
+     * Update Autoscale Pool
+     *
      * To update the configuration of an existing autoscale pool, send a PUT request to
      * `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID`. The request must contain a full representation
      * of the autoscale pool including existing attributes.

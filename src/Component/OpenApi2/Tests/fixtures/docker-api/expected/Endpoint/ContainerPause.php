@@ -6,6 +6,8 @@ class ContainerPause extends \Docker\Api\Runtime\Client\BaseEndpoint implements 
 {
     protected $id;
     /**
+     * Pause a container
+     *
      * Use the freezer cgroup to suspend all processes in a container.
      *
      * Traditionally, when suspending a process the `SIGSTOP` signal is used,

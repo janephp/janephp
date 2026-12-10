@@ -7,6 +7,7 @@ class DeleteRkszonesApgroupsRadioConfigRadio5gUpperAutoChannelSelectionById exte
     protected $zoneId;
     protected $id;
     /**
+     * Disable Radio Upper 5G Auto ChannelSelectMode and ChannelFly MTBC Override of an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{

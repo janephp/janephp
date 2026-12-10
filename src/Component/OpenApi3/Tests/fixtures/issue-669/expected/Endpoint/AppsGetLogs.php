@@ -8,6 +8,8 @@ class AppsGetLogs extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoi
     protected $deployment_id;
     protected $component_name;
     /**
+     * Retrieve Deployment Logs
+     *
      * Retrieve the logs of a past, in-progress, or active deployment. The response will include links to either real-time logs of an in-progress or active deployment or archived logs of a past deployment.
      * @param string $appId The app ID
      * @param string $deploymentId The deployment ID

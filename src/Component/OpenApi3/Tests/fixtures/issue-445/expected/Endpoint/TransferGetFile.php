@@ -6,6 +6,7 @@ class TransferGetFile extends \PicturePark\API\Runtime\Client\BaseEndpoint imple
 {
     protected $id;
     /**
+     * Get file
      * @param string $id ID of file transfer.
      */
     public function __construct(string $id)

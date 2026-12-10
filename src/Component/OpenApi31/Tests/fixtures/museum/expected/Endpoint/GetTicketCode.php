@@ -7,6 +7,8 @@ class GetTicketCode extends \Jane\Component\OpenApi31\Tests\Expected\Museum\Runt
     protected $ticketId;
     protected $accept;
     /**
+     * Get ticket QR code
+     *
      * Return an image of your ticket with scannable QR code. Used for event entry.
      * @param string $ticketId Identifier for a ticket to a museum event. Used to generate ticket image.
      * @param array $accept Accept content header image/png|application/problem+json

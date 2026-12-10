@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class ProjectsList extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List All Projects
+     *
      * To list all your projects, send a GET request to `/v2/projects`.
      * @param array{
      *    "per_page"?: int, //Number of items returned per page

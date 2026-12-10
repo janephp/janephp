@@ -6,6 +6,7 @@ class AddRkszonesWlansStandard8021XByZoneId extends \Jane\Component\OpenApi3\Tes
 {
     protected $zoneId;
     /**
+     * Use this API command to create a new standard, 802.1X and non-tunneled WLAN.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateStandard80211Wlan $body
      * @param array{

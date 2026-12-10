@@ -7,6 +7,8 @@ class DomainsUpdateRecord extends \Jane\Generated\DigitalOcean\Runtime\Client\Ba
     protected $domain_name;
     protected $domain_record_id;
     /**
+     * Update a Domain Record
+     *
      * To update an existing record, send a PUT request to
      * `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. Any attribute valid for
      * the record type can be set to a new value for the record.

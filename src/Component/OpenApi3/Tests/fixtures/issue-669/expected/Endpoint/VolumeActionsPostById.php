@@ -6,6 +6,8 @@ class VolumeActionsPostById extends \Jane\Generated\DigitalOcean\Runtime\Client\
 {
     protected $volume_id;
     /**
+     * Initiate A Block Storage Action By Volume Id
+     *
      * To initiate an action on a block storage volume by Id, send a POST request to
      * `~/v2/volumes/$VOLUME_ID/actions`. The body should contain the appropriate
      * attributes for the respective action.

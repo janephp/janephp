@@ -7,6 +7,7 @@ class FindRkszonesRestrictedApAccessProfilesById extends \Jane\Component\OpenApi
     protected $zoneId;
     protected $id;
     /**
+     * Retrieve a Restricted AP Access Profile.
      * @param string $zoneId
      * @param string $id
      * @param array{

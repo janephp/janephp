@@ -6,6 +6,7 @@ class UpdateZoneScheduleUpgradeById extends \Jane\Component\OpenApi3\Tests\Expec
 {
     protected $id;
     /**
+     * Modify Zone Firmware Schedule Upgrade Task
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneScheduleUpgradeCreateTaskConfig $body
      * @param array{

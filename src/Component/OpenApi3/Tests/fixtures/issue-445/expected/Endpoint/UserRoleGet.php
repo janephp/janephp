@@ -6,6 +6,8 @@ class UserRoleGet extends \PicturePark\API\Runtime\Client\BaseEndpoint implement
 {
     protected $id;
     /**
+     * Get user role
+     *
      * Gets the user role by the user role ID.
      * @param string $id User role ID.
      */

@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\Expected\Issue770\Endpoint;
 class AddCertstoreCsr extends \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Client\BaseEndpoint implements \Jane\Component\OpenApi3\Tests\Expected\Issue770\Runtime\Client\Endpoint
 {
     /**
+     * Use this API command to create a certificates signing request.
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CertificateCreateCSR $body
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

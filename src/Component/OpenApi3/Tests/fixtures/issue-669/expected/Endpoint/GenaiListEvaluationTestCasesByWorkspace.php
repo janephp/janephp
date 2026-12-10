@@ -6,6 +6,8 @@ class GenaiListEvaluationTestCasesByWorkspace extends \Jane\Generated\DigitalOce
 {
     protected $workspace_uuid;
     /**
+     * List Evaluation Test Cases by Workspace
+     *
      * To list all evaluation test cases by a workspace, send a GET request to `/v2/gen-ai/workspaces/{workspace_uuid}/evaluation_test_cases`.
      * @param string $workspaceUuid Workspace UUID.
      */

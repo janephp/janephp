@@ -6,6 +6,8 @@ class DatabasesAdd extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpo
 {
     protected $database_cluster_uuid;
     /**
+     * Add a New Database
+     *
      * To add a new database to an existing cluster, send a POST request to
      * `/v2/databases/$DATABASE_ID/dbs`.
      * Note: Database management is not supported for Caching or Valkey clusters.

@@ -7,6 +7,7 @@ class DeleteRkszonesBonjourGatewayPoliciesById extends \Jane\Component\OpenApi3\
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to delete bonjour gateway policy.
      * @param string $zoneId
      * @param string $id
      * @param array{

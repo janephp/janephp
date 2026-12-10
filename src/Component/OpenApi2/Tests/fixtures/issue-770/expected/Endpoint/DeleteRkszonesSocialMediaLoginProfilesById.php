@@ -7,6 +7,7 @@ class DeleteRkszonesSocialMediaLoginProfilesById extends \Jane\Component\OpenApi
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to delete the specific Social Media Login profile.
      * @param string $zoneId
      * @param string $id
      * @param array{

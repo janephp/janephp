@@ -7,6 +7,8 @@ class DomainsGetRecord extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseE
     protected $domain_name;
     protected $domain_record_id;
     /**
+     * Retrieve an Existing Domain Record
+     *
      * To retrieve a specific domain record, send a GET request to `/v2/domains/$DOMAIN_NAME/records/$RECORD_ID`.
      * @param string $domainName The name of the domain itself.
      * @param int $domainRecordId The unique identifier of the domain record.

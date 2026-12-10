@@ -6,6 +6,8 @@ class KubernetesGetStatusMessages extends \Jane\Generated\DigitalOcean\Runtime\C
 {
     protected $cluster_id;
     /**
+     * Fetch Status Messages for a Kubernetes Cluster
+     *
      * To retrieve status messages for a Kubernetes cluster, send a GET request to
      * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/status_messages`. Status messages inform users of any issues that come up during the cluster lifecycle.
      * @param string $clusterId A unique ID that can be used to reference a Kubernetes cluster.

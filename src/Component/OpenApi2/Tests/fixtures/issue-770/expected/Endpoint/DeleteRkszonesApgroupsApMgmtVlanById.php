@@ -7,6 +7,7 @@ class DeleteRkszonesApgroupsApMgmtVlanById extends \Jane\Component\OpenApi3\Test
     protected $zoneId;
     protected $id;
     /**
+     * Disable AP Management Vlan Override of an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{

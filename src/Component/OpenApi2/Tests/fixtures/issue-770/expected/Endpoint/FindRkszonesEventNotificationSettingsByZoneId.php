@@ -6,6 +6,7 @@ class FindRkszonesEventNotificationSettingsByZoneId extends \Jane\Component\Open
 {
     protected $zoneId;
     /**
+     * Get Event Notification Setting of Zone Override.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

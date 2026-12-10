@@ -7,6 +7,8 @@ class DeletePlanet extends \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy
     protected $planetId;
     protected $accept;
     /**
+     * Delete a planet
+     *
      * This endpoint was used to delete planets. Unfortunately, that caused a lot of trouble for planets with life. So, this endpoint is now deprecated and should not be used anymore.
      * @param int $planetId The ID of the planet to get
      * @param array $accept Accept content header application/json|application/xml

@@ -6,6 +6,8 @@ class TagsDelete extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoin
 {
     protected $tag_id;
     /**
+     * Delete a Tag
+     *
      * A tag can be deleted by sending a `DELETE` request to `/v2/tags/$TAG_NAME`. Deleting a tag also untags all the resources that have previously been tagged by the Tag
      * @param string $tagId The name of the tag. Tags may contain letters, numbers, colons, dashes, and underscores. There is a limit of 255 characters per tag.
      */

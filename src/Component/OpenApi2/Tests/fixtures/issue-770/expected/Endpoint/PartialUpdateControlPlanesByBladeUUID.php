@@ -6,6 +6,7 @@ class PartialUpdateControlPlanesByBladeUUID extends \Jane\Component\OpenApi3\Tes
 {
     protected $bladeUUID;
     /**
+     * Use this API command to modify the configuration of control plane.
      * @param string $bladeUUID
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemModifyControlPlane $body
      * @param array{

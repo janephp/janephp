@@ -6,6 +6,7 @@ class DeleteConfigurationById extends \Jane\Component\OpenApi3\Tests\Expected\Is
 {
     protected $id;
     /**
+     * Delete system configuration file.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

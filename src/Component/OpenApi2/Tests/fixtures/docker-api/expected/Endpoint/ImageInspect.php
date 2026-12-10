@@ -6,6 +6,8 @@ class ImageInspect extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
 {
     protected $name;
     /**
+     * Inspect an image
+     *
      * Return low-level information about an image.
      * @param string $name Image name or id
      */

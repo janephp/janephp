@@ -7,6 +7,8 @@ class AppsGetJobInvocation extends \Jane\Generated\DigitalOcean\Runtime\Client\B
     protected $app_id;
     protected $job_invocation_id;
     /**
+     * Get Job Invocations
+     *
      * Get a specific job invocation for an app.
      * @param string $appId The app ID
      * @param string $jobInvocationId The ID of the job invocation to retrieve.

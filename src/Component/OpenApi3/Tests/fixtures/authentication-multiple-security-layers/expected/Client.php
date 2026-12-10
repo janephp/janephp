@@ -42,7 +42,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\AuthenticationMulti
             $httpClient = \Symfony\Component\HttpClient\HttpClient::create();
         }
         if ($applyServerPlugins) {
-            $plugins[] = new \Jane\Component\OpenApiRuntime\Client\Plugin\ServerUrlHttpClient('http://127.0.0.1/');
+            $plugins[] = new \Jane\Component\OpenApiRuntime\Client\Plugin\ServerUrlHttpClient('http://127.0.0.1:8000/');
         }
         if (count($additionalPlugins) > 0) {
             $plugins = array_merge($plugins, $additionalPlugins);

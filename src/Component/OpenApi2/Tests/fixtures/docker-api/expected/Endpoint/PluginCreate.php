@@ -5,6 +5,7 @@ namespace Docker\Api\Endpoint;
 class PluginCreate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * Create a plugin
      * @param string|resource|null $tarContext Path to tar containing plugin rootfs and manifest
      * @param array{
      *    "name": string, //The name of the plugin. The `:latest` tag is optional, and is the

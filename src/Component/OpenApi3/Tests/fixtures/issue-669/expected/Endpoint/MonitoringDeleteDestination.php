@@ -6,6 +6,8 @@ class MonitoringDeleteDestination extends \Jane\Generated\DigitalOcean\Runtime\C
 {
     protected $destination_uuid;
     /**
+     * Delete Logging Destination
+     *
      * To delete a destination and all associated sinks, send a DELETE request to `/v2/monitoring/sinks/destinations/${destination_uuid}`.
      * @param string $destinationUuid A unique identifier for a destination.
      */

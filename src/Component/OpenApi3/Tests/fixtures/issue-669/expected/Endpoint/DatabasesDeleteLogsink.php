@@ -7,6 +7,8 @@ class DatabasesDeleteLogsink extends \Jane\Generated\DigitalOcean\Runtime\Client
     protected $database_cluster_uuid;
     protected $logsink_id;
     /**
+     * Delete Logsink for a Database Cluster
+     *
      * To delete a logsink for a database cluster, send a DELETE request to
      * `/v2/databases/$DATABASE_ID/logsink/$LOGSINK_ID`.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.

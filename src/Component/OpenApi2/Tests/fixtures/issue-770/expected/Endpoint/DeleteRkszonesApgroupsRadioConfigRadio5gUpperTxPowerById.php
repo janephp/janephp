@@ -7,6 +7,7 @@ class DeleteRkszonesApgroupsRadioConfigRadio5gUpperTxPowerById extends \Jane\Com
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to disable upper 5GHz radio txPower override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{

@@ -5,6 +5,8 @@ namespace Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Endpoint;
 class NewBooking extends \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtime\Client\BaseEndpoint implements \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtime\Client\Endpoint
 {
     /**
+     * New Booking
+     *
      * Subscribe to new bookings being created, to update integrations for your users.  Related data is available via the links provided in the request.
      *
      * @param \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\WebhooksNewBookingPostBody $requestBody

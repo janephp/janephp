@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class GenaiCreateKnowledgeBase extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create a Knowledge Base
+     *
      * To create a knowledge base, send a POST request to `/v2/gen-ai/knowledge_bases`.
      * @param null|\Jane\Generated\DigitalOcean\Model\ApiCreateKnowledgeBaseInputPublic $requestBody
      */

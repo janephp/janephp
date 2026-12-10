@@ -6,6 +6,7 @@ class ShowPetById extends \Jane\Component\OpenApi2\Tests\Expected\FromUrl\Runtim
 {
     protected $petId;
     /**
+     * Info for a specific pet
      * @param string $petId The id of the pet to retrieve
      */
     public function __construct(string $petId)

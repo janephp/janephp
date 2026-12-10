@@ -6,6 +6,7 @@ class AddRkszonesAaaAdByZoneId extends \Jane\Component\OpenApi3\Tests\Expected\I
 {
     protected $zoneId;
     /**
+     * Use this API command to create a new active directory server of a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AaaCreateActiveDirectoryServer $body
      * @param array{

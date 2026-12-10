@@ -6,6 +6,8 @@ class TransferCancel extends \PicturePark\API\Runtime\Client\BaseEndpoint implem
 {
     protected $id;
     /**
+     * Cancel transfer
+     *
      * Requests cancellation of transfer.
      * Note: Transfers can only be cancelled when state is UploadInProgress.
      * @param string $id ID of transfer.

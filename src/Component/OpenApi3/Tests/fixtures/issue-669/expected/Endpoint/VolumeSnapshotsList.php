@@ -6,6 +6,8 @@ class VolumeSnapshotsList extends \Jane\Generated\DigitalOcean\Runtime\Client\Ba
 {
     protected $volume_id;
     /**
+     * List Snapshots for a Volume
+     *
      * To retrieve the snapshots that have been created from a volume, send a GET request to `/v2/volumes/$VOLUME_ID/snapshots`.
      * @param string $volumeId The ID of the block storage volume.
      * @param array{

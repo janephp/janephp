@@ -7,6 +7,7 @@ class FindRkszonesProfileBondPortById extends \Jane\Component\OpenApi3\Tests\Exp
     protected $zoneId;
     protected $id;
     /**
+     * Retrieve a Bond Port Profile.
      * @param string $zoneId
      * @param string $id
      * @param array{

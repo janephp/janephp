@@ -8,6 +8,7 @@ class DeleteRkszonesApgroupsApmodelByModel extends \Jane\Component\OpenApi3\Test
     protected $id;
     protected $model;
     /**
+     * Use this API command to disable AP model specific configuration override zone that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param string $model

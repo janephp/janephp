@@ -6,6 +6,7 @@ class UpdateNorthboundDataStreamingProfileById extends \Jane\Component\OpenApi3\
 {
     protected $id;
     /**
+     * Use this API command to update northbound Data Streaming Profile
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\NorthboundDataStreamingModifyNorthboundDataStreamingProfile $body
      * @param array{

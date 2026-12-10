@@ -6,6 +6,7 @@ class DeleteApsBonjourGatewayByApMac extends \Jane\Component\OpenApi3\Tests\Expe
 {
     protected $apMac;
     /**
+     * Use this API command to disable AP level override of bonjour gateway. The access point will take its group's configuration or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

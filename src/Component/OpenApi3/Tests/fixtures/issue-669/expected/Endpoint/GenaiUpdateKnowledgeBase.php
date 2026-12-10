@@ -6,6 +6,8 @@ class GenaiUpdateKnowledgeBase extends \Jane\Generated\DigitalOcean\Runtime\Clie
 {
     protected $uuid;
     /**
+     * Update a Knowledge Base
+     *
      * To update a knowledge base, send a PUT request to `/v2/gen-ai/knowledge_bases/{uuid}`.
      * @param string $uuid Knowledge base id
      * @param null|\Jane\Generated\DigitalOcean\Model\ApiUpdateKnowledgeBaseInputPublic $requestBody

@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class OutputFormatGetMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Get multiple output formats
+     *
      * Gets multiple output format details by the output format IDs. Can fetch maximum of 100 output formats at once.
      * @param array{
      *    "ids"?: array, //Output format IDs to get information about. If this is omitted, all output formats in the system will be returned.

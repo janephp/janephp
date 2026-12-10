@@ -6,6 +6,7 @@ class AddRkszonesRestrictedApAccessProfilesByZoneId extends \Jane\Component\Open
 {
     protected $zoneId;
     /**
+     * Create a Restricted AP Access Profile.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateRestrictedApAccessProfile $body
      * @param array{

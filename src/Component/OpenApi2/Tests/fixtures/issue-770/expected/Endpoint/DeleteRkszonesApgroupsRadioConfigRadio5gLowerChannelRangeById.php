@@ -7,6 +7,7 @@ class DeleteRkszonesApgroupsRadioConfigRadio5gLowerChannelRangeById extends \Jan
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to disable lower 5GHz radio outdoorChannelRange override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{

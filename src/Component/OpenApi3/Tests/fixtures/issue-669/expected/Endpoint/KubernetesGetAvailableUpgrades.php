@@ -6,6 +6,8 @@ class KubernetesGetAvailableUpgrades extends \Jane\Generated\DigitalOcean\Runtim
 {
     protected $cluster_id;
     /**
+     * Retrieve Available Upgrades for an Existing Kubernetes Cluster
+     *
      * To determine whether a cluster can be upgraded, and the versions to which it
      * can be upgraded, send a GET request to
      * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrades`.

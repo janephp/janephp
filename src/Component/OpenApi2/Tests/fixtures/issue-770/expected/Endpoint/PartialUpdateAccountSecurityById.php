@@ -6,6 +6,7 @@ class PartialUpdateAccountSecurityById extends \Jane\Component\OpenApi3\Tests\Ex
 {
     protected $id;
     /**
+     * Use this API command to modify the specific account security profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AccountSecurityProfileUpdate $body
      * @param array{

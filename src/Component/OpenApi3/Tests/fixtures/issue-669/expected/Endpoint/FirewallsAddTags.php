@@ -6,6 +6,8 @@ class FirewallsAddTags extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseE
 {
     protected $firewall_id;
     /**
+     * Add Tags to a Firewall
+     *
      * To assign a tag representing a group of Droplets to a firewall, send a POST
      * request to `/v2/firewalls/$FIREWALL_ID/tags`. In the body of the request,
      * there should be a `tags` attribute containing a list of tag names.

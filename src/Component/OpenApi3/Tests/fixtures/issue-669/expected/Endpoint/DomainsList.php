@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class DomainsList extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List All Domains
+     *
      * To retrieve a list of all of the domains in your account, send a GET request to `/v2/domains`.
      * @param array{
      *    "per_page"?: int, //Number of items returned per page

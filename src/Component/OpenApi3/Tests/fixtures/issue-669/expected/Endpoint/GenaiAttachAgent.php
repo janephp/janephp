@@ -7,6 +7,8 @@ class GenaiAttachAgent extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseE
     protected $parent_agent_uuid;
     protected $child_agent_uuid;
     /**
+     * Add Agent Route to an Agent
+     *
      * To add an agent route to an agent, send a POST request to `/v2/gen-ai/agents/{parent_agent_uuid}/child_agents/{child_agent_uuid}`.
      * @param string $parentAgentUuid A unique identifier for the parent agent.
      * @param string $childAgentUuid Routed agent id

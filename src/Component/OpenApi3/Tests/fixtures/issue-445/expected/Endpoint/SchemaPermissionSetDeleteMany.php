@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class SchemaPermissionSetDeleteMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Delete multiple schema permission sets
+     *
      * Deletes the schema permission sets specified by the IDs.
      * @param \PicturePark\API\Model\PermissionSetDeleteManyRequest $requestBody
      */

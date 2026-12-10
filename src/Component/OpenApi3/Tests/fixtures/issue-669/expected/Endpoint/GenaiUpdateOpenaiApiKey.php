@@ -6,6 +6,8 @@ class GenaiUpdateOpenaiApiKey extends \Jane\Generated\DigitalOcean\Runtime\Clien
 {
     protected $api_key_uuid;
     /**
+     * Update OpenAI API Key
+     *
      * To update an OpenAI API key, send a PUT request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
      * @param string $apiKeyUuid API key ID
      * @param null|\Jane\Generated\DigitalOcean\Model\ApiUpdateOpenAIAPIKeyInputPublic $requestBody

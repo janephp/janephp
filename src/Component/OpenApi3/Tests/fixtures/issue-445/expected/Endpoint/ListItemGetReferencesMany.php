@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ListItemGetReferencesMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Get multiple list items references
+     *
      * Gets the references (list items, contents) to multiple list items.
      * @param \PicturePark\API\Model\ListItemManyReferencesRequest $requestBody
      */

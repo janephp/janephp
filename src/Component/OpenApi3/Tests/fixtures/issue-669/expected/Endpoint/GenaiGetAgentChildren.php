@@ -6,6 +6,8 @@ class GenaiGetAgentChildren extends \Jane\Generated\DigitalOcean\Runtime\Client\
 {
     protected $uuid;
     /**
+     * View Agent Routes
+     *
      * To view agent routes for an agent, send a GET requtest to `/v2/gen-ai/agents/{uuid}/child_agents`.
      * @param string $uuid Agent id
      */

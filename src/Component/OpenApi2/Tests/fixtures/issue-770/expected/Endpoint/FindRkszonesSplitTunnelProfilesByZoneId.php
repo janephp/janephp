@@ -6,6 +6,7 @@ class FindRkszonesSplitTunnelProfilesByZoneId extends \Jane\Component\OpenApi3\T
 {
     protected $zoneId;
     /**
+     * Get a ID list of split tunnel profile in this Zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

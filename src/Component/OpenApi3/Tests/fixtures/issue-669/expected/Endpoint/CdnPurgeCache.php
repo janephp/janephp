@@ -6,6 +6,8 @@ class CdnPurgeCache extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndp
 {
     protected $cdn_id;
     /**
+     * Purge the Cache for an Existing CDN Endpoint
+     *
      * To purge cached content from a CDN endpoint, send a DELETE request to
      * `/v2/cdn/endpoints/$ENDPOINT_ID/cache`. The body of the request should include
      * a `files` attribute containing a list of cached file paths to be purged. A

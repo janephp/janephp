@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class GenaiCreateEvaluationDataset extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create Evaluation Dataset
+     *
      * To create an evaluation dataset, send a POST request to `/v2/gen-ai/evaluation_datasets`.
      * @param null|\Jane\Generated\DigitalOcean\Model\ApiCreateEvaluationDatasetInputPublic $requestBody
      */

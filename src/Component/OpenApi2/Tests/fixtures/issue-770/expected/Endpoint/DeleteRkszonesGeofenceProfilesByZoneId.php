@@ -6,6 +6,7 @@ class DeleteRkszonesGeofenceProfilesByZoneId extends \Jane\Component\OpenApi3\Te
 {
     protected $zoneId;
     /**
+     * Use this API command to delete a list of Geofence Profile.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{

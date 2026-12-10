@@ -24,6 +24,7 @@ use Jane\Component\OpenApi3\JsonSchema\Model\RequestBody;
 use Jane\Component\OpenApi3\JsonSchema\Model\Response;
 use Jane\Component\OpenApi3\JsonSchema\Model\Schema;
 use Jane\Component\OpenApiCommon\Guesser\Guess\OperationGuess;
+use Jane\Component\OpenApiCommon\Guesser\OperationServerTrait;
 use Jane\Component\OpenApiCommon\Guesser\SecurityRequirementsTrait;
 use Jane\Component\OpenApiCommon\Naming\FetchModeResolver;
 use Jane\Component\OpenApiCommon\Naming\OperationNamingFactory;
@@ -39,6 +40,7 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
 {
     use ChainGuesserAwareTrait;
     use GuesserResolverTrait;
+    use OperationServerTrait;
     use SecurityRequirementsTrait;
 
     private const IN_BODY = 'body';
@@ -68,6 +70,8 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
      */
     public function guessClass($object, string $name, string $reference, Registry $registry): void
     {
+        $this->guessDocumentServer($object->servers ?? null, $reference, $registry);
+
         if (($object->components ?? null) instanceof Components && is_iterable(($object->components ?? null)->schemas ?? null)) {
             foreach (($object->components ?? null)->schemas as $key => $definition) {
                 $definitionReference = $reference . '/components/schemas/' . JsonPointer::escapeToken($key);
@@ -138,6 +142,9 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
                         if (\in_array(OperationGuess::PUT, $allowedMethods)) {
                             $this->guessClassFromOperation($path, $path->put ?? null, $pathName, OperationGuess::PUT, $reference, $globalSecurityRequirements, $registry);
                         }
+                        if (\in_array(OperationGuess::TRACE, $allowedMethods)) {
+                            $this->guessClassFromOperation($path, $path->trace ?? null, $pathName, OperationGuess::TRACE, $reference, $globalSecurityRequirements, $registry);
+                        }
                     } else {
                         $this->guessClassFromOperation($path, $path->delete ?? null, $pathName, OperationGuess::DELETE, $reference, $globalSecurityRequirements, $registry);
                         $this->guessClassFromOperation($path, $path->get ?? null, $pathName, OperationGuess::GET, $reference, $globalSecurityRequirements, $registry);
@@ -146,6 +153,7 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
                         $this->guessClassFromOperation($path, $path->patch ?? null, $pathName, OperationGuess::PATCH, $reference, $globalSecurityRequirements, $registry);
                         $this->guessClassFromOperation($path, $path->post ?? null, $pathName, OperationGuess::POST, $reference, $globalSecurityRequirements, $registry);
                         $this->guessClassFromOperation($path, $path->put ?? null, $pathName, OperationGuess::PUT, $reference, $globalSecurityRequirements, $registry);
+                        $this->guessClassFromOperation($path, $path->trace ?? null, $pathName, OperationGuess::TRACE, $reference, $globalSecurityRequirements, $registry);
                     }
 
                     if (is_iterable($path->parameters ?? null)) {
@@ -219,6 +227,7 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
                     OperationGuess::PATCH,
                     OperationGuess::POST,
                     OperationGuess::PUT,
+                    OperationGuess::TRACE,
                 ];
             } elseif (\is_array($data) && 2 === \count($data)) {
                 $whitelistedMethods = $data[1];
@@ -252,6 +261,7 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
         $reference = $reference . '/' . $path . '/' . strtolower($operationType);
         $operationGuess = new OperationGuess($pathItem, $operation, $path, $operationType, $reference, $securityRequirements);
         $this->normalizeOperationParameters($operationGuess);
+        $this->guessOperationServer($operationGuess, $pathItem, $operation, $registry);
         $operationName = $this->naming->getEndpointName($operationGuess);
 
         $operationSubNamespace = $this->xNamespaceResolver->resolveFromObject($operation);

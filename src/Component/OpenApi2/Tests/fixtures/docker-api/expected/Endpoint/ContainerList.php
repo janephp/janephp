@@ -5,6 +5,8 @@ namespace Docker\Api\Endpoint;
 class ContainerList extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * List containers
+     *
      * Returns a list of containers. For details on the format, see the
      * [inspect endpoint](#operation/ContainerInspect).
      *

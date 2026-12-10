@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ProfileUpdate extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Update
+     *
      * Updates profile of currently logged in user.
      * @param \PicturePark\API\Model\UserProfileUpdateRequest $requestBody
      */

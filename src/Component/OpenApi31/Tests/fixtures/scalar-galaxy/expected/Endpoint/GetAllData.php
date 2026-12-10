@@ -6,6 +6,8 @@ class GetAllData extends \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\R
 {
     protected $accept;
     /**
+     * Get all planets
+     *
      * It's easy to say you know them all, but do you really? Retrieve all the planets and check whether you missed one.
      * @param array{
      *    "limit"?: int, //The number of items to return

@@ -13,6 +13,7 @@ use Jane\Component\OpenApi31\Guesser\GuessClass;
 use Jane\Component\OpenApi31\JsonSchema\Model\Parameter;
 use Jane\Component\OpenApi31\JsonSchema\Model\RequestBody;
 use Jane\Component\OpenApiCommon\Generator\Endpoint\ConstructorParametersTrait;
+use Jane\Component\OpenApiCommon\Generator\Endpoint\OperationDocTrait;
 use Jane\Component\OpenApiCommon\Generator\Endpoint\PathParameterNameTrait;
 use Jane\Component\OpenApiCommon\Guesser\Guess\OperationGuess;
 use PhpParser\Comment\Doc;
@@ -27,6 +28,7 @@ trait GetConstructorTrait
     use ConstructorParametersTrait;
     use GetResponseContentTrait;
     use InflectorTrait;
+    use OperationDocTrait;
     use PathParameterNameTrait;
 
     public function getConstructor(OperationGuess $operation, Context $context, GuessClass $guessClass, NonBodyParameterGenerator $nonBodyParameterGenerator, RequestBodyGenerator $requestBodyGenerator): array
@@ -123,8 +125,11 @@ trait GetConstructorTrait
             ))] : []
         );
 
+        $docHeader = $this->operationDocHeader($operation);
+
         if (\count($methodStatements) === 0) {
-            return [null, [], '/**', [], $queryParamsInfo];
+            // No constructor: the header still documents the client method.
+            return [null, [], implode("\n", array_merge(['/**'], $docHeader)), [], $queryParamsInfo];
         }
 
         $methodParams = $this->dropDefaultsBeforeRequired(array_merge(
@@ -151,16 +156,10 @@ trait GetConstructorTrait
                 str_replace('*/', '*\\/', implode('|', $requestContentTypes)) . ', null for the first one the body matches'] : []
         );
 
-        $methodParamsDoc = ['/**'];
-        if ($operation->getOperation()->description ?? null) {
-            foreach (explode("\n", $operation->getOperation()->description ?? null) as $line) {
-                $methodParamsDoc[] = rtrim(' * ' . str_replace('*/', '*\\/', $line));
-            }
-        }
-        $methodParamsDoc[] = implode("\n", $methodDocumentations);
-        $methodParamsDoc[] = ' */';
-
-        $methodParamsDoc = implode("\n", $methodParamsDoc);
+        $parametersDoc = [implode("\n", $methodDocumentations), ' */'];
+        // The client method documentation, then the constructor one, without `@deprecated`.
+        $methodParamsDoc = implode("\n", array_merge(['/**'], $docHeader, $parametersDoc));
+        $constructorDoc = implode("\n", array_merge(['/**'], $this->operationDocHeader($operation, false, false), $parametersDoc));
 
         return [
             new Stmt\ClassMethod(
@@ -172,7 +171,7 @@ trait GetConstructorTrait
                 ],
                 [
                     'comments' => [
-                        new Doc($methodParamsDoc),
+                        new Doc($constructorDoc),
                     ],
                 ]
             ),

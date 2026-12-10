@@ -7,6 +7,7 @@ class DeleteRkszonesWlansDevicePolicyById extends \Jane\Component\OpenApi3\Tests
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to disable the device policy of a WLAN.
      * @param string $zoneId
      * @param string $id
      * @param array{

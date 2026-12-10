@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class GenaiCreateScheduledIndexing extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create scheduled indexing for knowledge base
+     *
      * To create scheduled indexing for a knowledge base, send a POST request to `/v2/gen-ai/scheduled-indexing`.
      * @param null|\Jane\Generated\DigitalOcean\Model\ApiCreateScheduledIndexingInputPublic $requestBody
      */

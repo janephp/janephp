@@ -7,6 +7,8 @@ class GenaiUpdateAgentFunction extends \Jane\Generated\DigitalOcean\Runtime\Clie
     protected $agent_uuid;
     protected $function_uuid;
     /**
+     * Update Function Route for an Agent
+     *
      * To update the function route, send a PUT request to `/v2/gen-ai/agents/{agent_uuid}/functions/{function_uuid}`.
      * @param string $agentUuid Agent id
      * @param string $functionUuid Function id

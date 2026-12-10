@@ -5,6 +5,7 @@ namespace Docker\Api\Endpoint;
 class ImageCommit extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * Create a new image from a container
      * @param \Docker\Api\Model\ContainerConfig|null $containerConfig The container configuration
      * @param array{
      *    "container"?: string, //The ID or name of the container to commit

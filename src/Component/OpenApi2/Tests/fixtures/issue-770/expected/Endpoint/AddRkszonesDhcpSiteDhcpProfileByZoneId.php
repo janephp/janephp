@@ -6,6 +6,7 @@ class AddRkszonesDhcpSiteDhcpProfileByZoneId extends \Jane\Component\OpenApi3\Te
 {
     protected $zoneId;
     /**
+     * Use this API command to create DHCP Pool.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateDhcpProfile $body
      * @param array{

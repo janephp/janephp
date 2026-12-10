@@ -6,6 +6,8 @@ class DropletsListFirewalls extends \Jane\Generated\DigitalOcean\Runtime\Client\
 {
     protected $droplet_id;
     /**
+     * List all Firewalls Applied to a Droplet
+     *
      * To retrieve a list of all firewalls available to a Droplet, send a GET request
      * to `/v2/droplets/$DROPLET_ID/firewalls`
      * The response will be a JSON object that has a key called `firewalls`. This will

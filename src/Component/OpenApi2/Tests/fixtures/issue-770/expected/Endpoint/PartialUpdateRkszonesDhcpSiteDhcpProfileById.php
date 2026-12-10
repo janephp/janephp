@@ -7,6 +7,7 @@ class PartialUpdateRkszonesDhcpSiteDhcpProfileById extends \Jane\Component\OpenA
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to modify DHCP Pool by pool's ID.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateDhcpProfile $body

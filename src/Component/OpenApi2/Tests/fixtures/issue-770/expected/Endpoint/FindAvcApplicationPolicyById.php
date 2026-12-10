@@ -6,6 +6,7 @@ class FindAvcApplicationPolicyById extends \Jane\Component\OpenApi3\Tests\Expect
 {
     protected $id;
     /**
+     * Use this API command to retrieve a AVC Application Policy profile (for 5.0 and Earlier Firmware Versions).
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

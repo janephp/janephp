@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class VolumesList extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List All Block Storage Volumes
+     *
      * To list all of the block storage volumes available on your account, send a GET request to `/v2/volumes`.
      * ## Filtering Results
      * ### By Region

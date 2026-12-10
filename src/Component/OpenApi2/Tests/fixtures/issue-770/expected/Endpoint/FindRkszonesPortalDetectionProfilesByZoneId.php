@@ -6,6 +6,7 @@ class FindRkszonesPortalDetectionProfilesByZoneId extends \Jane\Component\OpenAp
 {
     protected $zoneId;
     /**
+     * Use this API command to get portal detection and suppression profile list.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

@@ -8,6 +8,8 @@ class DatabasesGetKafkaSchemaVersion extends \Jane\Generated\DigitalOcean\Runtim
     protected $subject_name;
     protected $version;
     /**
+     * Get Kafka Schema by Subject Version
+     *
      * To get a specific schema by subject name for a Kafka cluster, send a GET request to
      * `/v2/databases/$DATABASE_ID/schema-registry/$SUBJECT_NAME/versions/$VERSION`.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.

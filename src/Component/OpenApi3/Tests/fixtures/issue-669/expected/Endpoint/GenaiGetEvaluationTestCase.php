@@ -6,6 +6,8 @@ class GenaiGetEvaluationTestCase extends \Jane\Generated\DigitalOcean\Runtime\Cl
 {
     protected $test_case_uuid;
     /**
+     * Retrieve Information About an Existing Evaluation Test Case
+     *
      * To retrive information about an existing evaluation test case, send a GET request to `/v2/gen-ai/evaluation_test_case/{test_case_uuid}`.
      * @param string $testCaseUuid The test case uuid to retrieve.
      * @param array{

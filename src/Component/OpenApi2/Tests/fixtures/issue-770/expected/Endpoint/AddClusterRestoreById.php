@@ -6,6 +6,7 @@ class AddClusterRestoreById extends \Jane\Component\OpenApi3\Tests\Expected\Issu
 {
     protected $id___;
     /**
+     * Restore cluster backup by ID.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

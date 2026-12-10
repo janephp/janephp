@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ContentAggregate extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Aggregate contents
+     *
      * Aggregates content by content fields values as specified in the aggregation request.
      * @param \PicturePark\API\Model\ContentAggregationRequest $requestBody
      */

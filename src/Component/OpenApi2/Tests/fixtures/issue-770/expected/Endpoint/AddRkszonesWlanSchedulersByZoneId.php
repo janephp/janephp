@@ -6,6 +6,7 @@ class AddRkszonesWlanSchedulersByZoneId extends \Jane\Component\OpenApi3\Tests\E
 {
     protected $zoneId;
     /**
+     * Use this API command to create a new WLAN schedule.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanschedulerCreateWlanScheduler $body
      * @param array{

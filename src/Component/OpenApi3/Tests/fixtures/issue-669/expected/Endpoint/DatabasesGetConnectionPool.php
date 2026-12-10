@@ -7,6 +7,8 @@ class DatabasesGetConnectionPool extends \Jane\Generated\DigitalOcean\Runtime\Cl
     protected $database_cluster_uuid;
     protected $pool_name;
     /**
+     * Retrieve Existing Connection Pool (PostgreSQL)
+     *
      * To show information about an existing connection pool for a PostgreSQL database cluster, send a GET request to `/v2/databases/$DATABASE_ID/pools/$POOL_NAME`.
      * The response will be a JSON object with a `pool` key.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.

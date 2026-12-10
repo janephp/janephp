@@ -7,6 +7,8 @@ class AppsGetLogsActiveDeployment extends \Jane\Generated\DigitalOcean\Runtime\C
     protected $app_id;
     protected $component_name;
     /**
+     * Retrieve Active Deployment Logs
+     *
      * Retrieve the logs of the active deployment if one exists. The response will include links to either real-time logs of an in-progress or active deployment or archived logs of a past deployment. Note log_type=BUILD logs will return logs associated with the current active deployment (being served). To view build logs associated with in-progress build, the query must explicitly reference the deployment id.
      * @param string $appId The app ID
      * @param string $componentName An optional component name. If set, logs will be limited to this component only.

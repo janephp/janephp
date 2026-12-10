@@ -7,6 +7,8 @@ class GenaiDetachAgent extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseE
     protected $parent_agent_uuid;
     protected $child_agent_uuid;
     /**
+     * Delete Agent Route for an Agent
+     *
      * To delete an agent route from a parent agent, send a DELETE request to `/v2/gen-ai/agents/{parent_agent_uuid}/child_agents/{child_agent_uuid}`.
      * @param string $parentAgentUuid Pagent agent id
      * @param string $childAgentUuid Routed agent id

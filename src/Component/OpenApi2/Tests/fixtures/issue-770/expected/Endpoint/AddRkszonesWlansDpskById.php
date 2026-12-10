@@ -7,6 +7,7 @@ class AddRkszonesWlansDpskById extends \Jane\Component\OpenApi3\Tests\Expected\I
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to delete DPSKs of a WLAN.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpskDeleteDPSKs $body

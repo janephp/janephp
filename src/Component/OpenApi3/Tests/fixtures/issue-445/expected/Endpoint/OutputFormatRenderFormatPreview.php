@@ -6,6 +6,8 @@ class OutputFormatRenderFormatPreview extends \PicturePark\API\Runtime\Client\Ba
 {
     protected $accept;
     /**
+     * Render output format preview
+     *
      * Request rendering of the given OutputFormat for a given content.
      * @param \PicturePark\API\Model\OutputFormatRenderPreviewRequest $requestBody
      * @param array $accept Accept content header application/octet-stream|application/json

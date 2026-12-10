@@ -6,6 +6,8 @@ class DropletsListNeighbors extends \Jane\Generated\DigitalOcean\Runtime\Client\
 {
     protected $droplet_id;
     /**
+     * List Neighbors for a Droplet
+     *
      * To retrieve a list of any "neighbors" (i.e. Droplets that are co-located on
      * the same physical hardware) for a specific Droplet, send a GET request to
      * `/v2/droplets/$DROPLET_ID/neighbors`.

@@ -6,6 +6,7 @@ class AddServicesAuthTestById extends \Jane\Component\OpenApi3\Tests\Expected\Is
 {
     protected $id;
     /**
+     * Use this API command to test an authentication service.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceTestingConfig $body
      * @param array{

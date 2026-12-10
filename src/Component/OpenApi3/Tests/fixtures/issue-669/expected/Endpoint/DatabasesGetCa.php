@@ -6,6 +6,8 @@ class DatabasesGetCa extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEnd
 {
     protected $database_cluster_uuid;
     /**
+     * Retrieve the Public Certificate
+     *
      * To retrieve the public certificate used to secure the connection to the database cluster send a GET request to
      * `/v2/databases/$DATABASE_ID/ca`.
      * The response will be a JSON object with a `ca` key. This will be set to an object

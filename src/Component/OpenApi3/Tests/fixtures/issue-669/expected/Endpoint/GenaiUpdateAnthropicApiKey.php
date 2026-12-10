@@ -6,6 +6,8 @@ class GenaiUpdateAnthropicApiKey extends \Jane\Generated\DigitalOcean\Runtime\Cl
 {
     protected $api_key_uuid;
     /**
+     * Update Anthropic API Key
+     *
      * To update an Anthropic API key, send a PUT request to `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
      * @param string $apiKeyUuid API key ID
      * @param null|\Jane\Generated\DigitalOcean\Model\ApiUpdateAnthropicAPIKeyInputPublic $requestBody

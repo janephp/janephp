@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\ExpectedIssue793\Endpoint;
 class UploadFile extends \Jane\Component\OpenApi3\Tests\ExpectedIssue793\Runtime\Client\BaseEndpoint implements \Jane\Component\OpenApi3\Tests\ExpectedIssue793\Runtime\Client\Endpoint
 {
     /**
+     * Upload file
      * @param null|\Jane\Component\OpenApi3\Tests\ExpectedIssue793\Model\FilePostBody $requestBody
      */
     public function __construct(?\Jane\Component\OpenApi3\Tests\ExpectedIssue793\Model\FilePostBody $requestBody = null)

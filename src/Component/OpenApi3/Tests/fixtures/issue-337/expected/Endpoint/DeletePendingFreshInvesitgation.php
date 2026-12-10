@@ -2,6 +2,9 @@
 
 namespace CreditSafe\API\Endpoint;
 
+/**
+ * @deprecated
+ */
 class DeletePendingFreshInvesitgation extends \CreditSafe\API\Runtime\Client\BaseEndpoint implements \CreditSafe\API\Runtime\Client\Endpoint
 {
     protected $orderId;

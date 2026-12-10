@@ -8,6 +8,8 @@ class RegistriesDeleteRepositoryTag extends \Jane\Generated\DigitalOcean\Runtime
     protected $repository_name;
     protected $repository_tag;
     /**
+     * [Public Preview] Delete Container Registry Repository Tag
+     *
      * To delete a container repository tag in on of our container registries, send a DELETE request to
      * `/v2/registries/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags/$TAG`.
      * Note that if your repository name contains `/` characters, it must be

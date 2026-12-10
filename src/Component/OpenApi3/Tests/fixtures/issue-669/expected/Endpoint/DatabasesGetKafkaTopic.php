@@ -7,6 +7,8 @@ class DatabasesGetKafkaTopic extends \Jane\Generated\DigitalOcean\Runtime\Client
     protected $database_cluster_uuid;
     protected $topic_name;
     /**
+     * Get Topic for a Kafka Cluster
+     *
      * To retrieve a given topic by name from the set of a Kafka cluster's topics,
      * send a GET request to `/v2/databases/$DATABASE_ID/topics/$TOPIC_NAME`.
      * The result will be a JSON object with a `topic` key.

@@ -7,6 +7,8 @@ class DatabasesUpdateKafkaSchemaSubjectConfig extends \Jane\Generated\DigitalOce
     protected $database_cluster_uuid;
     protected $subject_name;
     /**
+     * Update Schema Registry Configuration for a Subject of kafka Cluster
+     *
      * To update the Schema Registry configuration for a Subject of a Kafka cluster, send a PUT request to
      * `/v2/databases/$DATABASE_ID/schema-registry/config/$SUBJECT_NAME`.
      * The response is a JSON object with a `compatibility_level` key, which is set to an object

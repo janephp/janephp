@@ -6,6 +6,7 @@ class UpdateNetworkSegmentationEthernetPortProfileById extends \Jane\Component\O
 {
     protected $id;
     /**
+     * Use this API command to update network segmentation ethernet port profile
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\MduSegmentationProfileEthernetPortProfileConfig $body
      * @param array{

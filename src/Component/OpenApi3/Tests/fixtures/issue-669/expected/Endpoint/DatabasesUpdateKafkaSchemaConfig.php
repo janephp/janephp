@@ -6,6 +6,8 @@ class DatabasesUpdateKafkaSchemaConfig extends \Jane\Generated\DigitalOcean\Runt
 {
     protected $database_cluster_uuid;
     /**
+     * Update Schema Registry Configuration for a kafka Cluster
+     *
      * To update the Schema Registry configuration for a Kafka cluster, send a PUT request to
      * `/v2/databases/$DATABASE_ID/schema-registry/config`.
      * The response is a JSON object with a `compatibility_level` key, which is set to an object

@@ -7,6 +7,8 @@ class RegistryListRepositoryManifests extends \Jane\Generated\DigitalOcean\Runti
     protected $registry_name;
     protected $repository_name;
     /**
+     * List All Container Registry Repository Manifests
+     *
      * To list all manifests in your container registry repository, send a GET
      * request to `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests`.
      * Note that if your repository name contains `/` characters, it must be

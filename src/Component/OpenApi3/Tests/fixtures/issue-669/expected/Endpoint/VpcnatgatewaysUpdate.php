@@ -6,6 +6,8 @@ class VpcnatgatewaysUpdate extends \Jane\Generated\DigitalOcean\Runtime\Client\B
 {
     protected $id;
     /**
+     * Update VPC NAT Gateway
+     *
      * To update the configuration of an existing VPC NAT Gateway, send a PUT request to
      * `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID`. The request must contain a full representation
      * of the VPC NAT Gateway including existing attributes.

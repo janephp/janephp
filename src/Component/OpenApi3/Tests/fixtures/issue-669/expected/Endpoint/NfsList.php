@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class NfsList extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List NFS shares per region
+     *
      * To list NFS shares, send a GET request to `/v2/nfs?region=${region}`.
      * A successful request will return all NFS shares belonging to the authenticated user.
      * @param array{

@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class GenaiCreateAnthropicApiKey extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create Anthropic API Key
+     *
      * To create an Anthropic API key, send a POST request to `/v2/gen-ai/anthropic/keys`.
      * @param null|\Jane\Generated\DigitalOcean\Model\ApiCreateAnthropicAPIKeyInputPublic $requestBody
      */

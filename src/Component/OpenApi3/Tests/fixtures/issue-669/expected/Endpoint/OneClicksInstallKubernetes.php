@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class OneClicksInstallKubernetes extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Install Kubernetes 1-Click Applications
+     *
      * To install a Kubernetes 1-Click application on a cluster, send a POST request to
      * `/v2/1-clicks/kubernetes`. The `addon_slugs` and `cluster_uuid` must be provided as body
      * parameter in order to specify which 1-Click application(s) to install. To list all available

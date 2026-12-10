@@ -6,6 +6,7 @@ class UpdateWhitelabelsById extends \Jane\Component\OpenApi3\Tests\Expected\Issu
 {
     protected $id;
     /**
+     * Use this API command to update white label customization.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WhiteLabelCustomizationUpdateWhiteLabelCustomization $body
      * @param array{

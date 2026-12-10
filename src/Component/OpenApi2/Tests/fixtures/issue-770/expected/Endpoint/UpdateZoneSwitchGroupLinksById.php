@@ -6,6 +6,7 @@ class UpdateZoneSwitchGroupLinksById extends \Jane\Component\OpenApi3\Tests\Expe
 {
     protected $id;
     /**
+     * Update a new Zone Switch Group link relation.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneSwitchGroupBindingCreateRecord $body
      * @param array{

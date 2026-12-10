@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class MonitoringCreateSink extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create Sink
+     *
      * To create a new sink, send a POST request to `/v2/monitoring/sinks`. Forwards logs from the
      * resources identified in `resources` to the specified pre-existing destination.
      * @param \Jane\Generated\DigitalOcean\Model\V2MonitoringSinksPostBody $requestBody

@@ -6,6 +6,8 @@ class DropletActionsList extends \Jane\Generated\DigitalOcean\Runtime\Client\Bas
 {
     protected $droplet_id;
     /**
+     * List Actions for a Droplet
+     *
      * To retrieve a list of all actions that have been executed for a Droplet, send
      * a GET request to `/v2/droplets/$DROPLET_ID/actions`.
      * The results will be returned as a JSON object with an `actions` key. This will

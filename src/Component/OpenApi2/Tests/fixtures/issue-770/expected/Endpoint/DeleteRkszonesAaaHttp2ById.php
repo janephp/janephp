@@ -7,6 +7,7 @@ class DeleteRkszonesAaaHttp2ById extends \Jane\Component\OpenApi3\Tests\Expected
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to delete an HTTP2 server of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{

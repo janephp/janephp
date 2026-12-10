@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class XmpMappingDeleteMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Delete multiple xmp mappings
+     *
      * Deletes the xmp mappings specified by the IDs. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\XmpMappingEntryDeleteManyRequest $requestBody
      */

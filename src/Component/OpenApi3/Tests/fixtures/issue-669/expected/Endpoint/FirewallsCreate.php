@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class FirewallsCreate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create a New Firewall
+     *
      * To create a new firewall, send a POST request to `/v2/firewalls`. The request
      * must contain at least one inbound or outbound access rule.
      * @param null|\Jane\Generated\DigitalOcean\Model\V2FirewallsPostBody $requestBody

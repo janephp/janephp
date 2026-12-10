@@ -7,6 +7,7 @@ class PartialUpdateRkszonesPortalsWebauthById extends \Jane\Component\OpenApi3\T
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to modify the configuration on web authentication of a zone.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceModifyWebAuthentication $body

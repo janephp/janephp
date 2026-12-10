@@ -5,6 +5,8 @@ namespace Jane\Component\OpenApi31\Tests\Expected\TrainTravel;
 class Client extends \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtime\Client\Client
 {
     /**
+     * Get a list of train stations
+     *
      * Returns a paginated and searchable list of all train stations.
      * @param array{
      *    "page"?: int, //The page number to return
@@ -28,6 +30,8 @@ class Client extends \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtim
         return $this->executeEndpoint(new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Endpoint\GetStations($queryParameters, $accept));
     }
     /**
+     * Get available train trips
+     *
      * Returns a list of available train trips between the specified origin and destination stations on the given date, and allows for filtering by bicycle and dog allowances.
      *
      * @param array{
@@ -54,6 +58,8 @@ class Client extends \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtim
         return $this->executeEndpoint(new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Endpoint\GetTrips($queryParameters, $accept));
     }
     /**
+     * List existing bookings
+     *
      * Returns a list of all trip bookings by the authenticated user.
      * @param array{
      *    "page"?: int, //The page number to return
@@ -74,6 +80,8 @@ class Client extends \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtim
         return $this->executeEndpoint(new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Endpoint\GetBookings($queryParameters, $accept));
     }
     /**
+     * Create a booking
+     *
      * A booking is a temporary hold on a trip. It is not confirmed until the payment is processed.
      * @param \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\Booking $requestBody
      * @param array $accept Accept content header application/json|application/xml|application/problem+json|application/problem+xml
@@ -93,6 +101,8 @@ class Client extends \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtim
         return $this->executeEndpoint(new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Endpoint\CreateBooking($requestBody, $accept, $contentType));
     }
     /**
+     * Delete a booking
+     *
      * Deletes a booking, cancelling the hold on the trip.
      * @param string $bookingId The ID of the booking to retrieve.
      * @param array $accept Accept content header application/problem+json|application/problem+xml
@@ -111,6 +121,8 @@ class Client extends \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtim
         return $this->executeEndpoint(new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Endpoint\DeleteBooking($bookingId, $accept));
     }
     /**
+     * Get a booking
+     *
      * Returns the details of a specific booking.
      * @param string $bookingId The ID of the booking to retrieve.
      * @param array $accept Accept content header application/json|application/xml|application/problem+json|application/problem+xml
@@ -129,6 +141,8 @@ class Client extends \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtim
         return $this->executeEndpoint(new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Endpoint\GetBooking($bookingId, $accept));
     }
     /**
+     * Pay for a Booking
+     *
      * A payment is an attempt to pay for the booking, which will confirm the booking for the user and enable them to get their tickets.
      * @param string $bookingId The ID of the booking to pay for.
      * @param \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingPayment $requestBody
@@ -147,6 +161,8 @@ class Client extends \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtim
         return $this->executeEndpoint(new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Endpoint\CreateBookingPayment($bookingId, $requestBody, $accept));
     }
     /**
+     * New Booking
+     *
      * Subscribe to new bookings being created, to update integrations for your users.  Related data is available via the links provided in the request.
      *
      * @param \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\WebhooksNewBookingPostBody $requestBody

@@ -5,6 +5,7 @@ namespace Docker\Api\Endpoint;
 class NetworkPrune extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * Delete unused networks
      * @param array{
      *    "filters"?: string, //Filters to process on the prune list, encoded as JSON (a `map[string][]string`).
      *                        //

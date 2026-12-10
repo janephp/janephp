@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class GenaiListAnthropicApiKeys extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List Anthropic API Keys
+     *
      * To list all Anthropic API keys, send a GET request to `/v2/gen-ai/anthropic/keys`.
      * @param array{
      *    "page"?: int, //Page number.

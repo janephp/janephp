@@ -6,6 +6,7 @@ class AddRkszonesPortalDetectionProfilesByZoneId extends \Jane\Component\OpenApi
 {
     protected $zoneId;
     /**
+     * Use this API command to create portal detection and suppression profile.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalDetectionProfileCreatePortalDetectionProfile $body
      * @param array{

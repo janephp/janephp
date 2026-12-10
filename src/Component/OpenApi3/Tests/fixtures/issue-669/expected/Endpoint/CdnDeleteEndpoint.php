@@ -6,6 +6,8 @@ class CdnDeleteEndpoint extends \Jane\Generated\DigitalOcean\Runtime\Client\Base
 {
     protected $cdn_id;
     /**
+     * Delete a CDN Endpoint
+     *
      * To delete a specific CDN endpoint, send a DELETE request to
      * `/v2/cdn/endpoints/$ENDPOINT_ID`.
      * A status of 204 will be given. This indicates that the request was processed

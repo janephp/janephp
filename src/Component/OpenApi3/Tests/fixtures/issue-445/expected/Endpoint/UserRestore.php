@@ -6,6 +6,8 @@ class UserRestore extends \PicturePark\API\Runtime\Client\BaseEndpoint implement
 {
     protected $id;
     /**
+     * Restore user
+     *
      * Restores previously deleted user, who was not cleaned up yet.
      * @param string $id User ID to action on.
      */

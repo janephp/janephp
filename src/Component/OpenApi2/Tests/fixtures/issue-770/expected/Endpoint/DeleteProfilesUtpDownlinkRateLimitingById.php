@@ -6,6 +6,7 @@ class DeleteProfilesUtpDownlinkRateLimitingById extends \Jane\Component\OpenApi3
 {
     protected $id;
     /**
+     * Use this API command to disable downlink rate limiting of user traffic profile.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

@@ -6,6 +6,7 @@ class UpdateApsSpecificByApMac extends \Jane\Component\OpenApi3\Tests\Expected\I
 {
     protected $apMac;
     /**
+     * Use this API command to modify specific configuration.
      * @param string $apMac
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApmodelApModel $body
      * @param array{

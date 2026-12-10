@@ -5,6 +5,8 @@ namespace Docker\Api\Endpoint;
 class SystemAuth extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * Check auth configuration
+     *
      * Validate credentials for a registry and, if available, get an identity
      * token for accessing the registry without password.
      *

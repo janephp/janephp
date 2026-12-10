@@ -6,6 +6,8 @@ class AppsUpdate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoin
 {
     protected $id;
     /**
+     * Update an App
+     *
      * Update an existing app by submitting a new app specification. For documentation on app specifications (`AppSpec` objects), please refer to [the product documentation](https://docs.digitalocean.com/products/app-platform/reference/app-spec/).
      * @param string $id The ID of the app
      * @param \Jane\Generated\DigitalOcean\Model\AppsUpdateAppRequest $requestBody

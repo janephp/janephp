@@ -6,6 +6,7 @@ class PartialUpdateControlPlanesStaticRoutesByBladeUUID extends \Jane\Component\
 {
     protected $bladeUUID;
     /**
+     * Use this API command to modify the static route of control plane.
      * @param string $bladeUUID
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SystemModifyCPStaticRoute $body
      * @param array{

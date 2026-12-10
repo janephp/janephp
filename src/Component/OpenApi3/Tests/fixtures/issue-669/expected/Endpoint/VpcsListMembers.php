@@ -6,6 +6,8 @@ class VpcsListMembers extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEn
 {
     protected $vpc_id;
     /**
+     * List the Member Resources of a VPC
+     *
      * To list all of the resources that are members of a VPC, send a GET request to
      * `/v2/vpcs/$VPC_ID/members`.
      * To only list resources of a specific type that are members of the VPC,

@@ -6,6 +6,7 @@ class ContainerRestart extends \Docker\Api\Runtime\Client\BaseEndpoint implement
 {
     protected $id;
     /**
+     * Restart a container
      * @param string $id ID or name of the container
      * @param array{
      *    "t"?: int, //Number of seconds to wait before killing the container

@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class SchemaCreate extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Create schema
+     *
      * Create a new schema.
      * @param \PicturePark\API\Model\SchemaCreateRequest $requestBody
      * @param array{

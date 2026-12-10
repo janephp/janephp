@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ContentTransferOwnershipMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Transfer multiple contents ownerships
+     *
      * Transfers ownerships of multiple contents to specified users. The target users must have the ManageContent UserRight.
      * The operation is executed asynchronous and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\ContentOwnershipTransferManyRequest $requestBody

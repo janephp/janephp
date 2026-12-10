@@ -6,6 +6,8 @@ class ListItemGetReferences extends \PicturePark\API\Runtime\Client\BaseEndpoint
 {
     protected $id;
     /**
+     * Get list item references
+     *
      * Gets the references (list items, contents) to a single list item.
      * @param string $id The ID of the list item.
      * @param \PicturePark\API\Model\ListItemReferencesRequest $requestBody

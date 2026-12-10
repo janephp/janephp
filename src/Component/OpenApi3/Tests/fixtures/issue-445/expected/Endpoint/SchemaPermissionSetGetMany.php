@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class SchemaPermissionSetGetMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Get multiple schema permission sets
+     *
      * Gets multiple schema permission set details by the schema permission set IDs.
      * @param array{
      *    "ids"?: array, //Ids

@@ -7,6 +7,7 @@ class FindRkszonesVlanNameProfilesById extends \Jane\Component\OpenApi3\Tests\Ex
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to retrieve VLAN Name profile.
      * @param string $zoneId
      * @param string $id
      * @param array{

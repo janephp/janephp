@@ -6,6 +6,8 @@ class BuyMuseumTickets extends \Jane\Component\OpenApi31\Tests\Expected\Museum\R
 {
     protected $accept;
     /**
+     * Buy museum tickets
+     *
      * Purchase museum tickets for general entry or special events.
      * @param \Jane\Component\OpenApi31\Tests\Expected\Museum\Model\BuyMuseumTickets $requestBody
      * @param array $accept Accept content header application/json|application/problem+json

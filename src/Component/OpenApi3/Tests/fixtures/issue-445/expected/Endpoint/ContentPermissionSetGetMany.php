@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ContentPermissionSetGetMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Get multiple content permission sets
+     *
      * Gets multiple content permission set details by the content permission set IDs.
      * @param array{
      *    "ids"?: array, //Ids

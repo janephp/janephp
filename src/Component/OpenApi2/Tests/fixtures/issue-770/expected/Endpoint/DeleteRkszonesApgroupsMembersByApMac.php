@@ -8,6 +8,7 @@ class DeleteRkszonesApgroupsMembersByApMac extends \Jane\Component\OpenApi3\Test
     protected $id;
     protected $apMac;
     /**
+     * Use this API command to remove a member AP from an AP group.
      * @param string $zoneId
      * @param string $id
      * @param string $apMac

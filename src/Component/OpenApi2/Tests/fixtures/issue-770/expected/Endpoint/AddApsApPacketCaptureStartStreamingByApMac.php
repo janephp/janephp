@@ -6,6 +6,7 @@ class AddApsApPacketCaptureStartStreamingByApMac extends \Jane\Component\OpenApi
 {
     protected $apMac;
     /**
+     * Use this API to start AP packet streaming
      * @param string $apMac
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApPacketCaptureApPacketCaptureReq $body
      * @param array{

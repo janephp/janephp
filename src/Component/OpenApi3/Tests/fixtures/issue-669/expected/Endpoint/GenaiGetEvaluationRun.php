@@ -6,6 +6,8 @@ class GenaiGetEvaluationRun extends \Jane\Generated\DigitalOcean\Runtime\Client\
 {
     protected $evaluation_run_uuid;
     /**
+     * Retrieve Information About an Existing Evaluation Run
+     *
      * To retrive information about an existing evaluation run, send a GET request to `/v2/gen-ai/evaluation_runs/{evaluation_run_uuid}`.
      * @param string $evaluationRunUuid Evaluation run UUID.
      */

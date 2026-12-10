@@ -6,6 +6,8 @@ class DatabasesUpdateMajorVersion extends \Jane\Generated\DigitalOcean\Runtime\C
 {
     protected $database_cluster_uuid;
     /**
+     * Upgrade Major Version for a Database
+     *
      * To upgrade the major version of a database, send a PUT request to `/v2/databases/$DATABASE_ID/upgrade`, specifying the target version.
      * A successful request will receive a 204 No Content status code with no body in response.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.

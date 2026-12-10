@@ -6,6 +6,8 @@ class ImageTag extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docke
 {
     protected $name;
     /**
+     * Tag an image
+     *
      * Tag an image so that it becomes part of a repository.
      * @param string $name Image name or ID to tag.
      * @param array{

@@ -6,6 +6,8 @@ class NfsDelete extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint
 {
     protected $nfs_id;
     /**
+     * Delete an NFS share
+     *
      * To delete an NFS share, send a DELETE request to `/v2/nfs/{nfs_id}?region=${region}`.
      * A successful request will return a `204 No Content` status code.
      * @param string $nfsId The unique ID of the NFS share

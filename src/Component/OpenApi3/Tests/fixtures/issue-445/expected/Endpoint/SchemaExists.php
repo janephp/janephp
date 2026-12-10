@@ -6,6 +6,8 @@ class SchemaExists extends \PicturePark\API\Runtime\Client\BaseEndpoint implemen
 {
     protected $id;
     /**
+     * Exists schema
+     *
      * Checks if the schema already exists.
      * @param string $id The schema ID.
      */

@@ -6,6 +6,7 @@ class DeleteServicesAuthRadiusStandbyPrimaryById extends \Jane\Component\OpenApi
 {
     protected $id;
     /**
+     * Use this API command to disable Standby secondary RADIUS server of a RADIUS authentication service.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

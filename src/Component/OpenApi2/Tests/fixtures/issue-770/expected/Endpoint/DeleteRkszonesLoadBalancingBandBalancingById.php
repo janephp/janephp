@@ -6,6 +6,7 @@ class DeleteRkszonesLoadBalancingBandBalancingById extends \Jane\Component\OpenA
 {
     protected $id;
     /**
+     * Use this API command to disable band balancing for APs that belong to a zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

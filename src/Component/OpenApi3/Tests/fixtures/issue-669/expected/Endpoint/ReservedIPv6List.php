@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class ReservedIPv6List extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List All Reserved IPv6s
+     *
      * To list all of the reserved IPv6s available on your account, send a GET request to `/v2/reserved_ipv6`.
      * @param array{
      *    "per_page"?: int, //Number of items returned per page

@@ -6,6 +6,7 @@ class AddRkszonesBonjourGatewayPoliciesByZoneId extends \Jane\Component\OpenApi3
 {
     protected $zoneId;
     /**
+     * Use this API command to create bonjour gateway policy.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneCreateBonjourGatewayPolicy $body
      * @param array{

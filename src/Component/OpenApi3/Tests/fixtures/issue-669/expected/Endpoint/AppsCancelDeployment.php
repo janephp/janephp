@@ -7,6 +7,8 @@ class AppsCancelDeployment extends \Jane\Generated\DigitalOcean\Runtime\Client\B
     protected $app_id;
     protected $deployment_id;
     /**
+     * Cancel a Deployment
+     *
      * Immediately cancel an in-progress deployment.
      * @param string $appId The app ID
      * @param string $deploymentId The deployment ID

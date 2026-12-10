@@ -14,7 +14,7 @@ trait ServerPluginGenerator
      *
      * @return array{0: string|null}
      */
-    protected function discoverServer($openApi): array
+    protected function discoverServer($openApi, ?string $origin = null): array
     {
         if (null !== ($host = ($openApi->host ?? null))) {
             $hostScheme = null;

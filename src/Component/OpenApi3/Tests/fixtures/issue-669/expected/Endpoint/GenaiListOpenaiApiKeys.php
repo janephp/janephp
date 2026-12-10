@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class GenaiListOpenaiApiKeys extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List OpenAI API Keys
+     *
      * To list all OpenAI API keys, send a GET request to `/v2/gen-ai/openai/keys`.
      * @param array{
      *    "page"?: int, //Page number.

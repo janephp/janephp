@@ -6,6 +6,7 @@ class DeleteApsRadioConfigRadio5gLowerChannelByApMac extends \Jane\Component\Ope
 {
     protected $apMac;
     /**
+     * Use this API command to disable the AP level override of lower 5GHz radio channel. The access point will take its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

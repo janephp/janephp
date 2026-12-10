@@ -6,6 +6,7 @@ class FindSystemApmodelsByFirmwareVersion extends \Jane\Component\OpenApi3\Tests
 {
     protected $firmwareVersion___;
     /**
+     * Use this API command to retrieve support AP models from input firmware version.
      * @param string $firmwareVersion
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

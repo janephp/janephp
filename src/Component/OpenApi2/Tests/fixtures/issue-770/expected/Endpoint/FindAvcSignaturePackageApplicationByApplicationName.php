@@ -6,6 +6,7 @@ class FindAvcSignaturePackageApplicationByApplicationName extends \Jane\Componen
 {
     protected $applicationName;
     /**
+     * Get Application info (catId, appId and name) by application name (for 5.0 and Earlier Firmware Versions).
      * @param string $applicationName
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

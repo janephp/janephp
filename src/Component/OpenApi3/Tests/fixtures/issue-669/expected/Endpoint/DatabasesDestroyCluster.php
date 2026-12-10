@@ -6,6 +6,8 @@ class DatabasesDestroyCluster extends \Jane\Generated\DigitalOcean\Runtime\Clien
 {
     protected $database_cluster_uuid;
     /**
+     * Destroy a Database Cluster
+     *
      * To destroy a specific database, send a DELETE request to `/v2/databases/$DATABASE_ID`.
      * A status of 204 will be given. This indicates that the request was processed successfully, but that no response body is needed.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.

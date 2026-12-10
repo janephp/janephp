@@ -7,6 +7,7 @@ class DeleteRkszonesL2ACLById extends \Jane\Component\OpenApi3\Tests\Expected\Is
     protected $zoneId;
     protected $id;
     /**
+     * Delete an L2 Access Control (for Firmware Versions less than 5.2).
      * @param string $zoneId
      * @param string $id
      * @param array{

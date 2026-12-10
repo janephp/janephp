@@ -6,6 +6,8 @@ class ImageActionsPost extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseE
 {
     protected $image_id;
     /**
+     * Initiate an Image Action
+     *
      * The following actions are available on an Image.
      * ## Convert an Image to a Snapshot
      * To convert an image, for example, a backup to a snapshot, send a POST request

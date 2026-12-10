@@ -6,6 +6,8 @@ class DomainsCreateRecord extends \Jane\Generated\DigitalOcean\Runtime\Client\Ba
 {
     protected $domain_name;
     /**
+     * Create a New Domain Record
+     *
      * To create a new record to a domain, send a POST request to
      * `/v2/domains/$DOMAIN_NAME/records`.
      * The request must include all of the required fields for the domain record type

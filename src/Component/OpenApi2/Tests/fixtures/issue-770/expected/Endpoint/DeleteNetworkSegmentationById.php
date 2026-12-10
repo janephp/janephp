@@ -6,6 +6,7 @@ class DeleteNetworkSegmentationById extends \Jane\Component\OpenApi3\Tests\Expec
 {
     protected $id;
     /**
+     * Use this API command to delete network segmentation profile by id
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

@@ -6,6 +6,8 @@ class DropletsDestroyWithAssociatedResourcesDangerous extends \Jane\Generated\Di
 {
     protected $droplet_id;
     /**
+     * Destroy a Droplet and All of its Associated Resources (Dangerous)
+     *
      * To destroy a Droplet along with all of its associated resources, send a DELETE
      * request to the `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/dangerous`
      * endpoint. The headers of this request must include an `X-Dangerous` key set to

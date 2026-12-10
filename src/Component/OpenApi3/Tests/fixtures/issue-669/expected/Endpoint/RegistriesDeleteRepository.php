@@ -7,6 +7,8 @@ class RegistriesDeleteRepository extends \Jane\Generated\DigitalOcean\Runtime\Cl
     protected $registry_name;
     protected $repository_name;
     /**
+     * [Public Preview] Delete Container Registry Repository
+     *
      * To delete a container repository including all of its tags, send a DELETE request to
      * `/v2/registries/$REGISTRY_NAME/repositories/$REPOSITORY_NAME`.
      * A successful request will receive a 204 status code with no body in response.

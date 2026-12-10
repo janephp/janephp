@@ -6,6 +6,8 @@ class ContainerWait extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
 {
     protected $id;
     /**
+     * Wait for a container
+     *
      * Block until a container stops, then returns the exit code.
      * @param string $id ID or name of the container
      * @param array{

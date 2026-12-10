@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ChannelCreate extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Create channel
+     *
      * Creates new channel based on supplied request.
      * @param \PicturePark\API\Model\ChannelCreateRequest $requestBody
      */

@@ -6,6 +6,8 @@ class AppsCommitRollback extends \Jane\Generated\DigitalOcean\Runtime\Client\Bas
 {
     protected $app_id;
     /**
+     * Commit App Rollback
+     *
      * Commit an app rollback. This action permanently applies the rollback and unpins the app to resume new deployments.
      * @param string $appId The app ID
      */

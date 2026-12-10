@@ -6,6 +6,8 @@ class GenaiGetIndexingJob extends \Jane\Generated\DigitalOcean\Runtime\Client\Ba
 {
     protected $uuid;
     /**
+     * Retrieve Status of Indexing Job for a Knowledge Base
+     *
      * To get status of an indexing Job for a knowledge base, send a GET request to `/v2/gen-ai/indexing_jobs/{uuid}`.
      * @param string $uuid Indexing job id
      */

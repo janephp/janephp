@@ -6,6 +6,8 @@ class SchemaDelete extends \PicturePark\API\Runtime\Client\BaseEndpoint implemen
 {
     protected $id;
     /**
+     * Delete schema
+     *
      * Deletes an existing schema.
      * Depending on how much the schema is referenced, the operation can take a lot of time.
      * @param string $id The schema ID.

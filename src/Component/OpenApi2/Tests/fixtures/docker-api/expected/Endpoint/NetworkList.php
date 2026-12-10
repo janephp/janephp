@@ -5,6 +5,8 @@ namespace Docker\Api\Endpoint;
 class NetworkList extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * List networks
+     *
      * Returns a list of networks. For details on the format, see the
      * [network inspect endpoint](#operation/NetworkInspect).
      *

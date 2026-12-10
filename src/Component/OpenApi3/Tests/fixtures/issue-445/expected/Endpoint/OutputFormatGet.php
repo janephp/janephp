@@ -6,6 +6,8 @@ class OutputFormatGet extends \PicturePark\API\Runtime\Client\BaseEndpoint imple
 {
     protected $id;
     /**
+     * Get output format
+     *
      * Gets the output format by the output format ID.
      * @param string $id Output format ID.
      */

@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class UserRoleCreateMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Create multiple user roles
+     *
      * Creates new user roles based on supplied requests.
      * @param \PicturePark\API\Model\UserRoleCreateManyRequest $requestBody
      */

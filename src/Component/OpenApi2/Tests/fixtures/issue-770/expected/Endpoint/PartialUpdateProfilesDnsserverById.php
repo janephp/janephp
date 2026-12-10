@@ -6,6 +6,7 @@ class PartialUpdateProfilesDnsserverById extends \Jane\Component\OpenApi3\Tests\
 {
     protected $id;
     /**
+     * Use this API command to modify the configuration of DNS server profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyDnsServerProfile $body
      * @param array{

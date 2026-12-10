@@ -6,6 +6,7 @@ class DeleteDpDhcpProfilesDpDhcpProfileHostsById extends \Jane\Component\OpenApi
 {
     protected $id;
     /**
+     * Use this API command to delete DP DHCP profile - hosts.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileBulkDelete $body
      * @param array{

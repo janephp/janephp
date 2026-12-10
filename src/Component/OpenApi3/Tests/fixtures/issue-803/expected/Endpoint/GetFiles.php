@@ -5,6 +5,8 @@ namespace Jane\Component\OpenApi3\Tests\Expected\Issue803\Endpoint;
 class GetFiles extends \Jane\Component\OpenApi3\Tests\Expected\Issue803\Runtime\Client\BaseEndpoint implements \Jane\Component\OpenApi3\Tests\Expected\Issue803\Runtime\Client\Endpoint
 {
     /**
+     * List all files
+     *
      * Foo bar
      * @param array{
      *    "mode"?: string, //File listing mode

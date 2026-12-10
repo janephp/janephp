@@ -6,6 +6,7 @@ class ContainerDelete extends \Docker\Api\Runtime\Client\BaseEndpoint implements
 {
     protected $id;
     /**
+     * Remove a container
      * @param string $id ID or name of the container
      * @param array{
      *    "v"?: bool, //Remove anonymous volumes associated with the container.

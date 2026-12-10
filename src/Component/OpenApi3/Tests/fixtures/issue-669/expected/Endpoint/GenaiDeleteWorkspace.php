@@ -6,6 +6,8 @@ class GenaiDeleteWorkspace extends \Jane\Generated\DigitalOcean\Runtime\Client\B
 {
     protected $workspace_uuid;
     /**
+     * Delete a Workspace
+     *
      * To delete a workspace, send a DELETE request to `/v2/gen-ai/workspace/{workspace_uuid}`.
      * @param string $workspaceUuid Workspace UUID.
      */

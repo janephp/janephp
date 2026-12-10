@@ -6,6 +6,8 @@ class ContainerKill extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
 {
     protected $id;
     /**
+     * Kill a container
+     *
      * Send a POSIX signal to a container, defaulting to killing to the
      * container.
      *

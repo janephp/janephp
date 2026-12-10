@@ -5,6 +5,7 @@ namespace PicturePark\API\Endpoint;
 class BusinessRuleSearchTraces extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Searches for trace logs produces by business rule execution.
      * @param \PicturePark\API\Model\BusinessRuleTraceLogSearchRequest $requestBody
      */
     public function __construct(\PicturePark\API\Model\BusinessRuleTraceLogSearchRequest $requestBody)

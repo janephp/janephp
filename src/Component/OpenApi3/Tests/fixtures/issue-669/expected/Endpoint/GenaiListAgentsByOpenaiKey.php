@@ -6,6 +6,8 @@ class GenaiListAgentsByOpenaiKey extends \Jane\Generated\DigitalOcean\Runtime\Cl
 {
     protected $uuid;
     /**
+     * List agents by OpenAI key
+     *
      * List Agents by OpenAI Key.
      * @param string $uuid Unique ID of OpenAI key
      * @param array{

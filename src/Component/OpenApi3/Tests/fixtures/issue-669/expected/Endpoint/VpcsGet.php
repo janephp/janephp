@@ -6,6 +6,8 @@ class VpcsGet extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint i
 {
     protected $vpc_id;
     /**
+     * Retrieve an Existing VPC
+     *
      * To show information about an existing VPC, send a GET request to `/v2/vpcs/$VPC_ID`.
      * @param string $vpcId A unique identifier for a VPC.
      */

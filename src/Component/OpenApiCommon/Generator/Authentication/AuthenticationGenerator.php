@@ -80,6 +80,7 @@ trait AuthenticationGenerator
         return match ($securityScheme->getIn()) {
             'header' => $this->createApiKeyHeaderStatements($securityScheme),
             'query' => $this->createApiKeyQueryStatements($securityScheme),
+            'cookie' => $this->createApiKeyCookieStatements($securityScheme),
             default => [],
         };
     }
@@ -112,6 +113,38 @@ trait AuthenticationGenerator
                     new Scalar\String_($securityScheme->getVariable())
                 ),
                 new Expr\PropertyFetch(new Expr\Variable('this'), new Scalar\String_('apiKey'))
+            )),
+        ];
+    }
+
+    /**
+     * Adds the key to the `Cookie` header, after the cookies the endpoint sends:
+     * `$options['headers']['Cookie'] = implode('; ', array_filter([$options['headers']['Cookie'] ?? null, 'name=' . $this->apiKey]));`
+     *
+     * @return Stmt[]
+     */
+    private function createApiKeyCookieStatements(SecuritySchemeGuess $securityScheme): array
+    {
+        $cookieHeader = new Expr\ArrayDimFetch(
+            new Expr\ArrayDimFetch(new Expr\Variable('options'), new Scalar\String_('headers')),
+            new Scalar\String_('Cookie')
+        );
+
+        return [
+            new Stmt\Expression(new Expr\Assign(
+                $cookieHeader,
+                new Expr\FuncCall(new Name('implode'), [
+                    new Node\Arg(new Scalar\String_('; ')),
+                    new Node\Arg(new Expr\FuncCall(new Name('array_filter'), [
+                        new Node\Arg(new Expr\Array_([
+                            new Node\ArrayItem(new Expr\BinaryOp\Coalesce($cookieHeader, new Expr\ConstFetch(new Name('null')))),
+                            new Node\ArrayItem(new Expr\BinaryOp\Concat(
+                                new Scalar\String_($securityScheme->getVariable() . '='),
+                                new Expr\PropertyFetch(new Expr\Variable('this'), new Scalar\String_('apiKey'))
+                            )),
+                        ])),
+                    ])),
+                ])
             )),
         ];
     }

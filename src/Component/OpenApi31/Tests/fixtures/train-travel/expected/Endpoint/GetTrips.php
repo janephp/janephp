@@ -6,6 +6,8 @@ class GetTrips extends \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runt
 {
     protected $accept;
     /**
+     * Get available train trips
+     *
      * Returns a list of available train trips between the specified origin and destination stations on the given date, and allows for filtering by bicycle and dog allowances.
      *
      * @param array{

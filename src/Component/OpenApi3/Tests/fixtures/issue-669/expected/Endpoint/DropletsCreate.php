@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class DropletsCreate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create a New Droplet
+     *
      * To create a new Droplet, send a POST request to `/v2/droplets` setting the
      * required attributes.
      * A Droplet will be created using the provided information. The response body

@@ -6,6 +6,7 @@ class PartialUpdateServicesAuthAdById extends \Jane\Component\OpenApi3\Tests\Exp
 {
     protected $id;
     /**
+     * Use this API command to modify the configuration of an active directory authentication service.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceModifyActiveDirectoryAuthentication $body
      * @param array{

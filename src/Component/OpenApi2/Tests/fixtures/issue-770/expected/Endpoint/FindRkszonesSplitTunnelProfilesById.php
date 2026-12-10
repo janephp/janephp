@@ -7,6 +7,7 @@ class FindRkszonesSplitTunnelProfilesById extends \Jane\Component\OpenApi3\Tests
     protected $zoneId;
     protected $id;
     /**
+     * Get a split tunnel profile by ID.
      * @param string $zoneId
      * @param string $id
      * @param array{

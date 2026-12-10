@@ -7,6 +7,7 @@ class DeleteRkszonesHs20VenuesById extends \Jane\Component\OpenApi3\Tests\Expect
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to delete Hotspot 2.0 venue profile of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{

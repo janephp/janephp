@@ -7,6 +7,8 @@ class GenaiUpdateAgentApiKey extends \Jane\Generated\DigitalOcean\Runtime\Client
     protected $agent_uuid;
     protected $api_key_uuid;
     /**
+     * Update API Key for an Agent
+     *
      * To update an agent API key, send a PUT request to `/v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}`.
      * @param string $agentUuid Agent id
      * @param string $apiKeyUuid API key ID

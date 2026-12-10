@@ -6,6 +6,8 @@ class DatabasesListUsers extends \Jane\Generated\DigitalOcean\Runtime\Client\Bas
 {
     protected $database_cluster_uuid;
     /**
+     * List all Database Users
+     *
      * To list all of the users for your database cluster, send a GET request to
      * `/v2/databases/$DATABASE_ID/users`.
      * Note: User management is not supported for Caching or Valkey clusters.

@@ -7,6 +7,7 @@ class UpdateRkszonesProfileBondPortById extends \Jane\Component\OpenApi3\Tests\E
     protected $zoneId;
     protected $id;
     /**
+     * Modify a specific Bond Port Profile.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\BondPortModifyBondPortProfile $body

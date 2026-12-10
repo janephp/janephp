@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class SnapshotsList extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List All Snapshots
+     *
      * To list all of the snapshots available on your account, send a GET request to
      * `/v2/snapshots`.
      * The response will be a JSON object with a key called `snapshots`. This will be

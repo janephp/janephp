@@ -6,6 +6,8 @@ class DatabasesCreateKafkaSchema extends \Jane\Generated\DigitalOcean\Runtime\Cl
 {
     protected $database_cluster_uuid;
     /**
+     * Create Schema Registry for Kafka Cluster
+     *
      * To create a Kafka schema for a database cluster, send a POST request to
      * `/v2/databases/$DATABASE_ID/schema-registry`.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.

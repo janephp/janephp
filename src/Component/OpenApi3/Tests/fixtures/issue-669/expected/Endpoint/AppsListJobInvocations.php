@@ -6,6 +6,8 @@ class AppsListJobInvocations extends \Jane\Generated\DigitalOcean\Runtime\Client
 {
     protected $app_id;
     /**
+     * List Job Invocations
+     *
      * List all job invocations for an app.
      * @param string $appId The app ID
      * @param array{

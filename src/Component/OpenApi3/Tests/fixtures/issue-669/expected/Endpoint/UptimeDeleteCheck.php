@@ -6,6 +6,8 @@ class UptimeDeleteCheck extends \Jane\Generated\DigitalOcean\Runtime\Client\Base
 {
     protected $check_id;
     /**
+     * Delete a Check
+     *
      * To delete an Uptime check, send a DELETE request to `/v2/uptime/checks/$CHECK_ID`. A 204 status
      * code with no body will be returned in response to a successful request.
      * Deleting a check will also delete alerts associated with the check.

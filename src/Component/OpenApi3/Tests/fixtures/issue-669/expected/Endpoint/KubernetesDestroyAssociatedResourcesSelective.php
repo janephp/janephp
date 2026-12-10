@@ -6,6 +6,8 @@ class KubernetesDestroyAssociatedResourcesSelective extends \Jane\Generated\Digi
 {
     protected $cluster_id;
     /**
+     * Selectively Delete a Cluster and its Associated Resources
+     *
      * To delete a Kubernetes cluster along with a subset of its associated resources,
      * send a DELETE request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/selective`.
      * The JSON body of the request should include `load_balancers`, `volumes`, or

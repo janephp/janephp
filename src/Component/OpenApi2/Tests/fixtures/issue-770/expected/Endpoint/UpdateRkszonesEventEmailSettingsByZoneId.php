@@ -6,6 +6,7 @@ class UpdateRkszonesEventEmailSettingsByZoneId extends \Jane\Component\OpenApi3\
 {
     protected $zoneId;
     /**
+     * Modify Event E-mail Setting of Zone Override.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\EventManagementEventEmailSetting $body
      * @param array{

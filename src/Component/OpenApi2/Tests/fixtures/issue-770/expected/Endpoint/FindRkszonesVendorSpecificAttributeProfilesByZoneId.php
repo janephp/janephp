@@ -6,6 +6,7 @@ class FindRkszonesVendorSpecificAttributeProfilesByZoneId extends \Jane\Componen
 {
     protected $zoneId;
     /**
+     * Get a ID list of vendor specific attribute profile in this Zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

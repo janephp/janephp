@@ -6,6 +6,8 @@ class GenaiUpdateAgentsWorkspace extends \Jane\Generated\DigitalOcean\Runtime\Cl
 {
     protected $workspace_uuid;
     /**
+     * Move Agents to a Workspace
+     *
      * To move all listed agents a given workspace, send a PUT request to `/v2/gen-ai/workspaces/{workspace_uuid}/agents`.
      * @param string $workspaceUuid Workspace uuid to move agents to
      * @param null|\Jane\Generated\DigitalOcean\Model\ApiMoveAgentsToWorkspaceInputPublic $requestBody

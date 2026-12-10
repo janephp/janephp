@@ -7,6 +7,8 @@ class FunctionsUpdateTrigger extends \Jane\Generated\DigitalOcean\Runtime\Client
     protected $namespace_id;
     protected $trigger_name;
     /**
+     * Update Trigger
+     *
      * Updates the details of the given trigger. To update a trigger, send a PUT request to `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME` with new values for the `is_enabled ` or `scheduled_details` properties.
      * @param string $namespaceId The ID of the namespace to be managed.
      * @param string $triggerName The name of the trigger to be managed.

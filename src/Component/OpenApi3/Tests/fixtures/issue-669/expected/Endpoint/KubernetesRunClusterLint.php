@@ -6,6 +6,8 @@ class KubernetesRunClusterLint extends \Jane\Generated\DigitalOcean\Runtime\Clie
 {
     protected $cluster_id;
     /**
+     * Run Clusterlint Checks on a Kubernetes Cluster
+     *
      * Clusterlint helps operators conform to Kubernetes best practices around
      * resources, security and reliability to avoid common problems while operating
      * or upgrading the clusters.

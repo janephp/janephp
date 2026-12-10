@@ -6,6 +6,7 @@ class PartialUpdateUserGroupsByUserGroupId extends \Jane\Component\OpenApi3\Test
 {
     protected $userGroupId;
     /**
+     * Update user groups.
      * @param string $userGroupId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ScguserPatchScgUserGroup $body
      * @param array{

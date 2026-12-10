@@ -6,6 +6,7 @@ class UpdateDpProfileSettingsByDpKey extends \Jane\Component\OpenApi3\Tests\Expe
 {
     protected $dpKey;
     /**
+     * Use this API command to modify DP DHCP & NAT profile setting.
      * @param string $dpKey
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileDpProfileSettingBO $body
      * @param array{

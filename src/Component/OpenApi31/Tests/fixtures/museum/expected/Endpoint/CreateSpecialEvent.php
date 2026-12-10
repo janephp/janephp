@@ -6,6 +6,8 @@ class CreateSpecialEvent extends \Jane\Component\OpenApi31\Tests\Expected\Museum
 {
     protected $accept;
     /**
+     * Create special events
+     *
      * Creates a new special event for the museum.
      * @param \Jane\Component\OpenApi31\Tests\Expected\Museum\Model\SpecialEvent $requestBody
      * @param array $accept Accept content header application/json|application/problem+json

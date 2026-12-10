@@ -4,47 +4,24 @@ namespace Jane\Component\OpenApi3\Generator\Client;
 
 use Jane\Component\OpenApi3\JsonSchema\Model\OpenApi;
 use Jane\Component\OpenApiCommon\Generator\Client\ServerPluginGenerator as BaseServerPluginGenerator;
+use Jane\Component\OpenApiCommon\Generator\Client\ServerUrlResolver;
 
 trait ServerPluginGenerator
 {
     use BaseServerPluginGenerator;
 
     /**
+     * A relative server URL that cannot be resolved against the document location
+     * gives no server URL: the endpoint URIs start with its path instead.
+     *
      * @param OpenApi $openApi
      *
      * @return array{0: string|null}
      */
-    protected function discoverServer($openApi): array
+    protected function discoverServer($openApi, ?string $origin = null): array
     {
-        $servers = ($openApi->servers ?? null);
-        $server = $servers !== null && !empty($servers[0]) ? $servers[0] : null;
+        $baseUri = ServerUrlResolver::resolve(ServerUrlResolver::firstServer($openApi->servers ?? null), $origin);
 
-        if (null !== $server) {
-            $url = parse_url($server->url ?? null);
-            $baseUri = '';
-
-            if (\array_key_exists('host', $url)) {
-                $scheme = $url['scheme'] ?? 'https';
-                $baseUri = $scheme . '://' . trim($url['host'], '/');
-            }
-
-            $variables = ($server->variables ?? null);
-
-            if (null !== $variables
-                && $variables instanceof \ArrayAccess
-                && $variables->offsetExists('port')
-                && null !== $variables->offsetGet('port')->default
-            ) {
-                $baseUri .= ':' . $variables['port']->default;
-            }
-
-            if (\array_key_exists('path', $url) && null !== $url['path']) {
-                $baseUri .= '/' . trim($url['path'], '/');
-            }
-
-            return [$baseUri];
-        }
-
-        return [null];
+        return [null !== $baseUri && ServerUrlResolver::isAbsolute($baseUri) ? $baseUri : null];
     }
 }

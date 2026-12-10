@@ -7,6 +7,7 @@ class DeleteRkszonesRealTimeLocationServiceById extends \Jane\Component\OpenApi3
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to Delete RTLS Profile by profile's ID.
      * @param string $zoneId
      * @param string $id
      * @param array{

@@ -6,6 +6,8 @@ class TagsUnassignResources extends \Jane\Generated\DigitalOcean\Runtime\Client\
 {
     protected $tag_id;
     /**
+     * Untag a Resource
+     *
      * Resources can be untagged by sending a DELETE request to
      * `/v2/tags/$TAG_NAME/resources` with an array of json objects containing
      * `resource_id` and `resource_type` attributes.

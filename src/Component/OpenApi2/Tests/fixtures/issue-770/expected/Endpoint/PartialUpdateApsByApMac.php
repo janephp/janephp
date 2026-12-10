@@ -6,6 +6,7 @@ class PartialUpdateApsByApMac extends \Jane\Component\OpenApi3\Tests\Expected\Is
 {
     protected $apMac;
     /**
+     * Use this API command to modify the configuration of an AP.
      * @param string $apMac
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApModifyAP $body
      * @param array{

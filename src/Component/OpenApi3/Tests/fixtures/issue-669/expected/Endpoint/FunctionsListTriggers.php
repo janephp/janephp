@@ -6,6 +6,8 @@ class FunctionsListTriggers extends \Jane\Generated\DigitalOcean\Runtime\Client\
 {
     protected $namespace_id;
     /**
+     * List Triggers
+     *
      * Returns a list of triggers associated with the current user and namespace. To get all triggers, send a GET request to `/v2/functions/namespaces/$NAMESPACE_ID/triggers`.
      * @param string $namespaceId The ID of the namespace to be managed.
      */

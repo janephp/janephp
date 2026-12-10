@@ -7,6 +7,7 @@ class FindRkszonesBonjourFencingPolicyById extends \Jane\Component\OpenApi3\Test
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to retrieve Bonjour Fencing Policy.
      * @param string $zoneId
      * @param string $id
      * @param array{

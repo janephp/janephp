@@ -6,6 +6,7 @@ class PartialUpdateServicesAcctRadiusById extends \Jane\Component\OpenApi3\Tests
 {
     protected $id;
     /**
+     * Use this API command to modify the configuration of a RADIUS accounting service.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceModifyRadiusAccounting $body
      * @param array{

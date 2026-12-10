@@ -6,6 +6,7 @@ class PartialUpdateAvcUserDefinedById extends \Jane\Component\OpenApi3\Tests\Exp
 {
     protected $id;
     /**
+     * Use this API command to modify the configuration on AVC User Defined profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AvcModifyUserDefinedProfile $body
      * @param array{

@@ -7,6 +7,7 @@ class FindRkszonesPortalsWebauthById extends \Jane\Component\OpenApi3\Tests\Expe
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to retrieve a web authentication of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{

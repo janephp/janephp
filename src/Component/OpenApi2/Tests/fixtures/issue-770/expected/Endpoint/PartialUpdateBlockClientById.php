@@ -6,6 +6,7 @@ class PartialUpdateBlockClientById extends \Jane\Component\OpenApi3\Tests\Expect
 {
     protected $id;
     /**
+     * Modify a specific Block Client basic.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyBlockClient $body
      * @param array{

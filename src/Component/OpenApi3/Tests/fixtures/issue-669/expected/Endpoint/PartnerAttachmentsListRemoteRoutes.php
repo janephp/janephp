@@ -6,6 +6,8 @@ class PartnerAttachmentsListRemoteRoutes extends \Jane\Generated\DigitalOcean\Ru
 {
     protected $pa_id;
     /**
+     * List remote routes for a partner attachment
+     *
      * To list all remote routes associated with a partner attachment, send a `GET` request to
      * `/v2/partner_network_connect/attachments/{pa_id}/remote_routes`.
      * @param string $paId A unique identifier for a partner attachment.

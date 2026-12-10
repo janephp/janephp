@@ -6,6 +6,8 @@ class KubernetesDestroyAssociatedResourcesDangerous extends \Jane\Generated\Digi
 {
     protected $cluster_id;
     /**
+     * Delete a Cluster and All of its Associated Resources (Dangerous)
+     *
      * To delete a Kubernetes cluster with all of its associated resources, send a
      * DELETE request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/dangerous`.
      * A 204 status code with no body will be returned in response to a successful request.

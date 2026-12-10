@@ -7,6 +7,8 @@ class InvoicesGetCsvByUUID extends \Jane\Generated\DigitalOcean\Runtime\Client\B
     protected $invoice_uuid;
     protected $accept;
     /**
+     * Retrieve an Invoice CSV by UUID
+     *
      * To retrieve a CSV for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/csv`.
      * @param string $invoiceUuid UUID of the invoice
      * @param array $accept Accept content header application/json|text/csv

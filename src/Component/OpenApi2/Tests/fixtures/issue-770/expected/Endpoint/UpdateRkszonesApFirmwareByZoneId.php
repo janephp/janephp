@@ -6,6 +6,7 @@ class UpdateRkszonesApFirmwareByZoneId extends \Jane\Component\OpenApi3\Tests\Ex
 {
     protected $zoneId;
     /**
+     * Use this API command to change the AP Firmware that belong to a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ZoneModfiyApFirmware $body
      * @param array{

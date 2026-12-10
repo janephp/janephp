@@ -6,6 +6,7 @@ class UserGetByOwnerToken extends \PicturePark\API\Runtime\Client\BaseEndpoint i
 {
     protected $tokenId;
     /**
+     * Get user by owner token
      * @param string $tokenId ID of the owner token.
      */
     public function __construct(string $tokenId)

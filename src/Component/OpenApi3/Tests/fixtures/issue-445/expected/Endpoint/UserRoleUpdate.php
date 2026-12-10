@@ -6,6 +6,8 @@ class UserRoleUpdate extends \PicturePark\API\Runtime\Client\BaseEndpoint implem
 {
     protected $id;
     /**
+     * Update user role
+     *
      * Updates the user role specified by the ID and based on supplied request.
      * @param string $id User role ID.
      * @param \PicturePark\API\Model\UserRoleEditable $requestBody

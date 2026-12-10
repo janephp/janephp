@@ -7,6 +7,7 @@ class DeleteRkszonesApgroupsLteBandLockChannelsById extends \Jane\Component\Open
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to disable LTE band lock channel override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{

@@ -7,6 +7,7 @@ class DeleteRkszonesAaaRadiusStandbyPrimaryById extends \Jane\Component\OpenApi3
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to disable primary server on radius server of a zone for Standby Cluster.
      * @param string $zoneId
      * @param string $id
      * @param array{

@@ -6,6 +6,8 @@ class DatabasesUpdateSqlMode extends \Jane\Generated\DigitalOcean\Runtime\Client
 {
     protected $database_cluster_uuid;
     /**
+     * Update SQL Mode for a Cluster
+     *
      * To configure the SQL modes for an existing MySQL cluster, send a PUT request to `/v2/databases/$DATABASE_ID/sql_mode` specifying the desired modes. See the official MySQL 8 documentation for a [full list of supported SQL modes](https://dev.mysql.com/doc/refman/8.0/en/sql-mode.html#sql-mode-full).
      * A successful request will receive a 204 No Content status code with no body in response.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.

@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class DocumentHistorySearch extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Search
+     *
      * Search the document history as specified in the search request.
      * @param \PicturePark\API\Model\DocumentHistorySearchRequest $requestBody
      */

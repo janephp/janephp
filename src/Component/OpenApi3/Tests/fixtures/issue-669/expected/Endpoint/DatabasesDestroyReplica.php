@@ -7,6 +7,8 @@ class DatabasesDestroyReplica extends \Jane\Generated\DigitalOcean\Runtime\Clien
     protected $database_cluster_uuid;
     protected $replica_name;
     /**
+     * Destroy a Read-only Replica
+     *
      * To destroy a specific read-only replica, send a DELETE request to `/v2/databases/$DATABASE_ID/replicas/$REPLICA_NAME`.
      * **Note**: Read-only replicas are not supported for Caching or Valkey clusters.
      * A status of 204 will be given. This indicates that the request was processed successfully, but that no response body is needed.

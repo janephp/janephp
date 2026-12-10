@@ -6,6 +6,7 @@ class DeleteApsRadioConfigRadio24gProtectionModeByApMac extends \Jane\Component\
 {
     protected $apMac;
     /**
+     * Use this API command to disable 2.4GHz radio protection mode configuration override.The AP will apply its group's or zone's configuration.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

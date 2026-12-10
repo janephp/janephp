@@ -6,6 +6,8 @@ class DatabasesList extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndp
 {
     protected $database_cluster_uuid;
     /**
+     * List All Databases
+     *
      * To list all of the databases in a clusters, send a GET request to
      * `/v2/databases/$DATABASE_ID/dbs`.
      * The result will be a JSON object with a `dbs` key. This will be set to an array

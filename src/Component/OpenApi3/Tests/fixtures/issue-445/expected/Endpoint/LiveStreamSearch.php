@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class LiveStreamSearch extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Search
+     *
      * Search for live stream events with optional parameters to limit time, document type or use more complex filtering.
      * @param \PicturePark\API\Model\LiveStreamSearchRequest $requestBody
      */

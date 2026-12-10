@@ -7,6 +7,8 @@ class DatabasesGetReplica extends \Jane\Generated\DigitalOcean\Runtime\Client\Ba
     protected $database_cluster_uuid;
     protected $replica_name;
     /**
+     * Retrieve an Existing Read-only Replica
+     *
      * To show information about an existing database replica, send a GET request to `/v2/databases/$DATABASE_ID/replicas/$REPLICA_NAME`.
      * **Note**: Read-only replicas are not supported for Caching or Valkey clusters.
      * The response will be a JSON object with a `replica key`. This will be set to an object containing the standard database replica attributes.

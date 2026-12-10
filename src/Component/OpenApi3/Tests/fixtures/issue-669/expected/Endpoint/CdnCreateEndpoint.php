@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class CdnCreateEndpoint extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create a New CDN Endpoint
+     *
      * To create a new CDN endpoint, send a POST request to `/v2/cdn/endpoints`. The
      * origin attribute must be set to the fully qualified domain name (FQDN) of a
      * DigitalOcean Space. Optionally, the TTL may be configured by setting the `ttl`

@@ -5,6 +5,8 @@ namespace Docker\Api\Endpoint;
 class ImageGetAll extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * Export several images
+     *
      * Get a tarball containing all images and metadata for several image
      * repositories.
      *

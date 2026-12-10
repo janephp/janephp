@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class CertificatesList extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List All Certificates
+     *
      * To list all of the certificates available on your account, send a GET request to `/v2/certificates`.
      * @param array{
      *    "per_page"?: int, //Number of items returned per page

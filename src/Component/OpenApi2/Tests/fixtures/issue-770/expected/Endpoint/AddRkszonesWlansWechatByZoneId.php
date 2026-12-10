@@ -6,6 +6,7 @@ class AddRkszonesWlansWechatByZoneId extends \Jane\Component\OpenApi3\Tests\Expe
 {
     protected $zoneId;
     /**
+     * Use this API command to create a new wechat WLAN.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateWechatWlan $body
      * @param array{

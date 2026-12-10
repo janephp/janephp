@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class SchemaPermissionSetSearch extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Search schema permission set
+     *
      * Searches schema permission sets as specified in the search request.
      * @param \PicturePark\API\Model\PermissionSetSearchRequest $requestBody
      */

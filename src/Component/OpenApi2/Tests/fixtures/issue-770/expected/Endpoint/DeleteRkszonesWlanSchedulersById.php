@@ -7,6 +7,7 @@ class DeleteRkszonesWlanSchedulersById extends \Jane\Component\OpenApi3\Tests\Ex
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to delete a WLAN schedule.
      * @param string $zoneId
      * @param string $id
      * @param array{

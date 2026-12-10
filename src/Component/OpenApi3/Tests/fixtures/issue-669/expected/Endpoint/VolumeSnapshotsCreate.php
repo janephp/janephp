@@ -6,6 +6,8 @@ class VolumeSnapshotsCreate extends \Jane\Generated\DigitalOcean\Runtime\Client\
 {
     protected $volume_id;
     /**
+     * Create Snapshot from a Volume
+     *
      * To create a snapshot from a volume, sent a POST request to `/v2/volumes/$VOLUME_ID/snapshots`.
      * @param string $volumeId The ID of the block storage volume.
      * @param \Jane\Generated\DigitalOcean\Model\V2VolumesVolumeIdSnapshotsPostBody $requestBody

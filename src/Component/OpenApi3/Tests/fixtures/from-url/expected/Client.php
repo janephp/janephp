@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\Expected\FromUrl;
 class Client extends \Jane\Component\OpenApi3\Tests\Expected\FromUrl\Runtime\Client\Client
 {
     /**
+     * List all pets
      * @param array{
      *    "limit"?: int, //How many items to return at one time (max 100)
      * } $queryParameters
@@ -17,6 +18,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\FromUrl\Runtime\Cli
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\FromUrl\Endpoint\ListPets($queryParameters));
     }
     /**
+     * Create a pet
      * @param \Jane\Component\OpenApi3\Tests\Expected\FromUrl\Model\Pet $requestBody
      * @throws \Jane\Component\OpenApi3\Tests\Expected\FromUrl\Exception\BadResponseException
      *
@@ -27,6 +29,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\FromUrl\Runtime\Cli
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\FromUrl\Endpoint\CreatePets($requestBody));
     }
     /**
+     * Info for a specific pet
      * @param string $petId The id of the pet to retrieve
      * @throws \Jane\Component\OpenApi3\Tests\Expected\FromUrl\Exception\BadResponseException
      *

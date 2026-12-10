@@ -7,6 +7,7 @@ class DeleteRkszonesProfileEthernetPortById extends \Jane\Component\OpenApi3\Tes
     protected $zoneId;
     protected $id;
     /**
+     * Delete Ethernet Port Porfile.
      * @param string $zoneId
      * @param string $id
      * @param array{

@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class NfsListSnapshot extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List NFS snapshots per region
+     *
      * To list all NFS snapshots, send a GET request to `/v2/nfs/snapshots?region=${region}&share_id={share_id}`.
      * A successful request will return all NFS snapshots belonging to the authenticated user in the specified region.
      * Optionally, you can filter snapshots by a specific NFS share by including the `share_id` query parameter.

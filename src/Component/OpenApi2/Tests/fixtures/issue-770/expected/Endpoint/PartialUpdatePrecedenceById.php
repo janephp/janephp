@@ -6,6 +6,7 @@ class PartialUpdatePrecedenceById extends \Jane\Component\OpenApi3\Tests\Expecte
 {
     protected $id;
     /**
+     * Use this API command to Modify Precedence Profile by profile's ID.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileUpdatePrecedenceProfile $body
      * @param array{

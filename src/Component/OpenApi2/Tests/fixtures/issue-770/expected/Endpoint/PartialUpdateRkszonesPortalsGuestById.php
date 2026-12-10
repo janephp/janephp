@@ -7,6 +7,7 @@ class PartialUpdateRkszonesPortalsGuestById extends \Jane\Component\OpenApi3\Tes
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to modify the configuration on guest access of a zone.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceModifyGuestAccess $body

@@ -6,6 +6,8 @@ class ListItemUpdate extends \PicturePark\API\Runtime\Client\BaseEndpoint implem
 {
     protected $id;
     /**
+     * Update list item
+     *
      * Updates a single list item.
      * @param string $id The list item ID.
      * @param \PicturePark\API\Model\ListItemUpdateRequest $requestBody

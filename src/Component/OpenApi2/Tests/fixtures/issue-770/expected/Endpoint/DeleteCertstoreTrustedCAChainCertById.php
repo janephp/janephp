@@ -6,6 +6,7 @@ class DeleteCertstoreTrustedCAChainCertById extends \Jane\Component\OpenApi3\Tes
 {
     protected $id;
     /**
+     * Use this API command to delete a trusted CA chain certificate.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

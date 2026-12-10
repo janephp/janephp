@@ -7,6 +7,7 @@ class DeleteRkszonesAaaRadiusSecondaryById extends \Jane\Component\OpenApi3\Test
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to disable secondary server on radius server of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{

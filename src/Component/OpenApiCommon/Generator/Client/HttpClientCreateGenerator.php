@@ -16,8 +16,9 @@ trait HttpClientCreateGenerator
     protected function getHttpClientCreateExpr(Context $context): array
     {
         $openApi = $context->getCurrentSchema()->getParsed();
+        $origin = $context->getCurrentSchema()->getOrigin();
 
-        if (!$this->needsServerPlugins($openApi)) {
+        if (!$this->needsServerPlugins($openApi, $origin)) {
             return [
                 $this->createHttpClientDefaultStmt(),
                 new Stmt\Expression(new Expr\Assign(
@@ -38,7 +39,7 @@ trait HttpClientCreateGenerator
             new Stmt\If_(
                 new Expr\Variable('applyServerPlugins'),
                 [
-                    'stmts' => $this->getServerPluginsStatements($openApi),
+                    'stmts' => $this->getServerPluginsStatements($openApi, $origin),
                 ]
             ),
             $this->createAdditionalPluginsMergeStmt(),

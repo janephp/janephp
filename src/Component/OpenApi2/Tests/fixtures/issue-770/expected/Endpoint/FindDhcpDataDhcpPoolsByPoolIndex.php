@@ -7,6 +7,7 @@ class FindDhcpDataDhcpPoolsByPoolIndex extends \Jane\Component\OpenApi3\Tests\Ex
     protected $apMac;
     protected $poolIndex;
     /**
+     * Use this API command to get AP DHCP Pool Usage by pool's index.
      * @param string $apMac
      * @param string $poolIndex
      * @param array{

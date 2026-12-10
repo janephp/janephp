@@ -6,6 +6,7 @@ class BusinessProcessGet extends \PicturePark\API\Runtime\Client\BaseEndpoint im
 {
     protected $id;
     /**
+     * Get business process
      * @param string $id The business process id.
      */
     public function __construct(string $id)

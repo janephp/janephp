@@ -6,6 +6,8 @@ class GenaiCancelIndexingJob extends \Jane\Generated\DigitalOcean\Runtime\Client
 {
     protected $uuid;
     /**
+     * Cancel Indexing Job for a Knowledge Base
+     *
      * To cancel an indexing job for a knowledge base, send a PUT request to `/v2/gen-ai/indexing_jobs/{uuid}/cancel`.
      * @param string $uuid A unique identifier for an indexing job.
      * @param null|\Jane\Generated\DigitalOcean\Model\ApiCancelKnowledgeBaseIndexingJobInputPublic $requestBody

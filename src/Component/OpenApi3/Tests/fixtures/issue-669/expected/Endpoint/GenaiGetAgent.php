@@ -6,6 +6,8 @@ class GenaiGetAgent extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndp
 {
     protected $uuid;
     /**
+     * Retrieve an Existing Agent
+     *
      * To retrieve details of an agent, GET request to `/v2/gen-ai/agents/{uuid}`. The response body is a JSON object containing the agent.
      * @param string $uuid Unique agent id
      */

@@ -6,6 +6,7 @@ class AddRkszonesWlansWispr8021XByZoneId extends \Jane\Component\OpenApi3\Tests\
 {
     protected $zoneId;
     /**
+     * Use this API command to create a new hotspot (WISPr) with 802.1X WLAN.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateHotspotWlan $body
      * @param array{

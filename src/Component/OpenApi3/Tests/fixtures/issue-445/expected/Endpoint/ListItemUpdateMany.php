@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ListItemUpdateMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Update multiple list items
+     *
      * The operation is executed asynchronous and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\ListItemUpdateManyRequest $requestBody
      */

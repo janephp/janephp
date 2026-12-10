@@ -6,6 +6,7 @@ class FindRkszonesDevicePolicyByZoneId extends \Jane\Component\OpenApi3\Tests\Ex
 {
     protected $zoneId;
     /**
+     * Retrieve a list of Device Policy Profiles within a zone (for Firmware Versions less than 5.2).
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

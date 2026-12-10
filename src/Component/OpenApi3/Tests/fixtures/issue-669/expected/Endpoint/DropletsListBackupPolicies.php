@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class DropletsListBackupPolicies extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List Backup Policies for All Existing Droplets
+     *
      * To list information about the backup policies for all Droplets in the account,
      * send a GET request to `/v2/droplets/backups/policies`.
      * @param array{

@@ -7,6 +7,7 @@ class PartialUpdateRkszonesClientIsolationWhitelistById extends \Jane\Component\
     protected $zoneId;
     protected $id;
     /**
+     * Modify a specific Client Isolation Whitelist basic.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyClientIsolationWhitelist $body

@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class ReservedIPsCreate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create a New Reserved IP
+     *
      * On creation, a reserved IP must be either assigned to a Droplet or reserved to a region.
      * * To create a new reserved IP assigned to a Droplet, send a POST
      *   request to `/v2/reserved_ips` with the `droplet_id` attribute.

@@ -7,6 +7,8 @@ class UptimeGetAlert extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEnd
     protected $check_id;
     protected $alert_id;
     /**
+     * Retrieve an Existing Alert
+     *
      * To show information about an existing alert, send a GET request to `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`.
      * @param string $checkId A unique identifier for a check.
      * @param string $alertId A unique identifier for an alert.

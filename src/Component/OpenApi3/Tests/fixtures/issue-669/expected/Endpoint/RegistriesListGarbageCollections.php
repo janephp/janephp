@@ -6,6 +6,8 @@ class RegistriesListGarbageCollections extends \Jane\Generated\DigitalOcean\Runt
 {
     protected $registry_name;
     /**
+     * [Public Preview] List Garbage Collections
+     *
      * To get information about past garbage collections for a registry, send a GET request to `/v2/registry/$REGISTRY_NAME/garbage-collections`.
      * @param string $registryName The name of a container registry.
      * @param array{

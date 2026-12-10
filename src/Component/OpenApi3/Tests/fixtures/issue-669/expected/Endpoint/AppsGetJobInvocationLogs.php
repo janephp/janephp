@@ -8,6 +8,8 @@ class AppsGetJobInvocationLogs extends \Jane\Generated\DigitalOcean\Runtime\Clie
     protected $job_name;
     protected $job_invocation_id;
     /**
+     * Retrieve Job Invocation Logs
+     *
      * Retrieve the logs of a past, in-progress, or active deployment. If a component name is specified, the logs will be limited to only that component. If deployment is omitted the active deployment will be selected (if available). The response will include links to either real-time logs of an in-progress or active deployment or archived logs of a past deployment.
      * @param string $appId The app ID
      * @param string $jobName The job name to list job invocations for.

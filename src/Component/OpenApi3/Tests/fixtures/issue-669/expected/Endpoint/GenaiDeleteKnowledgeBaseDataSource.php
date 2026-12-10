@@ -7,6 +7,8 @@ class GenaiDeleteKnowledgeBaseDataSource extends \Jane\Generated\DigitalOcean\Ru
     protected $knowledge_base_uuid;
     protected $data_source_uuid;
     /**
+     * Delete a Data Source from a Knowledge Base
+     *
      * To delete a data source from a knowledge base, send a DELETE request to `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}`.
      * @param string $knowledgeBaseUuid Knowledge base id
      * @param string $dataSourceUuid Data source id

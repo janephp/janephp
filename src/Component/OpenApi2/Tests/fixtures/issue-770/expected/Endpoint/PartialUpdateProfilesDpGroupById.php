@@ -6,6 +6,7 @@ class PartialUpdateProfilesDpGroupById extends \Jane\Component\OpenApi3\Tests\Ex
 {
     protected $id;
     /**
+     * Use this API command to modify DP Group.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyDPGroup $body
      * @param array{

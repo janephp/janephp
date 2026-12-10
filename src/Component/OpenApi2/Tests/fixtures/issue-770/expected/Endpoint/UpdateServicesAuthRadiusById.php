@@ -6,6 +6,7 @@ class UpdateServicesAuthRadiusById extends \Jane\Component\OpenApi3\Tests\Expect
 {
     protected $id;
     /**
+     * Use this API command to modify entire RADIUS authentication service.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceModifyEntireRadiusAuthentication $body
      * @param array{

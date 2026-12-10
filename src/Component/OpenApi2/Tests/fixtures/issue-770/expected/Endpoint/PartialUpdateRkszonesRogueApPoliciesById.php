@@ -7,6 +7,7 @@ class PartialUpdateRkszonesRogueApPoliciesById extends \Jane\Component\OpenApi3\
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to modify rogue AP policy.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileUpdateRogueApPolicy $body

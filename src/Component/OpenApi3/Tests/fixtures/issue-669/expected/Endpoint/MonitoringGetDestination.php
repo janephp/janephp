@@ -6,6 +6,8 @@ class MonitoringGetDestination extends \Jane\Generated\DigitalOcean\Runtime\Clie
 {
     protected $destination_uuid;
     /**
+     * Get Logging Destination
+     *
      * To get the details of a destination, send a GET request to `/v2/monitoring/sinks/destinations/${destination_uuid}`.
      * @param string $destinationUuid A unique identifier for a destination.
      */

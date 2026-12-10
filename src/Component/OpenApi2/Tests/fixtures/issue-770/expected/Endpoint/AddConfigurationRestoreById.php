@@ -6,6 +6,7 @@ class AddConfigurationRestoreById extends \Jane\Component\OpenApi3\Tests\Expecte
 {
     protected $id;
     /**
+     * Restore system configuration with specified backupUUID.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationRestoreConfigurationBackup $body
      * @param array{

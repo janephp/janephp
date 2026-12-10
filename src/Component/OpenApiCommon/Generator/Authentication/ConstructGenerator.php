@@ -18,7 +18,7 @@ trait ConstructGenerator
         switch ($securityScheme->getType()) {
             case SecuritySchemeGuess::TYPE_HTTP:
                 $object = $securityScheme->getObject();
-                $scheme = \is_object($object) ? (($object->scheme ?? null) ?? 'Bearer') : 'Bearer';
+                $scheme = $securityScheme->getScheme() ?? (\is_object($object) ? (($object->scheme ?? null) ?? 'Bearer') : 'Bearer');
                 $scheme = ucfirst(mb_strtolower($scheme));
 
                 switch ($scheme) {

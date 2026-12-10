@@ -7,6 +7,8 @@ class FloatingIPsActionGet extends \Jane\Generated\DigitalOcean\Runtime\Client\B
     protected $floating_ip;
     protected $action_id;
     /**
+     * Retrieve an Existing Floating IP Action
+     *
      * To retrieve the status of a floating IP action, send a GET request to `/v2/floating_ips/$FLOATING_IP/actions/$ACTION_ID`.
      * @param string $floatingIp A floating IP address.
      * @param int $actionId A unique numeric ID that can be used to identify and reference an action.

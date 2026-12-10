@@ -6,6 +6,8 @@ class ContainerTop extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
 {
     protected $id;
     /**
+     * List processes running inside a container
+     *
      * On Unix systems, this is done by running the `ps` command. This endpoint
      * is not supported on Windows.
      *

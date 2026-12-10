@@ -6,6 +6,8 @@ class AddOrDeleteRules extends \Jane\OpenApi3\Tests\Expected\WhitelistedPathsArr
 {
     protected $accept;
     /**
+     * Add or delete rules from a user's active rule set.
+     *
      * Add or delete rules from a user's active rule set. Users can provide unique, optionally tagged rules to add. Users can delete their entire rule set or a subset specified by rule ids or values.
      * @param mixed $requestBody
      * @param array{

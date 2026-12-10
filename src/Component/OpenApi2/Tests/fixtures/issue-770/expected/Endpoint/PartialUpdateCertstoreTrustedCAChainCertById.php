@@ -6,6 +6,7 @@ class PartialUpdateCertstoreTrustedCAChainCertById extends \Jane\Component\OpenA
 {
     protected $id;
     /**
+     * Use this API command to patch a trusted CA chain certificates.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CertificateModifyTrustedCAChain $body
      * @param array{

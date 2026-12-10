@@ -5,6 +5,10 @@ namespace Jane\OpenApi2\Tests\Expected\WhitelistedPaths;
 class Client extends \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Runtime\Client\Client
 {
     /**
+     * Retrieve a company
+     *
+     * Retrieves the company for the currently authenticated user. Returns a
+     * company object and a 200 OK response code.
      *
      * @return \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Company|\Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\Error
      */
@@ -13,6 +17,8 @@ class Client extends \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Runtime\Clie
         return $this->executeEndpoint(new \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Endpoint\RetrieveCompany());
     }
     /**
+     * Update a company
+     *
      * Updates the company setting the values of the parameters passed. Any parameters not provided will be left unchanged. Returns a company object and a 200 OK response code if the call succeeded.
      * @param \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\CompanyPatchBody $payload json payload
      *
@@ -23,6 +29,8 @@ class Client extends \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Runtime\Clie
         return $this->executeEndpoint(new \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Endpoint\UpdateCompany($payload));
     }
     /**
+     * List all projects
+     *
      * Returns a list of your projects. The projects are returned sorted by creation date, with the most recently created projects appearing first.
      *
      * The response contains an object with a projects property that contains an array of up to per_page projects. Each entry in the array is a separate project object. If no more projects are available, the resulting array will be empty. Several additional pagination properties are included in the response to simplify paginating your projects.
@@ -41,6 +49,8 @@ class Client extends \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Runtime\Clie
         return $this->executeEndpoint(new \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Endpoint\ListProjects($queryParameters));
     }
     /**
+     * Create a project
+     *
      * Creates a new project object. Returns a project object and a 201 Created response code if the call succeeded.
      * @param \Jane\OpenApi2\Tests\Expected\WhitelistedPaths\Model\ProjectsPostBody $payload json payload
      *

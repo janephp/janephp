@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class ReservedIPsList extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List All Reserved IPs
+     *
      * To list all of the reserved IPs available on your account, send a GET request to `/v2/reserved_ips`.
      * @param array{
      *    "per_page"?: int, //Number of items returned per page

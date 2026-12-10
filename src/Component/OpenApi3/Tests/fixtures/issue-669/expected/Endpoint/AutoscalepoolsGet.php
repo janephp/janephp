@@ -6,6 +6,8 @@ class AutoscalepoolsGet extends \Jane\Generated\DigitalOcean\Runtime\Client\Base
 {
     protected $autoscale_pool_id;
     /**
+     * Retrieve an Existing Autoscale Pool
+     *
      * To show information about an individual autoscale pool, send a GET request to
      * `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID`.
      * @param string $autoscalePoolId A unique identifier for an autoscale pool.

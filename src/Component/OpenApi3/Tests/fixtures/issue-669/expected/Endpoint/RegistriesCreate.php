@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class RegistriesCreate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * [Public Preview] Create Container Registry
+     *
      * To create your container registry, send a POST request to `/v2/registries`.
      * The `name` becomes part of the URL for images stored in the registry. For
      * example, if your registry is called `example`, an image in it will have the

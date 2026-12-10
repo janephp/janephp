@@ -5,6 +5,7 @@ namespace Gounlaf\JanephpBug;
 class Client extends \Gounlaf\JanephpBug\Runtime\Client\Client
 {
     /**
+     * Update (partially) an entity
      * @param int $id ID of the entity
      * @param \Gounlaf\JanephpBug\Model\PatchableEntity $requestBody
      * @throws \Gounlaf\JanephpBug\Exception\PatchEntityBadRequestException

@@ -7,6 +7,7 @@ class FindRkszonesRealTimeLocationServiceById extends \Jane\Component\OpenApi3\T
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to Get RTLS Profile by profile's ID.
      * @param string $zoneId
      * @param string $id
      * @param array{

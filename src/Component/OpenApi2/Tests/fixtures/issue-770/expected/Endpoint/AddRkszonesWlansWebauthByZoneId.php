@@ -6,6 +6,7 @@ class AddRkszonesWlansWebauthByZoneId extends \Jane\Component\OpenApi3\Tests\Exp
 {
     protected $zoneId;
     /**
+     * Use this API command to creates new web authentication WLAN.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateWebAuthWlan $body
      * @param array{

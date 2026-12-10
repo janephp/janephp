@@ -6,6 +6,7 @@ class FindApplicationsDownloadsnapByBladeUUID extends \Jane\Component\OpenApi3\T
 {
     protected $bladeUUID;
     /**
+     * Use this API command to download snapshot logs.
      * @param string $bladeUUID
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

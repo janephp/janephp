@@ -6,6 +6,8 @@ class KubernetesGetClusterLintResults extends \Jane\Generated\DigitalOcean\Runti
 {
     protected $cluster_id;
     /**
+     * Fetch Clusterlint Diagnostics for a Kubernetes Cluster
+     *
      * To request clusterlint diagnostics for your cluster, send a GET request to
      * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/clusterlint`. If the `run_id` query
      * parameter is provided, then the diagnostics for the specific run is fetched.

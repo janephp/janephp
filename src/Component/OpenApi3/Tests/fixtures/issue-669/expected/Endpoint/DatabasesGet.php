@@ -7,6 +7,8 @@ class DatabasesGet extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpo
     protected $database_cluster_uuid;
     protected $database_name;
     /**
+     * Retrieve an Existing Database
+     *
      * To show information about an existing database cluster, send a GET request to
      * `/v2/databases/$DATABASE_ID/dbs/$DB_NAME`.
      * Note: Database management is not supported for Caching or Valkey clusters.

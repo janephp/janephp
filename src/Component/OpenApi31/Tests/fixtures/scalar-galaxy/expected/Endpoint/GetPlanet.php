@@ -7,6 +7,8 @@ class GetPlanet extends \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Ru
     protected $planetId;
     protected $accept;
     /**
+     * Get a planet
+     *
      * You'll better learn a little bit more about the planets. It might come in handy once space travel is available for everyone.
      * @param int $planetId The ID of the planet to get
      * @param array $accept Accept content header application/json|application/xml

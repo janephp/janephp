@@ -6,6 +6,7 @@ class NodeDelete extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Doc
 {
     protected $id;
     /**
+     * Delete a node
      * @param string $id The ID or name of the node
      * @param array{
      *    "force"?: bool, //Force remove a node from the swarm

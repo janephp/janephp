@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\ExpectedIssue793;
 class Client extends \Jane\Component\OpenApi3\Tests\ExpectedIssue793\Runtime\Client\Client
 {
     /**
+     * Upload file
      * @param null|\Jane\Component\OpenApi3\Tests\ExpectedIssue793\Model\FilePostBody $requestBody
      * @throws \Jane\Component\OpenApi3\Tests\ExpectedIssue793\Exception\BadResponseException
      *

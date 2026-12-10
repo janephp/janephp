@@ -6,6 +6,8 @@ class FunctionsGetNamespace extends \Jane\Generated\DigitalOcean\Runtime\Client\
 {
     protected $namespace_id;
     /**
+     * Get Namespace
+     *
      * Gets the namespace details for the given namespace UUID. To get namespace details, send a GET request to `/v2/functions/namespaces/$NAMESPACE_ID` with no parameters.
      * @param string $namespaceId The ID of the namespace to be managed.
      */

@@ -145,6 +145,6 @@ Entries referencing an unknown scheme `type`, or missing the fields required by
 their type (`name` / `in` for `apiKey`, `scheme` for `http` in OpenAPI 3.0.x,
 `flows` for `oauth2`, ...), are rejected the same way. Scheme types that are
 valid but produce no authentication classes with Jane (`oauth2`,
-`openIdConnect`, ...) remain accepted.
+`openIdConnect`, ...) remain accepted, with a warning.
 
 

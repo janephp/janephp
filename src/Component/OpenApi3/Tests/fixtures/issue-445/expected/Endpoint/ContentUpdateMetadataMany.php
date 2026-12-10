@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ContentUpdateMetadataMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Update multiple content metadata
+     *
      * Updates metadata layers of multiple contents. For file-less contents, the contents itself can be updated a swell.
      * See [ShouldUpdateMetadata](https://github.com/Picturepark/Picturepark.SDK.DotNet/blob/master/src/Picturepark.SDK.V1.Tests/Clients/ContentTests.cs) tests.
      * The operation is executed asynchronous and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.

@@ -7,6 +7,8 @@ class AppsAssignAlertDestinations extends \Jane\Generated\DigitalOcean\Runtime\C
     protected $app_id;
     protected $alert_id;
     /**
+     * Update destinations for alerts
+     *
      * Updates the emails and slack webhook destinations for app alerts. Emails must be associated to a user with access to the app.
      * @param string $appId The app ID
      * @param string $alertId The alert ID

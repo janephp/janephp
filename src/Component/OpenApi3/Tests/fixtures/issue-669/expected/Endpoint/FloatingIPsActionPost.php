@@ -6,6 +6,8 @@ class FloatingIPsActionPost extends \Jane\Generated\DigitalOcean\Runtime\Client\
 {
     protected $floating_ip;
     /**
+     * Initiate a Floating IP Action
+     *
      * To initiate an action on a floating IP send a POST request to
      * `/v2/floating_ips/$FLOATING_IP/actions`. In the JSON body to the request,
      * set the `type` attribute to on of the supported action types:

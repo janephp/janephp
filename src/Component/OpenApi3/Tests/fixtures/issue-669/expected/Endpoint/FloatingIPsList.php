@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class FloatingIPsList extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List All Floating IPs
+     *
      * To list all of the floating IPs available on your account, send a GET request to `/v2/floating_ips`.
      * @param array{
      *    "per_page"?: int, //Number of items returned per page

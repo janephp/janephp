@@ -6,6 +6,7 @@ class FindNetworkSegmentationById extends \Jane\Component\OpenApi3\Tests\Expecte
 {
     protected $id;
     /**
+     * Use this API command to retrieve network segmentation profile by id
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

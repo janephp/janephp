@@ -6,6 +6,8 @@ class SchemaPermissionSetDelete extends \PicturePark\API\Runtime\Client\BaseEndp
 {
     protected $id;
     /**
+     * Delete schema permission set
+     *
      * Deletes the schema permission set specified by the ID.
      * @param string $id Schema permission set ID.
      */

@@ -6,6 +6,8 @@ class CdnUpdateEndpoints extends \Jane\Generated\DigitalOcean\Runtime\Client\Bas
 {
     protected $cdn_id;
     /**
+     * Update a CDN Endpoint
+     *
      * To update the TTL, certificate ID, or the FQDN of the custom subdomain for
      * an existing CDN endpoint, send a PUT request to
      * `/v2/cdn/endpoints/$ENDPOINT_ID`.

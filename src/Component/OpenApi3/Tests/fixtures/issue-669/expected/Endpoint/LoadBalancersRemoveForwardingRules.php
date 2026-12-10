@@ -6,6 +6,8 @@ class LoadBalancersRemoveForwardingRules extends \Jane\Generated\DigitalOcean\Ru
 {
     protected $lb_id;
     /**
+     * Remove Forwarding Rules from a Load Balancer
+     *
      * To remove forwarding rules from a load balancer instance, send a DELETE
      * request to `/v2/load_balancers/$LOAD_BALANCER_ID/forwarding_rules`. In the
      * body of the request, there should be a `forwarding_rules` attribute containing

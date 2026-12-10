@@ -6,6 +6,7 @@ class PartialUpdateProfilesTunnelIpsecById extends \Jane\Component\OpenApi3\Test
 {
     protected $id;
     /**
+     * Modify a specific ipsec basic.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyIpsecProfile $body
      * @param array{

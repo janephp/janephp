@@ -6,6 +6,8 @@ class DropletsGetBackupPolicy extends \Jane\Generated\DigitalOcean\Runtime\Clien
 {
     protected $droplet_id;
     /**
+     * Retrieve the Backup Policy for an Existing Droplet
+     *
      * To show information about an individual Droplet's backup policy, send a GET
      * request to `/v2/droplets/$DROPLET_ID/backups/policy`.
      * @param int $dropletId A unique identifier for a Droplet instance.

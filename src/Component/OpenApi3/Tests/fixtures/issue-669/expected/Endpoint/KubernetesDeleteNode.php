@@ -8,6 +8,8 @@ class KubernetesDeleteNode extends \Jane\Generated\DigitalOcean\Runtime\Client\B
     protected $node_pool_id;
     protected $node_id;
     /**
+     * Delete a Node in a Kubernetes Cluster
+     *
      * To delete a single node in a pool, send a DELETE request to
      * `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID/nodes/$NODE_ID`.
      * Appending the `skip_drain=1` query parameter to the request causes node

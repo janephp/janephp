@@ -6,6 +6,8 @@ class ListItemDelete extends \PicturePark\API\Runtime\Client\BaseEndpoint implem
 {
     protected $id;
     /**
+     * Delete list item
+     *
      * Deletes a list item. The lifecycle is changed to Inactive. After a customer instance specified time (default 30 days), the list item and all related files will be deleted.
      * @param string $id The ID of the list item to delete.
      * @param array{

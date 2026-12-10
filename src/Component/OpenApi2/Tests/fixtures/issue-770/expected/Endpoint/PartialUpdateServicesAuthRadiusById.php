@@ -6,6 +6,7 @@ class PartialUpdateServicesAuthRadiusById extends \Jane\Component\OpenApi3\Tests
 {
     protected $id;
     /**
+     * Use this API command to modify the configuration of a RADIUS authentication service.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ServiceModifyRadiusAuthentication $body
      * @param array{

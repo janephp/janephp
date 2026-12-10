@@ -7,6 +7,7 @@ class UpdateRkszonesAaaHttp2ById extends \Jane\Component\OpenApi3\Tests\Expected
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to modify the configuration on HTTP2 server of a zone by complete attributes.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AaaModifyHttp2Server $body

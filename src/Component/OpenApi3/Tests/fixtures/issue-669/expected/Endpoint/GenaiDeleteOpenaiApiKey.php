@@ -6,6 +6,8 @@ class GenaiDeleteOpenaiApiKey extends \Jane\Generated\DigitalOcean\Runtime\Clien
 {
     protected $api_key_uuid;
     /**
+     * Delete OpenAI API Key
+     *
      * To delete an OpenAI API key, send a DELETE request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
      * @param string $apiKeyUuid API key ID
      */

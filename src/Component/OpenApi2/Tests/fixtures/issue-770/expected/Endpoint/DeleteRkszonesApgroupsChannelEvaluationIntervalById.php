@@ -7,6 +7,7 @@ class DeleteRkszonesApgroupsChannelEvaluationIntervalById extends \Jane\Componen
     protected $zoneId;
     protected $id;
     /**
+     * Disable Channel Evaluation Interval Override of an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{

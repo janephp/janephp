@@ -6,6 +6,8 @@ class FirewallsDeleteRules extends \Jane\Generated\DigitalOcean\Runtime\Client\B
 {
     protected $firewall_id;
     /**
+     * Remove Rules from a Firewall
+     *
      * To remove access rules from a firewall, send a DELETE request to
      * `/v2/firewalls/$FIREWALL_ID/rules`. The body of the request may include an
      * `inbound_rules` and/or `outbound_rules` attribute containing an array of rules

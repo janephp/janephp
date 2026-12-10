@@ -6,6 +6,8 @@ class GetStations extends \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\R
 {
     protected $accept;
     /**
+     * Get a list of train stations
+     *
      * Returns a paginated and searchable list of all train stations.
      * @param array{
      *    "page"?: int, //The page number to return

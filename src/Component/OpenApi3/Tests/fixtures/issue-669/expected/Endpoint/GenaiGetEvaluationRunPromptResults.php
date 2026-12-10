@@ -7,6 +7,8 @@ class GenaiGetEvaluationRunPromptResults extends \Jane\Generated\DigitalOcean\Ru
     protected $evaluation_run_uuid;
     protected $prompt_id;
     /**
+     * Retrieve Results of an Evaluation Run Prompt
+     *
      * To retrieve results of an evaluation run, send a GET request to `/v2/gen-ai/evaluation_runs/{evaluation_run_uuid}/results/{prompt_id}`.
      * @param string $evaluationRunUuid Evaluation run UUID.
      * @param int $promptId Prompt ID to get results for.

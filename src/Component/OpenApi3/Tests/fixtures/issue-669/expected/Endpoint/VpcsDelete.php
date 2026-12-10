@@ -6,6 +6,8 @@ class VpcsDelete extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoin
 {
     protected $vpc_id;
     /**
+     * Delete a VPC
+     *
      * To delete a VPC, send a DELETE request to `/v2/vpcs/$VPC_ID`. A 204 status
      * code with no body will be returned in response to a successful request.
      * The default VPC for a region can not be deleted. Additionally, a VPC can only

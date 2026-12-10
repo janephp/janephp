@@ -6,6 +6,8 @@ class ContentPermissionSetUpdate extends \PicturePark\API\Runtime\Client\BaseEnd
 {
     protected $id;
     /**
+     * Update content permission set
+     *
      * Updates the content permission set specified by the ID and based on supplied request.
      * @param string $id Content permission set ID.
      * @param \PicturePark\API\Model\ContentPermissionSetUpdateRequest $requestBody

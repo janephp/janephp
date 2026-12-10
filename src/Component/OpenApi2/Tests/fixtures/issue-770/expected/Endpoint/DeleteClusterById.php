@@ -6,6 +6,7 @@ class DeleteClusterById extends \Jane\Component\OpenApi3\Tests\Expected\Issue770
 {
     protected $id___;
     /**
+     * Delete cluster backup by ID.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

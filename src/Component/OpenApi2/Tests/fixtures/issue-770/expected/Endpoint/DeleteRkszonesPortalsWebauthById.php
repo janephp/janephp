@@ -7,6 +7,7 @@ class DeleteRkszonesPortalsWebauthById extends \Jane\Component\OpenApi3\Tests\Ex
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to delete an web authentication of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{

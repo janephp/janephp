@@ -6,6 +6,8 @@ class AppsGetInstanceSize extends \Jane\Generated\DigitalOcean\Runtime\Client\Ba
 {
     protected $slug;
     /**
+     * Retrieve an Instance Size
+     *
      * Retrieve information about a specific instance size for `service`, `worker`, and `job` components.
      * @param string $slug The slug of the instance size
      */

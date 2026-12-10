@@ -5,6 +5,7 @@ namespace PicturePark\API\Endpoint;
 class SchemaGetManyReferenced extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Gets all schemas referenced by the schemas specified in
      * @param array{
      *    "ids"?: array, //The schema IDs.
      * } $queryParameters

@@ -6,6 +6,8 @@ class DatabasesListConnectionPools extends \Jane\Generated\DigitalOcean\Runtime\
 {
     protected $database_cluster_uuid;
     /**
+     * List Connection Pools (PostgreSQL)
+     *
      * To list all of the connection pools available to a PostgreSQL database cluster, send a GET request to `/v2/databases/$DATABASE_ID/pools`.
      * The result will be a JSON object with a `pools` key. This will be set to an array of connection pool objects.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.

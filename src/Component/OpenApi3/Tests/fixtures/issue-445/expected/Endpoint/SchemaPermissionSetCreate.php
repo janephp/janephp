@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class SchemaPermissionSetCreate extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Create schema permission set
+     *
      * Creates new schema permission set based on supplied request.
      * @param \PicturePark\API\Model\SchemaPermissionSetCreateRequest $requestBody
      */

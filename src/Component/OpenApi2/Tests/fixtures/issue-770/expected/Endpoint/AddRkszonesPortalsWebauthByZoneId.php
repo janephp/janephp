@@ -6,6 +6,7 @@ class AddRkszonesPortalsWebauthByZoneId extends \Jane\Component\OpenApi3\Tests\E
 {
     protected $zoneId;
     /**
+     * Use this API command to create a new web authentication of a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateWebAuthentication $body
      * @param array{

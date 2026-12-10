@@ -6,6 +6,8 @@ class LoadBalancersDelete extends \Jane\Generated\DigitalOcean\Runtime\Client\Ba
 {
     protected $lb_id;
     /**
+     * Delete a Load Balancer
+     *
      * To delete a load balancer instance, disassociating any Droplets assigned to it
      * and removing it from your account, send a DELETE request to
      * `/v2/load_balancers/$LOAD_BALANCER_ID`.

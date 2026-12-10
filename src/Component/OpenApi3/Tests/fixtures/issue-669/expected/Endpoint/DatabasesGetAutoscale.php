@@ -6,6 +6,8 @@ class DatabasesGetAutoscale extends \Jane\Generated\DigitalOcean\Runtime\Client\
 {
     protected $database_cluster_uuid;
     /**
+     * Retrieve Autoscale Configuration for a Database Cluster
+     *
      * To retrieve the autoscale configuration for an existing database cluster, send a GET request to `/v2/databases/$DATABASE_ID/autoscale`.
      * The response will be a JSON object with autoscaling configuration details.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.

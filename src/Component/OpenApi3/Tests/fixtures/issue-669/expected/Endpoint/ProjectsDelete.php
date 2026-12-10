@@ -6,6 +6,8 @@ class ProjectsDelete extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEnd
 {
     protected $project_id;
     /**
+     * Delete an Existing Project
+     *
      * To delete a project, send a DELETE request to `/v2/projects/$PROJECT_ID`. To
      * be deleted, a project must not have any resources assigned to it. Any existing
      * resources must first be reassigned or destroyed, or you will receive a 412 error.

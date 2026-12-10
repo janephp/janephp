@@ -7,6 +7,7 @@ class DeleteRkszonesApgroupsRadioConfigRadio6gMulticastDownlinkRateLimitById ext
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to disable 6G multicast downlink rate limit override for APs that belong to an AP group. This will also disable the override of 6G BSS minimum rate.
      * @param string $zoneId
      * @param string $id
      * @param array{

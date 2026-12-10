@@ -7,6 +7,8 @@ class DatabasesDeleteOnlineMigration extends \Jane\Generated\DigitalOcean\Runtim
     protected $database_cluster_uuid;
     protected $migration_id;
     /**
+     * Stop an Online Migration
+     *
      * To stop an online migration, send a DELETE request to `/v2/databases/$DATABASE_ID/online-migration/$MIGRATION_ID`.
      * A status of 204 will be given. This indicates that the request was processed successfully, but that no response body is needed.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.

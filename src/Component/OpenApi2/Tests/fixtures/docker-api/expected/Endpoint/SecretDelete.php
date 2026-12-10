@@ -6,6 +6,7 @@ class SecretDelete extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
 {
     protected $id;
     /**
+     * Delete a secret
      * @param string $id ID of the secret
      */
     public function __construct(string $id)

@@ -6,6 +6,8 @@ class DropletsDestroyRetryWithAssociatedResources extends \Jane\Generated\Digita
 {
     protected $droplet_id;
     /**
+     * Retry a Droplet Destroy with Associated Resources Request
+     *
      * If the status of a request to destroy a Droplet with its associated resources
      * reported any errors, it can be retried by sending a POST request to the
      * `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/retry` endpoint.

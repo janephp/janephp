@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class GenaiCreateIndexingJob extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Start Indexing Job for a Knowledge Base
+     *
      * To start an indexing job for a knowledge base, send a POST request to `/v2/gen-ai/indexing_jobs`.
      * @param null|\Jane\Generated\DigitalOcean\Model\ApiStartKnowledgeBaseIndexingJobInputPublic $requestBody
      */

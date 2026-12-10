@@ -6,6 +6,8 @@ class GetMe extends \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Runtim
 {
     protected $accept;
     /**
+     * Get authenticated user
+     *
      * Find yourself they say. That's what you can do here.
      * @param array $accept Accept content header application/json|application/xml
      */

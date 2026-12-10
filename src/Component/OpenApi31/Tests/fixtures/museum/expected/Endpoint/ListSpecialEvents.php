@@ -6,6 +6,8 @@ class ListSpecialEvents extends \Jane\Component\OpenApi31\Tests\Expected\Museum\
 {
     protected $accept;
     /**
+     * List special events
+     *
      * Return a list of upcoming special events at the museum.
      * @param array{
      *    "startDate"?: string, //Starting date to retrieve future operating hours from. Defaults to today's date.

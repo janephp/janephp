@@ -5,6 +5,8 @@ namespace Docker\Api\Endpoint;
 class ImageBuild extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * Build an image
+     *
      * Build an image from a tar archive with a `Dockerfile` in it.
      *
      * The `Dockerfile` specifies how the image is built from the tar archive. It is typically in the archive's root, but can be at a different path or have a different name by specifying the `dockerfile` parameter. [See the `Dockerfile` reference for more information](/engine/reference/builder/).

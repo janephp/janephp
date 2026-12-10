@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class DropletsDestroyByTag extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Deleting Droplets by Tag
+     *
      * To delete **all** Droplets assigned to a specific tag, include the `tag_name`
      * query parameter set to the name of the tag in your DELETE request. For
      * example, `/v2/droplets?tag_name=$TAG_NAME`.

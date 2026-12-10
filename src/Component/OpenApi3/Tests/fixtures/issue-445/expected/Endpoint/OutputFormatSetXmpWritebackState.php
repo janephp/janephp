@@ -6,6 +6,8 @@ class OutputFormatSetXmpWritebackState extends \PicturePark\API\Runtime\Client\B
 {
     protected $id;
     /**
+     * Enables or disables XMP writeback for an output format
+     *
      * This is allowed for both static and dynamic formats.
      * However, enabling XMP writeback for Thumbnail formats or temporary formats is not allowed. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param string $id ID of the output format.

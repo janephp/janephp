@@ -6,6 +6,8 @@ class SchemaGetReferenced extends \PicturePark\API\Runtime\Client\BaseEndpoint i
 {
     protected $id;
     /**
+     * Gets all schemas referenced by the schema specified in
+     *
      * Can fetch referencing schemas for 100 schemas at most.
      * @param string $id The schema ID.
      */

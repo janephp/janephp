@@ -6,6 +6,7 @@ class AddDpDhcpProfilesDpDhcpProfileOptionSpacesById extends \Jane\Component\Ope
 {
     protected $id;
     /**
+     * Use this API command to create DP DHCP profile - option43 space.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileDpDhcpProfileOptionSpaceBO $body
      * @param array{

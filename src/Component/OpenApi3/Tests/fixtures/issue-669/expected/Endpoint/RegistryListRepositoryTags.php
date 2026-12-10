@@ -7,6 +7,8 @@ class RegistryListRepositoryTags extends \Jane\Generated\DigitalOcean\Runtime\Cl
     protected $registry_name;
     protected $repository_name;
     /**
+     * List All Container Registry Repository Tags
+     *
      * To list all tags in your container registry repository, send a GET
      * request to `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags`.
      * Note that if your repository name contains `/` characters, it must be

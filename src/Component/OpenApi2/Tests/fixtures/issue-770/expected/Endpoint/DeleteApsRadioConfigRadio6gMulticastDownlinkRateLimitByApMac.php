@@ -6,6 +6,7 @@ class DeleteApsRadioConfigRadio6gMulticastDownlinkRateLimitByApMac extends \Jane
 {
     protected $apMac;
     /**
+     * Use this API command to disable the AP level override of multicast downlink rate limit on the 6GHz radio. The access point will take its group's or zone's configuration. This will also disable the override of 6G BSS minimum rate.
      * @param string $apMac
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

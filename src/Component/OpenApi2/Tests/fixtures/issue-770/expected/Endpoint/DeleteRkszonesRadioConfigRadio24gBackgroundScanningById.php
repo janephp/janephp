@@ -6,6 +6,7 @@ class DeleteRkszonesRadioConfigRadio24gBackgroundScanningById extends \Jane\Comp
 {
     protected $id;
     /**
+     * Use this API command to disable background scanning 2.4GHz radio configuration for APs that belong to a zone.
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

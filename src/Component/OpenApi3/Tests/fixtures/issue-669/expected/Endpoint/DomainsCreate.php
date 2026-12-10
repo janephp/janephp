@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class DomainsCreate extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create a New Domain
+     *
      * To create a new domain, send a POST request to `/v2/domains`. Set the "name"
      * attribute to the domain name you are adding. Optionally, you may set the
      * "ip_address" attribute, and an A record will be automatically created pointing

@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class AppsList extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List All Apps
+     *
      * List all apps on your account. Information about the current active deployment as well as any in progress ones will also be included for each app.
      * @param array{
      *    "page"?: int, //Which 'page' of paginated results to return.

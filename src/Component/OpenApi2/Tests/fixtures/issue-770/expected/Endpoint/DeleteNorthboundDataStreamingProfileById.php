@@ -6,6 +6,7 @@ class DeleteNorthboundDataStreamingProfileById extends \Jane\Component\OpenApi3\
 {
     protected $id;
     /**
+     * Use this API command to delete northbound Data Streaming Profile
      * @param string $id
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

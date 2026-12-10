@@ -7,6 +7,8 @@ class UpdateSpecialEvent extends \Jane\Component\OpenApi31\Tests\Expected\Museum
     protected $eventId;
     protected $accept;
     /**
+     * Update special event
+     *
      * Update the details of a special event.
      * @param string $eventId Identifier for a special event.
      * @param \Jane\Component\OpenApi31\Tests\Expected\Museum\Model\SpecialEventFields $requestBody

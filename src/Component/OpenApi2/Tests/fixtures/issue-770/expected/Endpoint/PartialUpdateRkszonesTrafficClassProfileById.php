@@ -7,6 +7,7 @@ class PartialUpdateRkszonesTrafficClassProfileById extends \Jane\Component\OpenA
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to modify Traffic Class Profile of a zone.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateTrafficClassProfile $body

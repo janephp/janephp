@@ -6,6 +6,8 @@ class RegistriesDelete extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseE
 {
     protected $registry_name;
     /**
+     * [Public Preview] Delete Container Registry By Name
+     *
      * To delete your container registry, destroying all container image data stored in it, send a DELETE request to `/v2/registries/{registry_name}`.
      * @param string $registryName The name of a container registry.
      */

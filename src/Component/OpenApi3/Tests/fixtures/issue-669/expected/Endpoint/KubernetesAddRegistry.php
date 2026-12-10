@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class KubernetesAddRegistry extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Add Container Registry to Kubernetes Clusters
+     *
      * To integrate the container registry with Kubernetes clusters, send a POST request to `/v2/kubernetes/registry`.
      * @param null|\Jane\Generated\DigitalOcean\Model\ClusterRegistry $requestBody
      */

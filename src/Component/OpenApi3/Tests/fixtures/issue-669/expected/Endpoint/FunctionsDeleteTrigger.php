@@ -7,6 +7,8 @@ class FunctionsDeleteTrigger extends \Jane\Generated\DigitalOcean\Runtime\Client
     protected $namespace_id;
     protected $trigger_name;
     /**
+     * Delete Trigger
+     *
      * Deletes the given trigger.
      * To delete trigger, send a DELETE request to `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME`.
      * A successful deletion returns a 204 response.

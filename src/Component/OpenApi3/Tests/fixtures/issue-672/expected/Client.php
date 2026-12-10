@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi3\Tests\Expected\Issue672;
 class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue672\Runtime\Client\Client
 {
     /**
+     * Simple endpoint 2
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue672\Exception\BadResponseException
      *
      * @return \Jane\Component\OpenApi3\Tests\Expected\Issue672\Model\Endpoint2GetResponse
@@ -14,6 +15,7 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Issue672\Runtime\Cl
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\Issue672\Endpoint\GetEndpoint2());
     }
     /**
+     * Simple endpoint 3
      * @throws \Jane\Component\OpenApi3\Tests\Expected\Issue672\Exception\BadResponseException
      *
      * @return \Jane\Component\OpenApi3\Tests\Expected\Issue672\Model\Endpoint3GetResponse200

@@ -5,6 +5,7 @@ namespace Jane\Component\OpenApi2\Tests\Expected\FromUrl;
 class Client extends \Jane\Component\OpenApi2\Tests\Expected\FromUrl\Runtime\Client\Client
 {
     /**
+     * List all pets
      * @param array{
      *    "limit"?: int, //How many items to return at one time (max 100)
      * } $queryParameters
@@ -16,6 +17,7 @@ class Client extends \Jane\Component\OpenApi2\Tests\Expected\FromUrl\Runtime\Cli
         return $this->executeEndpoint(new \Jane\Component\OpenApi2\Tests\Expected\FromUrl\Endpoint\ListPets($queryParameters));
     }
     /**
+     * Create a pet
      *
      * @return null|\Jane\Component\OpenApi2\Tests\Expected\FromUrl\Model\Error
      */
@@ -24,6 +26,7 @@ class Client extends \Jane\Component\OpenApi2\Tests\Expected\FromUrl\Runtime\Cli
         return $this->executeEndpoint(new \Jane\Component\OpenApi2\Tests\Expected\FromUrl\Endpoint\CreatePets());
     }
     /**
+     * Info for a specific pet
      * @param string $petId The id of the pet to retrieve
      *
      * @return \Jane\Component\OpenApi2\Tests\Expected\FromUrl\Model\Pet[]|\Jane\Component\OpenApi2\Tests\Expected\FromUrl\Model\Error

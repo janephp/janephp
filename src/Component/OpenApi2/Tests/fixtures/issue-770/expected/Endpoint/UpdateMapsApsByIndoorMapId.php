@@ -6,6 +6,7 @@ class UpdateMapsApsByIndoorMapId extends \Jane\Component\OpenApi3\Tests\Expected
 {
     protected $indoorMapId;
     /**
+     * Use this API command to put Aps in indoor map.
      * @param string $indoorMapId
      * @param array $body
      * @param array{

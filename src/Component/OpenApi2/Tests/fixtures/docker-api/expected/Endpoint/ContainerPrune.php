@@ -5,6 +5,7 @@ namespace Docker\Api\Endpoint;
 class ContainerPrune extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * Delete stopped containers
      * @param array{
      *    "filters"?: string, //Filters to process on the prune list, encoded as JSON (a `map[string][]string`).
      *                        //

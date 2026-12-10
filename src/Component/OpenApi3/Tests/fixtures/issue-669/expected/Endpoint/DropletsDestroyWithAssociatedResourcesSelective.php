@@ -6,6 +6,8 @@ class DropletsDestroyWithAssociatedResourcesSelective extends \Jane\Generated\Di
 {
     protected $droplet_id;
     /**
+     * Selectively Destroy a Droplet and its Associated Resources
+     *
      * To destroy a Droplet along with a sub-set of its associated resources, send a
      * DELETE request to the `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/selective`
      * endpoint. The JSON body of the request should include `reserved_ips`, `snapshots`, `volumes`,

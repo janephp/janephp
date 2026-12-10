@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class OneClicksList extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * List 1-Click Applications
+     *
      * To list all available 1-Click applications, send a GET request to `/v2/1-clicks`. The `type` may
      * be provided as query paramater in order to restrict results to a certain type of 1-Click, for
      * example: `/v2/1-clicks?type=droplet`. Current supported types are `kubernetes` and `droplet`.

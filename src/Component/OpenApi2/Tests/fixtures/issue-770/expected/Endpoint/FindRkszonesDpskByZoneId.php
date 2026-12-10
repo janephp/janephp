@@ -6,6 +6,7 @@ class FindRkszonesDpskByZoneId extends \Jane\Component\OpenApi3\Tests\Expected\I
 {
     protected $zoneId;
     /**
+     * Use this API command to retrieve DPSK info of a zone.
      * @param string $zoneId
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

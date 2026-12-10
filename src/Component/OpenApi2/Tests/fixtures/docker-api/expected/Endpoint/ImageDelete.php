@@ -6,6 +6,8 @@ class ImageDelete extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Do
 {
     protected $name;
     /**
+     * Remove an image
+     *
      * Remove an image, along with any untagged parent images that were
      * referenced by that image.
      *

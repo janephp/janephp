@@ -6,6 +6,8 @@ class FirewallsDeleteTags extends \Jane\Generated\DigitalOcean\Runtime\Client\Ba
 {
     protected $firewall_id;
     /**
+     * Remove Tags from a Firewall
+     *
      * To remove a tag representing a group of Droplets from a firewall, send a
      * DELETE request to `/v2/firewalls/$FIREWALL_ID/tags`. In the body of the
      * request, there should be a `tags` attribute containing a list of tag names.

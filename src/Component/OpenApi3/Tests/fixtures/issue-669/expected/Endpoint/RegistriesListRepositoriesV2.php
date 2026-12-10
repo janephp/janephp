@@ -6,6 +6,8 @@ class RegistriesListRepositoriesV2 extends \Jane\Generated\DigitalOcean\Runtime\
 {
     protected $registry_name;
     /**
+     * [Public Preview] List All Container Registry Repositories (V2)
+     *
      * To list all repositories in your container registry, send a GET request to `/v2/registries/$REGISTRY_NAME/repositoriesV2`. It is similar to GET `/v2/registry/$REGISTRY_NAME/repositoriesV2` and exists for backward compatibility.
      * @param string $registryName The name of a container registry.
      * @param array{

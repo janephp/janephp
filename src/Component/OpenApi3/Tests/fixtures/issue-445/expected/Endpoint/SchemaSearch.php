@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class SchemaSearch extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Search schemas
+     *
      * Searches schemas as specified in the search request.
      * @param \PicturePark\API\Model\SchemaSearchRequest $requestBody
      */

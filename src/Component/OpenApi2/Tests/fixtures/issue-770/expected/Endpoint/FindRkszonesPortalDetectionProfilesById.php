@@ -7,6 +7,7 @@ class FindRkszonesPortalDetectionProfilesById extends \Jane\Component\OpenApi3\T
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to get portal detection and suppression profile by profile's ID.
      * @param string $zoneId
      * @param string $id
      * @param array{

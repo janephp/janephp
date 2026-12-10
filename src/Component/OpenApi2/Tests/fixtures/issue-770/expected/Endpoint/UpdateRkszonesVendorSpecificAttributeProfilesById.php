@@ -7,6 +7,7 @@ class UpdateRkszonesVendorSpecificAttributeProfilesById extends \Jane\Component\
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to modify entire information of a vendor specific attribute profile.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\VendorSpecificAttributeProfilePersist $body

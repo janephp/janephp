@@ -6,6 +6,8 @@ class ImagePush extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Dock
 {
     protected $name;
     /**
+     * Push an image
+     *
      * Push an image to a registry.
      *
      * If you wish to push an image on to a private registry, that image must

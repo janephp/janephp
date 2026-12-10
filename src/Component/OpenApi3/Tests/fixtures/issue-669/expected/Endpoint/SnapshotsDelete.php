@@ -6,6 +6,8 @@ class SnapshotsDelete extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEn
 {
     protected $snapshot_id;
     /**
+     * Delete a Snapshot
+     *
      * Both Droplet and volume snapshots are managed through the `/v2/snapshots/`
      * endpoint. To delete a snapshot, send a DELETE request to
      * `/v2/snapshots/$SNAPSHOT_ID`.

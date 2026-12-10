@@ -7,6 +7,7 @@ class DeleteRkszonesDhcpSiteDhcpProfileById extends \Jane\Component\OpenApi3\Tes
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to delete DHCP Pool by pool's ID.
      * @param string $zoneId
      * @param string $id
      * @param array{

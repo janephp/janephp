@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class KubernetesCreateCluster extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Create a New Kubernetes Cluster
+     *
      * To create a new Kubernetes cluster, send a POST request to
      * `/v2/kubernetes/clusters`. The request must contain at least one node pool
      * with at least one worker.

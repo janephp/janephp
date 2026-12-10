@@ -6,6 +6,7 @@ class ServiceUpdate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \
 {
     protected $id;
     /**
+     * Update a service
      * @param string $id ID or name of service.
      * @param \Docker\Api\Model\ServicesIdUpdatePostBody $body
      * @param array{

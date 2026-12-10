@@ -6,6 +6,7 @@ class AddRkszonesBonjourFencingPolicyByZoneId extends \Jane\Component\OpenApi3\T
 {
     protected $zoneId;
     /**
+     * Use this API command to create Bonjour Fencing Policy.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileCreateBonjourFencingPolicy $body
      * @param array{

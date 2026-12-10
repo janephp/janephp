@@ -6,6 +6,7 @@ class NetworkConnect extends \Docker\Api\Runtime\Client\BaseEndpoint implements 
 {
     protected $id;
     /**
+     * Connect a container to a network
      * @param string $id Network ID or name
      * @param \Docker\Api\Model\NetworksIdConnectPostBody $container
      */

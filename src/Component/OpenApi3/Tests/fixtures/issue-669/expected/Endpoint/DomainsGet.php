@@ -6,6 +6,8 @@ class DomainsGet extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoin
 {
     protected $domain_name;
     /**
+     * Retrieve an Existing Domain
+     *
      * To get details about a specific domain, send a GET request to `/v2/domains/$DOMAIN_NAME`.
      * @param string $domainName The name of the domain itself.
      */

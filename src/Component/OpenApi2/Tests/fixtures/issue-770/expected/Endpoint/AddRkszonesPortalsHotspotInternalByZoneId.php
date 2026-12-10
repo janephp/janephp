@@ -6,6 +6,7 @@ class AddRkszonesPortalsHotspotInternalByZoneId extends \Jane\Component\OpenApi3
 {
     protected $zoneId;
     /**
+     * Use this API command to create a new Hotspot (WISPr) with internal logon URL of a zone.MacAddressFormat.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\PortalserviceCreateHotspotInternal $body
      * @param array{

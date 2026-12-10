@@ -6,6 +6,7 @@ class PartialUpdateSciSciProfileById extends \Jane\Component\OpenApi3\Tests\Expe
 {
     protected $id;
     /**
+     * Use this API command to modify sciProfile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\SciModifySciProfile $body
      * @param array{

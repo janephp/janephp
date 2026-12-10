@@ -6,6 +6,7 @@ class AddRkszonesDevicePolicyByZoneId extends \Jane\Component\OpenApi3\Tests\Exp
 {
     protected $zoneId;
     /**
+     * Create a new Device Policy Profile (for Firmware Versions less than 5.2).
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DevicePolicyCreateDevicePolicy $body
      * @param array{

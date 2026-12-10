@@ -6,6 +6,8 @@ class DropletsListAssociatedResources extends \Jane\Generated\DigitalOcean\Runti
 {
     protected $droplet_id;
     /**
+     * List Associated Resources for a Droplet
+     *
      * To list the associated billable resources that can be destroyed along with a
      * Droplet, send a GET request to the
      * `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources` endpoint.

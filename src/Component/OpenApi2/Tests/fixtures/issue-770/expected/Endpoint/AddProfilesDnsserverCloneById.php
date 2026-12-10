@@ -6,6 +6,7 @@ class AddProfilesDnsserverCloneById extends \Jane\Component\OpenApi3\Tests\Expec
 {
     protected $id;
     /**
+     * Use this API command to clone an DNS server profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileProfileClone $body
      * @param array{

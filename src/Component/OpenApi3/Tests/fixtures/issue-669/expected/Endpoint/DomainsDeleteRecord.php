@@ -7,6 +7,8 @@ class DomainsDeleteRecord extends \Jane\Generated\DigitalOcean\Runtime\Client\Ba
     protected $domain_name;
     protected $domain_record_id;
     /**
+     * Delete a Domain Record
+     *
      * To delete a record for a domain, send a DELETE request to
      * `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`.
      * The record will be deleted and the response status will be a 204. This

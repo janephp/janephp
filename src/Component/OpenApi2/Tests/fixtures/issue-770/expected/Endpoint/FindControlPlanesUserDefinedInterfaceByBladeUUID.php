@@ -6,6 +6,7 @@ class FindControlPlanesUserDefinedInterfaceByBladeUUID extends \Jane\Component\O
 {
     protected $bladeUUID;
     /**
+     * Use this API command to retrieve user defined interface of control plane.
      * @param string $bladeUUID
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

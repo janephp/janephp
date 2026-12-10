@@ -6,6 +6,8 @@ class GenaiCreateKnowledgeBaseDataSource extends \Jane\Generated\DigitalOcean\Ru
 {
     protected $knowledge_base_uuid;
     /**
+     * Add Data Source to a Knowledge Base
+     *
      * To add a data source to a knowledge base, send a POST request to `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources`.
      * @param string $knowledgeBaseUuid Knowledge base id
      * @param null|\Jane\Generated\DigitalOcean\Model\ApiCreateKnowledgeBaseDataSourceInputPublic $requestBody

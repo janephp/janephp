@@ -6,6 +6,7 @@ class AddRkszonesWlansGuestByZoneId extends \Jane\Component\OpenApi3\Tests\Expec
 {
     protected $zoneId;
     /**
+     * Use this API command to create a new guest access WLAN.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\WlanCreateGuestAccessWlan $body
      * @param array{

@@ -6,6 +6,7 @@ class PartialUpdateProfilesAuthById extends \Jane\Component\OpenApi3\Tests\Expec
 {
     protected $id;
     /**
+     * Use this API command to modify the configuration of an authentication profile.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ProfileModifyAuthenticationProfile $body
      * @param array{

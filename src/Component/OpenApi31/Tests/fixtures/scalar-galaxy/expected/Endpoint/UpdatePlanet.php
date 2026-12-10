@@ -7,6 +7,8 @@ class UpdatePlanet extends \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy
     protected $planetId;
     protected $accept;
     /**
+     * Update a planet
+     *
      * Sometimes you make mistakes, that's fine. No worries, you can update all planets.
      * @param int $planetId The ID of the planet to get
      * @param null|\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Planet $requestBody

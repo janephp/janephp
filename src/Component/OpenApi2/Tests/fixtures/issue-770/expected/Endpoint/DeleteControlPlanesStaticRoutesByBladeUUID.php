@@ -6,6 +6,7 @@ class DeleteControlPlanesStaticRoutesByBladeUUID extends \Jane\Component\OpenApi
 {
     protected $bladeUUID;
     /**
+     * Use this API command to delete the static route of control plane.
      * @param string $bladeUUID
      * @param array{
      *    "serviceTicket": string, //Service Ticket is required in the Request URI Parameters of all API requests (except for the logon API).

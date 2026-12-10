@@ -6,6 +6,8 @@ class XmpMappingGet extends \PicturePark\API\Runtime\Client\BaseEndpoint impleme
 {
     protected $id;
     /**
+     * Get xmp mapping
+     *
      * Gets the xmp mapping by the xmp mapping ID.
      * @param string $id Xmp mapping ID.
      */

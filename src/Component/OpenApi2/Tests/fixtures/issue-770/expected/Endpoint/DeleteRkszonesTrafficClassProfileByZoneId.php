@@ -6,6 +6,7 @@ class DeleteRkszonesTrafficClassProfileByZoneId extends \Jane\Component\OpenApi3
 {
     protected $zoneId;
     /**
+     * Use this API command to bulk delete Traffic Class Profiles of a zone.
      * @param string $zoneId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonBulkDeleteRequest $body
      * @param array{

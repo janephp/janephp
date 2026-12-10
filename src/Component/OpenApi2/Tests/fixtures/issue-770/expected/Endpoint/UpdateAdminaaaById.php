@@ -6,6 +6,7 @@ class UpdateAdminaaaById extends \Jane\Component\OpenApi3\Tests\Expected\Issue77
 {
     protected $id;
     /**
+     * Use this API command to modify an existing Admin AAA server
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AdministrationModifyAdminAAAServer $body
      * @param array{

@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class ListItemSearch extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Search list items
+     *
      * Searches list items as specified in the search request.
      * @param \PicturePark\API\Model\ListItemSearchRequest $requestBody
      */

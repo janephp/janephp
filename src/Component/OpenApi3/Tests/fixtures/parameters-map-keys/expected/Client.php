@@ -5,6 +5,8 @@ namespace Jane\Component\OpenApi3\Tests\Expected\ParametersMapKeys;
 class Client extends \Jane\Component\OpenApi3\Tests\Expected\ParametersMapKeys\Runtime\Client\Client
 {
     /**
+     * Get an Order
+     *
      * Retrieve an Order
      * @param int $orderId Order or cart ID
      * @param array{

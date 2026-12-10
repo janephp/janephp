@@ -6,6 +6,8 @@ class DatabasesAddConnectionPool extends \Jane\Generated\DigitalOcean\Runtime\Cl
 {
     protected $database_cluster_uuid;
     /**
+     * Add a New Connection Pool (PostgreSQL)
+     *
      * For PostgreSQL database clusters, connection pools can be used to allow a
      * database to share its idle connections. The popular PostgreSQL connection
      * pooling utility PgBouncer is used to provide this service. [See here for more information](https://docs.digitalocean.com/products/databases/postgresql/how-to/manage-connection-pools/)

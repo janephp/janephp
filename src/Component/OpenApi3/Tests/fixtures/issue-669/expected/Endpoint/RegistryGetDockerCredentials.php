@@ -5,6 +5,8 @@ namespace Jane\Generated\DigitalOcean\Endpoint;
 class RegistryGetDockerCredentials extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEndpoint implements \Jane\Generated\DigitalOcean\Runtime\Client\Endpoint
 {
     /**
+     * Get Docker Credentials for Container Registry
+     *
      * In order to access your container registry with the Docker client or from a
      * Kubernetes cluster, you will need to configure authentication. The necessary
      * JSON configuration can be retrieved by sending a GET request to

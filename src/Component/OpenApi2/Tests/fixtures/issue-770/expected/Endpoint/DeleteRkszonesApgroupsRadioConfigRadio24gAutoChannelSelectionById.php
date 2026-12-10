@@ -7,6 +7,7 @@ class DeleteRkszonesApgroupsRadioConfigRadio24gAutoChannelSelectionById extends 
     protected $zoneId;
     protected $id;
     /**
+     * Disable Radio 2.4G Auto ChannelSelectMode and ChannelFly MTBC Override of an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{

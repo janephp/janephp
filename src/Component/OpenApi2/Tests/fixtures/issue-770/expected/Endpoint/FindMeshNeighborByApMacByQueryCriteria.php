@@ -6,6 +6,7 @@ class FindMeshNeighborByApMacByQueryCriteria extends \Jane\Component\OpenApi3\Te
 {
     protected $apMac;
     /**
+     * Use this API command to retrieve a list of neighbor access points on mesh AP.
      * @param string $apMac
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\CommonQueryCriteriaSuperSet $body
      * @param array{

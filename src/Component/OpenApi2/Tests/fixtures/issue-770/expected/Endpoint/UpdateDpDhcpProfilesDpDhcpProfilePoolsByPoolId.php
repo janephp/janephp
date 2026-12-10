@@ -7,6 +7,7 @@ class UpdateDpDhcpProfilesDpDhcpProfilePoolsByPoolId extends \Jane\Component\Ope
     protected $id;
     protected $poolId;
     /**
+     * Use this API command to modify DP DHCP profile - pool.
      * @param string $id
      * @param string $poolId
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\DpProfileDpDhcpProfilePoolBO $body

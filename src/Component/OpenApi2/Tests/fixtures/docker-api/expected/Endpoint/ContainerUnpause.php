@@ -6,6 +6,8 @@ class ContainerUnpause extends \Docker\Api\Runtime\Client\BaseEndpoint implement
 {
     protected $id;
     /**
+     * Unpause a container
+     *
      * Resume a container which has been paused.
      * @param string $id ID or name of the container
      */

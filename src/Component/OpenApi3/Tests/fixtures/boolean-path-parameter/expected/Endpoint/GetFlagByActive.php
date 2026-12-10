@@ -6,6 +6,7 @@ class GetFlagByActive extends \Jane\Component\OpenApi3\Tests\Expected\BooleanPat
 {
     protected $active;
     /**
+     * Get flags by active state
      * @param bool $active Filter by active state
      */
     public function __construct(bool $active)

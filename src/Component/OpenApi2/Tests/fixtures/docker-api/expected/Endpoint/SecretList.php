@@ -5,6 +5,7 @@ namespace Docker\Api\Endpoint;
 class SecretList extends \Docker\Api\Runtime\Client\BaseEndpoint implements \Docker\Api\Runtime\Client\Endpoint
 {
     /**
+     * List secrets
      * @param array{
      *    "filters"?: string, //A JSON encoded value of the filters (a `map[string][]string`) to
      *                        //process on the secrets list.

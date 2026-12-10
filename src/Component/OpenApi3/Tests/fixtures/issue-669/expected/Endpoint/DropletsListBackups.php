@@ -6,6 +6,8 @@ class DropletsListBackups extends \Jane\Generated\DigitalOcean\Runtime\Client\Ba
 {
     protected $droplet_id;
     /**
+     * List Backups for a Droplet
+     *
      * To retrieve any backups associated with a Droplet, send a GET request to
      * `/v2/droplets/$DROPLET_ID/backups`.
      * You will get back a JSON object that has a `backups` key. This will be set to

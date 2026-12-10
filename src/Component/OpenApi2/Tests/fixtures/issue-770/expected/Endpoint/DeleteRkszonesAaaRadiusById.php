@@ -7,6 +7,7 @@ class DeleteRkszonesAaaRadiusById extends \Jane\Component\OpenApi3\Tests\Expecte
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to delete a radius server of a zone.
      * @param string $zoneId
      * @param string $id
      * @param array{

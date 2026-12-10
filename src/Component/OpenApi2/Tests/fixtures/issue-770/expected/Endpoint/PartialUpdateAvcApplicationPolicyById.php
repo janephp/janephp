@@ -6,6 +6,7 @@ class PartialUpdateAvcApplicationPolicyById extends \Jane\Component\OpenApi3\Tes
 {
     protected $id;
     /**
+     * Use this API command to modify the configuration on AVC Application Policy profile (for 5.0 and Earlier Firmware Versions).
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\AvcModifyApplicationPolicyProfile $body
      * @param array{

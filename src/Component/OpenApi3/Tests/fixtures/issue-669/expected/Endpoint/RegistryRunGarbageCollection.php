@@ -6,6 +6,8 @@ class RegistryRunGarbageCollection extends \Jane\Generated\DigitalOcean\Runtime\
 {
     protected $registry_name;
     /**
+     * Start Garbage Collection
+     *
      * Garbage collection enables users to clear out unreferenced blobs (layer &
      * manifest data) after deleting one or more manifests from a repository. If
      * there are no unreferenced blobs resulting from the deletion of one or more

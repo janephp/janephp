@@ -7,6 +7,7 @@ class AddRkszonesApgroupsMembersById extends \Jane\Component\OpenApi3\Tests\Expe
     protected $zoneId;
     protected $id;
     /**
+     * Add multiple members to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\ApgroupAddMembers $body

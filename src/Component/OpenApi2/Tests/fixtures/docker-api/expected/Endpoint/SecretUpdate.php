@@ -6,6 +6,7 @@ class SecretUpdate extends \Docker\Api\Runtime\Client\BaseEndpoint implements \D
 {
     protected $id;
     /**
+    * Update a Secret
     * @param string $id The ID or name of the secret
     * @param \Docker\Api\Model\SecretSpec|null $body The spec of the secret to update. Currently, only the Labels field
     can be updated. All other fields must remain unchanged from the

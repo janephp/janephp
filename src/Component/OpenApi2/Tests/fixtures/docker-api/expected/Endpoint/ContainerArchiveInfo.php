@@ -6,6 +6,8 @@ class ContainerArchiveInfo extends \Docker\Api\Runtime\Client\BaseEndpoint imple
 {
     protected $id;
     /**
+     * Get information about files in a container
+     *
      * A response header `X-Docker-Container-Path-Stat` is returned, containing
      * a base64 - encoded JSON object with some filesystem header information
      * about the path.

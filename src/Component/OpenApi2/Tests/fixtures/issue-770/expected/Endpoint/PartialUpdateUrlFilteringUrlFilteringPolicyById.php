@@ -6,6 +6,7 @@ class PartialUpdateUrlFilteringUrlFilteringPolicyById extends \Jane\Component\Op
 {
     protected $id;
     /**
+     * Use this API command to patch a URL Filtering policy.
      * @param string $id
      * @param \Jane\Component\OpenApi3\Tests\Expected\Issue770\Model\UrlFilteringModifyUrlFilteringPolicy $body
      * @param array{

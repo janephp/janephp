@@ -7,6 +7,8 @@ class UploadImage extends \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\
     protected $planetId;
     protected $accept;
     /**
+     * Upload an image to a planet
+     *
      * Got a crazy good photo of a planet? Share it with the world!
      * @param int $planetId The ID of the planet to get
      * @param null|\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\PlanetsPlanetIdImagePostBody $requestBody

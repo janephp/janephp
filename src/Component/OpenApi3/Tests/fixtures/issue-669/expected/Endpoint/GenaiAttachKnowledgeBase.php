@@ -7,6 +7,8 @@ class GenaiAttachKnowledgeBase extends \Jane\Generated\DigitalOcean\Runtime\Clie
     protected $agent_uuid;
     protected $knowledge_base_uuid;
     /**
+     * Attach Knowledge Base to an Agent
+     *
      * To attach a knowledge base to an agent, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid}`
      * @param string $agentUuid A unique identifier for an agent.
      * @param string $knowledgeBaseUuid A unique identifier for a knowledge base.

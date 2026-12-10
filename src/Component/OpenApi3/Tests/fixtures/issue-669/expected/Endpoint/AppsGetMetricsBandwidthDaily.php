@@ -6,6 +6,8 @@ class AppsGetMetricsBandwidthDaily extends \Jane\Generated\DigitalOcean\Runtime\
 {
     protected $app_id;
     /**
+     * Retrieve App Daily Bandwidth Metrics
+     *
      * Retrieve daily bandwidth usage metrics for a single app.
      * @param string $appId The app ID
      * @param array{

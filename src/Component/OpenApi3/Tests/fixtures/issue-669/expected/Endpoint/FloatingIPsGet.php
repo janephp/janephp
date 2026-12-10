@@ -6,6 +6,8 @@ class FloatingIPsGet extends \Jane\Generated\DigitalOcean\Runtime\Client\BaseEnd
 {
     protected $floating_ip;
     /**
+     * Retrieve an Existing Floating IP
+     *
      * To show information about a floating IP, send a GET request to `/v2/floating_ips/$FLOATING_IP_ADDR`.
      * @param string $floatingIp A floating IP address.
      */

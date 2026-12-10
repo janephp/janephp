@@ -5,6 +5,8 @@ namespace PicturePark\API\Endpoint;
 class SchemaCreateMany extends \PicturePark\API\Runtime\Client\BaseEndpoint implements \PicturePark\API\Runtime\Client\Endpoint
 {
     /**
+     * Create multiple schemas
+     *
      * Creates new schemas. The operation is executed asynchronously and is not awaited. Call [WaitForCompletion](#operation/BusinessProcess_WaitForCompletion) to wait for the process to finish.
      * @param \PicturePark\API\Model\SchemaCreateManyRequest $requestBody
      */

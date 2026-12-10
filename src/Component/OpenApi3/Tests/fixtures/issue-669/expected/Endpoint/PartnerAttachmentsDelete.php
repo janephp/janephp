@@ -6,6 +6,8 @@ class PartnerAttachmentsDelete extends \Jane\Generated\DigitalOcean\Runtime\Clie
 {
     protected $pa_id;
     /**
+     * Delete an existing partner attachment
+     *
      * To delete an existing partner attachment, send a `DELETE` request to
      * `/v2/partner_network_connect/attachments/{pa_id}`.
      * @param string $paId A unique identifier for a partner attachment.

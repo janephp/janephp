@@ -7,6 +7,7 @@ class DeleteRkszonesApgroupsRadioConfigRadio5gById extends \Jane\Component\OpenA
     protected $zoneId;
     protected $id;
     /**
+     * Use this API command to disable 5GHz radio configuration override zone for APs that belong to an AP group.
      * @param string $zoneId
      * @param string $id
      * @param array{

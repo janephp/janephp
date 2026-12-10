@@ -6,6 +6,8 @@ class ListItemRestore extends \PicturePark\API\Runtime\Client\BaseEndpoint imple
 {
     protected $id;
     /**
+     * Restore list item
+     *
      * Restores a previously deleted list item.
      * @param string $id The list item ID.
      * @param array{

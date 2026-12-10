@@ -7,6 +7,8 @@ class DatabasesGetKafkaSchema extends \Jane\Generated\DigitalOcean\Runtime\Clien
     protected $database_cluster_uuid;
     protected $subject_name;
     /**
+     * Get a Kafka Schema by Subject Name
+     *
      * To get a specific schema by subject name for a Kafka cluster, send a GET request to
      * `/v2/databases/$DATABASE_ID/schema-registry/$SUBJECT_NAME`.
      * @param string $databaseClusterUuid A unique identifier for a database cluster.
