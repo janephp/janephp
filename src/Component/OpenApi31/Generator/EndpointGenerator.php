@@ -112,9 +112,9 @@ class EndpointGenerator implements EndpointGeneratorInterface
         }
 
         $extraHeadersMethod = $this->getExtraHeadersMethod($operation, $this->guessClass, $context);
-        $queryResolverMethod = $this->getOptionsResolverMethod($operation, self::IN_QUERY, 'getQueryOptionsResolver', $this->guessClass, $this->nonBodyParameterGenerator, $operationCustomQueryResolver, $genericCustomQueryResolver);
-        $headerResolverMethod = $this->getOptionsResolverMethod($operation, self::IN_HEADER, 'getHeadersOptionsResolver', $this->guessClass, $this->nonBodyParameterGenerator);
-        $cookieResolverMethod = $this->getOptionsResolverMethod($operation, self::IN_COOKIE, 'getCookiesOptionsResolver', $this->guessClass, $this->nonBodyParameterGenerator);
+        $queryResolverMethod = $this->getOptionsResolverMethod($operation, self::IN_QUERY, 'getQueryOptionsResolver', $this->guessClass, $this->nonBodyParameterGenerator, $operationCustomQueryResolver, $genericCustomQueryResolver, context: $context);
+        $headerResolverMethod = $this->getOptionsResolverMethod($operation, self::IN_HEADER, 'getHeadersOptionsResolver', $this->guessClass, $this->nonBodyParameterGenerator, context: $context);
+        $cookieResolverMethod = $this->getOptionsResolverMethod($operation, self::IN_COOKIE, 'getCookiesOptionsResolver', $this->guessClass, $this->nonBodyParameterGenerator, context: $context);
         $headerStylesMethod = $this->getHeaderStylesMethod($operation, $this->guessClass);
         $cookieStylesMethod = $this->getCookieStylesMethod($operation, $this->guessClass);
         $queryAllowReservedMethod = $this->getQueryAllowReservedMethod($operation, 'getQueryAllowReserved', $this->guessClass);

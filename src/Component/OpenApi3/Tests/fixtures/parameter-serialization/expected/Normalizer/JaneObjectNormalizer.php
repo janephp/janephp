@@ -18,6 +18,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
     use ValidatorTrait;
     protected $normalizers = [
         
+        \Jane\Component\OpenApi3\Tests\Expected\ParameterSerialization\Model\Filter::class => \Jane\Component\OpenApi3\Tests\Expected\ParameterSerialization\Normalizer\FilterNormalizer::class,
+        
         \Jane\Component\JsonSchemaRuntime\Reference::class => \Jane\Component\OpenApi3\Tests\Expected\ParameterSerialization\Runtime\Normalizer\ReferenceNormalizer::class,
     ], $normalizersCache = [];
     public function setNormalizer(NormalizerInterface $normalizer): void
@@ -57,6 +59,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
     private function initNormalizer(string $normalizerClass)
     {
         $normalizer = match ($normalizerClass) {
+            \Jane\Component\OpenApi3\Tests\Expected\ParameterSerialization\Normalizer\FilterNormalizer::class => new \Jane\Component\OpenApi3\Tests\Expected\ParameterSerialization\Normalizer\FilterNormalizer(),
             \Jane\Component\OpenApi3\Tests\Expected\ParameterSerialization\Runtime\Normalizer\ReferenceNormalizer::class => new \Jane\Component\OpenApi3\Tests\Expected\ParameterSerialization\Runtime\Normalizer\ReferenceNormalizer(),
             default => throw new \InvalidArgumentException('Unknown normalizer class: ' . $normalizerClass),
         };

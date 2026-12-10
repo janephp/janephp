@@ -87,6 +87,33 @@ class WhitelistedSchema implements WhitelistFetchInterface
                 }
             }
         }
+
+        $this->addContentParameterRelations($operationGuess, $baseOperation, $registry);
+    }
+
+    /**
+     * The models of the parameters declaring a `content` (query, header, path or cookie), the
+     * path item ones included.
+     */
+    private function addContentParameterRelations(OperationGuess $operationGuess, string $baseOperation, Registry $registry): void
+    {
+        foreach ($operationGuess->getParameters() as $key => $parameter) {
+            if ($parameter instanceof Reference) {
+                [, $parameter] = $this->guessClass->resolve($parameter, Parameter::class);
+            }
+
+            if (!$parameter instanceof Parameter || !is_iterable($parameter->content ?? null)) {
+                continue;
+            }
+
+            foreach ($parameter->content as $contentType => $mediaType) {
+                $schema = $mediaType->schema ?? null;
+                $classGuess = $this->guessClass->guessClass($schema, $operationGuess->getReference() . '/parameters/' . $key . '/content/' . $contentType . '/schema', $registry);
+                if (null !== $classGuess) {
+                    $this->schema->addOperationRelation($baseOperation, $classGuess->getName());
+                }
+            }
+        }
     }
 
     private function addResponseRelations(OperationGuess $operationGuess, string $baseOperation, mixed $response, Registry $registry): void

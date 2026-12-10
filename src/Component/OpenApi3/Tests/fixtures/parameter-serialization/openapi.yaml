@@ -50,6 +50,43 @@ paths:
               schema: { type: array, items: { type: string } }
       responses:
         '204': { description: No content }
+  /content-models/{filter}:
+    get:
+      operationId: getContentModels
+      parameters:
+        - name: filter
+          in: path
+          required: true
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Filter' }
+        - name: f
+          in: query
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Filter' }
+        - name: fs
+          in: query
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/Filter' } }
+        - name: X-Filter-Model
+          in: header
+          content:
+            application/vnd.filter+json:
+              schema: { $ref: '#/components/schemas/Filter' }
+        - name: X-Problem
+          in: header
+          content:
+            text/plain:
+              schema: { $ref: '#/components/schemas/Filter' }
+        - name: saved
+          in: cookie
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Filter' }
+      responses:
+        '204': { description: No content }
   /headers:
     get:
       operationId: getHeaders
@@ -138,6 +175,12 @@ paths:
       responses:
         '204': { description: No content }
 components:
+  schemas:
+    Filter:
+      type: object
+      properties:
+        a: { type: integer }
+        tags: { type: array, items: { type: string } }
   parameters:
     Limit:
       name: limit

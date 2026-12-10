@@ -4,10 +4,11 @@ use Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException;
 use Jane\Component\OpenApiRuntime\Client\MultipartStreamBuilder;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Serializer\Exception\NotEncodableValueException;
+use Symfony\Component\Serializer\SerializerAwareInterface;
 use Symfony\Component\Serializer\SerializerInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
-abstract class BaseEndpoint implements Endpoint
+abstract class BaseEndpoint implements Endpoint, SerializerAwareInterface
 {
     protected array $formParameters = [];
     protected array $queryParameters = [];
@@ -19,6 +20,21 @@ abstract class BaseEndpoint implements Endpoint
      * the body decide (the first declared media type its value matches).
      */
     protected ?string $requestContentType = null;
+    /**
+     * Private, so that it cannot clash with the property of a path parameter of the endpoint.
+     */
+    private ?SerializerInterface $parameterSerializer = null;
+
+    /**
+     * The serializer the `content` parameters holding models (query, header, path or cookie)
+     * are encoded with. The Client calls it before building the request: an endpoint used on
+     * its own must get it before getQueryString(), getHeaders() or getUri() encode a model.
+     * The endpoint keeps the last serializer it was given.
+     */
+    public function setSerializer(SerializerInterface $serializer): void
+    {
+        $this->parameterSerializer = $serializer;
+    }
 
     abstract public function getMethod(): string;
 
@@ -57,7 +73,7 @@ abstract class BaseEndpoint implements Endpoint
                 }
 
                 if (isset($styles[$key]['contentType'])) {
-                    $queryParameters[] = sprintf('%s=%s', rawurlencode($styles[$key]['name'] ?? $key), rawurlencode($this->encodeContentValue($value, $styles[$key]['contentType'])));
+                    $queryParameters[] = sprintf('%s=%s', rawurlencode($styles[$key]['name'] ?? $key), rawurlencode($this->encodeContentValue($key, $value, $styles[$key]['contentType'])));
 
                     continue;
                 }
@@ -105,7 +121,7 @@ abstract class BaseEndpoint implements Endpoint
             }
 
             if (isset($headerStyles[$name]['contentType'])) {
-                $resolvedHeaders[$name] = $this->encodeContentValue($value, $headerStyles[$name]['contentType']);
+                $resolvedHeaders[$name] = $this->encodeContentValue($name, $value, $headerStyles[$name]['contentType']);
             } elseif (\is_array($value)) {
                 $resolvedHeaders[$name] = $this->encodeHeaderValue($value, $headerStyles[$name]['style'] ?? 'simple', $headerStyles[$name]['explode'] ?? false);
             }
@@ -137,7 +153,7 @@ abstract class BaseEndpoint implements Endpoint
             }
 
             if (isset($styles[$name]['contentType'])) {
-                $value = rawurlencode($this->encodeContentValue($value, $styles[$name]['contentType']));
+                $value = rawurlencode($this->encodeContentValue($name, $value, $styles[$name]['contentType']));
             } elseif (\is_array($value)) {
                 $value = implode(',', $this->encodeStyledPathParts($value, false));
             } else {
@@ -253,7 +269,7 @@ abstract class BaseEndpoint implements Endpoint
     {
         $styleConfig = $this->getPathStyles()[$name] ?? [];
         if (isset($styleConfig['contentType'])) {
-            return rawurlencode($this->encodeContentValue($value, $styleConfig['contentType']));
+            return rawurlencode($this->encodeContentValue($name, $value, $styleConfig['contentType']));
         }
 
         $style = $styleConfig['style'] ?? 'simple';
@@ -628,7 +644,7 @@ abstract class BaseEndpoint implements Endpoint
             $propertyEncoding = $encoding[$key] ?? [];
 
             if (isset($propertyEncoding['contentType'])) {
-                $pairs[] = sprintf('%s=%s', rawurlencode($key), rawurlencode($this->encodeContentValue($value, $propertyEncoding['contentType'])));
+                $pairs[] = sprintf('%s=%s', rawurlencode($key), rawurlencode($this->encodeContentValue($key, $value, $propertyEncoding['contentType'])));
 
                 continue;
             }
@@ -1059,16 +1075,70 @@ abstract class BaseEndpoint implements Endpoint
     /**
      * Encodes the value of a parameter declaring a `content` with its media type: JSON for
      * `application/json` and `+json` types, the value as a string for any other type.
+     *
+     * A model, alone or in a list, is serialized with the serializer given to setSerializer(),
+     * an empty one as `{}`; the other values are JSON-encoded as they are. A model cannot be
+     * sent with another media type.
      */
-    private function encodeContentValue(mixed $value, string $contentType): string
+    private function encodeContentValue(string $name, mixed $value, string $contentType): string
     {
         $mediaType = strtolower(trim(explode(';', $contentType, 2)[0]));
 
         if ('application/json' === $mediaType || str_ends_with($mediaType, '+json')) {
-            return json_encode($value, \JSON_THROW_ON_ERROR | \JSON_UNESCAPED_SLASHES);
+            return $this->encodeJsonContentValue($name, $value);
         }
 
         return $this->stringifyScalar($value);
+    }
+
+    private function encodeJsonContentValue(string $name, mixed $value): string
+    {
+        if ($this->isModel($value)) {
+            if (null === $this->parameterSerializer) {
+                throw new \LogicException(sprintf('The "%s" parameter holds a model: execute the endpoint through the Client, or call setSerializer() first.', $name));
+            }
+
+            // An object the serializer does not know, but which encodes itself, keeps its own JSON.
+            if ($value instanceof \JsonSerializable && $this->parameterSerializer instanceof \Symfony\Component\Serializer\Normalizer\NormalizerInterface && !$this->parameterSerializer->supportsNormalization($value, 'json')) {
+                return json_encode($value, \JSON_THROW_ON_ERROR | \JSON_UNESCAPED_SLASHES);
+            }
+
+            return JsonPayload::encode($this->parameterSerializer, $value);
+        }
+
+        if (!\is_array($value) || !$this->holdsModel($value)) {
+            return json_encode($value, \JSON_THROW_ON_ERROR | \JSON_UNESCAPED_SLASHES);
+        }
+
+        // Each item is encoded on its own, so that an empty model in a list is still `{}`.
+        $isList = \array_is_list($value);
+        $items = [];
+        foreach ($value as $key => $item) {
+            $encodedItem = $this->encodeJsonContentValue($name, $item);
+            $items[] = $isList ? $encodedItem : json_encode((string) $key, \JSON_THROW_ON_ERROR | \JSON_UNESCAPED_SLASHES) . ':' . $encodedItem;
+        }
+
+        return $isList ? '[' . implode(',', $items) . ']' : '{' . implode(',', $items) . '}';
+    }
+
+    /**
+     * An object to encode with the serializer: a generated model, whose JSON names, dates and
+     * nested models only its normalizer knows (\stdClass is not one).
+     */
+    private function isModel(mixed $value): bool
+    {
+        return \is_object($value) && !$value instanceof \stdClass;
+    }
+
+    private function holdsModel(array $value): bool
+    {
+        foreach ($value as $item) {
+            if ($this->isModel($item) || \is_array($item) && $this->holdsModel($item)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
