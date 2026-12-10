@@ -195,7 +195,7 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 $dispatcher = new EventDispatcher();
 $dispatcher->addSubscriber(new class implements EventSubscriberInterface {
-    public function getSubscribedEvents(): array
+    public static function getSubscribedEvents(): array
     {
         // symfony subscriber map: event class => method name(s) on the subscriber
         // (arbitrary callables can be attached with EventDispatcher::addListener())
@@ -224,7 +224,24 @@ Two families of events exist:
   generated model (docblock tags such as `@psalm-*`, custom methods, traits, extends...).
 
 Guidance: change **types** through `PropertyGuessedEvent` so models and normalizers stay consistent; the AST events
-are model-file decoration only. A throwing listener aborts generation (wrapped in Jane's `GenerationFailedException`).
+are model-file decoration only. A throwing listener aborts generation: wrapped in Jane's `GenerationListenerException`
+(naming the class and property) for `PropertyGuessedEvent`, in `GenerationFailedException` for the other events.
+
+## Generation warnings
+
+The generation reports what it ignores or cannot do, without stopping: the console prints each warning, and a
+programmatic caller can listen to the experimental `Jane\Component\JsonSchema\Event\GenerationWarningEvent`
+(`getMessage()`), or read `Registry::getWarnings()` once the generation is done:
+
+```php
+use Jane\Component\JsonSchema\Event\GenerationWarningEvent;
+
+$dispatcher->addListener(GenerationWarningEvent::class, static function (GenerationWarningEvent $event): void {
+    $logger->warning($event->getMessage());
+});
+```
+
+The OpenAPI documents report the warnings listed in the [OpenAPI getting started](../openapi/getting_started.md#generation-warnings).
 
 > [!NOTE]
 > The events API is experimental: shipped event constructor signatures are frozen, but the event set may grow. The

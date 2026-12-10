@@ -129,9 +129,37 @@ files:
 }
 ```
 
+### Several specifications
+
+Instead of `openapi-file`, `namespace` and `directory`, a `mapping` key generates several specifications, each in
+its own namespace and directory:
+
+```php
+return [
+  'mapping' => [
+    __DIR__ . '/billing.yaml' => [
+      'namespace' => 'Vendor\Library\Billing',
+      'directory' => __DIR__ . '/generated/Billing',
+    ],
+    __DIR__ . '/catalog.yaml' => [
+      'namespace' => 'Vendor\Library\Catalog',
+      'directory' => __DIR__ . '/generated/Catalog',
+      'whitelisted-paths' => ['^/products'],
+    ],
+  ],
+  'reference' => true,
+];
+```
+
+Besides its `namespace` and `directory`, an entry may set `whitelisted-paths`, `throw-unexpected-status-code`,
+`generate-error-exceptions`, `pagination` and `custom-query-resolver`; an entry that leaves them out takes the value
+set at the root of the configuration. Every other option applies to all the specifications, and has to be set at the
+root: an entry setting it is rejected with an error.
+
 ### Options
 
-Other options are available to customize the generated code:
+Other options are available to customize the generated code. An option of the wrong type (a string for a boolean,
+for example) or with an unknown value is rejected with an error naming it, before the generation starts:
 
 - `reference`: A boolean which indicate to add the support for
 [JSON Reference](https://tools.ietf.org/id/draft-pbryan-zyp-json-ref-03.html) into the generated code.
@@ -163,8 +191,11 @@ Other options are available to customize the generated code:
  generation, will remove all Jane default cs-fixer default configuration.
 - `clean-generated`: A boolean which indicate if we clean generated output before generating new files, is enabled by
  default.
-- `use-cacheable-supports-method`: A boolean which indicate if we use `CacheableSupportsMethodInterface` interface
- to improve caching performances when used with Symfony Serializer.
+- `use-cacheable-supports-method`: Whether the Symfony Serializer may cache the answer of the `supportsNormalization()`
+  and `supportsDenormalization()` methods of the generated normalizers. When enabled, their `getSupportedTypes()`
+  method returns `true` for their model, so the serializer asks them once per type, and they get a
+  `hasCacheableSupportsMethod()` method returning `true`. Disabled by default. The `CacheableSupportsMethodInterface`
+  this option used to implement no longer exists since Symfony 7: `getSupportedTypes()` replaces it.
 - `skip-null-values`: When having nullable properties, you can enforce normalization to skip theses
  properties even if they are nullable. This option allows you to not have theses properties when they're not set
  (`null`). By default it is enabled.
@@ -186,7 +217,15 @@ Other options are available to customize the generated code:
 - `validators`: An array of `Jane\Component\JsonSchema\Guesser\Validator\ValidatorInterface` instances to register
   additional validators during generation. Only meaningful when `validation` is enabled. See the
   [Custom validators](../guides/validation.md#custom-validators) section of the Validation guide.
-- `include-null-value`: Will enable a way to manage null values. By default it is enabled.
+- `include-null-value`: How the normalizer decides to send a property that is not required. Enabled by default.
+  - `true` (default): the property is sent when it holds a value other than `null`. Set to `null`, it is sent as
+    `null` only when the schema allows `null` and `skip-null-values` is `false`; it is left out otherwise.
+  - `false`: the property is sent whenever it was set, through its setter or the constructor, even to `null`, and left
+    out when it was never set: `skip-null-values` does not apply to it. Use it to tell "set to `null`" (sent as `null`)
+    from "not set" (left out), for a `PATCH` body for example.
+
+  In both cases, a property still holding its schema `default` is left out, and required properties are not concerned:
+  they are always sent, unless `skip-required-fields` is enabled.
 - `enums-as-objects`: When enabled, schemas with `type: string` or `type: integer` and an `enum` will be generated as native PHP backed enums instead of plain scalar types, and properties referencing these schemas will be typed with the enum class. Disabled by default. Case names come from the `x-enum-varnames` vendor extension when the schema has one.
 - `enums-unknown-value`: How the generated code reads a value that is not part of the enum. Only applies with
   `enums-as-objects: true`.
@@ -265,11 +304,17 @@ return [
 ```
 There is many ways to use it, first you atleast need a regex defining which endpoint is whitelisted. This endpoint
 can be either a string or in an array. If you don't provide any HTTP method, we will just accept any methods, but
-you can provide either a string or array as second argument to specify which method you accept.
+you can provide either a string or array as second argument to specify which method you accept, in any case
+(`'get'` or `'GET'`). When several entries match a path, the methods of all of them are generated. The regex is
+written without delimiters, and a `#` in it needs no escaping; a regex that does not compile is rejected with an
+error before the generation starts.
 - `endpoint-generator`: Generator which can specify custom endpoint interface & corresponding trait. It accepts either
- a class name (this class should extend `\Jane\Component\OpenApi3\Generator\EndpointGenerator`) or a ready-made
- instance implementing `\Jane\Component\OpenApiCommon\Generator\EndpointGeneratorInterface`, so you can build it
- yourself with the dependencies of your choice
+ a class name or a ready-made instance implementing `\Jane\Component\OpenApiCommon\Generator\EndpointGeneratorInterface`,
+ so you can build it yourself with the dependencies of your choice. A class name is built with the constructor of the
+ endpoint generator of the OpenAPI version being generated, so the class extends the one of that version:
+ `\Jane\Component\OpenApi2\Generator\EndpointGenerator` (OpenAPI 2.0), `\Jane\Component\OpenApi3\Generator\EndpointGenerator`
+ (OpenAPI 3.0) or `\Jane\Component\OpenApi31\Generator\EndpointGenerator` (OpenAPI 3.1 and 3.2). A class built for
+ another version is rejected with an error.
 - `operation-namings`: An array of `\Jane\Component\OpenApiCommon\Naming\OperationNamingInterface` instances used to
   generate client method names and endpoint classes. Instances are consulted in order and must return `''` to defer to
   the next one. Defaults to `operationId`-based naming with URL-based fallback. See the
@@ -744,6 +789,8 @@ return [
     'default-fetch-mode' => 'eager', // applies to GET/HEAD operations without an explicit x-fetch-mode only
 ];
 ```
+
+A value other than `lazy`, `eager` or `preload` is rejected with an error.
 
 ### Ghost proxies
 

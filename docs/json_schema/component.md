@@ -124,7 +124,8 @@ autoload for the generated files:
 
 ## Options
 
-Other options are available to customize the generated code:
+Other options are available to customize the generated code. An option of the wrong type (a string for a boolean,
+for example) or with an unknown value is rejected with an error naming it, before the generation starts:
 
 - `reference`: A boolean which indicate to add the support for
 [JSON Reference](https://tools.ietf.org/id/draft-pbryan-zyp-json-ref-03.html) into the generated code.
@@ -155,8 +156,11 @@ Other options are available to customize the generated code:
  generation, will remove all Jane default cs-fixer default configuration.
 - `clean-generated`: A boolean which indicate if we clean generated output before generating new files, is enabled by
  default.
-- `use-cacheable-supports-method`: A boolean which indicate if we use `CacheableSupportsMethodInterface` interface
- to improve caching performances when used with Symfony Serializer.
+- `use-cacheable-supports-method`: Whether the Symfony Serializer may cache the answer of the `supportsNormalization()`
+  and `supportsDenormalization()` methods of the generated normalizers. When enabled, their `getSupportedTypes()`
+  method returns `true` for their model, so the serializer asks them once per type, and they get a
+  `hasCacheableSupportsMethod()` method returning `true`. Disabled by default. The `CacheableSupportsMethodInterface`
+  this option used to implement no longer exists since Symfony 7: `getSupportedTypes()` replaces it.
 - `skip-null-values`: When having nullable properties, you can enforce normalization to skip theses
  properties even if they are nullable. This option allows you to not have theses properties when they're not set
  (`null`). By default it is enabled.
@@ -178,7 +182,15 @@ Other options are available to customize the generated code:
 - `validators`: An array of `Jane\Component\JsonSchema\Guesser\Validator\ValidatorInterface` instances to register
   additional validators during generation. Only meaningful when `validation` is enabled. See the
   [Custom validators](../guides/validation.md#custom-validators) section of the Validation guide.
-- `include-null-value`: Will enable a way to manage null values. By default it is enabled.
+- `include-null-value`: How the normalizer decides to send a property that is not required. Enabled by default.
+  - `true` (default): the property is sent when it holds a value other than `null`. Set to `null`, it is sent as
+    `null` only when the schema allows `null` and `skip-null-values` is `false`; it is left out otherwise.
+  - `false`: the property is sent whenever it was set, through its setter or the constructor, even to `null`, and left
+    out when it was never set: `skip-null-values` does not apply to it. Use it to tell "set to `null`" (sent as `null`)
+    from "not set" (left out), for a `PATCH` body for example.
+
+  In both cases, a property still holding its schema `default` is left out, and required properties are not concerned:
+  they are always sent, unless `skip-required-fields` is enabled.
 - `enums-as-objects`: When enabled, schemas with `type: string` or `type: integer` and an `enum` will be generated as native PHP backed enums instead of plain scalar types, and properties referencing these schemas will be typed with the enum class. Disabled by default. Case names come from the `x-enum-varnames` vendor extension when the schema has one.
 - `enums-unknown-value`: How the generated code reads a value that is not part of the enum. Only applies with
   `enums-as-objects: true`.
@@ -359,12 +371,15 @@ The property `foo` of the `Bar` object will reference the `Vendor\Library\Foo\Fo
 
 > [!NOTE]
 > If we don't specify the `schema-foo.json` in this configuration, Jane JsonSchema will still fetch the
-> specification and generate the `Foo` class. However, it will be under the same namespace
-> (`Vendor\Library\BarSchema`), and will have `FooBar` as the class name, instead of the `Foo` one.
+> specification and generate its class. However, it will be under the namespace of the document referencing it
+> (`Vendor\Library\Bar\Model`), and named after the root class of that document and the property referencing
+> it: `BarFoo` instead of `Foo`.
 
 > [!NOTE]
-> If provided, the options `fixer-config-file`, `use-fixer` and `clean-generated` have to bee defined at the
-> root level of the array and not in each mapping schema configuration.
+> A mapping entry only sets the `root-class`, `namespace` and `directory` of its document. Every other option
+> (`reference`, `strict`, `use-fixer`, `fixer-config-file`, `clean-generated`, `validation`...) applies to all the
+> documents together, so it has to be defined at the root level of the array: the documents are generated together,
+> so that their references to each other resolve. An entry setting another option is rejected with an error.
 
 ### Usage
 

@@ -3,21 +3,16 @@
 namespace Jane\Component\OpenApiCommon\Console\Command;
 
 use Jane\Component\JsonSchema\Console\Command\GenerateCommand as BaseGenerateCommand;
-use Jane\Component\JsonSchema\Console\GenerationProgressSubscriber;
 use Jane\Component\JsonSchema\Console\Loader\ConfigLoaderInterface;
 use Jane\Component\JsonSchema\Console\Loader\SchemaLoaderInterface;
-use Jane\Component\JsonSchema\Printer;
+use Jane\Component\JsonSchema\Generator\ChainGenerator;
+use Jane\Component\JsonSchema\Registry\Registry as BaseRegistry;
 use Jane\Component\OpenApiCommon\Console\Loader\OpenApiMatcher;
 use Jane\Component\OpenApiCommon\JaneOpenApi;
 use Jane\Component\OpenApiCommon\Registry\Registry;
-use PhpParser\PrettyPrinter\Standard;
 use Symfony\Component\Console\Attribute\AsCommand;
-use Symfony\Component\Console\Command\Command;
-use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
-use Symfony\Component\Console\Output\OutputInterface;
-use Symfony\Component\Console\Style\SymfonyStyle;
-use Symfony\Component\EventDispatcher\EventDispatcher;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
 #[AsCommand(name: 'generate', description: 'Generate an api client: class, normalizers and resources given a specific Json OpenApi file')]
 class GenerateCommand extends BaseGenerateCommand
@@ -35,41 +30,25 @@ class GenerateCommand extends BaseGenerateCommand
         $this->addOption('config-file', 'c', InputOption::VALUE_REQUIRED, 'File to use for Jane OpenAPI configuration', '.jane-openapi');
     }
 
-    protected function executeGeneration(InputInterface $input, OutputInterface $output): int
+    /**
+     * @param Registry $registry
+     */
+    protected function createGenerator(BaseRegistry $registry, array $options, EventDispatcherInterface $dispatcher): ChainGenerator
     {
-        $options = $this->configLoader->load($this->configFileOption($input));
-        $registries = $this->registries($options);
-        $dispatcher = new EventDispatcher();
+        /** @var class-string<JaneOpenApi> $openApiClass */
+        $openApiClass = $registry->getOpenApiClass();
 
-        if ($output->getVerbosity() > OutputInterface::VERBOSITY_QUIET) {
-            $dispatcher->addSubscriber(new GenerationProgressSubscriber(new SymfonyStyle($input, $output)));
-        }
+        return $openApiClass::build($options, $dispatcher);
+    }
 
-        /** @var Registry $registry */
-        foreach ($registries as $registry) {
-            $openApiClass = $registry->getOpenApiClass();
-            /** @var JaneOpenApi $janeOpenApi */
-            $janeOpenApi = $openApiClass::build($options, $dispatcher);
-            $fixerConfigFile = '';
+    protected function schemaOptions(): array
+    {
+        return ['namespace', 'directory'];
+    }
 
-            if (\array_key_exists('fixer-config-file', $options) && null !== $options['fixer-config-file']) {
-                $fixerConfigFile = $options['fixer-config-file'];
-            }
-
-            $printer = new Printer(new Standard(['shortArraySyntax' => true]), $fixerConfigFile);
-
-            if (\array_key_exists('use-fixer', $options) && \is_bool($options['use-fixer'])) {
-                $printer->setUseFixer($options['use-fixer']);
-            }
-            if (\array_key_exists('clean-generated', $options) && \is_bool($options['clean-generated'])) {
-                $printer->setCleanGenerated($options['clean-generated']);
-            }
-
-            $janeOpenApi->generate($registry);
-            $printer->output($registry, $output);
-        }
-
-        return Command::SUCCESS;
+    protected function registryOptions(): array
+    {
+        return ['whitelisted-paths', 'throw-unexpected-status-code', 'generate-error-exceptions', 'pagination', 'custom-query-resolver'];
     }
 
     protected function newRegistry(string $schemaFile, array $options): Registry

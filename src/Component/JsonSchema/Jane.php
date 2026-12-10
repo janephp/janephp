@@ -3,6 +3,8 @@
 namespace Jane\Component\JsonSchema;
 
 use Jane\Component\JsonSchema\Event\PropertyGuessedEvent;
+use Jane\Component\JsonSchema\Exception\CouldNotParseSchemaException;
+use Jane\Component\JsonSchema\Exception\GenerationListenerException;
 use Jane\Component\JsonSchema\Generator\ChainGenerator;
 use Jane\Component\JsonSchema\Generator\Context\Context;
 use Jane\Component\JsonSchema\Generator\EnumGenerator;
@@ -56,7 +58,7 @@ class Jane extends ChainGenerator
 
         /** @var Schema $schema */
         foreach ($schemas as $schema) {
-            $contents = file_get_contents($schema->getOrigin());
+            $contents = $this->readSchema($schema->getOrigin());
             $jsonSchema = $this->serializer->deserialize($contents, 'Jane\Component\JsonSchema\JsonSchema\Model\JsonSchema', 'json', [
                 'document-origin' => $schema->getOrigin(),
             ]);
@@ -104,7 +106,11 @@ class Jane extends ChainGenerator
 
                     $property->setType($this->chainGuesser->guessType($property->getObject(), $property->getName(), $property->getReference(), $registry));
 
-                    $this->dispatcher->dispatch(new PropertyGuessedEvent($schema, $class, $property));
+                    try {
+                        $this->dispatcher->dispatch(new PropertyGuessedEvent($schema, $class, $property));
+                    } catch (\Throwable $exception) {
+                        throw GenerationListenerException::forPropertyGuessed($class, $property, $exception);
+                    }
                 }
 
                 $class->setProperties($properties);
@@ -122,6 +128,26 @@ class Jane extends ChainGenerator
         }
 
         return new Context($registry, $this->strict, $this->dispatcher);
+    }
+
+    /**
+     * @throws CouldNotParseSchemaException when the file cannot be read or is not valid JSON
+     */
+    private function readSchema(string $origin): string
+    {
+        $contents = @file_get_contents($origin);
+
+        if (false === $contents) {
+            throw new CouldNotParseSchemaException(\sprintf('Could not read JSON Schema "%s": %s', $origin, error_get_last()['message'] ?? 'unknown error'));
+        }
+
+        try {
+            json_decode($contents, false, 512, \JSON_THROW_ON_ERROR);
+        } catch (\JsonException $exception) {
+            throw CouldNotParseSchemaException::fromJsonError($origin, $contents, $exception);
+        }
+
+        return $contents;
     }
 
     public static function build(array $options = [], ?EventDispatcherInterface $dispatcher = null): self

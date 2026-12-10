@@ -18,6 +18,7 @@ use Jane\Component\OpenApi2\JsonSchema\Model\Response;
 use Jane\Component\OpenApi2\JsonSchema\Model\Schema as SchemaModel;
 use Jane\Component\OpenApiCommon\Guesser\Guess\OperationGuess;
 use Jane\Component\OpenApiCommon\Guesser\SecurityRequirementsTrait;
+use Jane\Component\OpenApiCommon\Guesser\WhitelistedPaths;
 use Jane\Component\OpenApiCommon\Naming\FetchModeResolver;
 use Jane\Component\OpenApiCommon\Naming\OperationNamingFactory;
 use Jane\Component\OpenApiCommon\Naming\OperationNamingInterface;
@@ -146,37 +147,20 @@ class OpenApiGuesser implements GuesserInterface, ClassGuesserInterface, ChainGu
         }
     }
 
+    /**
+     * @return list<string>|null the methods to generate for the path, null when it is not whitelisted
+     */
     private function isWhitelisted(string $path, array $whitelistedPaths): ?array
     {
-        foreach ($whitelistedPaths as $data) {
-            $whitelistedPath = $data;
-            $whitelistedMethods = [];
-            if (\is_string($data) || (\is_array($data) && 1 === \count($data))) {
-                $whitelistedMethods = [
-                    OperationGuess::DELETE,
-                    OperationGuess::GET,
-                    OperationGuess::HEAD,
-                    OperationGuess::OPTIONS,
-                    OperationGuess::PATCH,
-                    OperationGuess::POST,
-                    OperationGuess::PUT,
-                ];
-            } elseif (\is_array($data) && 2 === \count($data)) {
-                $whitelistedMethods = $data[1];
-                if (\is_string($whitelistedMethods)) {
-                    $whitelistedMethods = [$whitelistedMethods];
-                }
-            }
-            if (\is_array($data)) {
-                $whitelistedPath = $data[0];
-            }
-
-            if (preg_match(\sprintf('#%s#', $whitelistedPath), $path)) {
-                return $whitelistedMethods;
-            }
-        }
-
-        return null;
+        return WhitelistedPaths::allowedMethods($path, $whitelistedPaths, [
+            OperationGuess::DELETE,
+            OperationGuess::GET,
+            OperationGuess::HEAD,
+            OperationGuess::OPTIONS,
+            OperationGuess::PATCH,
+            OperationGuess::POST,
+            OperationGuess::PUT,
+        ]);
     }
 
     protected function guessClassFromOperation(PathItem $pathItem, ?Operation $operation, string $path, string $operationType, string $reference, array $globalSecurityRequirements, OpenApiRegistry $registry): void

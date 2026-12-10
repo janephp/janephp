@@ -15,7 +15,8 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 /**
  * Renders console progress for a generation run: schema header, guessing /
- * generating phases and the final per-file-type summary.
+ * generating phases and the final per-file-type summary. The success message
+ * is printed by {@see self::printSuccess()}, once the files are written.
  *
  * @experimental Part of the experimental generation events API (see ADR 0013)
  */
@@ -38,6 +39,7 @@ final class GenerationProgressSubscriber implements EventSubscriberInterface
     private float $guessingDuration = 0.0;
     private float $generatingStartedAt = 0.0;
     private float $generatingDuration = 0.0;
+    private ?float $elapsedSeconds = null;
 
     public function __construct(
         private readonly SymfonyStyle $io,
@@ -62,6 +64,7 @@ final class GenerationProgressSubscriber implements EventSubscriberInterface
     {
         $this->guessingDuration = 0.0;
         $this->generatingDuration = 0.0;
+        $this->elapsedSeconds = null;
     }
 
     public function onSchemaStarted(SchemaStartedEvent $event): void
@@ -117,6 +120,20 @@ final class GenerationProgressSubscriber implements EventSubscriberInterface
             }
         }
 
-        $this->io->success(\sprintf('Done in %.2fs', $event->getElapsedSeconds()));
+        $this->elapsedSeconds = $event->getElapsedSeconds();
+    }
+
+    /**
+     * Prints the success of the last generation, to call once its files are
+     * written: writing or fixing them may still fail after the generation ended.
+     */
+    public function printSuccess(): void
+    {
+        if (null === $this->elapsedSeconds) {
+            return;
+        }
+
+        $this->io->success(\sprintf('Done in %.2fs', $this->elapsedSeconds));
+        $this->elapsedSeconds = null;
     }
 }

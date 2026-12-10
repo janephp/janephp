@@ -6,6 +6,7 @@ use Jane\Component\JsonSchema\Generator\File;
 use Jane\Component\JsonSchema\Generator\UniqueNameRegistry;
 use Jane\Component\JsonSchema\Guesser\Guess\ArrayType;
 use Jane\Component\JsonSchema\Guesser\Guess\ClassGuess;
+use Jane\Component\JsonSchema\Guesser\Guess\EnumType;
 use Jane\Component\JsonSchema\Guesser\Guess\MultipleType;
 use Jane\Component\JsonSchema\Guesser\Guess\ObjectType;
 use Jane\Component\JsonSchema\Guesser\Guess\PatternMultipleType;
@@ -266,6 +267,13 @@ class Schema implements SchemaInterface
 
     private function addTypeRelations(string $baseModel, ?Type $type): void
     {
+        // an enum generated as an object (`enums-as-objects`) is a class the model needs too
+        if ($type instanceof EnumType) {
+            $this->addRelation($baseModel, $type->getClassName());
+
+            return;
+        }
+
         if ($type instanceof ObjectType) {
             // PHP classes such as \DateTime are not generated models
             if (!str_starts_with($type->getClassName(), '\\')) {

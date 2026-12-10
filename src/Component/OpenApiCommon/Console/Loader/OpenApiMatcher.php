@@ -34,8 +34,13 @@ class OpenApiMatcher
         }
 
         if (null === $openApiClass) {
-            if (null !== $openApi2Message || null !== $openApi3Message || null !== $openApi31Message) {
-                throw new CouldNotParseException(\sprintf("Could not parse schema in OpenApi v2, v3 nor v3.1 format:\n- OpenApi v2 error: \"%s\"\n- OpenApi v3 error: \"%s\"\n- OpenApi v3.1 error: \"%s\"\n", $openApi2Message, $openApi3Message, $openApi31Message));
+            $messages = array_unique(array_filter([$openApi2Message, $openApi3Message, $openApi31Message], static fn (?string $message): bool => null !== $message));
+
+            if (1 === \count($messages)) {
+                // the document could not be read or parsed at all: each version reports the same error
+                throw new CouldNotParseException(reset($messages));
+            } elseif ([] !== $messages) {
+                throw new CouldNotParseException(\sprintf("Could not parse schema \"%s\" in OpenApi v2, v3 nor v3.1 format:\n- OpenApi v2 error: \"%s\"\n- OpenApi v3 error: \"%s\"\n- OpenApi v3.1 error: \"%s\"\n", $origin, $openApi2Message, $openApi3Message, $openApi31Message));
             } elseif (null !== $this->unsupportedVersion) {
                 throw $this->unsupportedVersion;
             } else {

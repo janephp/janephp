@@ -2,8 +2,10 @@
 
 namespace Jane\Component\JsonSchema\Tests\Generator;
 
+use Jane\Component\JsonSchema\Exception\InvalidOptionException;
 use Jane\Component\JsonSchema\Generator\Options;
 use Jane\Component\JsonSchema\Generator\ValidationOption;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class OptionsTest extends TestCase
@@ -93,5 +95,45 @@ final class OptionsTest extends TestCase
         $this->expectExceptionMessage('The "validation" option must be false or a ValidationOption enum case ("NormalizeOnly", "DenormalizeOnly", "Both"); "string" given.');
 
         Options::fromArray(['validation' => 'both']);
+    }
+
+    /**
+     * @return \Generator<string, array{0: array<string, mixed>, 1: string}>
+     */
+    public static function provideInvalidOptions(): \Generator
+    {
+        yield 'a string for a boolean' => [['reference' => 'yes'], 'The "reference" option must be of type bool; string given.'];
+        yield 'an integer for a boolean' => [['enums-as-objects' => 1], 'The "enums-as-objects" option must be of type bool; int given.'];
+        yield 'a boolean for a string' => [['date-format' => true], 'The "date-format" option must be of type string; bool given.'];
+        yield 'a string for an array' => [['whitelisted-paths' => '^/pets'], 'The "whitelisted-paths" option must be of type array; string given.'];
+        yield 'a string for a map' => [['custom-string-format-mapping' => 'uuid'], 'The "custom-string-format-mapping" option must be of type array; string given.'];
+        yield 'an unknown fetch mode' => [['default-fetch-mode' => 'bogus'], 'The "default-fetch-mode" option must be one of "lazy", "eager", "preload"; "bogus" given.'];
+        yield 'an endpoint generator of another type' => [['endpoint-generator' => 42], 'The "endpoint-generator" option must be a class name or an instance of Jane\Component\OpenApiCommon\Generator\EndpointGeneratorInterface; int given.'];
+        yield 'an object that is no endpoint generator' => [['endpoint-generator' => new \stdClass()], 'The "endpoint-generator" option must be a class name or an instance of Jane\Component\OpenApiCommon\Generator\EndpointGeneratorInterface; stdClass given.'];
+    }
+
+    /**
+     * @param array<string, mixed> $options
+     */
+    #[DataProvider('provideInvalidOptions')]
+    public function testAnOptionOfTheWrongTypeOrValueIsRejected(array $options, string $message): void
+    {
+        $this->expectException(InvalidOptionException::class);
+        $this->expectExceptionMessage($message);
+
+        Options::fromArray($options);
+    }
+
+    public function testNullStandsForTheDefaultOfAnOption(): void
+    {
+        self::assertTrue(Options::fromArray(['strict' => null])->strict);
+        self::assertSame([], Options::fromArray(['pagination' => null])->pagination);
+    }
+
+    public function testAFetchModeIsAccepted(): void
+    {
+        foreach (Options::FETCH_MODES as $mode) {
+            self::assertSame($mode, Options::fromArray(['default-fetch-mode' => $mode])->defaultFetchMode);
+        }
     }
 }

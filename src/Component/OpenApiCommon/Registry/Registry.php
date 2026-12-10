@@ -2,9 +2,11 @@
 
 namespace Jane\Component\OpenApiCommon\Registry;
 
+use Jane\Component\JsonSchema\Exception\InvalidOptionException;
 use Jane\Component\JsonSchema\Registry\Registry as BaseRegistry;
 use Jane\Component\JsonSchema\Registry\RegistryInterface;
 use Jane\Component\OpenApiCommon\Guesser\Guess\SecuritySchemeGuess;
+use Jane\Component\OpenApiCommon\Guesser\WhitelistedPaths;
 
 class Registry extends BaseRegistry implements RegistryInterface
 {
@@ -32,8 +34,13 @@ class Registry extends BaseRegistry implements RegistryInterface
         return $this->openApiClass;
     }
 
+    /**
+     * @throws InvalidOptionException when an entry is malformed or its path regex does not compile
+     */
     public function setWhitelistedPaths(array $whitelistedPaths): void
     {
+        WhitelistedPaths::validate($whitelistedPaths);
+
         $this->whitelistedPaths = $whitelistedPaths;
     }
 
@@ -113,6 +120,7 @@ class Registry extends BaseRegistry implements RegistryInterface
             'throw-unexpected-status-code' => $this->getThrowUnexpectedStatusCode(),
             'generate-error-exceptions' => $this->getGenerateErrorExceptions(),
             'pagination' => $this->getPagination(),
+            'custom-query-resolver' => $this->getCustomQueryResolver(),
         ]));
     }
 }
