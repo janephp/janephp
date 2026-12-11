@@ -23,6 +23,15 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Runtim
         return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Endpoint\GetNullableThing());
     }
     /**
+     * @throws \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Exception\BadResponseException
+     *
+     * @return \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Model\Pet[]
+     */
+    public function getAliasedPets()
+    {
+        return $this->executeEndpoint(new \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Endpoint\GetAliasedPets());
+    }
+    /**
      * @param list<callable(\Symfony\Contracts\HttpClient\HttpClientInterface): \Symfony\Contracts\HttpClient\HttpClientInterface> $additionalPlugins HttpClientInterface decorator factories, applied left-to-right after the server URL decorator
      * @param list<\Symfony\Component\Serializer\Normalizer\NormalizerInterface|\Symfony\Component\Serializer\Normalizer\DenormalizerInterface> $additionalNormalizers
      */

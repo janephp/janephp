@@ -23,8 +23,27 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/NullableThing'
+  /aliased-pets:
+    get:
+      operationId: getAliasedPets
+      responses:
+        '200':
+          description: Pets, some of them null
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  allOf:
+                    - $ref: '#/components/schemas/Pet'
+                  nullable: true
 components:
   schemas:
+    Pet:
+      type: object
+      properties:
+        name:
+          type: string
     NullableThing:
       type: object
       nullable: true
@@ -58,4 +77,16 @@ components:
           type: object
           additionalProperties:
             $ref: '#/components/schemas/NullableList'
+        aliasedPets:
+          type: array
+          items:
+            allOf:
+              - $ref: '#/components/schemas/Pet'
+            nullable: true
+        aliasedPetMap:
+          type: object
+          additionalProperties:
+            allOf:
+              - $ref: '#/components/schemas/Pet'
+            nullable: true
         anything: {}

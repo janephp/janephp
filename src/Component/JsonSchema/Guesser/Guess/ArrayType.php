@@ -44,9 +44,28 @@ class ArrayType extends Type
         $docTypeHint = (string) $itemType->getDocTypeHint($namespace);
 
         $nullable = $itemType->canBeNull()
-            || ($this->isNullable($itemType->getObject()) && 'mixed' !== $docTypeHint && !str_ends_with($docTypeHint, '|null'));
+            || (($this->isNullable($itemType->getObject()) || $this->isWrappedModelNullable($itemType)) && 'mixed' !== $docTypeHint && !str_ends_with($docTypeHint, '|null'));
 
         return $nullable ? $docTypeHint . '|null' : $docTypeHint;
+    }
+
+    /**
+     * The schema of the items, as written in the array schema.
+     */
+    protected function getItemSchema(): mixed
+    {
+        return $this->getObject()->items ?? null;
+    }
+
+    /**
+     * Whether the item schema allows null around a model that does not: `{allOf: [$ref: Model], nullable: true}` is
+     * typed with the referenced model, whose denormalizer turns null into an empty model.
+     */
+    private function isWrappedModelNullable(Type $itemType): bool
+    {
+        return $itemType instanceof ObjectType
+            && $this->isNullable($this->getItemSchema())
+            && !$this->isNullable($itemType->getObject());
     }
 
     public function createDenormalizationStatement(Context $context, Expr $input, bool $normalizerFromObject = true): array
@@ -66,9 +85,11 @@ class ArrayType extends Type
             new Stmt\Expression(new Expr\Assign($this->createLoopOutputAssignement($valuesVar, $loopKeyVar), $outputExpr)),
         ]);
 
-        // A nullable item (a nullable list, date or enum) keeps its null instead of being iterated or parsed:
+        // A nullable item (a nullable list, date or enum, or a model wrapped in a nullable schema) keeps its null
+        // instead of being iterated, parsed or denormalized to an empty model:
         // if (null === $value) { $values[] = null; continue; }
-        if ($this->isNullable($this->itemType->getObject()) && $this->itemDenormalizationNeedsNullGuard($subStatements, $outputExpr, $loopValueVar)) {
+        if (($this->isNullable($this->itemType->getObject()) && $this->itemDenormalizationNeedsNullGuard($subStatements, $outputExpr, $loopValueVar))
+            || $this->isWrappedModelNullable($this->itemType)) {
             array_unshift($loopStatements, new Stmt\If_(new Expr\BinaryOp\Identical(new Expr\ConstFetch(new Name('null')), $loopValueVar), [
                 'stmts' => [
                     new Stmt\Expression(new Expr\Assign($this->createLoopOutputAssignement($valuesVar, $loopKeyVar), new Expr\ConstFetch(new Name('null')))),

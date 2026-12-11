@@ -111,13 +111,37 @@ class ThingNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             $object->listMap = $values_3;
             unset($data['listMap']);
         }
+        if (\array_key_exists('aliasedPets', $data)) {
+            $values_5 = [];
+            foreach ($data['aliasedPets'] as $value_5) {
+                if (null === $value_5) {
+                    $values_5[] = null;
+                    continue;
+                }
+                $values_5[] = $this->denormalizer->denormalize($value_5, \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Model\Pet::class, 'json', $context);
+            }
+            $object->aliasedPets = $values_5;
+            unset($data['aliasedPets']);
+        }
+        if (\array_key_exists('aliasedPetMap', $data)) {
+            $values_6 = new \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Runtime\JsonObject();
+            foreach ($data['aliasedPetMap'] as $key_1 => $value_6) {
+                if (null === $value_6) {
+                    $values_6[$key_1] = null;
+                    continue;
+                }
+                $values_6[$key_1] = $this->denormalizer->denormalize($value_6, \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Model\Pet::class, 'json', $context);
+            }
+            $object->aliasedPetMap = $values_6;
+            unset($data['aliasedPetMap']);
+        }
         if (\array_key_exists('anything', $data)) {
             $object->anything = $data['anything'];
             unset($data['anything']);
         }
-        foreach ($data as $key_1 => $value_5) {
-            if (preg_match('/.*/', (string) $key_1)) {
-                $object[$key_1] = $value_5;
+        foreach ($data as $key_2 => $value_7) {
+            if (preg_match('/.*/', (string) $key_2)) {
+                $object[$key_2] = $value_7;
             }
         }
         return $object;
@@ -170,12 +194,28 @@ class ThingNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             }
             $dataArray['listMap'] = $values_3;
         }
+        if (array_key_exists('aliasedPets', get_object_vars($data)) && null !== ($data->aliasedPets ?? null)) {
+            $values_5 = [];
+            foreach ($data->aliasedPets as $value_5) {
+                $normalized_1 = $value_5 === null ? null : $this->normalizer->normalize($value_5, 'json', $context);
+                $values_5[] = \is_iterable($normalized_1) ? new \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Runtime\JsonObject($normalized_1) : $normalized_1;
+            }
+            $dataArray['aliasedPets'] = $values_5;
+        }
+        if (array_key_exists('aliasedPetMap', get_object_vars($data)) && null !== ($data->aliasedPetMap ?? null)) {
+            $values_6 = new \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Runtime\JsonObject();
+            foreach ($data->aliasedPetMap as $key_1 => $value_6) {
+                $normalized_2 = $value_6 === null ? null : $this->normalizer->normalize($value_6, 'json', $context);
+                $values_6[$key_1] = \is_iterable($normalized_2) ? new \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Runtime\JsonObject($normalized_2) : $normalized_2;
+            }
+            $dataArray['aliasedPetMap'] = $values_6;
+        }
         if (array_key_exists('anything', get_object_vars($data)) && null !== ($data->anything ?? null)) {
             $dataArray['anything'] = $data->anything;
         }
-        foreach ($data->additionalPropertyEntries() as $key_1 => $value_5) {
-            if (preg_match('/.*/', (string) $key_1)) {
-                $dataArray[$key_1] = $value_5;
+        foreach ($data->additionalPropertyEntries() as $key_2 => $value_7) {
+            if (preg_match('/.*/', (string) $key_2)) {
+                $dataArray[$key_2] = $value_7;
             }
         }
         if (!($context['skip_validation'] ?? false)) {
