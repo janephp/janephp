@@ -231,6 +231,9 @@ abstract class BaseEndpoint implements Endpoint, SerializerAwareInterface
      * URI. Delimiters (`,`, `.`, `;`, `=`) stay literal, values are percent
      * encoded. Unlike the inline casts this never fails on array or object
      * values, whatever the schema of the parameter.
+     *
+     * Percent encoding leaves `.` as is: a value producing a `.` or `..` path
+     * segment is rejected by Client before the request is sent.
      */
     protected function encodePathStyledValue(string $name, mixed $value): string
     {

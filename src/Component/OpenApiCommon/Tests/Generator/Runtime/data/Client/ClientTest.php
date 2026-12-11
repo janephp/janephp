@@ -2,6 +2,7 @@
 
 namespace Jane\Component\OpenApiCommon\Tests\Generator\Runtime\data\Client;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
@@ -161,10 +162,77 @@ final class ClientTest extends TestCase
         return $httpClient->options;
     }
 
-    private function endpoint(mixed $body): \Endpoint
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function dotSegmentUriProvider(): iterable
     {
-        return new class($body) implements \Endpoint {
-            public function __construct(private readonly mixed $body)
+        yield 'parent segment' => ['/v1/items/..'];
+        yield 'current segment' => ['/v1/items/./details'];
+        yield 'percent-encoded parent segment' => ['/v1/items/%2E%2E'];
+        yield 'lowercase percent-encoded parent segment' => ['/v1/items/%2e.'];
+        yield 'absolute URI' => ['https://example.test/v1/items/..'];
+        yield 'before a query string' => ['/v1/items/..?a=b'];
+        yield 'before a fragment' => ['/v1/items/..#top'];
+    }
+
+    /**
+     * Symfony HttpClient removes the `.` and `..` segments of the URL, even
+     * percent-encoded ones: a path parameter value of `..` would send the
+     * request, and its credentials, outside the base path of the server.
+     */
+    #[DataProvider('dotSegmentUriProvider')]
+    public function testAUriWithADotSegmentIsRejected(string $uri): void
+    {
+        $sent = false;
+        $httpClient = new MockHttpClient(static function () use (&$sent): MockResponse {
+            $sent = true;
+
+            return new MockResponse('{}');
+        }, 'https://example.test');
+
+        try {
+            $this->client($httpClient)->executeRawEndpoint($this->endpoint(null, $uri));
+            self::fail('A URI with a dot segment must be rejected.');
+        } catch (\InvalidArgumentException $exception) {
+            self::assertStringContainsString('path parameter values cannot be "." or ".."', $exception->getMessage());
+        }
+
+        self::assertFalse($sent, 'No request is sent.');
+    }
+
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function dotLikeUriProvider(): iterable
+    {
+        yield 'dots inside a segment' => ['/v1/items/a..b', 'https://example.test/v1/items/a..b'];
+        yield 'three dots' => ['/v1/items/...', 'https://example.test/v1/items/...'];
+        yield 'extension' => ['/v1/items/.json', 'https://example.test/v1/items/.json'];
+        yield 'double-encoded parent segment' => ['/v1/items/%252E%252E', 'https://example.test/v1/items/%252E%252E'];
+        yield 'dot segment in the query string' => ['/v1/items?path=..', 'https://example.test/v1/items?path=..'];
+        yield 'dot segment in the fragment' => ['/v1/items#/../x', 'https://example.test/v1/items#/../x'];
+    }
+
+    #[DataProvider('dotLikeUriProvider')]
+    public function testAUriWithDotsThatAreNotDotSegmentsIsSent(string $uri, string $expectedUrl): void
+    {
+        $sentUrl = null;
+        $httpClient = new MockHttpClient(static function (string $method, string $url) use (&$sentUrl): MockResponse {
+            $sentUrl = $url;
+
+            return new MockResponse('{}');
+        }, 'https://example.test');
+
+        $this->client($httpClient)->executeRawEndpoint($this->endpoint(null, $uri));
+
+        self::assertSame($expectedUrl, $sentUrl);
+    }
+
+    private function endpoint(mixed $body, string $uri = 'https://example.test/upload'): \Endpoint
+    {
+        return new class($body, $uri) implements \Endpoint {
+            public function __construct(private readonly mixed $body, private readonly string $uri)
             {
             }
 
@@ -180,7 +248,7 @@ final class ClientTest extends TestCase
 
             public function getUri(): string
             {
-                return 'https://example.test/upload';
+                return $this->uri;
             }
 
             public function getMethod(): string
