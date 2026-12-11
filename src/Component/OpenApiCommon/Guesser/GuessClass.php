@@ -3,6 +3,7 @@
 namespace Jane\Component\OpenApiCommon\Guesser;
 
 use Jane\Component\JsonSchema\Guesser\Guess\ClassGuess;
+use Jane\Component\JsonSchema\Guesser\JsonSchema\AllOfGuesser;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use Jane\Component\OpenApiCommon\Registry\Registry;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -30,6 +31,7 @@ class GuessClass
                 $array = true;
                 $reference .= '/items';
                 $items = ($schema->items ?? null);
+                $items = $this->getAliasedReference($items, $reference, $registry) ?? $items;
 
                 if ($items instanceof Reference) {
                     [$reference] = $this->resolve($items, $this->schemaClass);
@@ -66,6 +68,7 @@ class GuessClass
                 ++$depth;
                 $reference .= '/items';
                 $schema = $schema->items ?? null;
+                $schema = $this->getAliasedReference($schema, $reference, $registry) ?? $schema;
 
                 if ($schema instanceof Reference) {
                     [$reference, $schema] = $this->resolve($schema, $this->schemaClass);
@@ -84,6 +87,7 @@ class GuessClass
 
         $values = $schema->additionalProperties ?? null;
         $reference .= '/additionalProperties';
+        $values = $this->getAliasedReference($values, $reference, $registry) ?? $values;
 
         if ($values instanceof Reference) {
             [$reference] = $this->resolve($values, $this->schemaClass);
@@ -94,6 +98,20 @@ class GuessClass
         $classGuess = $registry->getClass($reference);
 
         return null === $classGuess ? null : [$classGuess, 1, true];
+    }
+
+    /**
+     * The reference a nested schema stands for when it only wraps it in allOf (`{allOf: [$ref], nullable: true}`):
+     * the AllOfGuesser registers no class for such a schema, it types it with the referenced model. A schema that
+     * got its own class keeps it.
+     */
+    private function getAliasedReference(mixed $schema, string $reference, Registry $registry): ?Reference
+    {
+        if (!$schema instanceof $this->schemaClass || null !== $registry->getClass($reference)) {
+            return null;
+        }
+
+        return AllOfGuesser::getWrappedReference($schema);
     }
 
     private function hasType(object $schema, string $type): bool

@@ -93,14 +93,25 @@ class AllOfGuesser implements GuesserInterface, TypeGuesserInterface, ChainGuess
      */
     private function isReferenceAlias($object, string $reference): bool
     {
-        $allOf = $object->allOf ?? null;
+        return 1 === preg_match(self::NESTED_SCHEMA_REFERENCE, $reference) && null !== self::getWrappedReference($object);
+    }
 
-        if (!\is_array($allOf) || 1 !== \count($allOf) || !(reset($allOf) instanceof Reference)) {
-            return false;
+    /**
+     * The single reference a schema wraps in allOf when it declares nothing of its own besides annotations, null
+     * otherwise. Nested in another schema, such a schema is an alias of the referenced one (see isReferenceAlias()).
+     *
+     * @internal
+     */
+    public static function getWrappedReference(mixed $object): ?Reference
+    {
+        if (!\is_object($object)) {
+            return null;
         }
 
-        if (1 !== preg_match(self::NESTED_SCHEMA_REFERENCE, $reference)) {
-            return false;
+        $allOf = $object->allOf ?? null;
+
+        if (!\is_array($allOf) || 1 !== \count($allOf) || !(($wrapped = reset($allOf)) instanceof Reference)) {
+            return null;
         }
 
         foreach (['properties', 'additionalProperties', 'patternProperties', 'unevaluatedProperties', 'dependentSchemas', 'then', 'else', 'oneOf', 'anyOf'] as $keyword) {
@@ -108,11 +119,11 @@ class AllOfGuesser implements GuesserInterface, TypeGuesserInterface, ChainGuess
 
             // A boolean additionalProperties adds nothing to the referenced schema (OpenAPI 3.0 sets it by default).
             if (null !== $value && [] !== $value && !\is_bool($value)) {
-                return false;
+                return null;
             }
         }
 
-        return true;
+        return $wrapped;
     }
 
     private function isObjectSchema($schema): bool

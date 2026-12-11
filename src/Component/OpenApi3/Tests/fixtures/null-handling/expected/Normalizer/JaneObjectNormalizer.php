@@ -18,6 +18,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
     use ValidatorTrait;
     protected $normalizers = [
         
+        \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Model\Pet::class => \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Normalizer\PetNormalizer::class,
+        
         \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Model\NullableThing::class => \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Normalizer\NullableThingNormalizer::class,
         
         \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Model\Thing::class => \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Normalizer\ThingNormalizer::class,
@@ -61,6 +63,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
     private function initNormalizer(string $normalizerClass)
     {
         $normalizer = match ($normalizerClass) {
+            \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Normalizer\PetNormalizer::class => new \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Normalizer\PetNormalizer(),
             \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Normalizer\NullableThingNormalizer::class => new \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Normalizer\NullableThingNormalizer(),
             \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Normalizer\ThingNormalizer::class => new \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Normalizer\ThingNormalizer(),
             \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Runtime\Normalizer\ReferenceNormalizer::class => new \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Runtime\Normalizer\ReferenceNormalizer(),

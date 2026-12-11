@@ -60,6 +60,8 @@ class NullHandlingRuntimeTest extends TestCase
                 'nullableThings' => [null, ['name' => 'Rex']],
                 'lists' => [null, ['x']],
                 'listMap' => ['none' => null, 'some' => ['y']],
+                'aliasedPets' => [null, ['name' => 'Rex']],
+                'aliasedPetMap' => ['none' => null, 'rex' => ['name' => 'Rex']],
             ];
 
             $thing = $serializer->denormalize($data, self::fqcn($namespace, 'Model\Thing'), 'json');
@@ -68,7 +70,26 @@ class NullHandlingRuntimeTest extends TestCase
             self::assertSame('Rex', $thing->nullableThings[1]->name);
             self::assertSame([null, ['x']], $thing->lists);
             self::assertNull($thing->listMap['none']);
+            // {allOf: [$ref: Pet], nullable: true} items: a Pet, or null, never an empty Pet
+            self::assertNull($thing->aliasedPets[0]);
+            self::assertInstanceOf(self::fqcn($namespace, 'Model\Pet'), $thing->aliasedPets[1]);
+            self::assertSame('Rex', $thing->aliasedPets[1]->name);
+            self::assertNull($thing->aliasedPetMap['none']);
+            self::assertInstanceOf(self::fqcn($namespace, 'Model\Pet'), $thing->aliasedPetMap['rex']);
             self::assertSame(json_encode($data), $serializer->serialize($thing, 'json'));
+        }
+    }
+
+    public function testAListBodyOfNullableAllOfItemsIsDenormalizedAsModels(): void
+    {
+        foreach ([self::DEFAULT, self::NO_VALIDATION] as $namespace) {
+            $client = (self::fqcn($namespace, 'Client'))::create(new MockHttpClient(new MockResponse('[{"name":"Rex"}]', ['response_headers' => ['content-type' => 'application/json']]), 'https://api.example.com'));
+
+            $pets = $client->getAliasedPets();
+
+            self::assertCount(1, $pets);
+            self::assertInstanceOf(self::fqcn($namespace, 'Model\Pet'), $pets[0]);
+            self::assertSame('Rex', $pets[0]->name);
         }
     }
 
