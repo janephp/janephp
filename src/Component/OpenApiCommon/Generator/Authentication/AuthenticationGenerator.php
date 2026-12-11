@@ -119,7 +119,12 @@ trait AuthenticationGenerator
 
     /**
      * Adds the key to the `Cookie` header, after the cookies the endpoint sends:
-     * `$options['headers']['Cookie'] = implode('; ', array_filter([$options['headers']['Cookie'] ?? null, 'name=' . $this->apiKey]));`
+     * `$options['headers']['Cookie'] = implode('; ', array_filter([$options['headers']['Cookie'] ?? null, 'name=' . (string) preg_replace_callback('/[^...]/', static fn (array $matches): string => rawurlencode($matches[0]), (string) $this->apiKey)]));`
+     *
+     * The bytes RFC 6265 does not allow in a cookie value (`;`, `,`, spaces,
+     * quotes, `\`, control and non-ASCII bytes) are percent encoded, so that
+     * the key cannot add cookies; the other ones, such as the `=`, `+` and `/`
+     * of a base64 key, are sent as is.
      *
      * @return Stmt[]
      */
@@ -129,6 +134,19 @@ trait AuthenticationGenerator
             new Expr\ArrayDimFetch(new Expr\Variable('options'), new Scalar\String_('headers')),
             new Scalar\String_('Cookie')
         );
+        // The pattern works on bytes (no `u` modifier): it cannot fail, the cast only narrows the `string|null` result.
+        $encodedApiKey = new Expr\Cast\String_(new Expr\FuncCall(new Name('preg_replace_callback'), [
+            new Node\Arg(new Scalar\String_('/[^\x21\x23-\x2B\x2D-\x3A\x3C-\x5B\x5D-\x7E]/')),
+            new Node\Arg(new Expr\ArrowFunction([
+                'static' => true,
+                'params' => [new Param(new Expr\Variable('matches'), null, new Name('array'))],
+                'returnType' => new Name('string'),
+                'expr' => new Expr\FuncCall(new Name('rawurlencode'), [
+                    new Node\Arg(new Expr\ArrayDimFetch(new Expr\Variable('matches'), new Scalar\Int_(0))),
+                ]),
+            ])),
+            new Node\Arg(new Expr\Cast\String_(new Expr\PropertyFetch(new Expr\Variable('this'), new Scalar\String_('apiKey')))),
+        ]));
 
         return [
             new Stmt\Expression(new Expr\Assign(
@@ -140,7 +158,7 @@ trait AuthenticationGenerator
                             new Node\ArrayItem(new Expr\BinaryOp\Coalesce($cookieHeader, new Expr\ConstFetch(new Name('null')))),
                             new Node\ArrayItem(new Expr\BinaryOp\Concat(
                                 new Scalar\String_($securityScheme->getVariable() . '='),
-                                new Expr\PropertyFetch(new Expr\Variable('this'), new Scalar\String_('apiKey'))
+                                $encodedApiKey
                             )),
                         ])),
                     ])),

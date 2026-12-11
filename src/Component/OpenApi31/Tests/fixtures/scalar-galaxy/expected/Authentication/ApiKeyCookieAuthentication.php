@@ -11,7 +11,7 @@ class ApiKeyCookieAuthentication implements \Jane\Component\OpenApiRuntime\Clien
     }
     public function decorate(string $method, string $url, array &$options): void
     {
-        $options['headers']['Cookie'] = implode('; ', array_filter([$options['headers']['Cookie'] ?? null, 'api_key=' . $this->{'apiKey'}]));
+        $options['headers']['Cookie'] = implode('; ', array_filter([$options['headers']['Cookie'] ?? null, 'api_key=' . (string) preg_replace_callback('/[^\x21\x23-\x2B\x2D-\x3A\x3C-\x5B\x5D-\x7E]/', static fn(array $matches): string => rawurlencode($matches[0]), (string) $this->{'apiKey'})]));
     }
     public function getScope(): string
     {

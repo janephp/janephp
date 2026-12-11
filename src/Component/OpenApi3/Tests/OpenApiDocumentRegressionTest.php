@@ -182,4 +182,46 @@ class OpenApiDocumentRegressionTest extends TestCase
 
         self::assertSame('theme=dark; SESSION=s3cr3t', $this->lastRequestHeader('Cookie'));
     }
+
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function cookieApiKeyProvider(): iterable
+    {
+        yield 'base64 key' => ['ab+c/d==', 'theme=dark; SESSION=ab+c/d=='];
+        yield 'key adding a cookie' => ['v; x=1', 'theme=dark; SESSION=v%3B%20x=1'];
+        yield 'key with other bytes a cookie value cannot hold' => ['a,"b"\\' . "\t\u{e9}", 'theme=dark; SESSION=a%2C%22b%22%5C%09%C3%A9'];
+    }
+
+    /**
+     * The bytes a cookie value cannot hold are percent encoded: the API key
+     * cannot add cookies to the request.
+     */
+    #[DataProvider('cookieApiKeyProvider')]
+    public function testCookieApiKeyIsEncoded(string $apiKey, string $expectedCookieHeader): void
+    {
+        $namespace = self::NAMESPACE . '\CookieApiKey' . bin2hex(random_bytes(4));
+        [$exitCode, $output] = $this->generateFromSpec([
+            'openapi' => '3.0.3',
+            'info' => ['title' => 'Cookie API key', 'version' => '1.0.0'],
+            'servers' => [['url' => 'https://api.example.com']],
+            'paths' => ['/me' => ['get' => [
+                'operationId' => 'getMe',
+                'security' => [['session' => []]],
+                'parameters' => [['name' => 'theme', 'in' => 'cookie', 'schema' => ['type' => 'string']]],
+                'responses' => ['200' => ['description' => 'OK']],
+            ]]],
+            'components' => ['securitySchemes' => [
+                'session' => ['type' => 'apiKey', 'in' => 'cookie', 'name' => 'SESSION'],
+            ]],
+        ], $namespace);
+        self::assertSame(0, $exitCode, $output);
+
+        $clientClass = self::generatedClass($namespace, 'Client');
+        $authenticationClass = self::generatedClass($namespace, 'Authentication\SessionAuthentication');
+        $client = $clientClass::create($this->recordingHttpClient(), [new AuthenticationRegistry([new $authenticationClass($apiKey)])]);
+        $client->getMe(['theme' => 'dark']);
+
+        self::assertSame($expectedCookieHeader, $this->lastRequestHeader('Cookie'));
+    }
 }
