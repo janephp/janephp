@@ -111,7 +111,15 @@ trait GetConstructorTrait
 
         $methodParamsDoc = ['/**'];
         if ($operation->getOperation()->getDescription()) {
+            // Skip empty lines: YAML folded scalars can yield consecutive breaks
+            // (blank paragraphs, or a break next to a more-indented line whose
+            // folding differs across symfony/yaml versions). Keeping output
+            // canonical makes it independent of the installed YAML parser.
             foreach (explode("\n", $operation->getOperation()->getDescription()) as $line) {
+                if ('' === trim($line)) {
+                    continue;
+                }
+
                 $methodParamsDoc[] = rtrim(' * ' . str_replace('*/', '*\\/', $line));
             }
         }

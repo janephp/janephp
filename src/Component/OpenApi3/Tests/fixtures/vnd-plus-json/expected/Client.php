@@ -6,7 +6,6 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Runtime\Client\Clie
 {
     /**
     * List campaigns
-    *
     * **Requires one of these permissions**:
     * ["advertiser_campaign_edit","advertiser_campaign_view"]
     * @param null|\Jane\Component\OpenApi3\Tests\Expected\Model\SponsoredProductsListSponsoredProductsCampaignsRequestContent $requestBody
