@@ -6,7 +6,6 @@ class Client extends \Jane\Component\OpenApi3\Tests\Expected\Runtime\Client\Clie
 {
     /**
      * Foo bar
-     *
      * @param array{
      *    "mode"?: string, //File listing mode
      * } $queryParameters

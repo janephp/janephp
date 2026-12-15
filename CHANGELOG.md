@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Security
+- [JsonSchema] [GHSA-g9m6-r3rx-75h3](https://github.com/janephp/janephp/security/advisories/GHSA-g9m6-r3rx-75h3) **Changes generated code.** Pattern property expressions (`patternProperties` keys) are emitted as string literals in generated normalizers. Before, a key was printed verbatim into the generated PHP code, so a crafted schema could inject code. Regenerate to benefit
+- [OpenApi] **Changes generated code.** The variable name generated for an OpenAPI 2 body parameter is normalized like the other parameter names, so a crafted name can no longer inject code into the generated client. Regenerate to benefit
+- [JsonSchema] [OpenApi] [GHSA-v937-cj22-v527](https://github.com/janephp/janephp/security/advisories/GHSA-v937-cj22-v527) [GHSA-wvjc-3xv7-jr55](https://github.com/janephp/janephp/security/advisories/GHSA-wvjc-3xv7-jr55) Local `$ref` resolution reads the exact path that was checked against the allowed directories. A `file://` reference may only name the local machine (`file://localhost/path`), a relative path is resolved against the working directory, and a document fetched over HTTP(S) no longer lends its path as a local base directory: use `allowed-local-ref-roots`
+- [JsonSchema] [OpenApi] [GHSA-wffx-g49c-3x8r](https://github.com/janephp/janephp/security/advisories/GHSA-wffx-g49c-3x8r) YAML documents are parsed as plain data: a `!php/object` tag is now a parse error
+- [OpenApi] [GHSA-cvgg-5rhw-m7rh](https://github.com/janephp/janephp/security/advisories/GHSA-cvgg-5rhw-m7rh) **Changes generated code.** A string request body is always sent as is. Before, a string body that named an existing local file was replaced by the contents of that file, so a caller passing user-supplied text as a raw body could leak local files to the API server. To upload a file, pass it as a resource (`fopen($path, 'rb')`) or pass its contents. A request body of `"0"` is no longer dropped. Regenerate clients to benefit
+- [OpenApi] [GHSA-f6r9-g36g-4jx2](https://github.com/janephp/janephp/security/advisories/GHSA-f6r9-g36g-4jx2) **Changes generated code.** A path parameter value that makes a `.` or `..` path segment (`..` or `.`) now throws an `\InvalidArgumentException` before the request is sent. Percent encoding leaves dots as is, and the HTTP client resolves such segments, so the request went to another path than the operation's. Other values with dots (`a..b`, `...`, `.json`) are sent unchanged. Regenerate clients to benefit
+
+### Fixed
+- [OpenApi3] Generated endpoint constructors and client operation methods no longer emit empty doc-comment lines for blank lines of the operation description: recent symfony/yaml releases (8.1.8 and later, and the current 6.4 and 7.4 patch releases) fixed folded-scalar blank-line handling (YAML 1.2 §8.1.3), which made generated phpDoc gain extra blank comment lines depending on the installed symfony/yaml version and broke the `issue-669` fixture comparison
 
 ## [7.14.4] - 2026-09-25
 ### Fixed

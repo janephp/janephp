@@ -33,6 +33,9 @@ trait PathParameterNameTrait
     }
 
     /**
+     * Percent encoding leaves `.` as is: a value producing a `.` or `..` path
+     * segment is rejected by the runtime Client before the request is sent.
+     *
      * @param string[]          $propertyNames
      * @param array<int, mixed> $types
      *
