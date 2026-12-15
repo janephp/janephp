@@ -40,19 +40,20 @@ abstract class Client
     {
         [$bodyHeaders, $body] = $endpoint->getBody($this->serializer, $this->streamFactory);
         $queryString = $endpoint->getQueryString();
-        $uriGlue = !str_contains($endpoint->getUri(), '?') ? '?' : '&';
-        $uri = $queryString !== '' ? $endpoint->getUri() . $uriGlue . $queryString : $endpoint->getUri();
+        $uri = $endpoint->getUri();
+        $this->assertNoDotSegments($uri);
+        $uriGlue = !str_contains($uri, '?') ? '?' : '&';
+        $uri = $queryString !== '' ? $uri . $uriGlue . $queryString : $uri;
         $request = $this->requestFactory->createRequest($endpoint->getMethod(), $uri);
-        if ($body) {
+        // A string body is always sent as is, never read as a file path: pass a
+        // file as a resource (fopen()) to stream its contents.
+        if (null !== $body && '' !== $body && [] !== $body) {
             if ($body instanceof StreamInterface) {
                 $request = $request->withBody($body);
             } elseif (is_resource($body)) {
                 $request = $request->withBody($this->streamFactory->createStreamFromResource($body));
-            } elseif (strlen($body) <= 4000 && @file_exists($body)) {
-                // more than 4096 chars will trigger an error
-                $request = $request->withBody($this->streamFactory->createStreamFromFile($body));
             } else {
-                $request = $request->withBody($this->streamFactory->createStream($body));
+                $request = $request->withBody($this->streamFactory->createStream((string) $body));
             }
         }
         foreach ($endpoint->getHeaders($bodyHeaders) as $name => $value) {
@@ -66,5 +67,21 @@ abstract class Client
             $request = $request->withHeader(AuthenticationRegistry::SCOPES_HEADER, $scopes);
         }
         return $this->httpClient->sendRequest($request);
+    }
+    /**
+     * Rejects a URI with a `.` or `..` path segment, as a path parameter
+     * value of `.` or `..` produces: the HTTP client resolves such segments
+     * (RFC 3986 section 5.2.4), even percent-encoded as `%2E`, which would send
+     * the request, and its credentials, outside the base path of the server.
+     */
+    private function assertNoDotSegments(string $uri): void
+    {
+        $path = substr($uri, 0, strcspn($uri, '?#'));
+        foreach (explode('/', $path) as $segment) {
+            $segment = str_ireplace('%2e', '.', $segment);
+            if ('.' === $segment || '..' === $segment) {
+                throw new \InvalidArgumentException(sprintf('The URI "%s" contains a "." or ".." path segment, which would be resolved by the HTTP client: path parameter values cannot be "." or "..".', $uri));
+            }
+        }
     }
 }

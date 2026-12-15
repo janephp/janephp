@@ -8,6 +8,7 @@ use Jane\Component\JsonSchemaRuntime\Reference;
 use Jane\Component\OpenApi2\Guesser\GuessClass;
 use Jane\Component\OpenApi2\JsonSchema\Model\BodyParameter;
 use Jane\Component\OpenApi2\JsonSchema\Model\Schema;
+use Jane\Component\OpenApiCommon\Generator\Endpoint\PathParameterNameTrait;
 use Jane\Component\OpenApiCommon\Generator\Parameter\ParameterGenerator;
 use PhpParser\Node;
 use PhpParser\Parser;
@@ -16,6 +17,8 @@ use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 
 class BodyParameterGenerator extends ParameterGenerator
 {
+    use PathParameterNameTrait;
+
     private GuessClass $guessClass;
 
     public function __construct(Parser $parser, DenormalizerInterface $denormalizer)
@@ -30,7 +33,7 @@ class BodyParameterGenerator extends ParameterGenerator
      */
     public function generateMethodParameter($parameter, Context $context, string $reference): ?Node\Param
     {
-        $name = $this->getInflector()->camelize($parameter->getName());
+        $name = $this->normalizePathVariableName($parameter->getName() ?? '');
 
         $guessedType = $this->getClass($parameter, $context, $reference);
         if (false === $guessedType) {
@@ -59,7 +62,7 @@ class BodyParameterGenerator extends ParameterGenerator
             [$class] = $guessedType;
         }
 
-        return rtrim(\sprintf(' * @param %s $%s %s', implode('|', $class), str_replace('*/', '*\\/', $this->getInflector()->camelize($parameter->getName())), str_replace('*/', '*\\/', $parameter->getDescription() ?: '')));
+        return rtrim(\sprintf(' * @param %s $%s %s', implode('|', $class), str_replace('*/', '*\\/', $this->normalizePathVariableName($parameter->getName() ?? '')), str_replace('*/', '*\\/', $parameter->getDescription() ?: '')));
     }
 
     /**
