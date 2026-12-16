@@ -27,7 +27,9 @@ class Naming
             (s(elf|tatic|witch))|
             (t(hrow|r(ait|y)))|
             (u(nset|se))|
-            (__halt_compiler|break|list|(x)?or|var|while)
+            (__halt_compiler|break|list|(x)?or|var|while)|
+            (f(inally|n)|match|readonly|yield)|
+            (bool|f(alse|loat)|i(nt|terable)|mixed|n(ever|ull)|object|string|true|void)
         )\b
     /ix';
 

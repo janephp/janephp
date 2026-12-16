@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - [OpenApi3] Generated endpoint constructors and client operation methods no longer emit empty doc-comment lines for blank lines of the operation description: recent symfony/yaml releases (8.1.8 and later, and the current 6.4 and 7.4 patch releases) fixed folded-scalar blank-line handling (YAML 1.2 §8.1.3), which made generated phpDoc gain extra blank comment lines depending on the installed symfony/yaml version and broke the `issue-669` fixture comparison
+- [JsonSchema][OpenApi] [#1199](https://github.com/janephp/janephp/pull/1199) **Changes generated code: regenerate to benefit.** Schemas and operations named after a PHP type (`object`, `mixed`, `null`, `string`, `int`, `float`, `bool`, `iterable`, `void`, `never`, `true`, `false`) or after the keywords `finally`, `fn`, `match`, `readonly` and `yield` no longer generate class names PHP refuses (`class Object` is a fatal error): they are prefixed like other reserved words (`_Object`, `_Match`). Only these classes change, and their old names could not be loaded
 
 ## [7.14.4] - 2026-09-25
 ### Fixed
