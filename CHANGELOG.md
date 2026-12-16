@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [7.14.5] - 2026-12-16
 ### Security
 - [JsonSchema] [GHSA-g9m6-r3rx-75h3](https://github.com/janephp/janephp/security/advisories/GHSA-g9m6-r3rx-75h3) **Changes generated code.** Pattern property expressions (`patternProperties` keys) are emitted as string literals in generated normalizers. Before, a key was printed verbatim into the generated PHP code, so a crafted schema could inject code. Regenerate to benefit
 - [OpenApi] **Changes generated code.** The variable name generated for an OpenAPI 2 body parameter is normalized like the other parameter names, so a crafted name can no longer inject code into the generated client. Regenerate to benefit
@@ -984,7 +986,8 @@ See :
 * https://github.com/janephp/jane/releases
 * https://github.com/janephp/openapi/releases
 
-[Unreleased]: https://github.com/janephp/janephp/compare/v7.14.3...HEAD
+[Unreleased]: https://github.com/janephp/janephp/compare/v7.14.5...HEAD
+[7.14.5]: https://github.com/janephp/janephp/compare/v7.14.4...v7.14.5
 [7.14.4]: https://github.com/janephp/janephp/compare/v7.14.3...v7.14.4
 [7.14.3]: https://github.com/janephp/janephp/compare/v7.14.2...v7.14.3
 [7.14.2]: https://github.com/janephp/janephp/compare/v7.14.0...v7.14.2
