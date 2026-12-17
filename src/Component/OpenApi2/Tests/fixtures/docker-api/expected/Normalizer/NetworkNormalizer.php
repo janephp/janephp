@@ -58,7 +58,8 @@ class NetworkNormalizer implements DenormalizerInterface, NormalizerInterface, D
         if (\array_key_exists('Ingress', $data) && \is_int($data['Ingress'])) {
             $data['Ingress'] = (bool) $data['Ingress'];
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
         }
@@ -92,7 +93,7 @@ class NetworkNormalizer implements DenormalizerInterface, NormalizerInterface, D
         if (\array_key_exists('Containers', $data)) {
             $values = new \Docker\Api\Runtime\JsonObject();
             foreach ($data['Containers'] as $key => $value) {
-                $values[$key] = $this->denormalizer->denormalize($value, \Docker\Api\Model\NetworkContainer::class, 'json', $context);
+                $values[$key] = $this->denormalizer->denormalize($value, \Docker\Api\Model\NetworkContainer::class, 'json', $ownValidationContext);
             }
             $object->containers = $values;
         }
@@ -115,7 +116,8 @@ class NetworkNormalizer implements DenormalizerInterface, NormalizerInterface, D
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
             $dataArray['Name'] = $data->name;
         }
@@ -150,7 +152,7 @@ class NetworkNormalizer implements DenormalizerInterface, NormalizerInterface, D
         if (array_key_exists('containers', get_object_vars($data)) && null !== ($data->containers ?? null)) {
             $values = new \Docker\Api\Runtime\JsonObject();
             foreach ($data->containers as $key => $value) {
-                $normalized_1 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $normalized_1 = $value === null ? null : $this->normalizer->normalize($value, 'json', $ownValidationContext);
                 $values[$key] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['Containers'] = $values;

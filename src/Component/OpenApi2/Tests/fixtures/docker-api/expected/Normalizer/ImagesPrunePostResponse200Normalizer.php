@@ -46,7 +46,7 @@ class ImagesPrunePostResponse200Normalizer implements DenormalizerInterface, Nor
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ImagesPrunePostResponse200Constraint::class, static fn() => new \Docker\Api\Validator\ImagesPrunePostResponse200Constraint()));
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (\array_key_exists('ImagesDeleted', $data)) {
             $values = [];
             foreach ($data['ImagesDeleted'] as $value) {
@@ -62,7 +62,7 @@ class ImagesPrunePostResponse200Normalizer implements DenormalizerInterface, Nor
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (array_key_exists('imagesDeleted', get_object_vars($data)) && null !== ($data->imagesDeleted ?? null)) {
             $values = [];
             foreach ($data->imagesDeleted as $value) {

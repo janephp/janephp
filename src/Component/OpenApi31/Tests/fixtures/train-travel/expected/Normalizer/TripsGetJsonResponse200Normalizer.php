@@ -43,16 +43,17 @@ class TripsGetJsonResponse200Normalizer implements DenormalizerInterface, Normal
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripsGetJsonResponse200Constraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Validator\TripsGetJsonResponse200Constraint()));
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('data', $data)) {
             $values = [];
             foreach ($data['data'] as $value) {
-                $values[] = $this->denormalizer->denormalize($value, \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\TripsGetJsonResponse200DataItem::class, 'json', $context);
+                $values[] = $this->denormalizer->denormalize($value, \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\TripsGetJsonResponse200DataItem::class, 'json', $ownValidationContext);
             }
             $object->data = $values;
             unset($data['data']);
         }
         if (\array_key_exists('links', $data)) {
-            $object->links = $this->denormalizer->denormalize($data['links'], \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\TripsGetJsonResponse200Links::class, 'json', $context);
+            $object->links = $this->denormalizer->denormalize($data['links'], \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\TripsGetJsonResponse200Links::class, 'json', $ownValidationContext);
             unset($data['links']);
         }
         foreach ($data as $key => $value_1) {
@@ -65,16 +66,17 @@ class TripsGetJsonResponse200Normalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('data', get_object_vars($data)) && null !== ($data->data ?? null)) {
             $values = [];
             foreach ($data->data as $value) {
-                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $ownValidationContext);
                 $values[] = \is_iterable($normalized) ? new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['data'] = $values;
         }
         if (array_key_exists('links', get_object_vars($data)) && null !== ($data->links ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->links, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->links, 'json', $ownValidationContext);
             $dataArray['links'] = \is_iterable($normalized_1) ? new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value_1) {

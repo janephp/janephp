@@ -46,7 +46,8 @@ class ThingNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\NullHandling\Validator\ThingConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\NullHandling\Validator\ThingConstraint()));
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('reqNullable', $data) && $data['reqNullable'] !== null) {
             $value = $data['reqNullable'];
             if (is_string($data['reqNullable'])) {
@@ -80,7 +81,7 @@ class ThingNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         if (\array_key_exists('oneOfChild', $data) && $data['oneOfChild'] !== null) {
             $value_1 = $data['oneOfChild'];
             if (is_array($data['oneOfChild'])) {
-                $value_1 = $this->denormalizer->denormalize($data['oneOfChild'], \Jane\Component\OpenApi31\Tests\Expected\NullHandling\Model\Child::class, 'json', $context);
+                $value_1 = $this->denormalizer->denormalize($data['oneOfChild'], \Jane\Component\OpenApi31\Tests\Expected\NullHandling\Model\Child::class, 'json', $ownValidationContext);
             } elseif (is_null($data['oneOfChild'])) {
                 $value_1 = $data['oneOfChild'];
             }
@@ -94,7 +95,7 @@ class ThingNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         if (\array_key_exists('anyOfChild', $data) && $data['anyOfChild'] !== null) {
             $value_2 = $data['anyOfChild'];
             if (is_array($data['anyOfChild'])) {
-                $value_2 = $this->denormalizer->denormalize($data['anyOfChild'], \Jane\Component\OpenApi31\Tests\Expected\NullHandling\Model\Child::class, 'json', $context);
+                $value_2 = $this->denormalizer->denormalize($data['anyOfChild'], \Jane\Component\OpenApi31\Tests\Expected\NullHandling\Model\Child::class, 'json', $ownValidationContext);
             } elseif (is_null($data['anyOfChild'])) {
                 $value_2 = $data['anyOfChild'];
             }
@@ -181,7 +182,8 @@ class ThingNormalizer implements DenormalizerInterface, NormalizerInterface, Den
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (!array_key_exists('reqNullable', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\NullHandling\Model\Thing::class, 'reqNullable');
         }
@@ -199,7 +201,7 @@ class ThingNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         if (array_key_exists('oneOfChild', get_object_vars($data)) && null !== ($data->oneOfChild ?? null)) {
             $value_1 = $data->oneOfChild;
             if (is_object($data->oneOfChild)) {
-                $normalized = $this->normalizer->normalize($data->oneOfChild, 'json', $context);
+                $normalized = $this->normalizer->normalize($data->oneOfChild, 'json', $ownValidationContext);
                 $value_1 = \is_iterable($normalized) ? new \Jane\Component\OpenApi31\Tests\Expected\NullHandling\Runtime\JsonObject($normalized) : $normalized;
             } elseif (is_null($data->oneOfChild)) {
                 $value_1 = $data->oneOfChild;
@@ -209,7 +211,7 @@ class ThingNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         if (array_key_exists('anyOfChild', get_object_vars($data)) && null !== ($data->anyOfChild ?? null)) {
             $value_2 = $data->anyOfChild;
             if (is_object($data->anyOfChild)) {
-                $normalized_1 = $this->normalizer->normalize($data->anyOfChild, 'json', $context);
+                $normalized_1 = $this->normalizer->normalize($data->anyOfChild, 'json', $ownValidationContext);
                 $value_2 = \is_iterable($normalized_1) ? new \Jane\Component\OpenApi31\Tests\Expected\NullHandling\Runtime\JsonObject($normalized_1) : $normalized_1;
             } elseif (is_null($data->anyOfChild)) {
                 $value_2 = $data->anyOfChild;

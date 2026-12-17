@@ -61,7 +61,8 @@ class HostConfigNormalizer implements DenormalizerInterface, NormalizerInterface
         if (\array_key_exists('ReadonlyRootfs', $data) && \is_int($data['ReadonlyRootfs'])) {
             $data['ReadonlyRootfs'] = (bool) $data['ReadonlyRootfs'];
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('CpuShares', $data)) {
             $object->cpuShares = $data['CpuShares'];
         }
@@ -77,7 +78,7 @@ class HostConfigNormalizer implements DenormalizerInterface, NormalizerInterface
         if (\array_key_exists('BlkioWeightDevice', $data)) {
             $values = [];
             foreach ($data['BlkioWeightDevice'] as $value) {
-                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\ResourcesBlkioWeightDeviceItem::class, 'json', $context);
+                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\ResourcesBlkioWeightDeviceItem::class, 'json', $ownValidationContext);
             }
             $object->blkioWeightDevice = $values;
         }
@@ -184,7 +185,7 @@ class HostConfigNormalizer implements DenormalizerInterface, NormalizerInterface
         if (\array_key_exists('Ulimits', $data)) {
             $values_8 = [];
             foreach ($data['Ulimits'] as $value_8) {
-                $values_8[] = $this->denormalizer->denormalize($value_8, \Docker\Api\Model\ResourcesUlimitsItem::class, 'json', $context);
+                $values_8[] = $this->denormalizer->denormalize($value_8, \Docker\Api\Model\ResourcesUlimitsItem::class, 'json', $ownValidationContext);
             }
             $object->ulimits = $values_8;
         }
@@ -211,7 +212,7 @@ class HostConfigNormalizer implements DenormalizerInterface, NormalizerInterface
             $object->containerIDFile = $data['ContainerIDFile'];
         }
         if (\array_key_exists('LogConfig', $data)) {
-            $object->logConfig = $this->denormalizer->denormalize($data['LogConfig'], \Docker\Api\Model\HostConfigLogConfig::class, 'json', $context);
+            $object->logConfig = $this->denormalizer->denormalize($data['LogConfig'], \Docker\Api\Model\HostConfigLogConfig::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('NetworkMode', $data)) {
             $object->networkMode = $data['NetworkMode'];
@@ -225,14 +226,14 @@ class HostConfigNormalizer implements DenormalizerInterface, NormalizerInterface
                 }
                 $values_11 = [];
                 foreach ($value_10 as $value_11) {
-                    $values_11[] = $this->denormalizer->denormalize($value_11, \Docker\Api\Model\PortBinding::class, 'json', $context);
+                    $values_11[] = $this->denormalizer->denormalize($value_11, \Docker\Api\Model\PortBinding::class, 'json', $ownValidationContext);
                 }
                 $values_10[$key] = $values_11;
             }
             $object->portBindings = $values_10;
         }
         if (\array_key_exists('RestartPolicy', $data)) {
-            $object->restartPolicy = $this->denormalizer->denormalize($data['RestartPolicy'], \Docker\Api\Model\RestartPolicy::class, 'json', $context);
+            $object->restartPolicy = $this->denormalizer->denormalize($data['RestartPolicy'], \Docker\Api\Model\RestartPolicy::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('AutoRemove', $data)) {
             $object->autoRemove = $data['AutoRemove'];
@@ -403,7 +404,8 @@ class HostConfigNormalizer implements DenormalizerInterface, NormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('cpuShares', get_object_vars($data)) && null !== ($data->cpuShares ?? null)) {
             $dataArray['CpuShares'] = $data->cpuShares;
         }
@@ -419,7 +421,7 @@ class HostConfigNormalizer implements DenormalizerInterface, NormalizerInterface
         if (array_key_exists('blkioWeightDevice', get_object_vars($data)) && null !== ($data->blkioWeightDevice ?? null)) {
             $values = [];
             foreach ($data->blkioWeightDevice as $value) {
-                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $ownValidationContext);
                 $values[] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['BlkioWeightDevice'] = $values;
@@ -527,7 +529,7 @@ class HostConfigNormalizer implements DenormalizerInterface, NormalizerInterface
         if (array_key_exists('ulimits', get_object_vars($data)) && null !== ($data->ulimits ?? null)) {
             $values_8 = [];
             foreach ($data->ulimits as $value_8) {
-                $normalized_7 = $value_8 === null ? null : $this->normalizer->normalize($value_8, 'json', $context);
+                $normalized_7 = $value_8 === null ? null : $this->normalizer->normalize($value_8, 'json', $ownValidationContext);
                 $values_8[] = \is_iterable($normalized_7) ? new \Docker\Api\Runtime\JsonObject($normalized_7) : $normalized_7;
             }
             $dataArray['Ulimits'] = $values_8;
@@ -555,7 +557,7 @@ class HostConfigNormalizer implements DenormalizerInterface, NormalizerInterface
             $dataArray['ContainerIDFile'] = $data->containerIDFile;
         }
         if (array_key_exists('logConfig', get_object_vars($data)) && null !== ($data->logConfig ?? null)) {
-            $normalized_8 = $this->normalizer->normalize($data->logConfig, 'json', $context);
+            $normalized_8 = $this->normalizer->normalize($data->logConfig, 'json', $ownValidationContext);
             $dataArray['LogConfig'] = \is_iterable($normalized_8) ? new \Docker\Api\Runtime\JsonObject($normalized_8) : $normalized_8;
         }
         if (array_key_exists('networkMode', get_object_vars($data)) && null !== ($data->networkMode ?? null)) {
@@ -568,7 +570,7 @@ class HostConfigNormalizer implements DenormalizerInterface, NormalizerInterface
                 if (null !== $value_10) {
                     $values_11 = [];
                     foreach ($value_10 as $value_11) {
-                        $normalized_9 = $value_11 === null ? null : $this->normalizer->normalize($value_11, 'json', $context);
+                        $normalized_9 = $value_11 === null ? null : $this->normalizer->normalize($value_11, 'json', $ownValidationContext);
                         $values_11[] = \is_iterable($normalized_9) ? new \Docker\Api\Runtime\JsonObject($normalized_9) : $normalized_9;
                     }
                 }
@@ -577,7 +579,7 @@ class HostConfigNormalizer implements DenormalizerInterface, NormalizerInterface
             $dataArray['PortBindings'] = $values_10;
         }
         if (array_key_exists('restartPolicy', get_object_vars($data)) && null !== ($data->restartPolicy ?? null)) {
-            $normalized_10 = $this->normalizer->normalize($data->restartPolicy, 'json', $context);
+            $normalized_10 = $this->normalizer->normalize($data->restartPolicy, 'json', $ownValidationContext);
             $dataArray['RestartPolicy'] = \is_iterable($normalized_10) ? new \Docker\Api\Runtime\JsonObject($normalized_10) : $normalized_10;
         }
         if (array_key_exists('autoRemove', get_object_vars($data)) && null !== ($data->autoRemove ?? null)) {

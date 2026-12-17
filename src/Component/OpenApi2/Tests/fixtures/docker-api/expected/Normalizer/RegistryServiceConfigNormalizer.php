@@ -46,6 +46,7 @@ class RegistryServiceConfigNormalizer implements DenormalizerInterface, Normaliz
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\RegistryServiceConfigConstraint::class, static fn() => new \Docker\Api\Validator\RegistryServiceConfigConstraint()));
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('AllowNondistributableArtifactsCIDRs', $data)) {
             $values = [];
             foreach ($data['AllowNondistributableArtifactsCIDRs'] as $value) {
@@ -70,7 +71,7 @@ class RegistryServiceConfigNormalizer implements DenormalizerInterface, Normaliz
         if (\array_key_exists('IndexConfigs', $data)) {
             $values_3 = new \Docker\Api\Runtime\JsonObject();
             foreach ($data['IndexConfigs'] as $key => $value_3) {
-                $values_3[$key] = $this->denormalizer->denormalize($value_3, \Docker\Api\Model\IndexInfo::class, 'json', $context);
+                $values_3[$key] = $this->denormalizer->denormalize($value_3, \Docker\Api\Model\IndexInfo::class, 'json', $ownValidationContext);
             }
             $object->indexConfigs = $values_3;
         }
@@ -86,6 +87,7 @@ class RegistryServiceConfigNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('allowNondistributableArtifactsCIDRs', get_object_vars($data)) && null !== ($data->allowNondistributableArtifactsCIDRs ?? null)) {
             $values = [];
             foreach ($data->allowNondistributableArtifactsCIDRs as $value) {
@@ -110,7 +112,7 @@ class RegistryServiceConfigNormalizer implements DenormalizerInterface, Normaliz
         if (array_key_exists('indexConfigs', get_object_vars($data)) && null !== ($data->indexConfigs ?? null)) {
             $values_3 = new \Docker\Api\Runtime\JsonObject();
             foreach ($data->indexConfigs as $key => $value_3) {
-                $normalized = $value_3 === null ? null : $this->normalizer->normalize($value_3, 'json', $context);
+                $normalized = $value_3 === null ? null : $this->normalizer->normalize($value_3, 'json', $ownValidationContext);
                 $values_3[$key] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['IndexConfigs'] = $values_3;

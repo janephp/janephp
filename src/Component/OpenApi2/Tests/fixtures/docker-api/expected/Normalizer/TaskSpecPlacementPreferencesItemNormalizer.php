@@ -46,16 +46,18 @@ class TaskSpecPlacementPreferencesItemNormalizer implements DenormalizerInterfac
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecPlacementPreferencesItemConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecPlacementPreferencesItemConstraint()));
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('Spread', $data)) {
-            $object->spread = $this->denormalizer->denormalize($data['Spread'], \Docker\Api\Model\TaskSpecPlacementPreferencesItemSpread::class, 'json', $context);
+            $object->spread = $this->denormalizer->denormalize($data['Spread'], \Docker\Api\Model\TaskSpecPlacementPreferencesItemSpread::class, 'json', $ownValidationContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('spread', get_object_vars($data)) && null !== ($data->spread ?? null)) {
-            $normalized = $this->normalizer->normalize($data->spread, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->spread, 'json', $ownValidationContext);
             $dataArray['Spread'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {

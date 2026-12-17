@@ -52,8 +52,9 @@ class SatelliteOrbitNormalizer implements DenormalizerInterface, NormalizerInter
         if (\array_key_exists('distance', $data) && \is_int($data['distance'])) {
             $data['distance'] = (float) $data['distance'];
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('planet', $data)) {
-            $object->planet = $this->denormalizer->denormalize($data['planet'], \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Planet::class, 'json', $context);
+            $object->planet = $this->denormalizer->denormalize($data['planet'], \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Planet::class, 'json', $ownValidationContext);
             unset($data['planet']);
         }
         if (\array_key_exists('orbitalPeriod', $data)) {
@@ -74,8 +75,9 @@ class SatelliteOrbitNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('planet', get_object_vars($data)) && null !== ($data->planet ?? null)) {
-            $normalized = $this->normalizer->normalize($data->planet, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->planet, 'json', $ownValidationContext);
             $dataArray['planet'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('orbitalPeriod', get_object_vars($data)) && null !== ($data->orbitalPeriod ?? null)) {

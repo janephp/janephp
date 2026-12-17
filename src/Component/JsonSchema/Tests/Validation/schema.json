@@ -439,6 +439,53 @@
                     "pattern": "^[a-z]+$"
                 }
             }
+        },
+        "UnionRoot": {
+            "type": "object",
+            "properties": {
+                "holder": {
+                    "$ref": "#/definitions/UnionHolder"
+                }
+            }
+        },
+        "UnionHolder": {
+            "type": "object",
+            "properties": {
+                "contact": {
+                    "oneOf": [
+                        {
+                            "$ref": "#/definitions/UnionCompany"
+                        },
+                        {
+                            "$ref": "#/definitions/UnionPerson"
+                        }
+                    ]
+                }
+            }
+        },
+        "UnionCompany": {
+            "type": "object",
+            "required": [
+                "companyName"
+            ],
+            "properties": {
+                "companyName": {
+                    "type": "string",
+                    "minLength": 2
+                }
+            }
+        },
+        "UnionPerson": {
+            "type": "object",
+            "required": [
+                "name"
+            ],
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "minLength": 2
+                }
+            }
         }
     }
 }

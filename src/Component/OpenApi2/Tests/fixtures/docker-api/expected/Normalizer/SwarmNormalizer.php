@@ -49,11 +49,12 @@ class SwarmNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         if (\array_key_exists('RootRotationInProgress', $data) && \is_int($data['RootRotationInProgress'])) {
             $data['RootRotationInProgress'] = (bool) $data['RootRotationInProgress'];
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('ID', $data)) {
             $object->iD = $data['ID'];
         }
         if (\array_key_exists('Version', $data)) {
-            $object->version = $this->denormalizer->denormalize($data['Version'], \Docker\Api\Model\ObjectVersion::class, 'json', $context);
+            $object->version = $this->denormalizer->denormalize($data['Version'], \Docker\Api\Model\ObjectVersion::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('CreatedAt', $data)) {
             $object->createdAt = $data['CreatedAt'];
@@ -62,10 +63,10 @@ class SwarmNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             $object->updatedAt = $data['UpdatedAt'];
         }
         if (\array_key_exists('Spec', $data)) {
-            $object->spec = $this->denormalizer->denormalize($data['Spec'], \Docker\Api\Model\SwarmSpec::class, 'json', $context);
+            $object->spec = $this->denormalizer->denormalize($data['Spec'], \Docker\Api\Model\SwarmSpec::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('TLSInfo', $data)) {
-            $object->tLSInfo = $this->denormalizer->denormalize($data['TLSInfo'], \Docker\Api\Model\TLSInfo::class, 'json', $context);
+            $object->tLSInfo = $this->denormalizer->denormalize($data['TLSInfo'], \Docker\Api\Model\TLSInfo::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('RootRotationInProgress', $data)) {
             $object->rootRotationInProgress = $data['RootRotationInProgress'];
@@ -84,18 +85,19 @@ class SwarmNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             $object->subnetSize = $data['SubnetSize'];
         }
         if (\array_key_exists('JoinTokens', $data)) {
-            $object->joinTokens = $this->denormalizer->denormalize($data['JoinTokens'], \Docker\Api\Model\JoinTokens::class, 'json', $context);
+            $object->joinTokens = $this->denormalizer->denormalize($data['JoinTokens'], \Docker\Api\Model\JoinTokens::class, 'json', $ownValidationContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('iD', get_object_vars($data)) && null !== ($data->iD ?? null)) {
             $dataArray['ID'] = $data->iD;
         }
         if (array_key_exists('version', get_object_vars($data)) && null !== ($data->version ?? null)) {
-            $normalized = $this->normalizer->normalize($data->version, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->version, 'json', $ownValidationContext);
             $dataArray['Version'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('createdAt', get_object_vars($data)) && null !== ($data->createdAt ?? null)) {
@@ -105,11 +107,11 @@ class SwarmNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             $dataArray['UpdatedAt'] = $data->updatedAt;
         }
         if (array_key_exists('spec', get_object_vars($data)) && null !== ($data->spec ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->spec, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->spec, 'json', $ownValidationContext);
             $dataArray['Spec'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('tLSInfo', get_object_vars($data)) && null !== ($data->tLSInfo ?? null)) {
-            $normalized_2 = $this->normalizer->normalize($data->tLSInfo, 'json', $context);
+            $normalized_2 = $this->normalizer->normalize($data->tLSInfo, 'json', $ownValidationContext);
             $dataArray['TLSInfo'] = \is_iterable($normalized_2) ? new \Docker\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         if (array_key_exists('rootRotationInProgress', get_object_vars($data)) && null !== ($data->rootRotationInProgress ?? null)) {
@@ -129,7 +131,7 @@ class SwarmNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             $dataArray['SubnetSize'] = $data->subnetSize;
         }
         if (array_key_exists('joinTokens', get_object_vars($data)) && null !== ($data->joinTokens ?? null)) {
-            $normalized_3 = $this->normalizer->normalize($data->joinTokens, 'json', $context);
+            $normalized_3 = $this->normalizer->normalize($data->joinTokens, 'json', $ownValidationContext);
             $dataArray['JoinTokens'] = \is_iterable($normalized_3) ? new \Docker\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
         if (!($context['skip_validation'] ?? false)) {

@@ -46,13 +46,14 @@ class SwarmSpecCAConfigNormalizer implements DenormalizerInterface, NormalizerIn
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmSpecCAConfigConstraint::class, static fn() => new \Docker\Api\Validator\SwarmSpecCAConfigConstraint()));
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('NodeCertExpiry', $data)) {
             $object->nodeCertExpiry = $data['NodeCertExpiry'];
         }
         if (\array_key_exists('ExternalCAs', $data)) {
             $values = [];
             foreach ($data['ExternalCAs'] as $value) {
-                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\SwarmSpecCAConfigExternalCAsItem::class, 'json', $context);
+                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\SwarmSpecCAConfigExternalCAsItem::class, 'json', $ownValidationContext);
             }
             $object->externalCAs = $values;
         }
@@ -70,13 +71,14 @@ class SwarmSpecCAConfigNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('nodeCertExpiry', get_object_vars($data)) && null !== ($data->nodeCertExpiry ?? null)) {
             $dataArray['NodeCertExpiry'] = $data->nodeCertExpiry;
         }
         if (array_key_exists('externalCAs', get_object_vars($data)) && null !== ($data->externalCAs ?? null)) {
             $values = [];
             foreach ($data->externalCAs as $value) {
-                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $ownValidationContext);
                 $values[] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['ExternalCAs'] = $values;

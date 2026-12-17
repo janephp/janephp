@@ -49,7 +49,7 @@ class MountNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         if (\array_key_exists('ReadOnly', $data) && \is_int($data['ReadOnly'])) {
             $data['ReadOnly'] = (bool) $data['ReadOnly'];
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (\array_key_exists('Target', $data)) {
             $object->target = $data['Target'];
         }
@@ -79,7 +79,7 @@ class MountNormalizer implements DenormalizerInterface, NormalizerInterface, Den
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (array_key_exists('target', get_object_vars($data)) && null !== ($data->target ?? null)) {
             $dataArray['Target'] = $data->target;
         }

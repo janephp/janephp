@@ -58,7 +58,8 @@ class TaskSpecContainerSpecNormalizer implements DenormalizerInterface, Normaliz
         if (\array_key_exists('Init', $data) && \is_int($data['Init'])) {
             $data['Init'] = (bool) $data['Init'];
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('Image', $data)) {
             $object->image = $data['Image'];
         }
@@ -107,7 +108,7 @@ class TaskSpecContainerSpecNormalizer implements DenormalizerInterface, Normaliz
             $object->groups = $values_4;
         }
         if (\array_key_exists('Privileges', $data)) {
-            $object->privileges = $this->denormalizer->denormalize($data['Privileges'], \Docker\Api\Model\TaskSpecContainerSpecPrivileges::class, 'json', $context);
+            $object->privileges = $this->denormalizer->denormalize($data['Privileges'], \Docker\Api\Model\TaskSpecContainerSpecPrivileges::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('TTY', $data)) {
             $object->tTY = $data['TTY'];
@@ -132,7 +133,7 @@ class TaskSpecContainerSpecNormalizer implements DenormalizerInterface, Normaliz
             $object->stopGracePeriod = $data['StopGracePeriod'];
         }
         if (\array_key_exists('HealthCheck', $data)) {
-            $object->healthCheck = $this->denormalizer->denormalize($data['HealthCheck'], \Docker\Api\Model\HealthConfig::class, 'json', $context);
+            $object->healthCheck = $this->denormalizer->denormalize($data['HealthCheck'], \Docker\Api\Model\HealthConfig::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('Hosts', $data)) {
             $values_6 = [];
@@ -142,19 +143,19 @@ class TaskSpecContainerSpecNormalizer implements DenormalizerInterface, Normaliz
             $object->hosts = $values_6;
         }
         if (\array_key_exists('DNSConfig', $data)) {
-            $object->dNSConfig = $this->denormalizer->denormalize($data['DNSConfig'], \Docker\Api\Model\TaskSpecContainerSpecDNSConfig::class, 'json', $context);
+            $object->dNSConfig = $this->denormalizer->denormalize($data['DNSConfig'], \Docker\Api\Model\TaskSpecContainerSpecDNSConfig::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('Secrets', $data)) {
             $values_7 = [];
             foreach ($data['Secrets'] as $value_7) {
-                $values_7[] = $this->denormalizer->denormalize($value_7, \Docker\Api\Model\TaskSpecContainerSpecSecretsItem::class, 'json', $context);
+                $values_7[] = $this->denormalizer->denormalize($value_7, \Docker\Api\Model\TaskSpecContainerSpecSecretsItem::class, 'json', $ownValidationContext);
             }
             $object->secrets = $values_7;
         }
         if (\array_key_exists('Configs', $data)) {
             $values_8 = [];
             foreach ($data['Configs'] as $value_8) {
-                $values_8[] = $this->denormalizer->denormalize($value_8, \Docker\Api\Model\TaskSpecContainerSpecConfigsItem::class, 'json', $context);
+                $values_8[] = $this->denormalizer->denormalize($value_8, \Docker\Api\Model\TaskSpecContainerSpecConfigsItem::class, 'json', $ownValidationContext);
             }
             $object->configs = $values_8;
         }
@@ -191,7 +192,7 @@ class TaskSpecContainerSpecNormalizer implements DenormalizerInterface, Normaliz
         if (\array_key_exists('Ulimits', $data)) {
             $values_12 = [];
             foreach ($data['Ulimits'] as $value_12) {
-                $values_12[] = $this->denormalizer->denormalize($value_12, \Docker\Api\Model\TaskSpecContainerSpecUlimitsItem::class, 'json', $context);
+                $values_12[] = $this->denormalizer->denormalize($value_12, \Docker\Api\Model\TaskSpecContainerSpecUlimitsItem::class, 'json', $ownValidationContext);
             }
             $object->ulimits = $values_12;
         }
@@ -200,7 +201,8 @@ class TaskSpecContainerSpecNormalizer implements DenormalizerInterface, Normaliz
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('image', get_object_vars($data)) && null !== ($data->image ?? null)) {
             $dataArray['Image'] = $data->image;
         }
@@ -249,7 +251,7 @@ class TaskSpecContainerSpecNormalizer implements DenormalizerInterface, Normaliz
             $dataArray['Groups'] = $values_4;
         }
         if (array_key_exists('privileges', get_object_vars($data)) && null !== ($data->privileges ?? null)) {
-            $normalized = $this->normalizer->normalize($data->privileges, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->privileges, 'json', $ownValidationContext);
             $dataArray['Privileges'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('tTY', get_object_vars($data)) && null !== ($data->tTY ?? null)) {
@@ -276,7 +278,7 @@ class TaskSpecContainerSpecNormalizer implements DenormalizerInterface, Normaliz
             $dataArray['StopGracePeriod'] = $data->stopGracePeriod;
         }
         if (array_key_exists('healthCheck', get_object_vars($data)) && null !== ($data->healthCheck ?? null)) {
-            $normalized_2 = $this->normalizer->normalize($data->healthCheck, 'json', $context);
+            $normalized_2 = $this->normalizer->normalize($data->healthCheck, 'json', $ownValidationContext);
             $dataArray['HealthCheck'] = \is_iterable($normalized_2) ? new \Docker\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         if (array_key_exists('hosts', get_object_vars($data)) && null !== ($data->hosts ?? null)) {
@@ -287,13 +289,13 @@ class TaskSpecContainerSpecNormalizer implements DenormalizerInterface, Normaliz
             $dataArray['Hosts'] = $values_6;
         }
         if (array_key_exists('dNSConfig', get_object_vars($data)) && null !== ($data->dNSConfig ?? null)) {
-            $normalized_3 = $this->normalizer->normalize($data->dNSConfig, 'json', $context);
+            $normalized_3 = $this->normalizer->normalize($data->dNSConfig, 'json', $ownValidationContext);
             $dataArray['DNSConfig'] = \is_iterable($normalized_3) ? new \Docker\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         }
         if (array_key_exists('secrets', get_object_vars($data)) && null !== ($data->secrets ?? null)) {
             $values_7 = [];
             foreach ($data->secrets as $value_7) {
-                $normalized_4 = $value_7 === null ? null : $this->normalizer->normalize($value_7, 'json', $context);
+                $normalized_4 = $value_7 === null ? null : $this->normalizer->normalize($value_7, 'json', $ownValidationContext);
                 $values_7[] = \is_iterable($normalized_4) ? new \Docker\Api\Runtime\JsonObject($normalized_4) : $normalized_4;
             }
             $dataArray['Secrets'] = $values_7;
@@ -301,7 +303,7 @@ class TaskSpecContainerSpecNormalizer implements DenormalizerInterface, Normaliz
         if (array_key_exists('configs', get_object_vars($data)) && null !== ($data->configs ?? null)) {
             $values_8 = [];
             foreach ($data->configs as $value_8) {
-                $normalized_5 = $value_8 === null ? null : $this->normalizer->normalize($value_8, 'json', $context);
+                $normalized_5 = $value_8 === null ? null : $this->normalizer->normalize($value_8, 'json', $ownValidationContext);
                 $values_8[] = \is_iterable($normalized_5) ? new \Docker\Api\Runtime\JsonObject($normalized_5) : $normalized_5;
             }
             $dataArray['Configs'] = $values_8;
@@ -336,7 +338,7 @@ class TaskSpecContainerSpecNormalizer implements DenormalizerInterface, Normaliz
         if (array_key_exists('ulimits', get_object_vars($data)) && null !== ($data->ulimits ?? null)) {
             $values_12 = [];
             foreach ($data->ulimits as $value_12) {
-                $normalized_6 = $value_12 === null ? null : $this->normalizer->normalize($value_12, 'json', $context);
+                $normalized_6 = $value_12 === null ? null : $this->normalizer->normalize($value_12, 'json', $ownValidationContext);
                 $values_12[] = \is_iterable($normalized_6) ? new \Docker\Api\Runtime\JsonObject($normalized_6) : $normalized_6;
             }
             $dataArray['Ulimits'] = $values_12;

@@ -61,7 +61,7 @@ class ContainerStateNormalizer implements DenormalizerInterface, NormalizerInter
         if (\array_key_exists('Dead', $data) && \is_int($data['Dead'])) {
             $data['Dead'] = (bool) $data['Dead'];
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (\array_key_exists('Status', $data)) {
             $object->status = $data['Status'];
         }
@@ -103,7 +103,7 @@ class ContainerStateNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (array_key_exists('status', get_object_vars($data)) && null !== ($data->status ?? null)) {
             $dataArray['Status'] = $data->status;
         }

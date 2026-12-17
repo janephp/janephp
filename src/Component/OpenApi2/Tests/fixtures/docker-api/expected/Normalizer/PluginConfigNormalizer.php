@@ -52,7 +52,8 @@ class PluginConfigNormalizer implements DenormalizerInterface, NormalizerInterfa
         if (\array_key_exists('PidHost', $data) && \is_int($data['PidHost'])) {
             $data['PidHost'] = (bool) $data['PidHost'];
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('DockerVersion', $data)) {
             $object->dockerVersion = $data['DockerVersion'];
         }
@@ -63,7 +64,7 @@ class PluginConfigNormalizer implements DenormalizerInterface, NormalizerInterfa
             $object->documentation = $data['Documentation'];
         }
         if (\array_key_exists('Interface', $data)) {
-            $object->interface = $this->denormalizer->denormalize($data['Interface'], \Docker\Api\Model\PluginConfigInterface::class, 'json', $context);
+            $object->interface = $this->denormalizer->denormalize($data['Interface'], \Docker\Api\Model\PluginConfigInterface::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('Entrypoint', $data)) {
             $values = [];
@@ -76,13 +77,13 @@ class PluginConfigNormalizer implements DenormalizerInterface, NormalizerInterfa
             $object->workDir = $data['WorkDir'];
         }
         if (\array_key_exists('User', $data)) {
-            $object->user = $this->denormalizer->denormalize($data['User'], \Docker\Api\Model\PluginConfigUser::class, 'json', $context);
+            $object->user = $this->denormalizer->denormalize($data['User'], \Docker\Api\Model\PluginConfigUser::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('Network', $data)) {
-            $object->network = $this->denormalizer->denormalize($data['Network'], \Docker\Api\Model\PluginConfigNetwork::class, 'json', $context);
+            $object->network = $this->denormalizer->denormalize($data['Network'], \Docker\Api\Model\PluginConfigNetwork::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('Linux', $data)) {
-            $object->linux = $this->denormalizer->denormalize($data['Linux'], \Docker\Api\Model\PluginConfigLinux::class, 'json', $context);
+            $object->linux = $this->denormalizer->denormalize($data['Linux'], \Docker\Api\Model\PluginConfigLinux::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('PropagatedMount', $data)) {
             $object->propagatedMount = $data['PropagatedMount'];
@@ -108,17 +109,18 @@ class PluginConfigNormalizer implements DenormalizerInterface, NormalizerInterfa
             $object->env = $values_2;
         }
         if (\array_key_exists('Args', $data)) {
-            $object->args = $this->denormalizer->denormalize($data['Args'], \Docker\Api\Model\PluginConfigArgs::class, 'json', $context);
+            $object->args = $this->denormalizer->denormalize($data['Args'], \Docker\Api\Model\PluginConfigArgs::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('rootfs', $data)) {
-            $object->rootfs = $this->denormalizer->denormalize($data['rootfs'], \Docker\Api\Model\PluginConfigRootfs::class, 'json', $context);
+            $object->rootfs = $this->denormalizer->denormalize($data['rootfs'], \Docker\Api\Model\PluginConfigRootfs::class, 'json', $ownValidationContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('dockerVersion', get_object_vars($data)) && null !== ($data->dockerVersion ?? null)) {
             $dataArray['DockerVersion'] = $data->dockerVersion;
         }
@@ -133,7 +135,7 @@ class PluginConfigNormalizer implements DenormalizerInterface, NormalizerInterfa
         if (!array_key_exists('interface', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfig::class, 'interface');
         }
-        $normalized = $data->interface === null ? null : $this->normalizer->normalize($data->interface, 'json', $context);
+        $normalized = $data->interface === null ? null : $this->normalizer->normalize($data->interface, 'json', $ownValidationContext);
         $dataArray['Interface'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         if (!array_key_exists('entrypoint', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfig::class, 'entrypoint');
@@ -151,18 +153,18 @@ class PluginConfigNormalizer implements DenormalizerInterface, NormalizerInterfa
         }
         $dataArray['WorkDir'] = $data->workDir;
         if (array_key_exists('user', get_object_vars($data)) && null !== ($data->user ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->user, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->user, 'json', $ownValidationContext);
             $dataArray['User'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (!array_key_exists('network', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfig::class, 'network');
         }
-        $normalized_2 = $data->network === null ? null : $this->normalizer->normalize($data->network, 'json', $context);
+        $normalized_2 = $data->network === null ? null : $this->normalizer->normalize($data->network, 'json', $ownValidationContext);
         $dataArray['Network'] = \is_iterable($normalized_2) ? new \Docker\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         if (!array_key_exists('linux', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfig::class, 'linux');
         }
-        $normalized_3 = $data->linux === null ? null : $this->normalizer->normalize($data->linux, 'json', $context);
+        $normalized_3 = $data->linux === null ? null : $this->normalizer->normalize($data->linux, 'json', $ownValidationContext);
         $dataArray['Linux'] = \is_iterable($normalized_3) ? new \Docker\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
         if (!array_key_exists('propagatedMount', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfig::class, 'propagatedMount');
@@ -203,10 +205,10 @@ class PluginConfigNormalizer implements DenormalizerInterface, NormalizerInterfa
         if (!array_key_exists('args', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\PluginConfig::class, 'args');
         }
-        $normalized_6 = $data->args === null ? null : $this->normalizer->normalize($data->args, 'json', $context);
+        $normalized_6 = $data->args === null ? null : $this->normalizer->normalize($data->args, 'json', $ownValidationContext);
         $dataArray['Args'] = \is_iterable($normalized_6) ? new \Docker\Api\Runtime\JsonObject($normalized_6) : $normalized_6;
         if (array_key_exists('rootfs', get_object_vars($data)) && null !== ($data->rootfs ?? null)) {
-            $normalized_7 = $this->normalizer->normalize($data->rootfs, 'json', $context);
+            $normalized_7 = $this->normalizer->normalize($data->rootfs, 'json', $ownValidationContext);
             $dataArray['rootfs'] = \is_iterable($normalized_7) ? new \Docker\Api\Runtime\JsonObject($normalized_7) : $normalized_7;
         }
         if (!($context['skip_validation'] ?? false)) {

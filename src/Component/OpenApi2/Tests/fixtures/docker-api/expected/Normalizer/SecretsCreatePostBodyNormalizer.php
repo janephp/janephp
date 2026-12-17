@@ -43,6 +43,7 @@ class SecretsCreatePostBodyNormalizer implements DenormalizerInterface, Normaliz
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SecretsCreatePostBodyConstraint::class, static fn() => new \Docker\Api\Validator\SecretsCreatePostBodyConstraint()));
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
         }
@@ -57,16 +58,17 @@ class SecretsCreatePostBodyNormalizer implements DenormalizerInterface, Normaliz
             $object->data = $data['Data'];
         }
         if (\array_key_exists('Driver', $data)) {
-            $object->driver = $this->denormalizer->denormalize($data['Driver'], \Docker\Api\Model\Driver::class, 'json', $context);
+            $object->driver = $this->denormalizer->denormalize($data['Driver'], \Docker\Api\Model\Driver::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('Templating', $data)) {
-            $object->templating = $this->denormalizer->denormalize($data['Templating'], \Docker\Api\Model\Driver::class, 'json', $context);
+            $object->templating = $this->denormalizer->denormalize($data['Templating'], \Docker\Api\Model\Driver::class, 'json', $ownValidationContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
             $dataArray['Name'] = $data->name;
         }
@@ -81,11 +83,11 @@ class SecretsCreatePostBodyNormalizer implements DenormalizerInterface, Normaliz
             $dataArray['Data'] = $data->data;
         }
         if (array_key_exists('driver', get_object_vars($data)) && null !== ($data->driver ?? null)) {
-            $normalized = $this->normalizer->normalize($data->driver, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->driver, 'json', $ownValidationContext);
             $dataArray['Driver'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('templating', get_object_vars($data)) && null !== ($data->templating ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->templating, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->templating, 'json', $ownValidationContext);
             $dataArray['Templating'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (!($context['skip_validation'] ?? false)) {

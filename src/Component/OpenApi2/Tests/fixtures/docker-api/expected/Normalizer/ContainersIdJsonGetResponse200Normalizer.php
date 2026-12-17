@@ -46,7 +46,8 @@ class ContainersIdJsonGetResponse200Normalizer implements DenormalizerInterface,
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainersIdJsonGetResponse200Constraint::class, static fn() => new \Docker\Api\Validator\ContainersIdJsonGetResponse200Constraint()));
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('Id', $data)) {
             $object->id = $data['Id'];
         }
@@ -113,7 +114,7 @@ class ContainersIdJsonGetResponse200Normalizer implements DenormalizerInterface,
             $object->execIDs = null;
         }
         if (\array_key_exists('HostConfig', $data)) {
-            $object->hostConfig = $this->denormalizer->denormalize($data['HostConfig'], \Docker\Api\Model\HostConfig::class, 'json', $context);
+            $object->hostConfig = $this->denormalizer->denormalize($data['HostConfig'], \Docker\Api\Model\HostConfig::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('GraphDriver', $data)) {
             $object->graphDriver = $this->denormalizer->denormalize($data['GraphDriver'], \Docker\Api\Model\GraphDriverData::class, 'json', $nestedContext);
@@ -142,7 +143,8 @@ class ContainersIdJsonGetResponse200Normalizer implements DenormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['Id'] = $data->id;
         }
@@ -207,7 +209,7 @@ class ContainersIdJsonGetResponse200Normalizer implements DenormalizerInterface,
             $dataArray['ExecIDs'] = $values_1;
         }
         if (array_key_exists('hostConfig', get_object_vars($data)) && null !== ($data->hostConfig ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->hostConfig, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->hostConfig, 'json', $ownValidationContext);
             $dataArray['HostConfig'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('graphDriver', get_object_vars($data)) && null !== ($data->graphDriver ?? null)) {

@@ -67,6 +67,7 @@ class ContainersCreatePostBodyNormalizer implements DenormalizerInterface, Norma
         if (\array_key_exists('NetworkDisabled', $data) && \is_int($data['NetworkDisabled'])) {
             $data['NetworkDisabled'] = (bool) $data['NetworkDisabled'];
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('Hostname', $data)) {
             $object->hostname = $data['Hostname'];
         }
@@ -116,7 +117,7 @@ class ContainersCreatePostBodyNormalizer implements DenormalizerInterface, Norma
             $object->cmd = $values_2;
         }
         if (\array_key_exists('Healthcheck', $data)) {
-            $object->healthcheck = $this->denormalizer->denormalize($data['Healthcheck'], \Docker\Api\Model\HealthConfig::class, 'json', $context);
+            $object->healthcheck = $this->denormalizer->denormalize($data['Healthcheck'], \Docker\Api\Model\HealthConfig::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('ArgsEscaped', $data)) {
             $object->argsEscaped = $data['ArgsEscaped'];
@@ -175,16 +176,17 @@ class ContainersCreatePostBodyNormalizer implements DenormalizerInterface, Norma
             $object->shell = $values_7;
         }
         if (\array_key_exists('HostConfig', $data)) {
-            $object->hostConfig = $this->denormalizer->denormalize($data['HostConfig'], \Docker\Api\Model\HostConfig::class, 'json', $context);
+            $object->hostConfig = $this->denormalizer->denormalize($data['HostConfig'], \Docker\Api\Model\HostConfig::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('NetworkingConfig', $data)) {
-            $object->networkingConfig = $this->denormalizer->denormalize($data['NetworkingConfig'], \Docker\Api\Model\NetworkingConfig::class, 'json', $context);
+            $object->networkingConfig = $this->denormalizer->denormalize($data['NetworkingConfig'], \Docker\Api\Model\NetworkingConfig::class, 'json', $ownValidationContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('hostname', get_object_vars($data)) && null !== ($data->hostname ?? null)) {
             $dataArray['Hostname'] = $data->hostname;
         }
@@ -234,7 +236,7 @@ class ContainersCreatePostBodyNormalizer implements DenormalizerInterface, Norma
             $dataArray['Cmd'] = $values_2;
         }
         if (array_key_exists('healthcheck', get_object_vars($data)) && null !== ($data->healthcheck ?? null)) {
-            $normalized = $this->normalizer->normalize($data->healthcheck, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->healthcheck, 'json', $ownValidationContext);
             $dataArray['Healthcheck'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('argsEscaped', get_object_vars($data)) && null !== ($data->argsEscaped ?? null)) {
@@ -294,11 +296,11 @@ class ContainersCreatePostBodyNormalizer implements DenormalizerInterface, Norma
             $dataArray['Shell'] = $values_7;
         }
         if (array_key_exists('hostConfig', get_object_vars($data)) && null !== ($data->hostConfig ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->hostConfig, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->hostConfig, 'json', $ownValidationContext);
             $dataArray['HostConfig'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('networkingConfig', get_object_vars($data)) && null !== ($data->networkingConfig ?? null)) {
-            $normalized_2 = $this->normalizer->normalize($data->networkingConfig, 'json', $context);
+            $normalized_2 = $this->normalizer->normalize($data->networkingConfig, 'json', $ownValidationContext);
             $dataArray['NetworkingConfig'] = \is_iterable($normalized_2) ? new \Docker\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         if (!($context['skip_validation'] ?? false)) {

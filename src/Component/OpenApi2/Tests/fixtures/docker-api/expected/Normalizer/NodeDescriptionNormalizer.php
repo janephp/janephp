@@ -46,7 +46,7 @@ class NodeDescriptionNormalizer implements DenormalizerInterface, NormalizerInte
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NodeDescriptionConstraint::class, static fn() => new \Docker\Api\Validator\NodeDescriptionConstraint()));
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (\array_key_exists('Hostname', $data)) {
             $object->hostname = $data['Hostname'];
         }
@@ -67,7 +67,7 @@ class NodeDescriptionNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (array_key_exists('hostname', get_object_vars($data)) && null !== ($data->hostname ?? null)) {
             $dataArray['Hostname'] = $data->hostname;
         }
