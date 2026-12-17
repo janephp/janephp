@@ -46,7 +46,7 @@ class ModelFoooooooNormalizer implements DenormalizerInterface, NormalizerInterf
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Jane\JsonSchema\Tests\Expected\Validator\Validator\ModelFoooooooConstraint::class, static fn() => new \Jane\JsonSchema\Tests\Expected\Validator\Validator\ModelFoooooooConstraint()));
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (\array_key_exists('enumString', $data)) {
             $object->enumString = $data['enumString'];
         }
@@ -190,7 +190,7 @@ class ModelFoooooooNormalizer implements DenormalizerInterface, NormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (array_key_exists('enumString', get_object_vars($data)) && null !== ($data->enumString ?? null)) {
             $dataArray['enumString'] = $data->enumString;
         }

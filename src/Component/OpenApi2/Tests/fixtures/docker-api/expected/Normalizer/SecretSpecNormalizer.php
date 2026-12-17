@@ -46,7 +46,7 @@ class SecretSpecNormalizer implements DenormalizerInterface, NormalizerInterface
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SecretSpecConstraint::class, static fn() => new \Docker\Api\Validator\SecretSpecConstraint()));
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (\array_key_exists('Name', $data)) {
             $object->name = $data['Name'];
         }
@@ -71,7 +71,7 @@ class SecretSpecNormalizer implements DenormalizerInterface, NormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
             $dataArray['Name'] = $data->name;
         }

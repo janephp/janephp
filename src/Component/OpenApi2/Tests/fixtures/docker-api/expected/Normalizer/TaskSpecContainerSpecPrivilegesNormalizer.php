@@ -46,23 +46,25 @@ class TaskSpecContainerSpecPrivilegesNormalizer implements DenormalizerInterface
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecPrivilegesConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecPrivilegesConstraint()));
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('CredentialSpec', $data)) {
-            $object->credentialSpec = $this->denormalizer->denormalize($data['CredentialSpec'], \Docker\Api\Model\TaskSpecContainerSpecPrivilegesCredentialSpec::class, 'json', $context);
+            $object->credentialSpec = $this->denormalizer->denormalize($data['CredentialSpec'], \Docker\Api\Model\TaskSpecContainerSpecPrivilegesCredentialSpec::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('SELinuxContext', $data)) {
-            $object->sELinuxContext = $this->denormalizer->denormalize($data['SELinuxContext'], \Docker\Api\Model\TaskSpecContainerSpecPrivilegesSELinuxContext::class, 'json', $context);
+            $object->sELinuxContext = $this->denormalizer->denormalize($data['SELinuxContext'], \Docker\Api\Model\TaskSpecContainerSpecPrivilegesSELinuxContext::class, 'json', $ownValidationContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('credentialSpec', get_object_vars($data)) && null !== ($data->credentialSpec ?? null)) {
-            $normalized = $this->normalizer->normalize($data->credentialSpec, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->credentialSpec, 'json', $ownValidationContext);
             $dataArray['CredentialSpec'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('sELinuxContext', get_object_vars($data)) && null !== ($data->sELinuxContext ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->sELinuxContext, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->sELinuxContext, 'json', $ownValidationContext);
             $dataArray['SELinuxContext'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (!($context['skip_validation'] ?? false)) {

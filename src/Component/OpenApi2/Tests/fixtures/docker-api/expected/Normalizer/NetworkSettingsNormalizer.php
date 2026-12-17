@@ -49,7 +49,8 @@ class NetworkSettingsNormalizer implements DenormalizerInterface, NormalizerInte
         if (\array_key_exists('HairpinMode', $data) && \is_int($data['HairpinMode'])) {
             $data['HairpinMode'] = (bool) $data['HairpinMode'];
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('Bridge', $data)) {
             $object->bridge = $data['Bridge'];
         }
@@ -74,7 +75,7 @@ class NetworkSettingsNormalizer implements DenormalizerInterface, NormalizerInte
                 }
                 $values_1 = [];
                 foreach ($value as $value_1) {
-                    $values_1[] = $this->denormalizer->denormalize($value_1, \Docker\Api\Model\PortBinding::class, 'json', $context);
+                    $values_1[] = $this->denormalizer->denormalize($value_1, \Docker\Api\Model\PortBinding::class, 'json', $ownValidationContext);
                 }
                 $values[$key] = $values_1;
             }
@@ -130,7 +131,7 @@ class NetworkSettingsNormalizer implements DenormalizerInterface, NormalizerInte
         if (\array_key_exists('Networks', $data)) {
             $values_4 = new \Docker\Api\Runtime\JsonObject();
             foreach ($data['Networks'] as $key_1 => $value_4) {
-                $values_4[$key_1] = $this->denormalizer->denormalize($value_4, \Docker\Api\Model\EndpointSettings::class, 'json', $context);
+                $values_4[$key_1] = $this->denormalizer->denormalize($value_4, \Docker\Api\Model\EndpointSettings::class, 'json', $ownValidationContext);
             }
             $object->networks = $values_4;
         }
@@ -139,7 +140,8 @@ class NetworkSettingsNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('bridge', get_object_vars($data)) && null !== ($data->bridge ?? null)) {
             $dataArray['Bridge'] = $data->bridge;
         }
@@ -162,7 +164,7 @@ class NetworkSettingsNormalizer implements DenormalizerInterface, NormalizerInte
                 if (null !== $value) {
                     $values_1 = [];
                     foreach ($value as $value_1) {
-                        $normalized = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                        $normalized = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $ownValidationContext);
                         $values_1[] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
                     }
                 }
@@ -216,7 +218,7 @@ class NetworkSettingsNormalizer implements DenormalizerInterface, NormalizerInte
         if (array_key_exists('networks', get_object_vars($data)) && null !== ($data->networks ?? null)) {
             $values_4 = new \Docker\Api\Runtime\JsonObject();
             foreach ($data->networks as $key_1 => $value_4) {
-                $normalized_3 = $value_4 === null ? null : $this->normalizer->normalize($value_4, 'json', $context);
+                $normalized_3 = $value_4 === null ? null : $this->normalizer->normalize($value_4, 'json', $ownValidationContext);
                 $values_4[$key_1] = \is_iterable($normalized_3) ? new \Docker\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
             }
             $dataArray['Networks'] = $values_4;

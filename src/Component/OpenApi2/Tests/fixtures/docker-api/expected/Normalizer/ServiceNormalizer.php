@@ -46,7 +46,8 @@ class ServiceNormalizer implements DenormalizerInterface, NormalizerInterface, D
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServiceConstraint::class, static fn() => new \Docker\Api\Validator\ServiceConstraint()));
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('ID', $data)) {
             $object->iD = $data['ID'];
         }
@@ -60,7 +61,7 @@ class ServiceNormalizer implements DenormalizerInterface, NormalizerInterface, D
             $object->updatedAt = $data['UpdatedAt'];
         }
         if (\array_key_exists('Spec', $data)) {
-            $object->spec = $this->denormalizer->denormalize($data['Spec'], \Docker\Api\Model\ServiceSpec::class, 'json', $context);
+            $object->spec = $this->denormalizer->denormalize($data['Spec'], \Docker\Api\Model\ServiceSpec::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('Endpoint', $data)) {
             $object->endpoint = $this->denormalizer->denormalize($data['Endpoint'], \Docker\Api\Model\ServiceEndpoint::class, 'json', $nestedContext);
@@ -79,7 +80,8 @@ class ServiceNormalizer implements DenormalizerInterface, NormalizerInterface, D
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('iD', get_object_vars($data)) && null !== ($data->iD ?? null)) {
             $dataArray['ID'] = $data->iD;
         }
@@ -94,7 +96,7 @@ class ServiceNormalizer implements DenormalizerInterface, NormalizerInterface, D
             $dataArray['UpdatedAt'] = $data->updatedAt;
         }
         if (array_key_exists('spec', get_object_vars($data)) && null !== ($data->spec ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->spec, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->spec, 'json', $ownValidationContext);
             $dataArray['Spec'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('endpoint', get_object_vars($data)) && null !== ($data->endpoint ?? null)) {

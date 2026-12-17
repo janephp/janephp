@@ -49,14 +49,15 @@ class SystemVersionNormalizer implements DenormalizerInterface, NormalizerInterf
         if (\array_key_exists('Experimental', $data) && \is_int($data['Experimental'])) {
             $data['Experimental'] = (bool) $data['Experimental'];
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('Platform', $data)) {
             $object->platform = $this->denormalizer->denormalize($data['Platform'], \Docker\Api\Model\SystemVersionPlatform::class, 'json', $nestedContext);
         }
         if (\array_key_exists('Components', $data)) {
             $values = [];
             foreach ($data['Components'] as $value) {
-                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\SystemVersionComponentsItem::class, 'json', $context);
+                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\SystemVersionComponentsItem::class, 'json', $ownValidationContext);
             }
             $object->components = $values;
         }
@@ -95,7 +96,8 @@ class SystemVersionNormalizer implements DenormalizerInterface, NormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('platform', get_object_vars($data)) && null !== ($data->platform ?? null)) {
             $normalized = $this->normalizer->normalize($data->platform, 'json', $nestedContext);
             $dataArray['Platform'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
@@ -103,7 +105,7 @@ class SystemVersionNormalizer implements DenormalizerInterface, NormalizerInterf
         if (array_key_exists('components', get_object_vars($data)) && null !== ($data->components ?? null)) {
             $values = [];
             foreach ($data->components as $value) {
-                $normalized_1 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $normalized_1 = $value === null ? null : $this->normalizer->normalize($value, 'json', $ownValidationContext);
                 $values[] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['Components'] = $values;

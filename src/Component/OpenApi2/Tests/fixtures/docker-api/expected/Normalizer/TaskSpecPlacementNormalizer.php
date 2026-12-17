@@ -46,7 +46,8 @@ class TaskSpecPlacementNormalizer implements DenormalizerInterface, NormalizerIn
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecPlacementConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecPlacementConstraint()));
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('Constraints', $data)) {
             $values = [];
             foreach ($data['Constraints'] as $value) {
@@ -57,7 +58,7 @@ class TaskSpecPlacementNormalizer implements DenormalizerInterface, NormalizerIn
         if (\array_key_exists('Preferences', $data)) {
             $values_1 = [];
             foreach ($data['Preferences'] as $value_1) {
-                $values_1[] = $this->denormalizer->denormalize($value_1, \Docker\Api\Model\TaskSpecPlacementPreferencesItem::class, 'json', $context);
+                $values_1[] = $this->denormalizer->denormalize($value_1, \Docker\Api\Model\TaskSpecPlacementPreferencesItem::class, 'json', $ownValidationContext);
             }
             $object->preferences = $values_1;
         }
@@ -76,7 +77,8 @@ class TaskSpecPlacementNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('constraints', get_object_vars($data)) && null !== ($data->constraints ?? null)) {
             $values = [];
             foreach ($data->constraints as $value) {
@@ -87,7 +89,7 @@ class TaskSpecPlacementNormalizer implements DenormalizerInterface, NormalizerIn
         if (array_key_exists('preferences', get_object_vars($data)) && null !== ($data->preferences ?? null)) {
             $values_1 = [];
             foreach ($data->preferences as $value_1) {
-                $normalized = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $normalized = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $ownValidationContext);
                 $values_1[] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['Preferences'] = $values_1;

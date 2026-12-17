@@ -46,12 +46,13 @@ class WidgetNormalizer implements DenormalizerInterface, NormalizerInterface, De
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Issue1006\Validator\WidgetConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Issue1006\Validator\WidgetConstraint()));
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('name', $data)) {
             $object->name = $data['name'];
         }
         if (\array_key_exists('settings', $data)) {
-            $object->settings = $this->denormalizer->denormalize($data['settings'], \Jane\Component\OpenApi31\Tests\Issue1006\Model\WidgetSettings::class, 'json', $context);
+            $object->settings = $this->denormalizer->denormalize($data['settings'], \Jane\Component\OpenApi31\Tests\Issue1006\Model\WidgetSettings::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('plain', $data)) {
             $object->plain = $this->denormalizer->denormalize($data['plain'], \Jane\Component\OpenApi31\Tests\Issue1006\Model\WidgetSettings::class, 'json', $nestedContext);
@@ -61,12 +62,13 @@ class WidgetNormalizer implements DenormalizerInterface, NormalizerInterface, De
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
             $dataArray['name'] = $data->name;
         }
         if (array_key_exists('settings', get_object_vars($data)) && null !== ($data->settings ?? null)) {
-            $normalized = $this->normalizer->normalize($data->settings, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->settings, 'json', $ownValidationContext);
             $dataArray['settings'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi31\Tests\Issue1006\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('plain', get_object_vars($data)) && null !== ($data->plain ?? null)) {

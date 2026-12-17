@@ -155,6 +155,10 @@ trait NormalizerGenerator
             $statements[] = NestedValidation::createContextStatement();
         }
 
+        if ($validates && NestedValidation::usesContext($propertyStatements, NestedValidation::OWN_VALIDATION_CONTEXT_VARIABLE)) {
+            $statements[] = NestedValidation::createOwnValidationContextStatement();
+        }
+
         $statements = array_merge($statements, $propertyStatements);
 
         if ($validates) {
@@ -217,6 +221,8 @@ trait NormalizerGenerator
 
             if (isset($covered[$property->getName()])) {
                 [$normalizationStatements, $outputVar] = NestedValidation::useContext($normalizationStatements, $outputVar);
+            } elseif ($validates) {
+                [$normalizationStatements, $outputVar] = NestedValidation::useContext($normalizationStatements, $outputVar, NestedValidation::OWN_VALIDATION_CONTEXT_VARIABLE);
             }
 
             $normalizationStatements[] = new Stmt\Expression(new Expr\Assign(new Expr\ArrayDimFetch($dataVariable, new Scalar\String_($property->getName())), $outputVar));
@@ -352,6 +358,8 @@ trait NormalizerGenerator
 
             if ($validates && NestedValidation::isExtensionCovered($classGuess, $context->getRegistry(), (string) $pattern)) {
                 [$normalizationStatements, $outputVar] = NestedValidation::useContext($normalizationStatements, $outputVar);
+            } elseif ($validates) {
+                [$normalizationStatements, $outputVar] = NestedValidation::useContext($normalizationStatements, $outputVar, NestedValidation::OWN_VALIDATION_CONTEXT_VARIABLE);
             }
 
             $patternCondition[] = new Stmt\If_(

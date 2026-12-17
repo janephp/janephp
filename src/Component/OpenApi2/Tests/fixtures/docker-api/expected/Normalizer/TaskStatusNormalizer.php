@@ -46,6 +46,7 @@ class TaskStatusNormalizer implements DenormalizerInterface, NormalizerInterface
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskStatusConstraint::class, static fn() => new \Docker\Api\Validator\TaskStatusConstraint()));
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('Timestamp', $data)) {
             $object->timestamp = $data['Timestamp'];
         }
@@ -59,13 +60,14 @@ class TaskStatusNormalizer implements DenormalizerInterface, NormalizerInterface
             $object->err = $data['Err'];
         }
         if (\array_key_exists('ContainerStatus', $data)) {
-            $object->containerStatus = $this->denormalizer->denormalize($data['ContainerStatus'], \Docker\Api\Model\TaskStatusContainerStatus::class, 'json', $context);
+            $object->containerStatus = $this->denormalizer->denormalize($data['ContainerStatus'], \Docker\Api\Model\TaskStatusContainerStatus::class, 'json', $ownValidationContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('timestamp', get_object_vars($data)) && null !== ($data->timestamp ?? null)) {
             $dataArray['Timestamp'] = $data->timestamp;
         }
@@ -79,7 +81,7 @@ class TaskStatusNormalizer implements DenormalizerInterface, NormalizerInterface
             $dataArray['Err'] = $data->err;
         }
         if (array_key_exists('containerStatus', get_object_vars($data)) && null !== ($data->containerStatus ?? null)) {
-            $normalized = $this->normalizer->normalize($data->containerStatus, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->containerStatus, 'json', $ownValidationContext);
             $dataArray['ContainerStatus'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {

@@ -70,7 +70,7 @@ class ContainerConfigNormalizer implements DenormalizerInterface, NormalizerInte
         if (\array_key_exists('NetworkDisabled', $data) && \is_int($data['NetworkDisabled'])) {
             $data['NetworkDisabled'] = (bool) $data['NetworkDisabled'];
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (\array_key_exists('Hostname', $data)) {
             $object->hostname = $data['Hostname'];
         }
@@ -183,7 +183,7 @@ class ContainerConfigNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (array_key_exists('hostname', get_object_vars($data)) && null !== ($data->hostname ?? null)) {
             $dataArray['Hostname'] = $data->hostname;
         }

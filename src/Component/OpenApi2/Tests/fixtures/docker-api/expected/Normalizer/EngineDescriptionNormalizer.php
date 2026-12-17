@@ -46,6 +46,7 @@ class EngineDescriptionNormalizer implements DenormalizerInterface, NormalizerIn
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\EngineDescriptionConstraint::class, static fn() => new \Docker\Api\Validator\EngineDescriptionConstraint()));
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('EngineVersion', $data)) {
             $object->engineVersion = $data['EngineVersion'];
         }
@@ -59,7 +60,7 @@ class EngineDescriptionNormalizer implements DenormalizerInterface, NormalizerIn
         if (\array_key_exists('Plugins', $data)) {
             $values_1 = [];
             foreach ($data['Plugins'] as $value_1) {
-                $values_1[] = $this->denormalizer->denormalize($value_1, \Docker\Api\Model\EngineDescriptionPluginsItem::class, 'json', $context);
+                $values_1[] = $this->denormalizer->denormalize($value_1, \Docker\Api\Model\EngineDescriptionPluginsItem::class, 'json', $ownValidationContext);
             }
             $object->plugins = $values_1;
         }
@@ -68,6 +69,7 @@ class EngineDescriptionNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('engineVersion', get_object_vars($data)) && null !== ($data->engineVersion ?? null)) {
             $dataArray['EngineVersion'] = $data->engineVersion;
         }
@@ -81,7 +83,7 @@ class EngineDescriptionNormalizer implements DenormalizerInterface, NormalizerIn
         if (array_key_exists('plugins', get_object_vars($data)) && null !== ($data->plugins ?? null)) {
             $values_1 = [];
             foreach ($data->plugins as $value_1) {
-                $normalized = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $normalized = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $ownValidationContext);
                 $values_1[] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['Plugins'] = $values_1;

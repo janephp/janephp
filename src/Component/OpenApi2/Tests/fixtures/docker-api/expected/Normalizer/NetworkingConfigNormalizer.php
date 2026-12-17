@@ -46,10 +46,11 @@ class NetworkingConfigNormalizer implements DenormalizerInterface, NormalizerInt
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NetworkingConfigConstraint::class, static fn() => new \Docker\Api\Validator\NetworkingConfigConstraint()));
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('EndpointsConfig', $data)) {
             $values = new \Docker\Api\Runtime\JsonObject();
             foreach ($data['EndpointsConfig'] as $key => $value) {
-                $values[$key] = $this->denormalizer->denormalize($value, \Docker\Api\Model\EndpointSettings::class, 'json', $context);
+                $values[$key] = $this->denormalizer->denormalize($value, \Docker\Api\Model\EndpointSettings::class, 'json', $ownValidationContext);
             }
             $object->endpointsConfig = $values;
         }
@@ -58,10 +59,11 @@ class NetworkingConfigNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('endpointsConfig', get_object_vars($data)) && null !== ($data->endpointsConfig ?? null)) {
             $values = new \Docker\Api\Runtime\JsonObject();
             foreach ($data->endpointsConfig as $key => $value) {
-                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $ownValidationContext);
                 $values[$key] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['EndpointsConfig'] = $values;

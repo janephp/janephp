@@ -46,6 +46,7 @@ class ResourceObjectNormalizer implements DenormalizerInterface, NormalizerInter
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ResourceObjectConstraint::class, static fn() => new \Docker\Api\Validator\ResourceObjectConstraint()));
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('NanoCPUs', $data)) {
             $object->nanoCPUs = $data['NanoCPUs'];
         }
@@ -55,7 +56,7 @@ class ResourceObjectNormalizer implements DenormalizerInterface, NormalizerInter
         if (\array_key_exists('GenericResources', $data)) {
             $values = [];
             foreach ($data['GenericResources'] as $value) {
-                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\GenericResourcesItem::class, 'json', $context);
+                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\GenericResourcesItem::class, 'json', $ownValidationContext);
             }
             $object->genericResources = $values;
         }
@@ -64,6 +65,7 @@ class ResourceObjectNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('nanoCPUs', get_object_vars($data)) && null !== ($data->nanoCPUs ?? null)) {
             $dataArray['NanoCPUs'] = $data->nanoCPUs;
         }
@@ -73,7 +75,7 @@ class ResourceObjectNormalizer implements DenormalizerInterface, NormalizerInter
         if (array_key_exists('genericResources', get_object_vars($data)) && null !== ($data->genericResources ?? null)) {
             $values = [];
             foreach ($data->genericResources as $value) {
-                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $ownValidationContext);
                 $values[] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['GenericResources'] = $values;

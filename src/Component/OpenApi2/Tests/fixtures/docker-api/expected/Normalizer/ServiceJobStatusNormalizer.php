@@ -46,8 +46,9 @@ class ServiceJobStatusNormalizer implements DenormalizerInterface, NormalizerInt
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServiceJobStatusConstraint::class, static fn() => new \Docker\Api\Validator\ServiceJobStatusConstraint()));
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('JobIteration', $data)) {
-            $object->jobIteration = $this->denormalizer->denormalize($data['JobIteration'], \Docker\Api\Model\ObjectVersion::class, 'json', $context);
+            $object->jobIteration = $this->denormalizer->denormalize($data['JobIteration'], \Docker\Api\Model\ObjectVersion::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('LastExecution', $data)) {
             $object->lastExecution = $data['LastExecution'];
@@ -57,8 +58,9 @@ class ServiceJobStatusNormalizer implements DenormalizerInterface, NormalizerInt
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('jobIteration', get_object_vars($data)) && null !== ($data->jobIteration ?? null)) {
-            $normalized = $this->normalizer->normalize($data->jobIteration, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->jobIteration, 'json', $ownValidationContext);
             $dataArray['JobIteration'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('lastExecution', get_object_vars($data)) && null !== ($data->lastExecution ?? null)) {

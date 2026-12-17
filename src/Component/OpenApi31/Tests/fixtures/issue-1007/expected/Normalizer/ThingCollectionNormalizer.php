@@ -46,7 +46,7 @@ class ThingCollectionNormalizer implements DenormalizerInterface, NormalizerInte
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\ThingCollectionConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Validator\ThingCollectionConstraint()));
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (\array_key_exists('absent', $data)) {
             $object->absent = $this->denormalizer->denormalize($data['absent'], \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Model\AbsentAdditionalPropertiesSchema::class, 'json', $nestedContext);
             unset($data['absent']);
@@ -77,7 +77,7 @@ class ThingCollectionNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (array_key_exists('absent', get_object_vars($data)) && null !== ($data->absent ?? null)) {
             $normalized = $this->normalizer->normalize($data->absent, 'json', $nestedContext);
             $dataArray['absent'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi31\Tests\Expected\Issue1007\Runtime\JsonObject($normalized) : $normalized;

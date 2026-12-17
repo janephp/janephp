@@ -55,6 +55,7 @@ class PlanetPhysicalPropertiesNormalizer implements DenormalizerInterface, Norma
         if (\array_key_exists('gravity', $data) && \is_int($data['gravity'])) {
             $data['gravity'] = (float) $data['gravity'];
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('mass', $data)) {
             $object->mass = $data['mass'];
             unset($data['mass']);
@@ -68,7 +69,7 @@ class PlanetPhysicalPropertiesNormalizer implements DenormalizerInterface, Norma
             unset($data['gravity']);
         }
         if (\array_key_exists('temperature', $data)) {
-            $object->temperature = $this->denormalizer->denormalize($data['temperature'], \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\PlanetPhysicalPropertiesTemperature::class, 'json', $context);
+            $object->temperature = $this->denormalizer->denormalize($data['temperature'], \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\PlanetPhysicalPropertiesTemperature::class, 'json', $ownValidationContext);
             unset($data['temperature']);
         }
         foreach ($data as $key => $value) {
@@ -81,6 +82,7 @@ class PlanetPhysicalPropertiesNormalizer implements DenormalizerInterface, Norma
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('mass', get_object_vars($data)) && null !== ($data->mass ?? null)) {
             $dataArray['mass'] = $data->mass;
         }
@@ -91,7 +93,7 @@ class PlanetPhysicalPropertiesNormalizer implements DenormalizerInterface, Norma
             $dataArray['gravity'] = $data->gravity;
         }
         if (array_key_exists('temperature', get_object_vars($data)) && null !== ($data->temperature ?? null)) {
-            $normalized = $this->normalizer->normalize($data->temperature, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->temperature, 'json', $ownValidationContext);
             $dataArray['temperature'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Runtime\JsonObject($normalized) : $normalized;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
