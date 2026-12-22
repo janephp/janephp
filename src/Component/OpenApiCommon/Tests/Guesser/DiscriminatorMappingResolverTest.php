@@ -19,7 +19,7 @@ class DiscriminatorMappingResolverTest extends TestCase
         ];
 
         self::assertSame(
-            ['#/components/schemas/Cat' => 'cat', '#/components/schemas/Dog' => 'dog', '#/components/schemas/Bird' => 'bird'],
+            ['#/components/schemas/Cat' => ['cat'], '#/components/schemas/Dog' => ['dog'], '#/components/schemas/Bird' => ['bird']],
             DiscriminatorMappingResolver::branchDiscriminants($discriminator, '/openapi.json#/components/schemas/Owner/properties/pet', self::BRANCHES)
         );
     }
@@ -30,7 +30,7 @@ class DiscriminatorMappingResolverTest extends TestCase
         $discriminator->mapping = ['cat' => 'Cat'];
 
         self::assertSame(
-            ['#/components/schemas/Cat' => 'cat', '#/components/schemas/Dog' => 'Dog', '#/components/schemas/Bird' => 'Bird'],
+            ['#/components/schemas/Cat' => ['cat'], '#/components/schemas/Dog' => ['Dog'], '#/components/schemas/Bird' => ['Bird']],
             DiscriminatorMappingResolver::branchDiscriminants($discriminator, '/openapi.json#', self::BRANCHES)
         );
     }
@@ -43,18 +43,18 @@ class DiscriminatorMappingResolverTest extends TestCase
         };
 
         self::assertSame(
-            ['#/components/schemas/Cat' => 'Cat'],
+            ['#/components/schemas/Cat' => ['Cat']],
             DiscriminatorMappingResolver::branchDiscriminants($discriminator, '/openapi.json#', ['#/components/schemas/Cat'])
         );
     }
 
-    public function testTheFirstValueNamingABranchTellsIt(): void
+    public function testEveryValueNamingABranchTellsIt(): void
     {
         $discriminator = new \stdClass();
         $discriminator->mapping = ['cat' => 'Cat', 'kitten' => 'Cat', '1' => 'Dog'];
 
         self::assertSame(
-            ['#/components/schemas/Cat' => 'cat', '#/components/schemas/Dog' => '1'],
+            ['#/components/schemas/Cat' => ['cat', 'kitten'], '#/components/schemas/Dog' => ['1']],
             DiscriminatorMappingResolver::branchDiscriminants($discriminator, '/openapi.json#', ['#/components/schemas/Cat', '#/components/schemas/Dog'])
         );
     }

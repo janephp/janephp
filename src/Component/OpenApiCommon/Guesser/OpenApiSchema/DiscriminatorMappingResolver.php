@@ -56,15 +56,15 @@ final class DiscriminatorMappingResolver
     }
 
     /**
-     * The discriminator value of each branch of a discriminated union, by the pointer of the branch schema, e.g.
-     * `['#/components/schemas/Cat' => 'cat']`.
+     * The discriminator values of each branch of a discriminated union, by the pointer of the branch schema, e.g.
+     * `['#/components/schemas/Cat' => ['cat', 'kitten']]`.
      *
-     * A mapping entry may be written in any form resolve() accepts. A branch the mapping leaves out takes its schema
-     * name, the last segment of its pointer, as the specification says.
+     * A mapping entry may be written in any form resolve() accepts, and several values may name the same schema. A
+     * branch the mapping leaves out takes its schema name, the last segment of its pointer, as the specification says.
      *
      * @param string[] $branchPointers The pointers of the branches given as references, e.g. "#/components/schemas/Cat"
      *
-     * @return array<string, string>
+     * @return array<string, non-empty-list<string>>
      */
     public static function branchDiscriminants(object $discriminator, string $parentReference, array $branchPointers): array
     {
@@ -79,16 +79,15 @@ final class DiscriminatorMappingResolver
             [, $childReference] = self::resolve($parentReference, $entryReference);
             $pointer = strstr($childReference, '#');
 
-            // Several values may name the same schema: the first one is the value the branch is told by.
-            if (false !== $pointer && !\array_key_exists($pointer, $mapped)) {
-                $mapped[$pointer] = (string) $value;
+            if (false !== $pointer) {
+                $mapped[$pointer][] = (string) $value;
             }
         }
 
         $discriminants = [];
         foreach ($branchPointers as $pointer) {
             $segments = explode('/', $pointer);
-            $discriminants[$pointer] = $mapped[$pointer] ?? str_replace(['~1', '~0'], ['/', '~'], (string) end($segments));
+            $discriminants[$pointer] = $mapped[$pointer] ?? [str_replace(['~1', '~0'], ['/', '~'], (string) end($segments))];
         }
 
         return $discriminants;

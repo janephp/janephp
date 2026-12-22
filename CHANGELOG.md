@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Fixed
+- [OpenApi] **Changes generated code: regenerate to benefit.** Fix a `discriminator` not mapping correctly when several `mapping` values point to the same schema: only the first value gave the model. OpenAPI 3.0 and 3.1
 
 ## [8.2.0] - 2026-12-14
 ### Added

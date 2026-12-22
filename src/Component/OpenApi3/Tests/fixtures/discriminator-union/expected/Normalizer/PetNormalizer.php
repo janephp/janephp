@@ -54,6 +54,10 @@ class PetNormalizer implements DenormalizerInterface, NormalizerInterface, Denor
             $object->petType = $data['petType'];
             unset($data['petType']);
         }
+        if (\array_key_exists('typeId', $data)) {
+            $object->typeId = $data['typeId'];
+            unset($data['typeId']);
+        }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $object[$key] = $value;
@@ -77,6 +81,9 @@ class PetNormalizer implements DenormalizerInterface, NormalizerInterface, Denor
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\DiscriminatorUnion\Model\Pet::class, 'petType');
         }
         $dataArray['petType'] = $data->petType;
+        if (array_key_exists('typeId', get_object_vars($data)) && null !== ($data->typeId ?? null)) {
+            $dataArray['typeId'] = $data->typeId;
+        }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

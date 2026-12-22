@@ -14,6 +14,14 @@ class Owner implements AdditionalPropertiesInterface
     /**
      * @var Cat|Dog
      */
+    public $severalValuesMapping;
+    /**
+     * @var Cat|Dog
+     */
+    public $integerValuesMapping;
+    /**
+     * @var Cat|Dog
+     */
     public $noMapping;
     /**
      * @var Cat|OwnerInlineBranchOneOf1
@@ -35,6 +43,6 @@ class Owner implements AdditionalPropertiesInterface
     public Pet $pet;
     public function definedProperties(): array
     {
-        return ['bareNameMapping' => 'bareNameMapping', 'noMapping' => 'noMapping', 'inlineBranch' => 'inlineBranch', 'nullablePet' => 'nullablePet', 'singleReference' => 'singleReference', 'pet' => 'pet'];
+        return ['bareNameMapping' => 'bareNameMapping', 'severalValuesMapping' => 'severalValuesMapping', 'integerValuesMapping' => 'integerValuesMapping', 'noMapping' => 'noMapping', 'inlineBranch' => 'inlineBranch', 'nullablePet' => 'nullablePet', 'singleReference' => 'singleReference', 'pet' => 'pet'];
     }
 }

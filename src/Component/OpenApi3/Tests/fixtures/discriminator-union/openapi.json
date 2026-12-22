@@ -40,6 +40,9 @@
                     },
                     "petType": {
                         "type": "string"
+                    },
+                    "typeId": {
+                        "type": "integer"
                     }
                 },
                 "required": ["petType"]
@@ -91,6 +94,42 @@
                             "mapping": {
                                 "cat": "Cat",
                                 "dog": "components/schemas/Dog"
+                            }
+                        }
+                    },
+                    "severalValuesMapping": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/Cat"
+                            },
+                            {
+                                "$ref": "#/components/schemas/Dog"
+                            }
+                        ],
+                        "discriminator": {
+                            "propertyName": "petType",
+                            "mapping": {
+                                "cat": "#/components/schemas/Cat",
+                                "kitten": "#/components/schemas/Cat",
+                                "dog": "#/components/schemas/Dog"
+                            }
+                        }
+                    },
+                    "integerValuesMapping": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/Cat"
+                            },
+                            {
+                                "$ref": "#/components/schemas/Dog"
+                            }
+                        ],
+                        "discriminator": {
+                            "propertyName": "typeId",
+                            "mapping": {
+                                "1": "#/components/schemas/Cat",
+                                "2": "#/components/schemas/Cat",
+                                "3": "#/components/schemas/Dog"
                             }
                         }
                     },
