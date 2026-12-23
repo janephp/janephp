@@ -3,6 +3,7 @@
 namespace Jane\Component\OpenApi3\Tests;
 
 use Jane\Component\OpenApiCommon\Tests\GeneratedFixtureClientTrait;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
@@ -43,6 +44,40 @@ class DiscriminatorUnionRuntimeTest extends TestCase
         self::assertSame('meow', $owner->noMapping->meow);
         self::assertInstanceOf(self::fqcn('Model\OwnerInlineBranchOneOf1'), $owner->inlineBranch);
         self::assertSame(2, $owner->inlineBranch->wings);
+    }
+
+    #[DataProvider('provideSeveralValuesMapping')]
+    public function testEachValueOfTheMappingPicksTheBranchItNames(string $petType, string $model): void
+    {
+        $owner = $this->getOwner(['severalValuesMapping' => ['petType' => $petType]]);
+
+        self::assertInstanceOf(self::fqcn($model), $owner->severalValuesMapping);
+        self::assertSame($petType, $owner->severalValuesMapping->petType);
+    }
+
+    public static function provideSeveralValuesMapping(): iterable
+    {
+        yield 'first value of Cat' => ['cat', 'Model\Cat'];
+        yield 'second value of Cat' => ['kitten', 'Model\Cat'];
+        yield 'only value of Dog' => ['dog', 'Model\Dog'];
+    }
+
+    #[DataProvider('provideIntegerValuesMapping')]
+    public function testAnIntegerValueMatchesItsMappingKey(int $typeId, string $model): void
+    {
+        self::assertInstanceOf(self::fqcn($model), $this->getOwner(['integerValuesMapping' => ['petType' => 'any', 'typeId' => $typeId]])->integerValuesMapping);
+    }
+
+    public static function provideIntegerValuesMapping(): iterable
+    {
+        yield 'first value of Cat' => [1, 'Model\Cat'];
+        yield 'second value of Cat' => [2, 'Model\Cat'];
+        yield 'only value of Dog' => [3, 'Model\Dog'];
+    }
+
+    public function testAValueOutsideTheMappingKeepsTheDecodedData(): void
+    {
+        self::assertSame(['petType' => 'bird'], $this->getOwner(['severalValuesMapping' => ['petType' => 'bird']])->severalValuesMapping);
     }
 
     public function testASingleReferenceInAllOfIsTheReferencedModel(): void

@@ -15,8 +15,12 @@ class Pet implements AdditionalPropertiesInterface
      * @var string
      */
     public string $petType;
+    /**
+     * @var int
+     */
+    public int $typeId;
     public function definedProperties(): array
     {
-        return ['name' => 'name', 'petType' => 'petType'];
+        return ['name' => 'name', 'petType' => 'petType', 'typeId' => 'typeId'];
     }
 }

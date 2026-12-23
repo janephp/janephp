@@ -45,6 +45,10 @@ class CatNormalizer implements DenormalizerInterface, NormalizerInterface, Denor
             $object->petType = $data['petType'];
             unset($data['petType']);
         }
+        if (\array_key_exists('typeId', $data)) {
+            $object->typeId = $data['typeId'];
+            unset($data['typeId']);
+        }
         if (\array_key_exists('meow', $data)) {
             $object->meow = $data['meow'];
             unset($data['meow']);
@@ -66,6 +70,9 @@ class CatNormalizer implements DenormalizerInterface, NormalizerInterface, Denor
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\DiscriminatorUnion\Model\Cat::class, 'petType');
         }
         $dataArray['petType'] = $data->petType;
+        if (array_key_exists('typeId', get_object_vars($data)) && null !== ($data->typeId ?? null)) {
+            $dataArray['typeId'] = $data->typeId;
+        }
         if (array_key_exists('meow', get_object_vars($data)) && null !== ($data->meow ?? null)) {
             $dataArray['meow'] = $data->meow;
         }

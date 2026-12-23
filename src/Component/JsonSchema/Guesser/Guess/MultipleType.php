@@ -13,7 +13,7 @@ use PhpParser\Node\Stmt;
 
 class MultipleType extends Type
 {
-    /** @var array<array-key, string> The discriminator value of each branch added with one, by branch key */
+    /** @var array<array-key, non-empty-list<string>> The discriminator values of each branch added with some, by branch key */
     private array $discriminants = [];
 
     /**
@@ -39,8 +39,10 @@ class MultipleType extends Type
 
     /**
      * Add a type.
+     *
+     * @param list<string> $discriminants The values of the discriminator property that select this type
      */
-    public function addType(Type $type, $discriminant = null): self
+    public function addType(Type $type, array $discriminants = []): self
     {
         if ($type instanceof self) {
             foreach ($type->getTypes() as $subType) {
@@ -50,9 +52,9 @@ class MultipleType extends Type
             return $this;
         }
 
-        if ($discriminant !== null) {
-            $this->types[$discriminant] = $type;
-            $this->discriminants[$discriminant] = (string) $discriminant;
+        if ([] !== $discriminants) {
+            $this->types[$discriminants[0]] = $type;
+            $this->discriminants[$discriminants[0]] = $discriminants;
         } else {
             $this->types[] = $type;
         }
@@ -217,35 +219,39 @@ class MultipleType extends Type
     }
 
     /**
-     * The value of the discriminator property that selects a branch: the one it was added with, else the one an
-     * inline object branch narrows the property to (`const` or a one-value `enum`). Null when the branch has none.
+     * The values of the discriminator property that select a branch: the ones it was added with, else the one an
+     * inline object branch narrows the property to (`const` or a one-value `enum`). Empty when the branch has none.
+     *
+     * @return list<string>
      */
-    private function getBranchDiscriminant(int|string $key, Type $type): ?string
+    private function getBranchDiscriminants(int|string $key, Type $type): array
     {
         if (\array_key_exists($key, $this->discriminants)) {
             return $this->discriminants[$key];
         }
 
         if ($type instanceof ObjectType && \array_key_exists((string) $this->discriminatorProperty, $type->getNarrowedValues())) {
-            return (string) $type->getNarrowedValues()[(string) $this->discriminatorProperty];
+            return [(string) $type->getNarrowedValues()[(string) $this->discriminatorProperty]];
         }
 
-        return null;
+        return [];
     }
 
-    private function createDiscriminatorCondition(Expr $input, string $discriminant): Expr
+    /**
+     * @param non-empty-list<string> $discriminants
+     */
+    private function createDiscriminatorCondition(Expr $input, array $discriminants): Expr
     {
-        $issetCondition = new Expr\FuncCall(
-            new Name('isset'),
-            [
-                new Arg(new Expr\ArrayDimFetch($input, new Scalar\String_($this->discriminatorProperty))),
-            ]
-        );
+        $value = new Expr\ArrayDimFetch($input, new Scalar\String_($this->discriminatorProperty));
+        $issetCondition = new Expr\FuncCall(new Name('isset'), [new Arg($value)]);
 
-        $valueCondition = new Expr\BinaryOp\Equal(
-            new Expr\ArrayDimFetch($input, new Scalar\String_($this->discriminatorProperty)),
-            new Scalar\String_($discriminant)
-        );
+        // Both compare loosely, so an integer value of the data matches its mapping key, which is always a string.
+        $valueCondition = 1 === \count($discriminants)
+            ? new Expr\BinaryOp\Equal($value, new Scalar\String_($discriminants[0]))
+            : new Expr\FuncCall(new Name('\in_array'), [
+                new Arg($value),
+                new Arg(new Expr\Array_(array_map(static fn (string $discriminant): Expr\ArrayItem => new Expr\ArrayItem(new Scalar\String_($discriminant)), $discriminants))),
+            ]);
 
         return new Expr\BinaryOp\LogicalAnd($issetCondition, $valueCondition);
     }
@@ -265,7 +271,7 @@ class MultipleType extends Type
 
         if ($this->discriminatorProperty) {
             // A branch told by its discriminator value comes before one that is not, which takes any object.
-            $discriminated = array_filter($types, fn (Type $type, int|string $key): bool => null !== $this->getBranchDiscriminant($key, $type), \ARRAY_FILTER_USE_BOTH);
+            $discriminated = array_filter($types, fn (Type $type, int|string $key): bool => [] !== $this->getBranchDiscriminants($key, $type), \ARRAY_FILTER_USE_BOTH);
             $types = $discriminated + array_diff_key($types, $discriminated);
         }
         foreach ($types as $discriminant => $type) {
@@ -286,8 +292,8 @@ class MultipleType extends Type
                 }
             }
 
-            if ($this->discriminatorProperty && null !== ($branchDiscriminant = $this->getBranchDiscriminant($discriminant, $type))) {
-                $condition = new Expr\BinaryOp\LogicalAnd($condition, $this->createDiscriminatorCondition($input, $branchDiscriminant));
+            if ($this->discriminatorProperty && [] !== ($branchDiscriminants = $this->getBranchDiscriminants($discriminant, $type))) {
+                $condition = new Expr\BinaryOp\LogicalAnd($condition, $this->createDiscriminatorCondition($input, $branchDiscriminants));
             }
             $statement = array_merge($typeStatements, [new Stmt\Expression(new Expr\Assign($output, $typeOutput))]);
 
