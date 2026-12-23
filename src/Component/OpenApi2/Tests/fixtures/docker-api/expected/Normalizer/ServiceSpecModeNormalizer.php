@@ -46,14 +46,15 @@ class ServiceSpecModeNormalizer implements DenormalizerInterface, NormalizerInte
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServiceSpecModeConstraint::class, static fn() => new \Docker\Api\Validator\ServiceSpecModeConstraint()));
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('Replicated', $data)) {
-            $object->replicated = $this->denormalizer->denormalize($data['Replicated'], \Docker\Api\Model\ServiceSpecModeReplicated::class, 'json', $context);
+            $object->replicated = $this->denormalizer->denormalize($data['Replicated'], \Docker\Api\Model\ServiceSpecModeReplicated::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('Global', $data)) {
             $object->global = $data['Global'];
         }
         if (\array_key_exists('ReplicatedJob', $data)) {
-            $object->replicatedJob = $this->denormalizer->denormalize($data['ReplicatedJob'], \Docker\Api\Model\ServiceSpecModeReplicatedJob::class, 'json', $context);
+            $object->replicatedJob = $this->denormalizer->denormalize($data['ReplicatedJob'], \Docker\Api\Model\ServiceSpecModeReplicatedJob::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('GlobalJob', $data)) {
             $object->globalJob = $data['GlobalJob'];
@@ -63,15 +64,16 @@ class ServiceSpecModeNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('replicated', get_object_vars($data)) && null !== ($data->replicated ?? null)) {
-            $normalized = $this->normalizer->normalize($data->replicated, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->replicated, 'json', $ownValidationContext);
             $dataArray['Replicated'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('global', get_object_vars($data)) && null !== ($data->global ?? null)) {
             $dataArray['Global'] = $data->global;
         }
         if (array_key_exists('replicatedJob', get_object_vars($data)) && null !== ($data->replicatedJob ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->replicatedJob, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->replicatedJob, 'json', $ownValidationContext);
             $dataArray['ReplicatedJob'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('globalJob', get_object_vars($data)) && null !== ($data->globalJob ?? null)) {

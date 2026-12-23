@@ -46,23 +46,25 @@ class TaskSpecResourcesNormalizer implements DenormalizerInterface, NormalizerIn
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecResourcesConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecResourcesConstraint()));
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('Limits', $data)) {
-            $object->limits = $this->denormalizer->denormalize($data['Limits'], \Docker\Api\Model\Limit::class, 'json', $context);
+            $object->limits = $this->denormalizer->denormalize($data['Limits'], \Docker\Api\Model\Limit::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('Reservation', $data)) {
-            $object->reservation = $this->denormalizer->denormalize($data['Reservation'], \Docker\Api\Model\ResourceObject::class, 'json', $context);
+            $object->reservation = $this->denormalizer->denormalize($data['Reservation'], \Docker\Api\Model\ResourceObject::class, 'json', $ownValidationContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('limits', get_object_vars($data)) && null !== ($data->limits ?? null)) {
-            $normalized = $this->normalizer->normalize($data->limits, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->limits, 'json', $ownValidationContext);
             $dataArray['Limits'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('reservation', get_object_vars($data)) && null !== ($data->reservation ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->reservation, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->reservation, 'json', $ownValidationContext);
             $dataArray['Reservation'] = \is_iterable($normalized_1) ? new \Docker\Api\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (!($context['skip_validation'] ?? false)) {

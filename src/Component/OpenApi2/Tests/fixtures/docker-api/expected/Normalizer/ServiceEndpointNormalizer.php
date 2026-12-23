@@ -46,9 +46,10 @@ class ServiceEndpointNormalizer implements DenormalizerInterface, NormalizerInte
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ServiceEndpointConstraint::class, static fn() => new \Docker\Api\Validator\ServiceEndpointConstraint()));
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('Spec', $data)) {
-            $object->spec = $this->denormalizer->denormalize($data['Spec'], \Docker\Api\Model\EndpointSpec::class, 'json', $context);
+            $object->spec = $this->denormalizer->denormalize($data['Spec'], \Docker\Api\Model\EndpointSpec::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('Ports', $data)) {
             $values = [];
@@ -60,7 +61,7 @@ class ServiceEndpointNormalizer implements DenormalizerInterface, NormalizerInte
         if (\array_key_exists('VirtualIPs', $data)) {
             $values_1 = [];
             foreach ($data['VirtualIPs'] as $value_1) {
-                $values_1[] = $this->denormalizer->denormalize($value_1, \Docker\Api\Model\ServiceEndpointVirtualIPsItem::class, 'json', $context);
+                $values_1[] = $this->denormalizer->denormalize($value_1, \Docker\Api\Model\ServiceEndpointVirtualIPsItem::class, 'json', $ownValidationContext);
             }
             $object->virtualIPs = $values_1;
         }
@@ -69,9 +70,10 @@ class ServiceEndpointNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('spec', get_object_vars($data)) && null !== ($data->spec ?? null)) {
-            $normalized = $this->normalizer->normalize($data->spec, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->spec, 'json', $ownValidationContext);
             $dataArray['Spec'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('ports', get_object_vars($data)) && null !== ($data->ports ?? null)) {
@@ -85,7 +87,7 @@ class ServiceEndpointNormalizer implements DenormalizerInterface, NormalizerInte
         if (array_key_exists('virtualIPs', get_object_vars($data)) && null !== ($data->virtualIPs ?? null)) {
             $values_1 = [];
             foreach ($data->virtualIPs as $value_1) {
-                $normalized_2 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $normalized_2 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $ownValidationContext);
                 $values_1[] = \is_iterable($normalized_2) ? new \Docker\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
             }
             $dataArray['VirtualIPs'] = $values_1;

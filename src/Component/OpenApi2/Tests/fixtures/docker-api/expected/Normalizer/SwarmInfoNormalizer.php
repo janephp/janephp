@@ -49,7 +49,7 @@ class SwarmInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
         if (\array_key_exists('ControlAvailable', $data) && \is_int($data['ControlAvailable'])) {
             $data['ControlAvailable'] = (bool) $data['ControlAvailable'];
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (\array_key_exists('NodeID', $data)) {
             $object->nodeID = $data['NodeID'];
         }
@@ -98,7 +98,7 @@ class SwarmInfoNormalizer implements DenormalizerInterface, NormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (array_key_exists('nodeID', get_object_vars($data)) && null !== ($data->nodeID ?? null) && $data->nodeID !== '') {
             $dataArray['NodeID'] = $data->nodeID;
         }

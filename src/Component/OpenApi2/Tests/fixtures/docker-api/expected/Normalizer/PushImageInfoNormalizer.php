@@ -46,7 +46,7 @@ class PushImageInfoNormalizer implements DenormalizerInterface, NormalizerInterf
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\PushImageInfoConstraint::class, static fn() => new \Docker\Api\Validator\PushImageInfoConstraint()));
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (\array_key_exists('error', $data)) {
             $object->error = $data['error'];
         }
@@ -64,7 +64,7 @@ class PushImageInfoNormalizer implements DenormalizerInterface, NormalizerInterf
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (array_key_exists('error', get_object_vars($data)) && null !== ($data->error ?? null)) {
             $dataArray['error'] = $data->error;
         }

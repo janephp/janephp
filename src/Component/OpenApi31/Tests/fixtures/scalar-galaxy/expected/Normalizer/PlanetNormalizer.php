@@ -49,7 +49,8 @@ class PlanetNormalizer implements DenormalizerInterface, NormalizerInterface, De
         if (\array_key_exists('habitabilityIndex', $data) && \is_int($data['habitabilityIndex'])) {
             $data['habitabilityIndex'] = (float) $data['habitabilityIndex'];
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('id', $data)) {
             $object->id = $data['id'];
         }
@@ -80,7 +81,7 @@ class PlanetNormalizer implements DenormalizerInterface, NormalizerInterface, De
         if (\array_key_exists('atmosphere', $data)) {
             $values = [];
             foreach ($data['atmosphere'] as $value_1) {
-                $values[] = $this->denormalizer->denormalize($value_1, \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\PlanetAtmosphereItem::class, 'json', $context);
+                $values[] = $this->denormalizer->denormalize($value_1, \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\PlanetAtmosphereItem::class, 'json', $ownValidationContext);
             }
             $object->atmosphere = $values;
         }
@@ -154,7 +155,8 @@ class PlanetNormalizer implements DenormalizerInterface, NormalizerInterface, De
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (!array_key_exists('name', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\Planet::class, 'name');
         }
@@ -181,7 +183,7 @@ class PlanetNormalizer implements DenormalizerInterface, NormalizerInterface, De
         if (array_key_exists('atmosphere', get_object_vars($data)) && null !== ($data->atmosphere ?? null)) {
             $values = [];
             foreach ($data->atmosphere as $value_1) {
-                $normalized_1 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $normalized_1 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $ownValidationContext);
                 $values[] = \is_iterable($normalized_1) ? new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['atmosphere'] = $values;

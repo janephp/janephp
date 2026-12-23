@@ -49,7 +49,7 @@ class SwarmInitPostBodyNormalizer implements DenormalizerInterface, NormalizerIn
         if (\array_key_exists('ForceNewCluster', $data) && \is_int($data['ForceNewCluster'])) {
             $data['ForceNewCluster'] = (bool) $data['ForceNewCluster'];
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (\array_key_exists('ListenAddr', $data)) {
             $object->listenAddr = $data['ListenAddr'];
         }
@@ -83,7 +83,7 @@ class SwarmInitPostBodyNormalizer implements DenormalizerInterface, NormalizerIn
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (array_key_exists('listenAddr', get_object_vars($data)) && null !== ($data->listenAddr ?? null)) {
             $dataArray['ListenAddr'] = $data->listenAddr;
         }

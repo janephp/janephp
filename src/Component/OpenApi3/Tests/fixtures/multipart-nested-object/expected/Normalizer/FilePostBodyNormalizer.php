@@ -46,12 +46,13 @@ class FilePostBodyNormalizer implements DenormalizerInterface, NormalizerInterfa
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi3\Tests\Expected\MultipartNestedObject\Validator\FilePostBodyConstraint::class, static fn() => new \Jane\Component\OpenApi3\Tests\Expected\MultipartNestedObject\Validator\FilePostBodyConstraint()));
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('fichier', $data)) {
             $object->fichier = $data['fichier'];
             unset($data['fichier']);
         }
         if (\array_key_exists('item', $data)) {
-            $object->item = $this->denormalizer->denormalize($data['item'], \Jane\Component\OpenApi3\Tests\Expected\MultipartNestedObject\Model\FilePostBodyItem::class, 'json', $context);
+            $object->item = $this->denormalizer->denormalize($data['item'], \Jane\Component\OpenApi3\Tests\Expected\MultipartNestedObject\Model\FilePostBodyItem::class, 'json', $ownValidationContext);
             unset($data['item']);
         }
         foreach ($data as $key => $value) {
@@ -64,11 +65,12 @@ class FilePostBodyNormalizer implements DenormalizerInterface, NormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('fichier', get_object_vars($data)) && null !== ($data->fichier ?? null)) {
             $dataArray['fichier'] = $data->fichier;
         }
         if (array_key_exists('item', get_object_vars($data)) && null !== ($data->item ?? null)) {
-            $normalized = $this->normalizer->normalize($data->item, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->item, 'json', $ownValidationContext);
             $dataArray['item'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi3\Tests\Expected\MultipartNestedObject\Runtime\JsonObject($normalized) : $normalized;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {

@@ -46,7 +46,8 @@ class ThingNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi3\Tests\Expected\NullHandling\Validator\ThingConstraint::class, static fn() => new \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Validator\ThingConstraint()));
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('reqNullable', $data) && $data['reqNullable'] !== null) {
             $object->reqNullable = $data['reqNullable'];
             unset($data['reqNullable']);
@@ -118,7 +119,7 @@ class ThingNormalizer implements DenormalizerInterface, NormalizerInterface, Den
                     $values_5[] = null;
                     continue;
                 }
-                $values_5[] = $this->denormalizer->denormalize($value_5, \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Model\Pet::class, 'json', $context);
+                $values_5[] = $this->denormalizer->denormalize($value_5, \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Model\Pet::class, 'json', $ownValidationContext);
             }
             $object->aliasedPets = $values_5;
             unset($data['aliasedPets']);
@@ -130,7 +131,7 @@ class ThingNormalizer implements DenormalizerInterface, NormalizerInterface, Den
                     $values_6[$key_1] = null;
                     continue;
                 }
-                $values_6[$key_1] = $this->denormalizer->denormalize($value_6, \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Model\Pet::class, 'json', $context);
+                $values_6[$key_1] = $this->denormalizer->denormalize($value_6, \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Model\Pet::class, 'json', $ownValidationContext);
             }
             $object->aliasedPetMap = $values_6;
             unset($data['aliasedPetMap']);
@@ -149,7 +150,8 @@ class ThingNormalizer implements DenormalizerInterface, NormalizerInterface, Den
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (!array_key_exists('reqNullable', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\OpenApi3\Tests\Expected\NullHandling\Model\Thing::class, 'reqNullable');
         }
@@ -197,7 +199,7 @@ class ThingNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         if (array_key_exists('aliasedPets', get_object_vars($data)) && null !== ($data->aliasedPets ?? null)) {
             $values_5 = [];
             foreach ($data->aliasedPets as $value_5) {
-                $normalized_1 = $value_5 === null ? null : $this->normalizer->normalize($value_5, 'json', $context);
+                $normalized_1 = $value_5 === null ? null : $this->normalizer->normalize($value_5, 'json', $ownValidationContext);
                 $values_5[] = \is_iterable($normalized_1) ? new \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['aliasedPets'] = $values_5;
@@ -205,7 +207,7 @@ class ThingNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         if (array_key_exists('aliasedPetMap', get_object_vars($data)) && null !== ($data->aliasedPetMap ?? null)) {
             $values_6 = new \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Runtime\JsonObject();
             foreach ($data->aliasedPetMap as $key_1 => $value_6) {
-                $normalized_2 = $value_6 === null ? null : $this->normalizer->normalize($value_6, 'json', $context);
+                $normalized_2 = $value_6 === null ? null : $this->normalizer->normalize($value_6, 'json', $ownValidationContext);
                 $values_6[$key_1] = \is_iterable($normalized_2) ? new \Jane\Component\OpenApi3\Tests\Expected\NullHandling\Runtime\JsonObject($normalized_2) : $normalized_2;
             }
             $dataArray['aliasedPetMap'] = $values_6;

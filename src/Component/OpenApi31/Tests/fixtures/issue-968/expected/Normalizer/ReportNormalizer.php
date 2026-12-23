@@ -46,7 +46,7 @@ class ReportNormalizer implements DenormalizerInterface, NormalizerInterface, De
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue968\Validator\ReportConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue968\Validator\ReportConstraint()));
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (\array_key_exists('period', $data) && $data['period'] !== null) {
             $object->period = $this->denormalizer->denormalize($data['period'], \Jane\Component\OpenApi31\Tests\Expected\Issue968\Model\ReportPeriod::class, 'json', $nestedContext);
             unset($data['period']);
@@ -65,7 +65,7 @@ class ReportNormalizer implements DenormalizerInterface, NormalizerInterface, De
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (array_key_exists('period', get_object_vars($data)) && null !== ($data->period ?? null)) {
             $normalized = $this->normalizer->normalize($data->period, 'json', $nestedContext);
             $dataArray['period'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi31\Tests\Expected\Issue968\Runtime\JsonObject($normalized) : $normalized;

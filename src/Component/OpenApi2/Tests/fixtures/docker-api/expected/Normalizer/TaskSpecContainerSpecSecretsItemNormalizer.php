@@ -46,8 +46,9 @@ class TaskSpecContainerSpecSecretsItemNormalizer implements DenormalizerInterfac
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskSpecContainerSpecSecretsItemConstraint::class, static fn() => new \Docker\Api\Validator\TaskSpecContainerSpecSecretsItemConstraint()));
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('File', $data)) {
-            $object->file = $this->denormalizer->denormalize($data['File'], \Docker\Api\Model\TaskSpecContainerSpecSecretsItemFile::class, 'json', $context);
+            $object->file = $this->denormalizer->denormalize($data['File'], \Docker\Api\Model\TaskSpecContainerSpecSecretsItemFile::class, 'json', $ownValidationContext);
         }
         if (\array_key_exists('SecretID', $data)) {
             $object->secretID = $data['SecretID'];
@@ -60,8 +61,9 @@ class TaskSpecContainerSpecSecretsItemNormalizer implements DenormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('file', get_object_vars($data)) && null !== ($data->file ?? null)) {
-            $normalized = $this->normalizer->normalize($data->file, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->file, 'json', $ownValidationContext);
             $dataArray['File'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('secretID', get_object_vars($data)) && null !== ($data->secretID ?? null)) {

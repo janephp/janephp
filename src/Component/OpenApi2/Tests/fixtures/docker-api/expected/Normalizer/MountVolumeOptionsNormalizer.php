@@ -49,6 +49,7 @@ class MountVolumeOptionsNormalizer implements DenormalizerInterface, NormalizerI
         if (\array_key_exists('NoCopy', $data) && \is_int($data['NoCopy'])) {
             $data['NoCopy'] = (bool) $data['NoCopy'];
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('NoCopy', $data)) {
             $object->noCopy = $data['NoCopy'];
         }
@@ -60,13 +61,14 @@ class MountVolumeOptionsNormalizer implements DenormalizerInterface, NormalizerI
             $object->labels = $values;
         }
         if (\array_key_exists('DriverConfig', $data)) {
-            $object->driverConfig = $this->denormalizer->denormalize($data['DriverConfig'], \Docker\Api\Model\MountVolumeOptionsDriverConfig::class, 'json', $context);
+            $object->driverConfig = $this->denormalizer->denormalize($data['DriverConfig'], \Docker\Api\Model\MountVolumeOptionsDriverConfig::class, 'json', $ownValidationContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('noCopy', get_object_vars($data)) && null !== ($data->noCopy ?? null) && $data->noCopy !== false) {
             $dataArray['NoCopy'] = $data->noCopy;
         }
@@ -78,7 +80,7 @@ class MountVolumeOptionsNormalizer implements DenormalizerInterface, NormalizerI
             $dataArray['Labels'] = $values;
         }
         if (array_key_exists('driverConfig', get_object_vars($data)) && null !== ($data->driverConfig ?? null)) {
-            $normalized = $this->normalizer->normalize($data->driverConfig, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->driverConfig, 'json', $ownValidationContext);
             $dataArray['DriverConfig'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {

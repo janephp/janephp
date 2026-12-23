@@ -46,7 +46,8 @@ class TaskNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\TaskConstraint::class, static fn() => new \Docker\Api\Validator\TaskConstraint()));
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('ID', $data)) {
             $object->iD = $data['ID'];
         }
@@ -84,7 +85,7 @@ class TaskNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
         if (\array_key_exists('AssignedGenericResources', $data)) {
             $values_1 = [];
             foreach ($data['AssignedGenericResources'] as $value_1) {
-                $values_1[] = $this->denormalizer->denormalize($value_1, \Docker\Api\Model\GenericResourcesItem::class, 'json', $context);
+                $values_1[] = $this->denormalizer->denormalize($value_1, \Docker\Api\Model\GenericResourcesItem::class, 'json', $ownValidationContext);
             }
             $object->assignedGenericResources = $values_1;
         }
@@ -102,7 +103,8 @@ class TaskNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('iD', get_object_vars($data)) && null !== ($data->iD ?? null)) {
             $dataArray['ID'] = $data->iD;
         }
@@ -142,7 +144,7 @@ class TaskNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
         if (array_key_exists('assignedGenericResources', get_object_vars($data)) && null !== ($data->assignedGenericResources ?? null)) {
             $values_1 = [];
             foreach ($data->assignedGenericResources as $value_1) {
-                $normalized_2 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $normalized_2 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $ownValidationContext);
                 $values_1[] = \is_iterable($normalized_2) ? new \Docker\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
             }
             $dataArray['AssignedGenericResources'] = $values_1;

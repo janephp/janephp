@@ -26,10 +26,19 @@ use Symfony\Component\Validator\Constraints\All;
  * property holding a model, an array of models, the pattern or additional
  * properties holding models. A union keeps the validation of its branches, and
  * a model with a discriminator the validation of the child it denormalizes to.
+ *
+ * Such a value gets the "own validation" context. A model can itself get
+ * "skip_validation" from the model that holds it, so it must not pass its
+ * context on as it is: the value would then skip its validation too. The
+ * nested context keeps what the caller asked for under
+ * "caller_skip_validation", and the "own validation" context restores it, at
+ * any depth.
  */
 final class NestedValidation
 {
     public const CONTEXT_VARIABLE = 'nestedContext';
+    public const OWN_VALIDATION_CONTEXT_VARIABLE = 'ownValidationContext';
+    public const CALLER_SKIP_KEY = 'caller_skip_validation';
 
     /**
      * Names of the properties whose value the constraint of the class fully covers.
@@ -84,26 +93,61 @@ final class NestedValidation
     }
 
     /**
-     * Whether the statements use the nested context.
+     * Whether the statements use the nested context, or the context given.
      *
      * @param Node[] $statements
      */
-    public static function usesContext(array $statements): bool
+    public static function usesContext(array $statements, string $variable = self::CONTEXT_VARIABLE): bool
     {
         $finder = new NodeFinder();
 
-        return null !== $finder->findFirst($statements, static fn (Node $node): bool => $node instanceof Expr\Variable && self::CONTEXT_VARIABLE === $node->name);
+        return null !== $finder->findFirst($statements, static fn (Node $node): bool => $node instanceof Expr\Variable && $variable === $node->name);
     }
 
     /**
-     * `$nestedContext = ['skip_validation' => true] + $context;`.
+     * `$nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];`.
+     *
+     * The first model of a call records what the caller asked for. The models
+     * below it keep that value, as the key is already in their context.
      */
     public static function createContextStatement(): Stmt
     {
         return new Stmt\Expression(new Expr\Assign(
             new Expr\Variable(self::CONTEXT_VARIABLE),
             new Expr\BinaryOp\Plus(
-                new Expr\Array_([new Expr\ArrayItem(new Expr\ConstFetch(new Node\Name('true')), new Scalar\String_('skip_validation'))]),
+                new Expr\BinaryOp\Plus(
+                    new Expr\Array_([new Expr\ArrayItem(new Expr\ConstFetch(new Node\Name('true')), new Scalar\String_('skip_validation'))]),
+                    new Expr\Variable('context'),
+                ),
+                new Expr\Array_([new Expr\ArrayItem(
+                    new Expr\BinaryOp\Coalesce(
+                        new Expr\ArrayDimFetch(new Expr\Variable('context'), new Scalar\String_('skip_validation')),
+                        new Expr\ConstFetch(new Node\Name('false')),
+                    ),
+                    new Scalar\String_(self::CALLER_SKIP_KEY),
+                )]),
+            ),
+        ));
+    }
+
+    /**
+     * `$ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;`.
+     */
+    public static function createOwnValidationContextStatement(): Stmt
+    {
+        return new Stmt\Expression(new Expr\Assign(
+            new Expr\Variable(self::OWN_VALIDATION_CONTEXT_VARIABLE),
+            new Expr\BinaryOp\Plus(
+                new Expr\Array_([new Expr\ArrayItem(
+                    new Expr\BinaryOp\Coalesce(
+                        new Expr\ArrayDimFetch(new Expr\Variable('context'), new Scalar\String_(self::CALLER_SKIP_KEY)),
+                        new Expr\BinaryOp\Coalesce(
+                            new Expr\ArrayDimFetch(new Expr\Variable('context'), new Scalar\String_('skip_validation')),
+                            new Expr\ConstFetch(new Node\Name('false')),
+                        ),
+                    ),
+                    new Scalar\String_('skip_validation'),
+                )]),
                 new Expr\Variable('context'),
             ),
         ));
@@ -111,16 +155,20 @@ final class NestedValidation
 
     /**
      * Makes the (de)normalizer calls of the statements and of the output
-     * expression of a value pass the nested context.
+     * expression of a value pass the nested context, or the context given.
      *
      * @param Stmt[] $statements
      *
      * @return array{0: Stmt[], 1: Expr}
      */
-    public static function useContext(array $statements, Expr $output): array
+    public static function useContext(array $statements, Expr $output, string $variable = self::CONTEXT_VARIABLE): array
     {
         $traverser = new NodeTraverser();
-        $traverser->addVisitor(new class() extends NodeVisitorAbstract {
+        $traverser->addVisitor(new class($variable) extends NodeVisitorAbstract {
+            public function __construct(private readonly string $variable)
+            {
+            }
+
             public function leaveNode(Node $node)
             {
                 if (!$node instanceof Expr\MethodCall || !$node->name instanceof Node\Identifier || !\in_array($node->name->toString(), ['normalize', 'denormalize'], true)) {
@@ -129,7 +177,7 @@ final class NestedValidation
 
                 foreach ($node->args as $arg) {
                     if ($arg instanceof Node\Arg && $arg->value instanceof Expr\Variable && 'context' === $arg->value->name) {
-                        $arg->value = new Expr\Variable(NestedValidation::CONTEXT_VARIABLE);
+                        $arg->value = new Expr\Variable($this->variable);
                     }
                 }
 

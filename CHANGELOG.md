@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Fixed
+- [JsonSchema] [OpenApi] [GH#1214](https://github.com/janephp/janephp/issues/1214) **Changes generated code: regenerate to benefit.** With `validation`, a branch of a union (`oneOf`, `anyOf`) and the child of a model with a `discriminator` are validated again when the model that holds them is a property of another model. Since 8.2.0, a model gets the `skip_validation` context from the model that holds it, and it passed that context on to such a value, which its own constraint does not cover. So the value was only validated one level deep: below that, an invalid value went out on normalization and was accepted on denormalization. A generated normalizer now keeps what the caller asked for under the `caller_skip_validation` context key and gives it back to these values, at any depth. `skip_validation => true` on a call still skips every validation
 
 ## [8.2.0] - 2026-12-14
 ### Added
