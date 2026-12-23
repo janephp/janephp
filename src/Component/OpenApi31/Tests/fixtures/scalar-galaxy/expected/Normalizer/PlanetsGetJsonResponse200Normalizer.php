@@ -43,7 +43,8 @@ class PlanetsGetJsonResponse200Normalizer implements DenormalizerInterface, Norm
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetsGetJsonResponse200Constraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Validator\PlanetsGetJsonResponse200Constraint()));
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('data', $data)) {
             $values = [];
             foreach ($data['data'] as $value) {
@@ -53,7 +54,7 @@ class PlanetsGetJsonResponse200Normalizer implements DenormalizerInterface, Norm
             unset($data['data']);
         }
         if (\array_key_exists('meta', $data)) {
-            $object->meta = $this->denormalizer->denormalize($data['meta'], \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\PaginatedResourceMeta::class, 'json', $context);
+            $object->meta = $this->denormalizer->denormalize($data['meta'], \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Model\PaginatedResourceMeta::class, 'json', $ownValidationContext);
             unset($data['meta']);
         }
         foreach ($data as $key => $value_1) {
@@ -66,7 +67,8 @@ class PlanetsGetJsonResponse200Normalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('data', get_object_vars($data)) && null !== ($data->data ?? null)) {
             $values = [];
             foreach ($data->data as $value) {
@@ -76,7 +78,7 @@ class PlanetsGetJsonResponse200Normalizer implements DenormalizerInterface, Norm
             $dataArray['data'] = $values;
         }
         if (array_key_exists('meta', get_object_vars($data)) && null !== ($data->meta ?? null)) {
-            $normalized_1 = $this->normalizer->normalize($data->meta, 'json', $context);
+            $normalized_1 = $this->normalizer->normalize($data->meta, 'json', $ownValidationContext);
             $dataArray['meta'] = \is_iterable($normalized_1) ? new \Jane\Component\OpenApi31\Tests\Expected\ScalarGalaxy\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value_1) {

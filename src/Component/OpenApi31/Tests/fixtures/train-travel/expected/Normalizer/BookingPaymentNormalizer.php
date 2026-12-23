@@ -49,6 +49,7 @@ class BookingPaymentNormalizer implements DenormalizerInterface, NormalizerInter
         if (\array_key_exists('amount', $data) && \is_int($data['amount'])) {
             $data['amount'] = (float) $data['amount'];
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('id', $data)) {
             $object->id = $data['id'];
             unset($data['id']);
@@ -64,9 +65,9 @@ class BookingPaymentNormalizer implements DenormalizerInterface, NormalizerInter
         if (\array_key_exists('source', $data)) {
             $value = $data['source'];
             if ((is_array($data['source']) and \array_key_exists('name', $data['source']) and \array_key_exists('number', $data['source']) and \array_key_exists('cvc', $data['source']) and \array_key_exists('exp_month', $data['source']) and \array_key_exists('exp_year', $data['source']) and \array_key_exists('address_country', $data['source'])) && ($data['source']['object'] ?? null) === 'card') {
-                $value = $this->denormalizer->denormalize($data['source'], \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingPaymentSourceOneOf0::class, 'json', $context);
+                $value = $this->denormalizer->denormalize($data['source'], \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingPaymentSourceOneOf0::class, 'json', $ownValidationContext);
             } elseif ((is_array($data['source']) and \array_key_exists('name', $data['source']) and \array_key_exists('number', $data['source']) and (\array_key_exists('account_type', $data['source']) and ($data['source']['account_type'] == 'individual' or $data['source']['account_type'] == 'company')) and \array_key_exists('bank_name', $data['source']) and \array_key_exists('country', $data['source'])) && ($data['source']['object'] ?? null) === 'bank_account') {
-                $value = $this->denormalizer->denormalize($data['source'], \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingPaymentSourceOneOf1::class, 'json', $context);
+                $value = $this->denormalizer->denormalize($data['source'], \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\BookingPaymentSourceOneOf1::class, 'json', $ownValidationContext);
             }
             $object->source = $value;
             unset($data['source']);
@@ -85,6 +86,7 @@ class BookingPaymentNormalizer implements DenormalizerInterface, NormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('amount', get_object_vars($data)) && null !== ($data->amount ?? null)) {
             $dataArray['amount'] = $data->amount;
         }
@@ -94,10 +96,10 @@ class BookingPaymentNormalizer implements DenormalizerInterface, NormalizerInter
         if (array_key_exists('source', get_object_vars($data)) && null !== ($data->source ?? null)) {
             $value = $data->source;
             if (is_object($data->source)) {
-                $normalized = $this->normalizer->normalize($data->source, 'json', $context);
+                $normalized = $this->normalizer->normalize($data->source, 'json', $ownValidationContext);
                 $value = \is_iterable($normalized) ? new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtime\JsonObject($normalized) : $normalized;
             } elseif (is_object($data->source)) {
-                $normalized_1 = $this->normalizer->normalize($data->source, 'json', $context);
+                $normalized_1 = $this->normalizer->normalize($data->source, 'json', $ownValidationContext);
                 $value = \is_iterable($normalized_1) ? new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['source'] = $value;

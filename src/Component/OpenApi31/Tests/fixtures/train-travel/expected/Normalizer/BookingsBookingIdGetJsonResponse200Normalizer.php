@@ -49,6 +49,7 @@ class BookingsBookingIdGetJsonResponse200Normalizer implements DenormalizerInter
         if (\array_key_exists('has_dog', $data) && \is_int($data['has_dog'])) {
             $data['has_dog'] = (bool) $data['has_dog'];
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('id', $data)) {
             $object->id = $data['id'];
             unset($data['id']);
@@ -70,7 +71,7 @@ class BookingsBookingIdGetJsonResponse200Normalizer implements DenormalizerInter
             unset($data['has_dog']);
         }
         if (\array_key_exists('links', $data)) {
-            $object->links = $this->denormalizer->denormalize($data['links'], \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\LinksSelf::class, 'json', $context);
+            $object->links = $this->denormalizer->denormalize($data['links'], \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Model\LinksSelf::class, 'json', $ownValidationContext);
             unset($data['links']);
         }
         foreach ($data as $key => $value) {
@@ -83,6 +84,7 @@ class BookingsBookingIdGetJsonResponse200Normalizer implements DenormalizerInter
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('tripId', get_object_vars($data)) && null !== ($data->tripId ?? null)) {
             $dataArray['trip_id'] = $data->tripId;
         }
@@ -96,7 +98,7 @@ class BookingsBookingIdGetJsonResponse200Normalizer implements DenormalizerInter
             $dataArray['has_dog'] = $data->hasDog;
         }
         if (array_key_exists('links', get_object_vars($data)) && null !== ($data->links ?? null)) {
-            $normalized = $this->normalizer->normalize($data->links, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->links, 'json', $ownValidationContext);
             $dataArray['links'] = \is_iterable($normalized) ? new \Jane\Component\OpenApi31\Tests\Expected\TrainTravel\Runtime\JsonObject($normalized) : $normalized;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {

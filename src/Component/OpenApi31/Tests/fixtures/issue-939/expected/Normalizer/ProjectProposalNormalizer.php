@@ -46,10 +46,11 @@ class ProjectProposalNormalizer implements DenormalizerInterface, NormalizerInte
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\Issue939\Validator\ProjectProposalConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\Issue939\Validator\ProjectProposalConstraint()));
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('users', $data) && $data['users'] !== null) {
             $value = $data['users'];
             if (is_array($data['users'])) {
-                $value = $this->denormalizer->denormalize($data['users'], \Jane\Component\OpenApi31\Tests\Expected\Issue939\Model\User::class, 'json', $context);
+                $value = $this->denormalizer->denormalize($data['users'], \Jane\Component\OpenApi31\Tests\Expected\Issue939\Model\User::class, 'json', $ownValidationContext);
             } elseif (is_null($data['users'])) {
                 $value = $data['users'];
             }
@@ -70,10 +71,11 @@ class ProjectProposalNormalizer implements DenormalizerInterface, NormalizerInte
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('users', get_object_vars($data)) && null !== ($data->users ?? null)) {
             $value = $data->users;
             if (is_object($data->users)) {
-                $normalized = $this->normalizer->normalize($data->users, 'json', $context);
+                $normalized = $this->normalizer->normalize($data->users, 'json', $ownValidationContext);
                 $value = \is_iterable($normalized) ? new \Jane\Component\OpenApi31\Tests\Expected\Issue939\Runtime\JsonObject($normalized) : $normalized;
             } elseif (is_null($data->users)) {
                 $value = $data->users;

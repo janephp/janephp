@@ -49,7 +49,8 @@ class ContainersIdUpdatePostBodyNormalizer implements DenormalizerInterface, Nor
         if (\array_key_exists('Init', $data) && \is_int($data['Init'])) {
             $data['Init'] = (bool) $data['Init'];
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('CpuShares', $data)) {
             $object->cpuShares = $data['CpuShares'];
         }
@@ -65,7 +66,7 @@ class ContainersIdUpdatePostBodyNormalizer implements DenormalizerInterface, Nor
         if (\array_key_exists('BlkioWeightDevice', $data)) {
             $values = [];
             foreach ($data['BlkioWeightDevice'] as $value) {
-                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\ResourcesBlkioWeightDeviceItem::class, 'json', $context);
+                $values[] = $this->denormalizer->denormalize($value, \Docker\Api\Model\ResourcesBlkioWeightDeviceItem::class, 'json', $ownValidationContext);
             }
             $object->blkioWeightDevice = $values;
         }
@@ -172,7 +173,7 @@ class ContainersIdUpdatePostBodyNormalizer implements DenormalizerInterface, Nor
         if (\array_key_exists('Ulimits', $data)) {
             $values_8 = [];
             foreach ($data['Ulimits'] as $value_8) {
-                $values_8[] = $this->denormalizer->denormalize($value_8, \Docker\Api\Model\ResourcesUlimitsItem::class, 'json', $context);
+                $values_8[] = $this->denormalizer->denormalize($value_8, \Docker\Api\Model\ResourcesUlimitsItem::class, 'json', $ownValidationContext);
             }
             $object->ulimits = $values_8;
         }
@@ -189,14 +190,15 @@ class ContainersIdUpdatePostBodyNormalizer implements DenormalizerInterface, Nor
             $object->iOMaximumBandwidth = $data['IOMaximumBandwidth'];
         }
         if (\array_key_exists('RestartPolicy', $data)) {
-            $object->restartPolicy = $this->denormalizer->denormalize($data['RestartPolicy'], \Docker\Api\Model\RestartPolicy::class, 'json', $context);
+            $object->restartPolicy = $this->denormalizer->denormalize($data['RestartPolicy'], \Docker\Api\Model\RestartPolicy::class, 'json', $ownValidationContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('cpuShares', get_object_vars($data)) && null !== ($data->cpuShares ?? null)) {
             $dataArray['CpuShares'] = $data->cpuShares;
         }
@@ -212,7 +214,7 @@ class ContainersIdUpdatePostBodyNormalizer implements DenormalizerInterface, Nor
         if (array_key_exists('blkioWeightDevice', get_object_vars($data)) && null !== ($data->blkioWeightDevice ?? null)) {
             $values = [];
             foreach ($data->blkioWeightDevice as $value) {
-                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $ownValidationContext);
                 $values[] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
             }
             $dataArray['BlkioWeightDevice'] = $values;
@@ -320,7 +322,7 @@ class ContainersIdUpdatePostBodyNormalizer implements DenormalizerInterface, Nor
         if (array_key_exists('ulimits', get_object_vars($data)) && null !== ($data->ulimits ?? null)) {
             $values_8 = [];
             foreach ($data->ulimits as $value_8) {
-                $normalized_7 = $value_8 === null ? null : $this->normalizer->normalize($value_8, 'json', $context);
+                $normalized_7 = $value_8 === null ? null : $this->normalizer->normalize($value_8, 'json', $ownValidationContext);
                 $values_8[] = \is_iterable($normalized_7) ? new \Docker\Api\Runtime\JsonObject($normalized_7) : $normalized_7;
             }
             $dataArray['Ulimits'] = $values_8;
@@ -338,7 +340,7 @@ class ContainersIdUpdatePostBodyNormalizer implements DenormalizerInterface, Nor
             $dataArray['IOMaximumBandwidth'] = $data->iOMaximumBandwidth;
         }
         if (array_key_exists('restartPolicy', get_object_vars($data)) && null !== ($data->restartPolicy ?? null)) {
-            $normalized_8 = $this->normalizer->normalize($data->restartPolicy, 'json', $context);
+            $normalized_8 = $this->normalizer->normalize($data->restartPolicy, 'json', $ownValidationContext);
             $dataArray['RestartPolicy'] = \is_iterable($normalized_8) ? new \Docker\Api\Runtime\JsonObject($normalized_8) : $normalized_8;
         }
         if (!($context['skip_validation'] ?? false)) {

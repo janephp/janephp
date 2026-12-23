@@ -91,7 +91,8 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
         if (\array_key_exists('LiveRestoreEnabled', $data) && \is_int($data['LiveRestoreEnabled'])) {
             $data['LiveRestoreEnabled'] = (bool) $data['LiveRestoreEnabled'];
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('ID', $data)) {
             $object->iD = $data['ID'];
         }
@@ -223,7 +224,7 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
         if (\array_key_exists('GenericResources', $data)) {
             $values_2 = [];
             foreach ($data['GenericResources'] as $value_2) {
-                $values_2[] = $this->denormalizer->denormalize($value_2, \Docker\Api\Model\GenericResourcesItem::class, 'json', $context);
+                $values_2[] = $this->denormalizer->denormalize($value_2, \Docker\Api\Model\GenericResourcesItem::class, 'json', $ownValidationContext);
             }
             $object->genericResources = $values_2;
         }
@@ -261,7 +262,7 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
         if (\array_key_exists('Runtimes', $data)) {
             $values_4 = new \Docker\Api\Runtime\JsonObject();
             foreach ($data['Runtimes'] as $key => $value_4) {
-                $values_4[$key] = $this->denormalizer->denormalize($value_4, \Docker\Api\Model\Runtime::class, 'json', $context);
+                $values_4[$key] = $this->denormalizer->denormalize($value_4, \Docker\Api\Model\Runtime::class, 'json', $ownValidationContext);
             }
             $object->runtimes = $values_4;
         }
@@ -302,7 +303,7 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
         if (\array_key_exists('DefaultAddressPools', $data)) {
             $values_6 = [];
             foreach ($data['DefaultAddressPools'] as $value_6) {
-                $values_6[] = $this->denormalizer->denormalize($value_6, \Docker\Api\Model\SystemInfoDefaultAddressPoolsItem::class, 'json', $context);
+                $values_6[] = $this->denormalizer->denormalize($value_6, \Docker\Api\Model\SystemInfoDefaultAddressPoolsItem::class, 'json', $ownValidationContext);
             }
             $object->defaultAddressPools = $values_6;
         }
@@ -318,7 +319,8 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('iD', get_object_vars($data)) && null !== ($data->iD ?? null)) {
             $dataArray['ID'] = $data->iD;
         }
@@ -452,7 +454,7 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
         if (array_key_exists('genericResources', get_object_vars($data)) && null !== ($data->genericResources ?? null)) {
             $values_2 = [];
             foreach ($data->genericResources as $value_2) {
-                $normalized_2 = $value_2 === null ? null : $this->normalizer->normalize($value_2, 'json', $context);
+                $normalized_2 = $value_2 === null ? null : $this->normalizer->normalize($value_2, 'json', $ownValidationContext);
                 $values_2[] = \is_iterable($normalized_2) ? new \Docker\Api\Runtime\JsonObject($normalized_2) : $normalized_2;
             }
             $dataArray['GenericResources'] = $values_2;
@@ -491,7 +493,7 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
         if (array_key_exists('runtimes', get_object_vars($data)) && null !== ($data->runtimes ?? null)) {
             $values_4 = new \Docker\Api\Runtime\JsonObject();
             foreach ($data->runtimes as $key => $value_4) {
-                $normalized_3 = $value_4 === null ? null : $this->normalizer->normalize($value_4, 'json', $context);
+                $normalized_3 = $value_4 === null ? null : $this->normalizer->normalize($value_4, 'json', $ownValidationContext);
                 $values_4[$key] = \is_iterable($normalized_3) ? new \Docker\Api\Runtime\JsonObject($normalized_3) : $normalized_3;
             }
             $dataArray['Runtimes'] = $values_4;
@@ -537,7 +539,7 @@ class SystemInfoNormalizer implements DenormalizerInterface, NormalizerInterface
         if (array_key_exists('defaultAddressPools', get_object_vars($data)) && null !== ($data->defaultAddressPools ?? null)) {
             $values_6 = [];
             foreach ($data->defaultAddressPools as $value_6) {
-                $normalized_8 = $value_6 === null ? null : $this->normalizer->normalize($value_6, 'json', $context);
+                $normalized_8 = $value_6 === null ? null : $this->normalizer->normalize($value_6, 'json', $ownValidationContext);
                 $values_6[] = \is_iterable($normalized_8) ? new \Docker\Api\Runtime\JsonObject($normalized_8) : $normalized_8;
             }
             $dataArray['DefaultAddressPools'] = $values_6;

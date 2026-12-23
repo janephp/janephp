@@ -46,16 +46,18 @@ class SwarmSpecTaskDefaultsNormalizer implements DenormalizerInterface, Normaliz
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SwarmSpecTaskDefaultsConstraint::class, static fn() => new \Docker\Api\Validator\SwarmSpecTaskDefaultsConstraint()));
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('LogDriver', $data)) {
-            $object->logDriver = $this->denormalizer->denormalize($data['LogDriver'], \Docker\Api\Model\SwarmSpecTaskDefaultsLogDriver::class, 'json', $context);
+            $object->logDriver = $this->denormalizer->denormalize($data['LogDriver'], \Docker\Api\Model\SwarmSpecTaskDefaultsLogDriver::class, 'json', $ownValidationContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('logDriver', get_object_vars($data)) && null !== ($data->logDriver ?? null)) {
-            $normalized = $this->normalizer->normalize($data->logDriver, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->logDriver, 'json', $ownValidationContext);
             $dataArray['LogDriver'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {

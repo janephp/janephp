@@ -46,10 +46,11 @@ class ContainerNormalizer implements DenormalizerInterface, NormalizerInterface,
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ContainerConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ContainerConstraint()));
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('iconOneOf', $data) && $data['iconOneOf'] !== null) {
             $value = $data['iconOneOf'];
             if (is_array($data['iconOneOf'])) {
-                $value = $this->denormalizer->denormalize($data['iconOneOf'], \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Model\Image::class, 'json', $context);
+                $value = $this->denormalizer->denormalize($data['iconOneOf'], \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Model\Image::class, 'json', $ownValidationContext);
             } elseif (is_null($data['iconOneOf'])) {
                 $value = $data['iconOneOf'];
             }
@@ -63,7 +64,7 @@ class ContainerNormalizer implements DenormalizerInterface, NormalizerInterface,
         if (\array_key_exists('iconAnyOf', $data) && $data['iconAnyOf'] !== null) {
             $value_1 = $data['iconAnyOf'];
             if (is_array($data['iconAnyOf'])) {
-                $value_1 = $this->denormalizer->denormalize($data['iconAnyOf'], \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Model\Image::class, 'json', $context);
+                $value_1 = $this->denormalizer->denormalize($data['iconAnyOf'], \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Model\Image::class, 'json', $ownValidationContext);
             } elseif (is_null($data['iconAnyOf'])) {
                 $value_1 = $data['iconAnyOf'];
             }
@@ -84,10 +85,11 @@ class ContainerNormalizer implements DenormalizerInterface, NormalizerInterface,
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (array_key_exists('iconOneOf', get_object_vars($data)) && null !== ($data->iconOneOf ?? null)) {
             $value = $data->iconOneOf;
             if (is_object($data->iconOneOf)) {
-                $normalized = $this->normalizer->normalize($data->iconOneOf, 'json', $context);
+                $normalized = $this->normalizer->normalize($data->iconOneOf, 'json', $ownValidationContext);
                 $value = \is_iterable($normalized) ? new \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Runtime\JsonObject($normalized) : $normalized;
             } elseif (is_null($data->iconOneOf)) {
                 $value = $data->iconOneOf;
@@ -97,7 +99,7 @@ class ContainerNormalizer implements DenormalizerInterface, NormalizerInterface,
         if (array_key_exists('iconAnyOf', get_object_vars($data)) && null !== ($data->iconAnyOf ?? null)) {
             $value_1 = $data->iconAnyOf;
             if (is_object($data->iconAnyOf)) {
-                $normalized_1 = $this->normalizer->normalize($data->iconAnyOf, 'json', $context);
+                $normalized_1 = $this->normalizer->normalize($data->iconAnyOf, 'json', $ownValidationContext);
                 $value_1 = \is_iterable($normalized_1) ? new \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Runtime\JsonObject($normalized_1) : $normalized_1;
             } elseif (is_null($data->iconAnyOf)) {
                 $value_1 = $data->iconAnyOf;

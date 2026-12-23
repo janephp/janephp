@@ -25,6 +25,9 @@ use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\SimpleObject;
 use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\SimpleObjectSubProperty;
 use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\StringObject;
 use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\TypeObject;
+use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\UnionHolder;
+use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\UnionPerson;
+use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\UnionRoot;
 use Jane\Component\JsonSchema\Tests\Validation\Generated\Model\VerifyNullableStringPropertyWithMinLengthValidatesCorrectly;
 use Jane\Component\JsonSchema\Tests\Validation\Generated\Normalizer\ArrayItemsObjectNormalizer;
 use Jane\Component\JsonSchema\Tests\Validation\Generated\Normalizer\ArrayObjectNormalizer;
@@ -120,6 +123,9 @@ class ValidationTest extends TestCase
         // 19. Pattern and additional properties
         $this->patternPropertiesValidation();
         $this->additionalPropertiesValidation();
+
+        // 20. A union branch below the first level
+        $this->nestedUnionBranchValidation();
     }
 
     private function numericValidation(): void
@@ -1315,6 +1321,30 @@ class ValidationTest extends TestCase
 
         $this->assertViolationPaths(['[b]'], static fn () => $serializer->denormalize(['a' => 1, 'b' => 'two'], MapObject::class));
         $this->assertViolationPaths(['[c]'], static fn () => $serializer->denormalize(['c' => -1], MapObject::class));
+    }
+
+    private function nestedUnionBranchValidation(): void
+    {
+        $serializer = $this->createSerializer();
+
+        $person = new UnionPerson();
+        $person->name = 'x';
+        $holder = new UnionHolder();
+        $holder->contact = $person;
+        $root = new UnionRoot();
+        $root->holder = $holder;
+
+        // The constraint of the holder does not cover a union, so the branch validates itself, under its own root.
+        $this->assertViolationPaths(['[name]'], static fn () => $serializer->normalize($holder));
+        $this->assertViolationPaths(['[name]'], static fn () => $serializer->denormalize(['contact' => ['name' => 'x']], UnionHolder::class));
+
+        // It also does when the holder is a property of another model, whose constraint covers the holder.
+        $this->assertViolationPaths(['[name]'], static fn () => $serializer->normalize($root));
+        $this->assertViolationPaths(['[name]'], static fn () => $serializer->denormalize(['holder' => ['contact' => ['name' => 'x']]], UnionRoot::class));
+
+        // The caller can still skip all validation.
+        $this->assertSame(['holder' => ['contact' => ['name' => 'x']]], json_decode(json_encode($serializer->normalize($root, null, ['skip_validation' => true])), true));
+        $this->assertInstanceOf(UnionRoot::class, $serializer->denormalize(['holder' => ['contact' => ['name' => 'x']]], UnionRoot::class, null, ['skip_validation' => true]));
     }
 
     private function createSerializer(): Serializer

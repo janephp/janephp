@@ -46,7 +46,7 @@ class EndpointSpecNormalizer implements DenormalizerInterface, NormalizerInterfa
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\EndpointSpecConstraint::class, static fn() => new \Docker\Api\Validator\EndpointSpecConstraint()));
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (\array_key_exists('Mode', $data)) {
             $object->mode = $data['Mode'];
         }
@@ -62,7 +62,7 @@ class EndpointSpecNormalizer implements DenormalizerInterface, NormalizerInterfa
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (array_key_exists('mode', get_object_vars($data)) && null !== ($data->mode ?? null) && $data->mode !== 'vip') {
             $dataArray['Mode'] = $data->mode;
         }

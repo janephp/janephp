@@ -46,7 +46,8 @@ class TestNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Jane\Component\JsonSchema\Tests\Expected\NullHandling\Validator\TestConstraint::class, static fn() => new \Jane\Component\JsonSchema\Tests\Expected\NullHandling\Validator\TestConstraint()));
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('when', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sP', $data['when']);
             if (false === $date) {
@@ -68,7 +69,7 @@ class TestNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
         if (\array_key_exists('oneOfChild', $data) && $data['oneOfChild'] !== null) {
             $value = $data['oneOfChild'];
             if (is_array($data['oneOfChild']) and \array_key_exists('name', $data['oneOfChild'])) {
-                $value = $this->denormalizer->denormalize($data['oneOfChild'], \Jane\Component\JsonSchema\Tests\Expected\NullHandling\Model\Child::class, 'json', $context);
+                $value = $this->denormalizer->denormalize($data['oneOfChild'], \Jane\Component\JsonSchema\Tests\Expected\NullHandling\Model\Child::class, 'json', $ownValidationContext);
             } elseif (is_null($data['oneOfChild'])) {
                 $value = $data['oneOfChild'];
             }
@@ -134,7 +135,8 @@ class TestNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (!array_key_exists('when', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Jane\Component\JsonSchema\Tests\Expected\NullHandling\Model\Test::class, 'when');
         }
@@ -146,7 +148,7 @@ class TestNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
         if (array_key_exists('oneOfChild', get_object_vars($data)) && null !== ($data->oneOfChild ?? null)) {
             $value = $data->oneOfChild;
             if (is_object($data->oneOfChild)) {
-                $normalized_1 = $this->normalizer->normalize($data->oneOfChild, 'json', $context);
+                $normalized_1 = $this->normalizer->normalize($data->oneOfChild, 'json', $ownValidationContext);
                 $value = \is_iterable($normalized_1) ? new \Jane\Component\JsonSchema\Tests\Expected\NullHandling\Runtime\JsonObject($normalized_1) : $normalized_1;
             } elseif (is_null($data->oneOfChild)) {
                 $value = $data->oneOfChild;

@@ -49,7 +49,7 @@ class PluginNormalizer implements DenormalizerInterface, NormalizerInterface, De
         if (\array_key_exists('Enabled', $data) && \is_int($data['Enabled'])) {
             $data['Enabled'] = (bool) $data['Enabled'];
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (\array_key_exists('Id', $data)) {
             $object->id = $data['Id'];
         }
@@ -73,7 +73,7 @@ class PluginNormalizer implements DenormalizerInterface, NormalizerInterface, De
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
             $dataArray['Id'] = $data->id;
         }

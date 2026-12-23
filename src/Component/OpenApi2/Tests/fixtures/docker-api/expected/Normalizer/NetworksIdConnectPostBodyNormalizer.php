@@ -46,7 +46,7 @@ class NetworksIdConnectPostBodyNormalizer implements DenormalizerInterface, Norm
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\NetworksIdConnectPostBodyConstraint::class, static fn() => new \Docker\Api\Validator\NetworksIdConnectPostBodyConstraint()));
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (\array_key_exists('Container', $data)) {
             $object->container = $data['Container'];
         }
@@ -58,7 +58,7 @@ class NetworksIdConnectPostBodyNormalizer implements DenormalizerInterface, Norm
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (array_key_exists('container', get_object_vars($data)) && null !== ($data->container ?? null)) {
             $dataArray['Container'] = $data->container;
         }

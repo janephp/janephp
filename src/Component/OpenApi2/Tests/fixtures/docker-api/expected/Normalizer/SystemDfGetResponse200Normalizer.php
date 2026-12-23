@@ -46,7 +46,7 @@ class SystemDfGetResponse200Normalizer implements DenormalizerInterface, Normali
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\SystemDfGetResponse200Constraint::class, static fn() => new \Docker\Api\Validator\SystemDfGetResponse200Constraint()));
         }
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (\array_key_exists('LayersSize', $data)) {
             $object->layersSize = $data['LayersSize'];
         }
@@ -83,7 +83,7 @@ class SystemDfGetResponse200Normalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $nestedContext = ['skip_validation' => true] + $context;
+        $nestedContext = ['skip_validation' => true] + $context + ['caller_skip_validation' => $context['skip_validation'] ?? false];
         if (array_key_exists('layersSize', get_object_vars($data)) && null !== ($data->layersSize ?? null)) {
             $dataArray['LayersSize'] = $data->layersSize;
         }

@@ -107,6 +107,10 @@ trait DenormalizerGenerator
             $statements[] = NestedValidation::createContextStatement();
         }
 
+        if ($validates && NestedValidation::usesContext($propertyStatements, NestedValidation::OWN_VALIDATION_CONTEXT_VARIABLE)) {
+            $statements[] = NestedValidation::createOwnValidationContextStatement();
+        }
+
         $statements = array_merge($statements, $propertyStatements);
         $statements[] = new Stmt\Return_($objectVariable);
 
@@ -304,6 +308,8 @@ trait DenormalizerGenerator
 
             if (isset($covered[$property->getName()])) {
                 [$denormalizationStatements, $outputVar] = NestedValidation::useContext($denormalizationStatements, $outputVar);
+            } elseif ($validates) {
+                [$denormalizationStatements, $outputVar] = NestedValidation::useContext($denormalizationStatements, $outputVar, NestedValidation::OWN_VALIDATION_CONTEXT_VARIABLE);
             }
 
             $baseCondition = new Expr\FuncCall(new Name('\array_key_exists'), [
@@ -369,6 +375,8 @@ trait DenormalizerGenerator
 
             if ($validates && NestedValidation::isExtensionCovered($classGuess, $context->getRegistry(), (string) $pattern)) {
                 [$denormalizationStatements, $outputVar] = NestedValidation::useContext($denormalizationStatements, $outputVar);
+            } elseif ($validates) {
+                [$denormalizationStatements, $outputVar] = NestedValidation::useContext($denormalizationStatements, $outputVar, NestedValidation::OWN_VALIDATION_CONTEXT_VARIABLE);
             }
 
             $patternCondition[] = new Stmt\If_(

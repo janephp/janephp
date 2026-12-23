@@ -46,23 +46,25 @@ class ContainersIdWaitPostResponse200Normalizer implements DenormalizerInterface
         if (!($context['skip_validation'] ?? false)) {
             $this->validate($data, $this->getValidationConstraint(\Docker\Api\Validator\ContainersIdWaitPostResponse200Constraint::class, static fn() => new \Docker\Api\Validator\ContainersIdWaitPostResponse200Constraint()));
         }
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (\array_key_exists('StatusCode', $data)) {
             $object->statusCode = $data['StatusCode'];
         }
         if (\array_key_exists('Error', $data)) {
-            $object->error = $this->denormalizer->denormalize($data['Error'], \Docker\Api\Model\ContainersIdWaitPostResponse200Error::class, 'json', $context);
+            $object->error = $this->denormalizer->denormalize($data['Error'], \Docker\Api\Model\ContainersIdWaitPostResponse200Error::class, 'json', $ownValidationContext);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
+        $ownValidationContext = ['skip_validation' => $context['caller_skip_validation'] ?? $context['skip_validation'] ?? false] + $context;
         if (!array_key_exists('statusCode', get_object_vars($data))) {
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Docker\Api\Model\ContainersIdWaitPostResponse200::class, 'statusCode');
         }
         $dataArray['StatusCode'] = $data->statusCode;
         if (array_key_exists('error', get_object_vars($data)) && null !== ($data->error ?? null)) {
-            $normalized = $this->normalizer->normalize($data->error, 'json', $context);
+            $normalized = $this->normalizer->normalize($data->error, 'json', $ownValidationContext);
             $dataArray['Error'] = \is_iterable($normalized) ? new \Docker\Api\Runtime\JsonObject($normalized) : $normalized;
         }
         if (!($context['skip_validation'] ?? false)) {
