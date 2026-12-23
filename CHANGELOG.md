@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [8.2.1] - 2026-12-23
 ### Fixed
 - [JsonSchema] [OpenApi] [GH#1214](https://github.com/janephp/janephp/issues/1214) **Changes generated code: regenerate to benefit.** With `validation`, a branch of a union (`oneOf`, `anyOf`) and the child of a model with a `discriminator` are validated again when the model that holds them is a property of another model. Since 8.2.0, a model gets the `skip_validation` context from the model that holds it, and it passed that context on to such a value, which its own constraint does not cover. So the value was only validated one level deep: below that, an invalid value went out on normalization and was accepted on denormalization. A generated normalizer now keeps what the caller asked for under the `caller_skip_validation` context key and gives it back to these values, at any depth. `skip_validation => true` on a call still skips every validation
 - [OpenApi] **Changes generated code: regenerate to benefit.** Fix a `discriminator` not mapping correctly when several `mapping` values point to the same schema: only the first value gave the model. OpenAPI 3.0 and 3.1
@@ -1287,7 +1289,8 @@ See :
 * https://github.com/janephp/jane/releases
 * https://github.com/janephp/openapi/releases
 
-[Unreleased]: https://github.com/janephp/janephp/compare/v8.2.0...HEAD
+[Unreleased]: https://github.com/janephp/janephp/compare/v8.2.1...HEAD
+[8.2.1]: https://github.com/janephp/janephp/compare/v8.2.0...v8.2.1
 [8.2.0]: https://github.com/janephp/janephp/compare/v8.1.3...v8.2.0
 [8.1.3]: https://github.com/janephp/janephp/compare/v8.1.2...v8.1.3
 [8.1.2]: https://github.com/janephp/janephp/compare/v8.1.1...v8.1.2
